@@ -1,0 +1,6 @@
+{
+  "name": "Agence 25 — Digital Agency Zürich",
+  "description": "Web design, e-commerce, online booking and AI automation for businesses in Zürich and beyond.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

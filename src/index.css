@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@import "@fontsource/rethink-sans/400.css";
+@import "@fontsource/rethink-sans/500.css";
+@import "@fontsource/rethink-sans/600.css";
+@import "@fontsource/rethink-sans/700.css";
+@import "@fontsource/rethink-sans/800.css";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
+@import "@fontsource/geist-mono/600.css";
+
+:root {
+  --color-brand: #0693E3;
+  --color-brand-bright: #25A4F0;
+  --color-brand-deep: #006DAA;
+  --color-ink: #0B1220;
+  --color-dark: #050B17;
+  --color-dark-surface: #0A1428;
+  --color-light: #FAFAF8;
+  --color-pale: #E8F5FD;
+  --color-white: #FFFFFF;
+  --color-muted-light: #334155;
+  --color-muted-dark: #D1D5DB;
+  --color-border-light: #D9E5EF;
+  --color-border-dark: #1E2E4A;
+  --font-display: 'Rethink Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Rethink Sans', system-ui, -apple-system, sans-serif;
+  --font-label: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+  --content-max: 1440px;
+  --gutter: clamp(20px, 4vw, 80px);
+  --section-space: clamp(56px, 7vw, 112px);
+  --grid-gap: clamp(16px, 2vw, 32px);
+  --radius-card: 20px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+  --h1-size: clamp(2.25rem, 4.5vw, 4.75rem);
+  --h2-size: clamp(1.9rem, 3.5vw, 3.5rem);
+  --body-size: clamp(1rem, 1.15vw, 1.125rem);
+  --motion-fast: 200ms;
+  --motion-reveal: 450ms;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background-color: var(--color-dark);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    font-size: var(--body-size);
+    line-height: 1.55;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-bright);
+    outline-offset: 3px;
+  }
+}
+
+.font-label {
+  font-family: var(--font-label);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.container-agence {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 12px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--color-brand-deep);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.skip-link:focus {
+  left: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
