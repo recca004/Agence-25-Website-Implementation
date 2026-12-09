@@ -1,8 +1,13 @@
 name: Deploy design preview to GitHub Pages
 
-# Manual only: the site is a design-review prototype, not a production release.
+# Manual review deployments remain available. A change to this workflow can also
+# trigger a preview deployment; ordinary application pushes do not publish it.
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/preview-pages.yml'
 
 permissions:
   contents: read
