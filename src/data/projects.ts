@@ -1,4 +1,3 @@
-import { sitePath } from '../utils/sitePath';
 export type ProjectSlug =
   | 'tcm-praxis-weissenberger-lu'
   | 'samaritains-fribourg'
@@ -47,7 +46,7 @@ export const PROJECTS: ProjectItem[] = [
     industry: 'Health & Wellness',
     client: 'TCM Praxis Weissenberger-Lu',
     location: 'Zürich-Seebach',
-    image: sitePath('/images/projects/tcm-praxis-weissenberger-lu.webp'),
+    image: '/images/projects/tcm-praxis-weissenberger-lu.webp',
     imageAlt:
       'TCM Praxis Weissenberger-Lu website homepage featuring German treatment introduction, green booking buttons, language switcher, and practice waiting-room photo.',
     scopeSummary:
@@ -90,7 +89,7 @@ export const PROJECTS: ProjectItem[] = [
     industry: 'Training & Emergency Services',
     client: 'Samaritains Fribourg',
     location: 'Fribourg',
-    image: sitePath('/images/projects/samaritains-fribourg.webp'),
+    image: '/images/projects/samaritains-fribourg.webp',
     imageAlt:
       'Samaritains Fribourg website screenshot showing first-aid training photo, French headline Chacun·e peut sauver une vie, and red online registration button.',
     scopeSummary:
@@ -130,7 +129,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'Blog & Creative Content / Personal Website',
     industry: 'Blog & Creative Content',
     client: 'Lia Noble',
-    image: sitePath('/images/projects/lia-noble.webp'),
+    image: '/images/projects/lia-noble.webp',
     imageAlt:
       'Lia Noble personal website screenshot with pink background and illustrated visual cards for Ma bio, Blog, Librairie, and Coffee.',
     scopeSummary:
@@ -149,7 +148,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'Animal Breeding / Showcase Website',
     industry: 'Animal Breeding',
     client: 'Écrin du félin',
-    image: sitePath('/images/projects/ecrin-du-felin.webp'),
+    image: '/images/projects/ecrin-du-felin.webp',
     imageAlt:
       'Écrin du félin showcase website featuring a kitten on dark fabric, French introduction text, language menu, and green Notre histoire button.',
     scopeSummary:

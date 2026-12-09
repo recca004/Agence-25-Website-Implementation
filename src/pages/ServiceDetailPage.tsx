@@ -1,10 +1,9 @@
-import { sitePath } from '../utils/sitePath';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Info } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { getProjectBySlug } from '../data/projects';
 import { ServiceItem, getServiceById } from '../data/services';
 import { DETAILED_PROCESS_STAGES } from '../data/process';
+import { sitePath } from '../utils/navigation';
 import { Accordion } from '../components/Accordion';
-import { BlueRibbonBackdrop } from '../components/BlueRibbonBackdrop';
 
 interface ServiceDetailPageProps {
   service: ServiceItem;
@@ -32,15 +31,9 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
       {/* Service Hero */}
       <section
         aria-labelledby="service-detail-heading"
-        className="relative py-16 sm:py-24 bg-[#FAFAF8] overflow-hidden border-b border-[#D9E5EF]"
+        className="section bg-[#FAFAF8] border-b border-[#D9E5EF]"
       >
-        <BlueRibbonBackdrop
-          variant="right-sweep"
-          theme="light"
-          className="absolute right-0 top-0 w-[620px] opacity-75"
-        />
-
-        <div className="container-agence relative z-10 space-y-6 max-w-4xl">
+        <div className="container-standard space-y-6">
           <a
             href={sitePath('/services/')}
             onClick={(e) => {
@@ -53,90 +46,75 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
             <span>Back to all services</span>
           </a>
 
-          <div className="flex items-center gap-3">
-            <p className="font-label uppercase text-[#006DAA] tabular-nums">
-              {service.number} / SERVICE OVERVIEW (DRAFT TEMPLATE)
-            </p>
-            <span className="w-10 h-[2px] bg-[#0693E3]" aria-hidden="true" />
-          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="flex items-center gap-3">
+                <p className="font-label uppercase text-[#006DAA] tabular-nums">
+                  {service.number} / SERVICE OVERVIEW
+                </p>
+                <span className="w-10 h-[2px] bg-[#0693E3]" aria-hidden="true" />
+              </div>
 
-          <h1
-            id="service-detail-heading"
-            className="font-extrabold tracking-[-0.03em] leading-[1.05]"
-            style={{ fontSize: 'var(--h1-size)' }}
-          >
-            {service.overviewTitle}
-          </h1>
+              <h1
+                id="service-detail-heading"
+                className="font-extrabold tracking-[-0.03em] leading-[1.05]"
+                style={{ fontSize: 'var(--h1-size)' }}
+              >
+                {service.overviewTitle}
+              </h1>
+            </div>
 
-          <p className="text-base sm:text-lg text-[#334155] leading-[1.55] max-w-2xl">
-            {service.heroSubtitle}
-          </p>
+            <div className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-[#D9E5EF] space-y-5">
+              <p className="text-base text-[#334155] leading-[1.55]">{service.heroSubtitle}</p>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
-            <a
-              href={sitePath('/contact/')}
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/contact/', service.formOptionLabel);
-              }}
-              className="inline-flex items-center gap-2 min-h-[48px] px-7 py-3 rounded-none bg-[#0693E3] hover:bg-[#006DAA] text-white text-sm sm:text-base font-semibold transition-colors"
-            >
-              <span>Discuss your project</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </a>
+              <div className="flex flex-wrap items-center gap-4">
+                <a
+                  href={sitePath('/contact/')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/contact/', service.formOptionLabel);
+                  }}
+                  className="inline-flex items-center gap-2 min-h-[48px] px-7 py-3 bg-[#0693E3] hover:bg-[#006DAA] text-white text-sm sm:text-base font-semibold transition-colors"
+                >
+                  <span>Discuss your project</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
 
-            <a
-              href={sitePath('/process/')}
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/process/');
-              }}
-              className="inline-flex items-center gap-2 min-h-[48px] px-6 py-3 rounded-none bg-white border border-[#D9E5EF] hover:border-[#0693E3] text-[#0B1220] text-sm sm:text-base font-semibold transition-colors"
-            >
-              <span>See our process</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </a>
+                <a
+                  href={sitePath('/process/')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/process/');
+                  }}
+                  className="inline-flex items-center gap-2 min-h-[48px] px-6 py-3 bg-white border border-[#D9E5EF] hover:border-[#0693E3] text-[#0B1220] text-sm sm:text-base font-semibold transition-colors"
+                >
+                  <span>See our process</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Customer Problems & Goals + Description */}
-      <section className="py-16 sm:py-20 bg-[#FAFAF8]">
-        <div className="container-agence grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <section className="section bg-[#FAFAF8]">
+        <div className="container-standard grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
           <div className="lg:col-span-6 space-y-4">
-            <p className="font-label uppercase text-[#334155]">
-              THE APPROACH
-            </p>
+            <p className="font-label uppercase text-[#334155]">THE APPROACH</p>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1220]">
               {service.overviewDescription}
             </h2>
-            <p className="text-base text-[#334155] leading-[1.55]">
+            <p className="text-base text-[#334155] leading-[1.55] max-w-xl">
               {service.detailedDescription}
             </p>
-
-            <div className="rounded-none bg-[#E8F5FD] border border-[#CBE6FA] p-5 space-y-2 mt-6">
-              <div className="flex items-center gap-2 font-label uppercase text-[#006DAA]">
-                <Info className="w-4 h-4" aria-hidden="true" />
-                <span>Phase 2 draft structure</span>
-              </div>
-              <ul className="space-y-1 text-xs text-[#334155] list-disc pl-4">
-                {service.draftNotes.map((note) => (
-                  <li key={note}>{note}</li>
-                ))}
-              </ul>
-            </div>
           </div>
 
           <div className="lg:col-span-6 space-y-4">
-            <p className="font-label uppercase text-[#334155]">
-              CUSTOMER PROBLEMS &amp; GOALS
-            </p>
-            <div className="space-y-4">
+            <p className="font-label uppercase text-[#334155]">CUSTOMER PROBLEMS &amp; GOALS</p>
+            <div className="divide-y divide-[#D9E5EF] border-y border-[#D9E5EF]">
               {service.problemsAndGoals.map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-none bg-white border border-[#D9E5EF] p-5 space-y-1.5"
-                >
+                <div key={item.title} className="py-5 space-y-1.5">
                   <h3 className="text-base font-extrabold text-[#0B1220]">{item.title}</h3>
                   <p className="text-sm text-[#334155] leading-[1.55]">{item.detail}</p>
                 </div>
@@ -147,26 +125,23 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
       </section>
 
       {/* What's Included */}
-      <section className="py-16 sm:py-20 bg-[#E8F5FD] border-y border-[#CBE6FA]">
-        <div className="container-agence grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <section className="section bg-[#E8F5FD] border-y border-[#CBE6FA]">
+        <div className="container-standard grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 space-y-3">
-            <p className="font-label uppercase text-[#334155]">
-              WHAT’S INCLUDED
-            </p>
+            <p className="font-label uppercase text-[#334155]">WHAT’S INCLUDED</p>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1220]">
               Typical scope elements
             </h2>
-            <p className="text-base text-[#334155] leading-[1.55]">
-              Exact deliverables are agreed in your project scope before work starts. No fixed
-              packages or prices are assumed here.
+            <p className="text-base text-[#334155] leading-[1.55] max-w-md">
+              Exact deliverables are agreed in your project scope before work starts.
             </p>
           </div>
 
-          <div className="lg:col-span-7 rounded-none bg-white border border-[#D9E5EF] p-6 sm:p-8">
+          <div className="lg:col-span-7 bg-white border border-[#D9E5EF] p-6 sm:p-8">
             <ul className="space-y-3.5">
               {service.whatsIncluded.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-base text-[#0B1220]">
-                  <span className="w-6 h-6 rounded-none bg-[#E8F5FD] border border-[#CBE6FA] text-[#0693E3] inline-flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-6 h-6 bg-[#E8F5FD] border border-[#CBE6FA] text-[#0693E3] inline-flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-4 h-4" aria-hidden="true" />
                   </span>
                   <span>{item}</span>
@@ -178,32 +153,30 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
       </section>
 
       {/* Relevant Project Examples */}
-      <section className="py-16 sm:py-20 bg-[#FAFAF8]">
-        <div className="container-agence space-y-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="space-y-2">
-              <p className="font-label uppercase text-[#334155]">
-                RELEVANT PROJECTS
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1220]">
-                Related portfolio examples
-              </h2>
+      {relevantProjects.length > 0 && (
+        <section className="section bg-[#FAFAF8]">
+          <div className="container-wide space-y-8">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="space-y-2">
+                <p className="font-label uppercase text-[#334155]">RELEVANT PROJECTS</p>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1220]">
+                  Related portfolio examples
+                </h2>
+              </div>
+              <a
+                href={sitePath('/work/')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/work/');
+                }}
+                className="inline-flex items-center gap-2 min-h-[40px] font-label uppercase text-[#006DAA] hover:text-[#0B1220]"
+              >
+                <span>View all projects</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
             </div>
-            <a
-              href={sitePath('/work/')}
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/work/');
-              }}
-              className="inline-flex items-center gap-2 min-h-[40px] font-label uppercase text-[#006DAA] hover:text-[#0B1220]"
-            >
-              <span>View all projects</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </a>
-          </div>
 
-          {relevantProjects.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {relevantProjects.map((proj) => (
                 <a
                   key={proj.id}
@@ -212,11 +185,11 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
                     e.preventDefault();
                     onNavigate(proj.route);
                   }}
-                  className="group rounded-none bg-white border border-[#D9E5EF] hover:border-[#0693E3] overflow-hidden flex flex-col transition-colors"
+                  className="group bg-white border border-[#D9E5EF] hover:border-[#0693E3] overflow-hidden flex flex-col transition-colors"
                 >
                   <div className="aspect-[16/10] bg-[#050B17] overflow-hidden border-b border-[#D9E5EF]">
                     <img
-                      src={proj.image}
+                      src={sitePath(proj.image)}
                       alt={proj.imageAlt}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                     />
@@ -231,37 +204,16 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
                 </a>
               ))}
             </div>
-          ) : (
-            <div className="rounded-none bg-[#E8F5FD] border border-[#CBE6FA] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <p className="text-base text-[#334155] leading-[1.55] max-w-2xl">
-                Confirmed public project examples specifically for {service.overviewTitle.toLowerCase()} are
-                pending owner selection. You can review our currently published projects in the Work
-                overview.
-              </p>
-              <a
-                href={sitePath('/work/')}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/work/');
-                }}
-                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-none bg-white border border-[#D9E5EF] hover:border-[#0693E3] text-sm font-semibold text-[#0B1220] whitespace-nowrap self-start sm:self-center"
-              >
-                <span>Explore Selected Work</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </div>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
 
       {/* Compact Process Overview */}
-      <section className="py-16 sm:py-20 bg-[#050B17] text-white border-t border-[#1E2E4A]">
-        <div className="container-agence space-y-8">
+      <section className="section bg-[#050B17] text-white border-t border-[#1E2E4A]">
+        <div className="container-standard space-y-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="space-y-2">
-              <p className="font-label uppercase text-[#25A4F0]">
-                HOW WE WORK
-              </p>
+              <p className="font-label uppercase text-[#25A4F0]">HOW WE WORK</p>
               <h2 className="text-2xl sm:text-3xl font-extrabold">Five-stage project process</h2>
             </div>
             <a
@@ -270,19 +222,16 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
                 e.preventDefault();
                 onNavigate('/process/');
               }}
-              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2 rounded-none border border-[#1E2E4A] hover:border-[#25A4F0] text-sm font-semibold text-white hover:text-[#25A4F0] transition-colors"
+              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2 border border-[#1E2E4A] hover:border-[#25A4F0] text-sm font-semibold text-white hover:text-[#25A4F0] transition-colors"
             >
               <span>Full process overview</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="hairline-grid bg-[#1E2E4A] border border-[#1E2E4A] grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
             {DETAILED_PROCESS_STAGES.map((stage) => (
-              <div
-                key={stage.step}
-                className="rounded-none bg-[#0A1428] border border-[#1E2E4A] p-5 space-y-2"
-              >
+              <div key={stage.step} className="bg-[#0A1428] p-6 space-y-2">
                 <span className="font-label text-[#25A4F0] tabular-nums block">
                   {stage.step}
                 </span>
@@ -295,13 +244,11 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
       </section>
 
       {/* Related Services + FAQ */}
-      <section className="py-16 sm:py-20 bg-[#FAFAF8]">
-        <div className="container-agence grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <section className="section bg-[#FAFAF8]">
+        <div className="container-standard grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-7 space-y-6">
             <div className="space-y-2">
-              <p className="font-label uppercase text-[#334155]">
-                FREQUENTLY ASKED QUESTIONS
-              </p>
+              <p className="font-label uppercase text-[#334155]">FREQUENTLY ASKED QUESTIONS</p>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1220]">
                 Common questions
               </h2>
@@ -311,9 +258,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
 
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-2">
-              <p className="font-label uppercase text-[#334155]">
-                RELATED SERVICES
-              </p>
+              <p className="font-label uppercase text-[#334155]">RELATED SERVICES</p>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1220]">
                 Services that pair well
               </h2>
@@ -328,7 +273,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
                     e.preventDefault();
                     onNavigate(rel.route);
                   }}
-                  className="flex items-center justify-between gap-4 rounded-none bg-white border border-[#D9E5EF] hover:border-[#0693E3] p-5 transition-colors"
+                  className="flex items-center justify-between gap-4 bg-white border border-[#D9E5EF] hover:border-[#0693E3] p-5 transition-colors"
                 >
                   <div>
                     <span className="font-label text-[#006DAA] tabular-nums block mb-1">
@@ -348,12 +293,10 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
       </section>
 
       {/* Project Enquiry CTA */}
-      <section className="py-16 sm:py-20 bg-[#E8F5FD] border-t border-[#CBE6FA]">
-        <div className="container-agence flex flex-col md:flex-row md:items-center justify-between gap-8">
+      <section className="section bg-[#E8F5FD] border-t border-[#CBE6FA]">
+        <div className="container-standard flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-2 max-w-xl">
-            <p className="font-label uppercase text-[#006DAA]">
-              GET STARTED
-            </p>
+            <p className="font-label uppercase text-[#006DAA]">GET STARTED</p>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1220]">
               Ready to discuss {service.overviewTitle.toLowerCase()}?
             </h2>
@@ -369,7 +312,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
               e.preventDefault();
               onNavigate('/contact/', service.formOptionLabel);
             }}
-            className="inline-flex items-center justify-center gap-2 min-h-[50px] px-7 py-3 rounded-none bg-[#0693E3] hover:bg-[#006DAA] text-white text-base font-semibold whitespace-nowrap self-start md:self-center transition-colors"
+            className="inline-flex items-center justify-center gap-2 min-h-[50px] px-7 py-3 bg-[#0693E3] hover:bg-[#006DAA] text-white text-base font-semibold whitespace-nowrap self-start md:self-center transition-colors"
           >
             <span>Tell Mario about your project</span>
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

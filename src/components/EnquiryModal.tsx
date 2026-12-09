@@ -6,9 +6,15 @@ interface EnquiryModalProps {
   isOpen: boolean;
   preselectedService?: string;
   onClose: () => void;
+  onNavigate?: (path: string) => void;
 }
 
-export function EnquiryModal({ isOpen, preselectedService, onClose }: EnquiryModalProps) {
+export function EnquiryModal({
+  isOpen,
+  preselectedService,
+  onClose,
+  onNavigate,
+}: EnquiryModalProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
@@ -65,7 +71,18 @@ export function EnquiryModal({ isOpen, preselectedService, onClose }: EnquiryMod
           </button>
         </div>
 
-        <EnquiryForm mode="home" preselectedService={preselectedService} />
+        <EnquiryForm
+          mode="home"
+          preselectedService={preselectedService}
+          onNavigate={
+            onNavigate
+              ? (path) => {
+                  onClose();
+                  onNavigate(path);
+                }
+              : undefined
+          }
+        />
       </div>
     </div>
   );

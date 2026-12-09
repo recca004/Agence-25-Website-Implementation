@@ -1,15 +1,12 @@
-import { sitePath } from '../utils/sitePath';
-import { useState } from 'react';
-import { X } from 'lucide-react';
 import { BrandWordmark } from './BrandWordmark';
 import { SERVICES } from '../data/services';
+import { sitePath } from '../utils/navigation';
 
 interface SiteFooterProps {
   onNavigate: (path: string) => void;
 }
 
 export function SiteFooter({ onNavigate }: SiteFooterProps) {
-  const [legalDialog, setLegalDialog] = useState<'privacy' | 'legal' | null>(null);
   const year = new Date().getFullYear();
 
   const footerLinks = [
@@ -23,7 +20,7 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
 
   return (
     <footer className="bg-[#050B17] text-white border-t border-white/10">
-      <div className="container-agence py-14 md:py-16">
+      <div className="container-standard py-14 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           <div className="md:col-span-4 space-y-3">
             <a
@@ -110,57 +107,29 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
         <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#9CA3AF]">
           <p className="font-label tabular-nums">© {year} Agence 25.</p>
           <div className="flex items-center gap-6">
-            <button
-              type="button"
-              onClick={() => setLegalDialog('privacy')}
-              className="min-h-[32px] hover:text-white transition-colors cursor-pointer"
+            <a
+              href={sitePath('/privacy-policy/')}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/privacy-policy/');
+              }}
+              className="inline-flex items-center min-h-[32px] text-[#D1D5DB] hover:text-white transition-colors"
             >
               Privacy policy
-            </button>
-            <button
-              type="button"
-              onClick={() => setLegalDialog('legal')}
-              className="min-h-[32px] hover:text-white transition-colors cursor-pointer"
+            </a>
+            <a
+              href={sitePath('/legal-notice/')}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/legal-notice/');
+              }}
+              className="inline-flex items-center min-h-[32px] text-[#D1D5DB] hover:text-white transition-colors"
             >
               Legal notice
-            </button>
+            </a>
           </div>
         </div>
       </div>
-
-      {legalDialog && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="legal-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-5 bg-[#050B17]/85"
-          onClick={() => setLegalDialog(null)}
-        >
-          <div
-            className="w-full max-w-lg rounded-none bg-[#0A1428] border border-[#1E2E4A] p-6 sm:p-8 text-white"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-4 mb-4">
-              <h2 id="legal-modal-title" className="text-xl font-bold">
-                {legalDialog === 'privacy' ? 'Privacy policy' : 'Legal notice'}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setLegalDialog(null)}
-                aria-label="Close dialog"
-                className="w-10 h-10 inline-flex items-center justify-center rounded-none border border-[#1E2E4A] text-[#D1D5DB] hover:text-white hover:border-white/40 cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <p className="text-sm text-[#D1D5DB] leading-relaxed">
-              {legalDialog === 'privacy'
-                ? 'Design-review prototype notice: Applicable Swiss FADP privacy wording, approved receiving contact details, and data-processing disclosures are pending owner legal confirmation prior to live deployment.'
-                : 'Design-review prototype notice: Official legal company details, commercial register information, and verified contact details for Agence 25 (Zürich, Switzerland) are pending owner confirmation prior to publication.'}
-            </p>
-          </div>
-        </div>
-      )}
     </footer>
   );
 }

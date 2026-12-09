@@ -1,6 +1,6 @@
-import { sitePath } from '../../utils/sitePath';
 import { ArrowUpRight } from 'lucide-react';
 import { HOME_PROCESS_STEPS } from '../../data/process';
+import { sitePath } from '../../utils/navigation';
 import { BlueRibbonBackdrop } from '../BlueRibbonBackdrop';
 
 interface ProcessSectionProps {
@@ -140,22 +140,19 @@ export function ProcessSection({ onNavigate }: ProcessSectionProps) {
     <section
       id="process"
       aria-labelledby="home-process-heading"
-      className="relative bg-[#FAFAF8] text-[#0B1220] py-20 sm:py-28 overflow-hidden"
+      className="section relative bg-[#FAFAF8] text-[#0B1220] overflow-hidden"
     >
       <BlueRibbonBackdrop
         variant="right-sweep"
         theme="light"
-        className="absolute -right-24 -bottom-24 w-[620px] opacity-60"
+        className="absolute -right-24 -bottom-24 w-[620px] opacity-55"
       />
 
-      <div className="container-agence relative z-10">
-        {/* Top Split Header matching 04-process.png */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 lg:mb-16">
+      <div className="container-standard relative z-10">
+        <div className="split-head">
           <div className="lg:col-span-7 space-y-3">
             <div className="flex items-center gap-3">
-              <p className="font-label uppercase text-[#334155]">
-                04 / PROCESS
-              </p>
+              <p className="font-label uppercase text-[#334155]">04 / PROCESS</p>
               <span className="w-10 h-[2px] bg-[#0693E3]" aria-hidden="true" />
             </div>
             <h2
@@ -222,9 +219,7 @@ export function ProcessSection({ onNavigate }: ProcessSectionProps) {
                 {item.step}
               </span>
               <h3 className="text-xl font-extrabold text-[#0B1220] mb-2.5">{item.title}</h3>
-              <p className="text-sm text-[#334155] leading-[1.55] mb-4">
-                {item.description}
-              </p>
+              <p className="text-sm text-[#334155] leading-[1.55] mb-4">{item.description}</p>
               <ProcessIllustration index={idx} />
             </article>
           ))}

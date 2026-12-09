@@ -1,8 +1,7 @@
-import { sitePath, stripSiteBase } from './utils/sitePath';
 import { useCallback, useEffect, useState } from 'react';
 import { getProjectBySlug, ProjectItem } from './data/projects';
 import { getServiceBySlug } from './data/services';
-import { AppRoute, parseRoute } from './utils/navigation';
+import { AppRoute, parseRoute, sitePath } from './utils/navigation';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
 import { HomePage } from './pages/HomePage';
@@ -13,6 +12,8 @@ import { ServicesPage } from './pages/ServicesPage';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { ProcessPage } from './pages/ProcessPage';
 import { ContactPage } from './pages/ContactPage';
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
+import { LegalNoticePage } from './pages/LegalNoticePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { EnquiryModal } from './components/EnquiryModal';
 
@@ -72,6 +73,18 @@ function getRouteMeta(route: AppRoute): { title: string; description: string } {
         description:
           'Start a project enquiry with Agence 25 in Zürich. Available in German, French, and English.',
       };
+    case 'privacy-policy':
+      return {
+        title: 'Privacy policy — Agence 25',
+        description:
+          'Privacy policy and Swiss FADP data protection information for the Agence 25 website.',
+      };
+    case 'legal-notice':
+      return {
+        title: 'Legal notice — Agence 25',
+        description:
+          'Publisher and legal notice information for Agence 25 in Zürich, Switzerland.',
+      };
     case 'not-found':
       return {
         title: 'Page Not Found — Agence 25',
@@ -82,7 +95,7 @@ function getRouteMeta(route: AppRoute): { title: string; description: string } {
 
 export default function App() {
   const [currentRoute, setCurrentRoute] = useState<AppRoute>(() =>
-    parseRoute(stripSiteBase(window.location.pathname)),
+    parseRoute(window.location.pathname),
   );
   const [activeHomeSection, setActiveHomeSection] = useState<string>('hero');
   const [enquiryOpen, setEnquiryOpen] = useState(false);
@@ -94,19 +107,34 @@ export default function App() {
   // Sync browser back/forward history
   useEffect(() => {
     const handlePopState = () => {
-      setCurrentRoute(parseRoute(stripSiteBase(window.location.pathname)));
+      setCurrentRoute(parseRoute(window.location.pathname));
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Update page title & meta description per route
+  // Update page title, meta description, and draft legal robots meta tag per route
   useEffect(() => {
     const meta = getRouteMeta(currentRoute);
     document.title = meta.title;
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) {
       descEl.setAttribute('content', meta.description);
+    }
+
+    const isDraftLegal =
+      currentRoute.name === 'privacy-policy' || currentRoute.name === 'legal-notice';
+    const existingRobots = document.querySelector('meta[name="robots"][data-managed="route"]');
+    if (isDraftLegal) {
+      const robotsEl = existingRobots || document.createElement('meta');
+      robotsEl.setAttribute('name', 'robots');
+      robotsEl.setAttribute('content', 'noindex, nofollow');
+      robotsEl.setAttribute('data-managed', 'route');
+      if (!existingRobots) {
+        document.head.appendChild(robotsEl);
+      }
+    } else if (existingRobots) {
+      existingRobots.remove();
     }
   }, [currentRoute]);
 
@@ -142,15 +170,15 @@ export default function App() {
 
   const navigate = useCallback((href: string, preselectedService?: string) => {
     const [rawPath, hash] = href.split('#');
-    const targetPath = rawPath || '/';
-    const targetRoute = parseRoute(targetPath);
+    const logicalPath = rawPath || '/';
+    const targetRoute = parseRoute(logicalPath);
+    const fullBrowserHref = `${sitePath(logicalPath)}${hash ? `#${hash}` : ''}`;
 
     setContactPreselectedService(preselectedService);
 
     const currentFull = `${window.location.pathname}${window.location.hash}`;
-    const targetHref = sitePath(href);
-    if (currentFull !== targetHref) {
-      window.history.pushState({}, '', targetHref);
+    if (currentFull !== fullBrowserHref) {
+      window.history.pushState({}, '', fullBrowserHref);
       setCurrentRoute(targetRoute);
     }
 
@@ -184,6 +212,8 @@ export default function App() {
     currentRoute.name === 'service' ||
     currentRoute.name === 'process' ||
     currentRoute.name === 'contact' ||
+    currentRoute.name === 'privacy-policy' ||
+    currentRoute.name === 'legal-notice' ||
     (currentRoute.name === 'home' &&
       (activeHomeSection === 'process' || activeHomeSection === 'about'));
 
@@ -237,8 +267,12 @@ export default function App() {
       {currentRoute.name === 'process' && <ProcessPage onNavigate={navigate} />}
 
       {currentRoute.name === 'contact' && (
-        <ContactPage preselectedService={contactPreselectedService} />
+        <ContactPage preselectedService={contactPreselectedService} onNavigate={navigate} />
       )}
+
+      {currentRoute.name === 'privacy-policy' && <PrivacyPolicyPage onNavigate={navigate} />}
+
+      {currentRoute.name === 'legal-notice' && <LegalNoticePage onNavigate={navigate} />}
 
       {currentRoute.name === 'not-found' && (
         <NotFoundPage requestedPath={currentRoute.path} onNavigate={navigate} />
@@ -250,6 +284,7 @@ export default function App() {
         isOpen={enquiryOpen}
         preselectedService={enquiryService}
         onClose={() => setEnquiryOpen(false)}
+        onNavigate={navigate}
       />
     </div>
   );

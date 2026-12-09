@@ -1,14 +1,14 @@
 # Agence 25 — DESIGN.md
 
-Version 1.6 · 8 December 2026 (Global Design System Update)
+Version 1.7 · 9 December 2026 (Phase 3 Full-Width Layout, Visual Cleanup & Legal Pages)
 
-Use with [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) (normative tokens), PRD.md (requirements and acceptance), and Copy.md (public copy). Based on v1.3–v1.5. The image links below resolve when the image ZIP is extracted next to these documents. Selected references are the main visual direction, not final assets. Do not paste a mockup in as a website section.
+Use with [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) (normative tokens), PRD.md (requirements and acceptance), Copy.md (public copy), GITHUB-PREVIEW.md, and LEGAL-REVIEW.md. Based on v1.3–v1.6. Selected references are the main visual direction, not final assets. Do not paste a mockup in as a website section.
 
 ### Design language across pages
 
 **Creative digital agency, not architecture studio or generic SaaS.** The home hero is the expressive showpiece; internal pages keep the same brand but prioritise decisions, real work and readable content. Use one real wordmark, not the alternative logo or extra tagline drawn in the Services hero mockup. Do not reintroduce the removed Swiss Digital Craft tagline. Keep 2024 as the founding year and omit earlier career dates from public copy.
 
-The following token values extend the approved visual direction for implementation (Global Design System update takes priority over earlier `Rethink Sans` and rounded corner defaults):
+The following token values extend the approved visual direction for implementation (`src/index.css` v1.7):
 
 ```css
 :root {
@@ -28,10 +28,11 @@ The following token values extend the approved visual direction for implementati
   --font-display: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
   --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
   --font-label: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
-  --content-max: 1440px;
-  --gutter: clamp(20px, 4vw, 80px);
-  --section-space: clamp(56px, 7vw, 112px);
-  --grid-gap: clamp(16px, 2vw, 32px);
+  --container-wide: 1760px;
+  --container-standard: 1600px;
+  --container-reading: 720px;
+  --gutter: 20px; /* 32px @ 768px, 40px @ 1024px, 64px @ 1440px */
+  --section-space: 64px; /* 80px @ 768px, 96px @ 1024px, 128px @ 1440px */
   --radius-ui: 0px;
   --radius-card: 0px;
   --radius-control: 0px;
@@ -44,11 +45,11 @@ The following token values extend the approved visual direction for implementati
 }
 ```
 
-Use bold, closely spaced display type, readable body type (about 1.5 line height), generous whitespace, aligned grids and restrained borders. Use blue for actions and headline emphasis, not every sentence. Check contrast; brand blue on white or white on brand blue may need a darker accessible variant. One primary action per decision area. Set button hit areas to about 44px or larger. No text baked into images. No fake controls, cursor graphics or fabricated screenshots. Keep decorative ribbons behind content, limited to key compositions. The selected service selector uses simple line icons, not miniature 3D scenes or device previews in each card.
+Use bold, closely spaced display type, readable body type (about 1.55 line height), generous whitespace, aligned grids and restrained hairline borders. Use blue for actions and headline emphasis, not every sentence. Check contrast; brand blue (`#0693E3`) on light surfaces uses `#006DAA` for text and small labels (`>= 5.0:1`), and `#56C4FF` on dark surfaces. One primary action per decision area. Set button hit areas to about 44px or larger. No text baked into images. No fake controls, cursor graphics or fabricated screenshots. Keep decorative ribbons behind content, limited to key compositions. The selected service selector uses simple line icons, not miniature 3D scenes or device previews in each card.
 
 ### Shared components and routes
 
-Use one global Header, Footer, button/link style, service data source, project data source, accordion and enquiry handler. In Phase 2, header links connect to dedicated routes: Work (`/work/`), Services (`/services/`), Process (`/process/`), and About (`/about/`), with homepage anchor links (`/#work`, `/#process`, `/#faq`) preserved for in-page navigation. All four project entries route to `/work/<slug>/`, all five services route to `/services/<slug>/`, and primary Contact CTAs reach `/contact/` (or the shared modal on Homepage). Mark the active route on internal pages; the home section index is separate. The logo always returns to `/`. Maintain real locale links only for published translations. Unknown URLs render a dedicated `404` page rather than silently redirecting home. Service selection is optional across all forms, with an explicit `Not decided / Other` option. Avoid forcing a budget or service choice before an enquiry, and never pass personal data in URL query strings.
+Use one global Header, Footer, button/link style, service data source, project data source, accordion and enquiry handler. Header links connect to dedicated routes: Work (`/work/`), Services (`/services/`), Process (`/process/`), and About (`/about/`), with homepage anchor links (`/#work`, `/#process`, `/#faq`) preserved for in-page navigation. All four project entries route to `/work/<slug>/`, all five services route to `/services/<slug>/` (`01–05`), primary Contact CTAs reach `/contact/` (or the shared modal on Homepage), and footer legal links open `/privacy-policy/` and `/legal-notice/`. Mark the active route on internal pages; the home section index is separate. The logo always returns to `/`. Unknown URLs render a dedicated `404` page rather than silently redirecting home. Service selection is optional across all forms, with an explicit `Not decided / Other` option. Avoid forcing a budget or service choice before an enquiry, and never pass personal data in URL query strings.
 
 For layout and responsive work, start with the static HTML and CSS, then add animation. Use one accessible motion helper with reduced-motion support; do not apply WebGL to every page. Do not hard-code screenshots as full-section backgrounds or use the generated mockups as final webpage images.
 

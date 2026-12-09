@@ -1,3 +1,7 @@
+import { getSiteBase, sitePath, stripSiteBase } from './sitePath';
+
+export { getSiteBase, sitePath, stripSiteBase };
+
 export type AppRoute =
   | { name: 'home' }
   | { name: 'about' }
@@ -7,6 +11,8 @@ export type AppRoute =
   | { name: 'service'; slug: 'web-design' | 'online-booking' | 'e-commerce' | 'ai-automation' | 'website-care' }
   | { name: 'process' }
   | { name: 'contact' }
+  | { name: 'privacy-policy' }
+  | { name: 'legal-notice' }
   | { name: 'not-found'; path: string };
 
 const PROJECT_SLUGS = new Set([
@@ -25,7 +31,8 @@ const SERVICE_SLUGS = new Set([
 ]);
 
 export function parseRoute(pathname: string): AppRoute {
-  const normalized = pathname.replace(/\/+$/, '') || '/';
+  const stripped = stripSiteBase(pathname);
+  const normalized = stripped.replace(/\/+$/, '') || '/';
 
   if (normalized === '/') return { name: 'home' };
   if (normalized === '/about') return { name: 'about' };
@@ -33,6 +40,8 @@ export function parseRoute(pathname: string): AppRoute {
   if (normalized === '/services') return { name: 'services' };
   if (normalized === '/process') return { name: 'process' };
   if (normalized === '/contact') return { name: 'contact' };
+  if (normalized === '/privacy-policy') return { name: 'privacy-policy' };
+  if (normalized === '/legal-notice') return { name: 'legal-notice' };
 
   if (normalized.startsWith('/work/')) {
     const slug = normalized.slice('/work/'.length);
@@ -54,7 +63,7 @@ export function parseRoute(pathname: string): AppRoute {
     }
   }
 
-  return { name: 'not-found', path: pathname };
+  return { name: 'not-found', path: stripped };
 }
 
 export function getCanonicalPath(route: AppRoute): string {
@@ -75,6 +84,10 @@ export function getCanonicalPath(route: AppRoute): string {
       return '/process/';
     case 'contact':
       return '/contact/';
+    case 'privacy-policy':
+      return '/privacy-policy/';
+    case 'legal-notice':
+      return '/legal-notice/';
     case 'not-found':
       return route.path;
   }

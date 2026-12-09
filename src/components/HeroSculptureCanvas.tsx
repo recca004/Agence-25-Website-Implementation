@@ -68,43 +68,41 @@ export function HeroSculptureCanvas({
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
     renderer.setClearColor(0x000000, 0);
 
-    const width = container.clientWidth || window.innerWidth;
-    const height = container.clientHeight || window.innerHeight;
+    const width = container.clientWidth || 720;
+    const height = container.clientHeight || 480;
     renderer.setSize(width, height);
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(0, 0.15, 7.6);
+    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
+    camera.position.set(0, 0.05, 7.1);
 
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     const envRT = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
     scene.environment = envRT.texture;
     pmremGenerator.dispose();
 
-    // Lighting rig: cool hemisphere fill + warm key + signature blue rim
-    const hemiLight = new THREE.HemisphereLight(0x8cd5ff, 0x050b17, 1.1);
+    const hemiLight = new THREE.HemisphereLight(0x8cd5ff, 0x050b17, 1.15);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff4e6, 2.2);
+    const keyLight = new THREE.DirectionalLight(0xfff4e6, 2.25);
     keyLight.position.set(4, 5, 5);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x0693e3, 3.0);
+    const rimLight = new THREE.DirectionalLight(0x0693e3, 3.1);
     rimLight.position.set(-5, -2, 3);
     scene.add(rimLight);
 
-    // Composite 3–12 Part Procedural Sculpture Group
     const sculptureGroup = new THREE.Group();
     scene.add(sculptureGroup);
 
-    // Part 1: Primary organic flowing glass ribbon (closed CatmullRomCurve3)
+    // Part 1: Primary organic flowing glass ribbon
     const ribbonPoints: THREE.Vector3[] = [];
     const pointCount = 48;
     for (let i = 0; i < pointCount; i++) {
       const t = (i / pointCount) * Math.PI * 2;
-      const x = Math.sin(t) * 1.65 + Math.sin(t * 2) * 0.45;
-      const y = Math.cos(t) * 1.25 + Math.sin(t * 3) * 0.35;
+      const x = Math.sin(t) * 1.68 + Math.sin(t * 2) * 0.46;
+      const y = Math.cos(t) * 1.28 + Math.sin(t * 3) * 0.34;
       const z = Math.sin(t * 2) * 0.72 + Math.cos(t * 3) * 0.25;
       ribbonPoints.push(new THREE.Vector3(x, y, z));
     }
@@ -124,12 +122,12 @@ export function HeroSculptureCanvas({
       attenuationDistance: 2.2,
       transmission: isSoftwareGl ? 0 : 0.78,
       transparent: true,
-      opacity: isSoftwareGl ? 0.72 : 0.94,
+      opacity: isSoftwareGl ? 0.74 : 0.95,
     });
     const primaryMesh = new THREE.Mesh(primaryGeo, primaryGlassMat);
     sculptureGroup.add(primaryMesh);
 
-    // Part 2: Secondary luminous inner filament tube
+    // Part 2: Secondary luminous inner filament
     const innerPoints = ribbonPoints.map(
       (p, idx) =>
         new THREE.Vector3(
@@ -153,7 +151,7 @@ export function HeroSculptureCanvas({
     sculptureGroup.add(innerMesh);
 
     // Part 3: Tilted outer orbital ring
-    const orbitGeo = new THREE.TorusGeometry(2.55, 0.014, 12, 140);
+    const orbitGeo = new THREE.TorusGeometry(2.45, 0.014, 12, 140);
     const orbitMat = new THREE.MeshStandardMaterial({
       color: 0x67cbff,
       emissive: 0x0693e3,
@@ -167,9 +165,9 @@ export function HeroSculptureCanvas({
     orbitRing.rotation.set(Math.PI * 0.34, -Math.PI * 0.12, 0.25);
     sculptureGroup.add(orbitRing);
 
-    // Part 4: Secondary fine counter-orbit ring
+    // Part 4: Counter-orbit fine ring
     const orbitRing2 = new THREE.Mesh(
-      new THREE.TorusGeometry(2.2, 0.008, 10, 120),
+      new THREE.TorusGeometry(2.12, 0.008, 10, 120),
       orbitMat,
     );
     orbitRing2.rotation.set(-Math.PI * 0.28, Math.PI * 0.22, -0.4);
@@ -187,17 +185,17 @@ export function HeroSculptureCanvas({
     const nodeOffsets = [0, (Math.PI * 2) / 3, (Math.PI * 4) / 3];
     const orbitNodes = nodeOffsets.map((angle) => {
       const m = new THREE.Mesh(nodeGeo, nodeMat);
-      m.position.set(Math.cos(angle) * 2.55, Math.sin(angle) * 2.55, 0);
+      m.position.set(Math.cos(angle) * 2.45, Math.sin(angle) * 2.45, 0);
       orbitRing.add(m);
       return m;
     });
 
-    // Part 8: Swirling luminous particles around sculpture
+    // Part 8: Luminous particles around sculpture
     const particleTexture = createParticleTexture();
-    const particleCount = isSoftwareGl ? 240 : 620;
+    const particleCount = isSoftwareGl ? 240 : 600;
     const pPositions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
-      const r = 1.45 + Math.random() * 2.3;
+      const r = 1.4 + Math.random() * 2.2;
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(2 * Math.random() - 1);
       pPositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
@@ -207,7 +205,7 @@ export function HeroSculptureCanvas({
     const particleGeo = new THREE.BufferGeometry();
     particleGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
     const particleMat = new THREE.PointsMaterial({
-      size: 0.085,
+      size: 0.082,
       map: particleTexture,
       color: 0x7bd4ff,
       transparent: true,
@@ -219,12 +217,12 @@ export function HeroSculptureCanvas({
     sculptureGroup.add(particles);
 
     // Part 9: Lower horizon particle wave
-    const waveCount = isSoftwareGl ? 120 : 280;
+    const waveCount = isSoftwareGl ? 110 : 260;
     const wavePos = new Float32Array(waveCount * 3);
     for (let i = 0; i < waveCount; i++) {
-      const x = (Math.random() - 0.5) * 12;
-      const z = (Math.random() - 0.5) * 3.5;
-      const y = -2.45 + Math.sin(x * 0.7) * 0.28 + (Math.random() - 0.5) * 0.15;
+      const x = (Math.random() - 0.5) * 11;
+      const z = (Math.random() - 0.5) * 3.2;
+      const y = -2.35 + Math.sin(x * 0.7) * 0.25 + (Math.random() - 0.5) * 0.14;
       wavePos[i * 3] = x;
       wavePos[i * 3 + 1] = y;
       wavePos[i * 3 + 2] = z;
@@ -232,11 +230,11 @@ export function HeroSculptureCanvas({
     const waveGeo = new THREE.BufferGeometry();
     waveGeo.setAttribute('position', new THREE.BufferAttribute(wavePos, 3));
     const waveMat = new THREE.PointsMaterial({
-      size: 0.075,
+      size: 0.072,
       map: particleTexture,
       color: 0x0693e3,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.6,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     });
@@ -257,7 +255,6 @@ export function HeroSculptureCanvas({
     };
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
 
-    // Visibility & offscreen pausing
     let isVisible = true;
     let isTabHidden = document.hidden;
 
@@ -274,22 +271,24 @@ export function HeroSculptureCanvas({
     };
     document.addEventListener('visibilitychange', handleVisibility);
 
-    const handleResize = () => {
+    const syncSize = () => {
       if (!container) return;
-      const w = container.clientWidth || window.innerWidth;
-      const h = container.clientHeight || window.innerHeight;
+      const w = container.clientWidth || 720;
+      const h = container.clientHeight || 480;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
-    window.addEventListener('resize', handleResize);
+
+    const resizeObserver = new ResizeObserver(syncSize);
+    resizeObserver.observe(container);
+    window.addEventListener('resize', syncSize);
 
     if (!isSoftwareGl) {
       renderer.compile(scene, camera);
     }
     setWebglReady(true);
 
-    // Animation loop with software-WebGL pacing
     const clock = new THREE.Clock();
     let frameId = 0;
     let disposed = false;
@@ -327,25 +326,28 @@ export function HeroSculptureCanvas({
         currentPtrX = THREE.MathUtils.damp(currentPtrX, targetPtrX * pointerWeight, 4.5, dt);
         currentPtrY = THREE.MathUtils.damp(currentPtrY, targetPtrY * pointerWeight, 4.5, dt);
 
-        // Idle organic rotation + scroll-coordinated transition toward Work ribbon
-        sculptureGroup.rotation.y = elapsed * 0.18 + currentPtrX * 0.28 + scrollP * 0.9;
-        sculptureGroup.rotation.x = Math.sin(elapsed * 0.25) * 0.1 + currentPtrY * 0.18 - scrollP * 0.3;
-        sculptureGroup.position.x = THREE.MathUtils.lerp(0.12, 1.35, scrollP);
-        sculptureGroup.position.y = THREE.MathUtils.lerp(0.05, -0.85, scrollP);
-        const s = THREE.MathUtils.lerp(1, 0.72, scrollP);
+        // Keep sculpture centered slightly left of the right-hand preview stack inside the 7-col stage
+        const isWideDesktop = (container?.clientWidth ?? 0) >= 600;
+        const restX = isWideDesktop ? -0.45 : 0;
+        const restScale = isWideDesktop ? 1.05 : 0.92;
+
+        sculptureGroup.rotation.y = elapsed * 0.18 + currentPtrX * 0.28 + scrollP * 0.85;
+        sculptureGroup.rotation.x = Math.sin(elapsed * 0.25) * 0.1 + currentPtrY * 0.18 - scrollP * 0.28;
+        sculptureGroup.position.x = THREE.MathUtils.lerp(restX, 0.35, scrollP);
+        sculptureGroup.position.y = THREE.MathUtils.lerp(0.05, -0.55, scrollP);
+        const s = THREE.MathUtils.lerp(restScale, 0.76, scrollP);
         sculptureGroup.scale.setScalar(s);
 
         orbitRing.rotation.z += dt * 0.12;
         orbitRing2.rotation.z -= dt * 0.09;
         particles.rotation.y = -elapsed * 0.06;
 
-        // Soften opacity as sculpture recedes into Work background
-        const fadeFactor = 1 - scrollP * 0.65;
-        primaryGlassMat.opacity = (isSoftwareGl ? 0.72 : 0.94) * fadeFactor;
+        const fadeFactor = 1 - scrollP * 0.55;
+        primaryGlassMat.opacity = (isSoftwareGl ? 0.74 : 0.95) * fadeFactor;
         innerMat.opacity = 0.78 * fadeFactor;
         orbitMat.opacity = 0.55 * fadeFactor;
         particleMat.opacity = 0.85 * fadeFactor;
-        waveMat.opacity = 0.65 * (1 - scrollP * 0.45);
+        waveMat.opacity = 0.6 * (1 - scrollP * 0.45);
 
         renderer.render(scene, camera);
       }
@@ -364,9 +366,10 @@ export function HeroSculptureCanvas({
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
       observer.disconnect();
+      resizeObserver.disconnect();
       document.removeEventListener('visibilitychange', handleVisibility);
       window.removeEventListener('pointermove', handlePointerMove);
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('resize', syncSize);
 
       primaryGeo.dispose();
       primaryGlassMat.dispose();
@@ -392,43 +395,45 @@ export function HeroSculptureCanvas({
   }, [reducedMotion, scrollProgressRef]);
 
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-      {/* Lightweight luminous poster fallback always present underneath / when reduced-motion */}
+    <div
+      className="relative w-full aspect-[16/11] sm:aspect-[16/10] lg:aspect-[16/10] max-h-[640px] overflow-hidden pointer-events-none"
+      aria-hidden="true"
+    >
       <div
         className={`absolute inset-0 transition-opacity duration-700 ${
           webglReady && !reducedMotion ? 'opacity-45' : 'opacity-95'
         }`}
         style={{
           background:
-            'radial-gradient(circle at 52% 48%, rgba(6,147,227,0.30) 0%, rgba(0,109,170,0.12) 28%, rgba(5,11,23,0) 62%)',
+            'radial-gradient(circle at 46% 50%, rgba(6,147,227,0.32) 0%, rgba(0,109,170,0.12) 32%, rgba(5,11,23,0) 68%)',
         }}
       />
       {(!webglReady || reducedMotion) && (
         <svg
-          viewBox="0 0 1200 800"
+          viewBox="0 0 1000 660"
           fill="none"
-          className="absolute inset-0 w-full h-full opacity-80"
+          className="absolute inset-0 w-full h-full opacity-85"
         >
           <defs>
-            <linearGradient id="hero-poster-ribbon" x1="25%" y1="20%" x2="75%" y2="80%">
-              <stop offset="0%" stopColor="#56C4FF" stopOpacity="0.55" />
-              <stop offset="50%" stopColor="#0693E3" stopOpacity="0.38" />
+            <linearGradient id="hero-poster-ribbon" x1="20%" y1="20%" x2="80%" y2="80%">
+              <stop offset="0%" stopColor="#56C4FF" stopOpacity="0.6" />
+              <stop offset="50%" stopColor="#0693E3" stopOpacity="0.4" />
               <stop offset="100%" stopColor="#006DAA" stopOpacity="0.12" />
             </linearGradient>
           </defs>
           <ellipse
-            cx="620"
-            cy="390"
-            rx="260"
-            ry="150"
-            transform="rotate(-24 620 390)"
+            cx="460"
+            cy="330"
+            rx="240"
+            ry="135"
+            transform="rotate(-22 460 330)"
             stroke="rgba(103, 203, 255, 0.35)"
             strokeWidth="1.5"
           />
           <path
-            d="M420,440 C430,270 590,220 670,320 C750,420 570,560 475,495 C385,435 545,250 715,280 C820,298 785,470 635,495"
+            d="M270,380 C285,210 440,165 515,265 C590,365 415,495 320,435 C235,375 390,195 555,225 C655,245 620,410 475,435"
             stroke="url(#hero-poster-ribbon)"
-            strokeWidth="44"
+            strokeWidth="42"
             strokeLinecap="round"
           />
         </svg>

@@ -1,6 +1,5 @@
-import { sitePath } from '../../utils/sitePath';
-import { ArrowRight, ArrowUpRight, Check, Layers, Target, User, Zap } from 'lucide-react';
-import { BlueRibbonBackdrop } from '../BlueRibbonBackdrop';
+import { ArrowRight, ArrowUpRight, Check, Layers, Target, Zap } from 'lucide-react';
+import { sitePath } from '../../utils/navigation';
 
 interface AboutTeaserSectionProps {
   onNavigate: (path: string) => void;
@@ -40,16 +39,14 @@ export function AboutTeaserSection({
     <section
       id="about"
       aria-labelledby="home-about-heading"
-      className="relative bg-[#FAFAF8] text-[#0B1220] py-20 sm:py-28 border-t border-[#D9E5EF] overflow-hidden"
+      className="section relative bg-[#FAFAF8] text-[#0B1220] border-t border-[#D9E5EF]"
     >
-      <div className="container-agence relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left Copy Column */}
-          <div className="lg:col-span-6 space-y-6">
+      <div className="container-standard">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Copy Column (7 cols) */}
+          <div className="lg:col-span-7 space-y-6">
             <div className="flex items-center gap-3">
-              <p className="font-label uppercase text-[#334155]">
-                05 / ABOUT US
-              </p>
+              <p className="font-label uppercase text-[#334155]">05 / ABOUT US</p>
               <span className="w-10 h-[2px] bg-[#0693E3]" aria-hidden="true" />
             </div>
 
@@ -62,7 +59,7 @@ export function AboutTeaserSection({
               <span className="block text-[#0693E3]">for ambitious projects.</span>
             </h2>
 
-            <div className="space-y-3 text-[#334155] text-base leading-[1.55] max-w-xl">
+            <div className="space-y-4 text-[#334155] text-base leading-[1.55] max-w-2xl">
               <p>
                 Agence 25 is an independent digital agency based in Zürich. We help businesses
                 design, build and grow modern websites, online booking systems, e-commerce stores
@@ -75,8 +72,8 @@ export function AboutTeaserSection({
               </p>
             </div>
 
-            {/* 3 Values */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2">
+            {/* 3 Values separated by 1px rules */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4 border-t border-[#D9E5EF]">
               {VALUES.map((val) => {
                 const Icon = val.icon;
                 return (
@@ -84,9 +81,9 @@ export function AboutTeaserSection({
                     key={val.title}
                     className="sm:pr-4 sm:border-r sm:last:border-r-0 border-[#D9E5EF] space-y-2"
                   >
-                    <Icon className="w-6 h-6 text-[#0693E3]" aria-hidden="true" />
+                    <Icon className="w-5 h-5 text-[#0693E3]" aria-hidden="true" />
                     <h3 className="text-sm font-extrabold text-[#0B1220]">{val.title}</h3>
-                    <p className="text-xs text-[#334155] leading-relaxed">{val.description}</p>
+                    <p className="text-sm text-[#334155] leading-relaxed">{val.description}</p>
                   </div>
                 );
               })}
@@ -117,56 +114,44 @@ export function AboutTeaserSection({
             </div>
           </div>
 
-          {/* Right Founder Visual + Bio Panel (Genuine portrait placeholder — never fictional AI portrait) */}
-          <div className="lg:col-span-6 relative">
-            <BlueRibbonBackdrop
-              variant="right-sweep"
-              theme="light"
-              className="absolute -inset-10 w-[115%] h-[115%] opacity-80"
-            />
-
-            <div className="relative rounded-none overflow-hidden border border-[#CBE6FA] bg-[#E8F5FD] aspect-[4/3] sm:aspect-[5/4] flex flex-col justify-between p-6 sm:p-8">
-              {/* Clearly labeled neutral placeholder for Mario's real photograph */}
-              <div className="my-auto max-w-xs space-y-3">
-                <div className="w-16 h-16 rounded-none bg-white border border-[#CBE6FA] inline-flex items-center justify-center text-[#006DAA]">
-                  <User className="w-8 h-8" aria-hidden="true" />
+          {/* Right Editorial Founder Panel (5 cols, clean text-led layout without empty portrait frame) */}
+          <div className="lg:col-span-5">
+            <div className="rounded-none bg-[#0B1526] border border-[#1E2E4A] p-7 sm:p-9 text-white space-y-6">
+              <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#1E2E4A]">
+                <div>
+                  <div className="text-2xl font-extrabold">Mario</div>
+                  <div className="font-label uppercase text-[#D1D5DB] mt-1">
+                    Founder &amp; Director
+                  </div>
                 </div>
-                <p className="font-label uppercase text-[#006DAA]">
-                  Missing asset — Founder portrait
-                </p>
-                <p className="text-sm text-[#334155] leading-[1.55]">
-                  Genuine photograph of Mario (Founder &amp; Director) will replace this neutral
-                  placeholder prior to launch.
-                </p>
+                <span className="font-label uppercase text-[#56C4FF]">Zürich · Est. 2024</span>
               </div>
 
-              {/* Dark Founder Panel overlay matching 05-about-teaser.png */}
-              <div className="sm:absolute sm:top-6 sm:right-6 w-full sm:w-64 rounded-none bg-[#0B1526] border border-[#1E2E4A] p-5 text-white mt-4 sm:mt-0">
-                <div className="text-lg font-extrabold">Mario</div>
-                <div className="font-label uppercase text-[#D1D5DB] mt-1 pb-3 border-b border-[#1E2E4A]">
-                  Founder &amp; Director
-                </div>
-                <ul className="mt-3 space-y-2 text-xs text-[#E5E7EB]">
-                  <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-[#25A4F0] shrink-0" aria-hidden="true" />
-                    <span>Web Design &amp; Development</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-[#25A4F0] shrink-0" aria-hidden="true" />
-                    <span>Digital Automation &amp; AI</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-[#25A4F0] shrink-0" aria-hidden="true" />
-                    <span>Business Growth</span>
-                  </li>
-                </ul>
-              </div>
+              <p className="text-sm text-[#D1D5DB] leading-[1.55]">
+                You work directly with the person planning, designing, and building your website—in
+                German, French, or English.
+              </p>
+
+              <ul className="space-y-3 text-sm text-[#E5E7EB] pt-2 border-t border-[#1E2E4A]">
+                <li className="flex items-center gap-2.5">
+                  <Check className="w-4 h-4 text-[#25A4F0] shrink-0" aria-hidden="true" />
+                  <span>Web Design &amp; Development</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <Check className="w-4 h-4 text-[#25A4F0] shrink-0" aria-hidden="true" />
+                  <span>Digital Automation &amp; AI</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <Check className="w-4 h-4 text-[#25A4F0] shrink-0" aria-hidden="true" />
+                  <span>Business Growth</span>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
 
         {/* Experience Indicators Row */}
-        <div className="mt-12 pt-8 border-t border-[#D9E5EF] grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="mt-14 pt-8 border-t border-[#D9E5EF] grid grid-cols-2 md:grid-cols-4 gap-6">
           {METRICS.map((m) => (
             <div key={m.label}>
               <div className="text-3xl sm:text-4xl font-extrabold text-[#0B1220] tabular-nums">

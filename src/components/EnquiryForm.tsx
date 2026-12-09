@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AlertCircle, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { sitePath } from '../utils/navigation';
 
 export type EnquiryMode = 'home' | 'about' | 'services';
 
@@ -7,6 +8,7 @@ interface EnquiryFormProps {
   mode: EnquiryMode;
   preselectedService?: string;
   onSuccess?: () => void;
+  onNavigate?: (path: string) => void;
 }
 
 const SERVICE_OPTIONS = [
@@ -34,7 +36,12 @@ interface FormErrors {
   message?: string;
 }
 
-export function EnquiryForm({ mode, preselectedService = '', onSuccess }: EnquiryFormProps) {
+export function EnquiryForm({
+  mode,
+  preselectedService = '',
+  onSuccess,
+  onNavigate,
+}: EnquiryFormProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
@@ -111,7 +118,13 @@ export function EnquiryForm({ mode, preselectedService = '', onSuccess }: Enquir
       ? 'Tell me what you’d like to change about your website. I’ll read your message and get back to you about the next step.'
       : mode === 'services'
       ? 'Tell me what you want customers to do on your website and what gets in their way today.'
-      : 'We use your details to respond to your enquiry. Approved privacy wording will be linked here prior to launch.';
+      : 'We use your details to respond to your enquiry.';
+
+  const handlePrivacyClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!onNavigate) return;
+    e.preventDefault();
+    onNavigate('/privacy-policy/');
+  };
 
   if (submittedPayload) {
     return (
@@ -124,12 +137,11 @@ export function EnquiryForm({ mode, preselectedService = '', onSuccess }: Enquir
           <CheckCircle2 className="w-6 h-6 text-[#006DAA] shrink-0 mt-0.5" aria-hidden="true" />
           <div className="space-y-1.5">
             <h3 className="text-lg font-bold text-[#0B1220]">
-              Enquiry preview validated (design-review prototype)
+              Enquiry details checked
             </h3>
             <p className="text-sm text-[#334155] leading-relaxed">
-              {mode === 'home'
-                ? 'Prototype notice: No live message was transmitted. In production after backend setup, this confirms receipt and sends your project summary to Mario.'
-                : 'Prototype notice: No live message was transmitted. In production, Mario will review your project and get back to you about the next step.'}
+              This is a website preview. Enquiries are not sent. Review your summary below or edit
+              your details.
             </p>
           </div>
         </div>
@@ -408,7 +420,22 @@ export function EnquiryForm({ mode, preselectedService = '', onSuccess }: Enquir
         <ArrowRight className="w-4 h-4" aria-hidden="true" />
       </button>
 
-      <p className="text-xs text-[#334155] leading-relaxed text-center">{belowButtonCopy}</p>
+      <div className="space-y-1.5 text-center">
+        <p className="text-xs text-[#334155] leading-relaxed">
+          {belowButtonCopy}{' '}
+          <a
+            href={sitePath('/privacy-policy/')}
+            onClick={handlePrivacyClick}
+            className="text-[#006DAA] underline underline-offset-2 hover:text-[#0B1220]"
+          >
+            Privacy policy
+          </a>
+          .
+        </p>
+        <p className="text-xs text-[#334155] font-medium">
+          This is a website preview. Enquiries are not sent.
+        </p>
+      </div>
     </form>
   );
 }

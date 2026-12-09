@@ -1,8 +1,7 @@
-import { sitePath } from '../utils/sitePath';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { BrandWordmark } from './BrandWordmark';
-import { AppRoute } from '../utils/navigation';
+import { AppRoute, sitePath } from '../utils/navigation';
 
 interface SiteHeaderProps {
   currentRoute: AppRoute;
@@ -91,6 +90,7 @@ export function SiteHeader({
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setMobileOpen(false);
+    setLangOpen(false);
     onNavigate(href);
   };
 
@@ -108,7 +108,7 @@ export function SiteHeader({
     <header
       className={`fixed top-0 inset-x-0 z-50 h-[72px] border-b transition-colors duration-200 ${headerBg}`}
     >
-      <div className="container-agence h-full flex items-center justify-between gap-6">
+      <div className="container-standard h-full flex items-center justify-between gap-6">
         {/* Zone 1: Single-line wordmark */}
         <div className="flex items-center gap-6 shrink-0">
           <a
@@ -163,7 +163,7 @@ export function SiteHeader({
               aria-expanded={langOpen}
               aria-haspopup="menu"
               aria-label="Language selection: English active"
-              className={`inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-none border border-transparent text-sm font-medium whitespace-nowrap transition-colors ${
+              className={`inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-none border border-transparent text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
                 isLightSurface
                   ? 'text-[#334155] hover:text-[#0B1220] hover:border-[#D9E5EF]'
                   : 'text-[#D1D5DB] hover:text-white hover:border-[#1E2E4A]'
@@ -181,7 +181,7 @@ export function SiteHeader({
             {langOpen && (
               <div
                 role="menu"
-                className={`absolute right-0 mt-2 w-56 rounded-none border p-2 ${
+                className={`absolute right-0 mt-2 w-60 rounded-none border p-2 ${
                   isLightSurface
                     ? 'bg-white border-[#D9E5EF] text-[#0B1220]'
                     : 'bg-[#0A1428] border-[#1E2E4A] text-white'
@@ -191,7 +191,7 @@ export function SiteHeader({
                   role="menuitemradio"
                   aria-checked="true"
                   className={`flex items-center justify-between px-3 py-2 rounded-none text-sm font-semibold ${
-                    isLightSurface ? 'bg-[#E8F5FD] text-[#006DAA]' : 'bg-[#0693E3]/20 text-[#25A4F0]'
+                    isLightSurface ? 'bg-[#E8F5FD] text-[#006DAA]' : 'bg-[#0693E3]/20 text-[#56C4FF]'
                   }`}
                 >
                   <span>English (EN)</span>
@@ -199,10 +199,10 @@ export function SiteHeader({
                 </div>
                 <div
                   className={`mt-1 px-3 py-2 text-xs leading-snug ${
-                    isLightSurface ? 'text-[#334155]' : 'text-[#9CA3AF]'
+                    isLightSurface ? 'text-[#334155]' : 'text-[#D1D5DB]'
                   }`}
                 >
-                  FR and DE translations follow English approval.
+                  French and German versions coming soon.
                 </div>
               </div>
             )}
@@ -224,7 +224,7 @@ export function SiteHeader({
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className={`md:hidden inline-flex items-center justify-center w-11 h-11 rounded-none border transition-colors ${
+            className={`md:hidden inline-flex items-center justify-center w-11 h-11 rounded-none border transition-colors cursor-pointer ${
               isLightSurface
                 ? 'border-[#D9E5EF] text-[#0B1220] hover:bg-[#E8F5FD]'
                 : 'border-white/20 text-white hover:bg-white/10'
@@ -258,7 +258,7 @@ export function SiteHeader({
                   item.active
                     ? isLightSurface
                       ? 'bg-[#E8F5FD] border-[#0693E3] text-[#006DAA]'
-                      : 'bg-[#0A1428] border-[#25A4F0] text-[#25A4F0]'
+                      : 'bg-[#0A1428] border-[#25A4F0] text-[#56C4FF]'
                     : isLightSurface
                     ? 'border-transparent text-[#0B1220] hover:bg-[#E8F5FD]/60'
                     : 'border-transparent text-white hover:bg-[#0A1428]'
@@ -275,10 +275,10 @@ export function SiteHeader({
             }`}
           >
             <div className="flex items-center justify-between px-3 font-label">
-              <span className={isLightSurface ? 'text-[#334155]' : 'text-[#9CA3AF]'}>
+              <span className={isLightSurface ? 'text-[#334155]' : 'text-[#D1D5DB]'}>
                 Language
               </span>
-              <span>EN (FR / DE pending)</span>
+              <span>English (EN)</span>
             </div>
             <a
               href={sitePath('/contact/')}

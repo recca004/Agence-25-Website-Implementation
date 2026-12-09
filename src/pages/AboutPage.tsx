@@ -1,74 +1,54 @@
-import { sitePath } from '../utils/sitePath';
-import { useState } from 'react';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Building2,
-  Calendar,
-  FileText,
-  Globe,
-  Handshake,
-  Headphones,
-  Laptop,
-  MapPin,
-  MessageSquare,
-  Rocket,
-  Scissors,
-  ShieldCheck,
-  ShoppingBag,
-  ShoppingCart,
-  Sparkles,
-  User,
-} from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { PROJECTS } from '../data/projects';
 import { ABOUT_COLLABORATION_STEPS } from '../data/process';
+import { sitePath } from '../utils/navigation';
 import { BlueRibbonBackdrop } from '../components/BlueRibbonBackdrop';
 import { EnquiryForm } from '../components/EnquiryForm';
+import {
+  ApprovedTestimonial,
+  ClientFeedbackSection,
+} from '../components/ClientFeedbackSection';
 
 interface AboutPageProps {
   onNavigate: (path: string, preselectedService?: string) => void;
 }
 
+// Keep empty until the owner supplies a verified client quote for Section 6.
+const APPROVED_TESTIMONIALS: ApprovedTestimonial[] = [];
+
 const AUDIENCES = [
   {
+    number: '01',
     title: 'Practices & wellness',
     description:
       'Help patients find the right treatment, get clear information and book online.',
     projectId: 'tcm' as const,
-    icon: Sparkles,
   },
   {
+    number: '02',
     title: 'Shops & e-commerce',
     description:
       'Make it easy for customers to find products, place an order and pay securely.',
-    projectId: 'lia-noble' as const,
-    icon: ShoppingCart,
-    captionNote: 'Personal brand & content showcase (illustrative category pairing)',
+    projectId: null,
   },
   {
+    number: '03',
     title: 'Local businesses & services',
     description:
       'Present services clearly, build trust and make it simple to request a quote or get in touch.',
     projectId: 'samaritains' as const,
-    icon: MapPin,
   },
 ];
 
 const INDUSTRIES = [
-  { label: 'Beauty & personal care', icon: Scissors },
-  { label: 'Health & wellness', icon: Sparkles },
-  { label: 'E-commerce & retail', icon: ShoppingBag },
-  { label: 'Local businesses', icon: Building2 },
+  'Beauty & personal care',
+  'Health & wellness',
+  'E-commerce & retail',
+  'Local businesses',
 ];
 
-const COLLAB_ICONS = [Handshake, Laptop, MessageSquare, Rocket, Headphones];
-
 export function AboutPage({ onNavigate }: AboutPageProps) {
-  const featuredOptions = PROJECTS.filter((p) => Boolean(p.designDecision));
-  const [featuredId, setFeaturedId] = useState<'tcm' | 'samaritains'>('tcm');
-  const featuredProject =
-    featuredOptions.find((p) => p.id === featuredId) ?? featuredOptions[0];
-  const tcmProject = PROJECTS.find((p) => p.id === 'tcm')!;
+  const featuredProject = PROJECTS.find((p) => p.id === 'tcm')!;
 
   const scrollToEnquiry = () => {
     document.getElementById('talk-about-your-project')?.scrollIntoView({ behavior: 'smooth' });
@@ -77,18 +57,22 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
   return (
     <main id="main-content" className="bg-[#FAFAF8] text-[#0B1220] pt-[72px]">
       {/* ============================================================
-          14.1 — MEET MARIO, FOUNDER OF AGENCE 25
+          01 — MEET MARIO, FOUNDER OF AGENCE 25 (Balanced text-led split layout)
           ============================================================ */}
       <section
         aria-labelledby="about-hero-heading"
-        className="relative py-16 sm:py-24 overflow-hidden bg-[#FAFAF8]"
+        className="section relative overflow-hidden bg-[#FAFAF8]"
       >
-        <div className="container-agence relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 space-y-6">
+        <BlueRibbonBackdrop
+          variant="right-sweep"
+          theme="light"
+          className="absolute right-0 top-0 w-[640px] opacity-60"
+        />
+
+        <div className="container-standard relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end">
+          <div className="lg:col-span-7 space-y-6">
             <div className="flex items-center gap-3">
-              <p className="font-label uppercase text-[#334155]">
-                ABOUT AGENCE 25
-              </p>
+              <p className="font-label uppercase text-[#334155]">ABOUT AGENCE 25</p>
               <span className="w-10 h-[2px] bg-[#0693E3]" aria-hidden="true" />
             </div>
 
@@ -97,37 +81,9 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               className="font-extrabold tracking-[-0.03em] leading-[1.05]"
               style={{ fontSize: 'var(--h1-size)' }}
             >
-              <span className="block text-[#0B1220]">Meet Mario,</span>
-              <span className="block text-[#0B1220]">founder of</span>
-              <span className="block text-[#0693E3]">Agence 25.</span>
+              <span className="text-[#0B1220]">Meet Mario, founder of </span>
+              <span className="text-[#0693E3]">Agence 25.</span>
             </h1>
-
-            <div className="space-y-4 text-[#334155] text-base leading-[1.55] max-w-xl">
-              <p>
-                Hi, I’m Mario, the founder of Agence 25, based in Zürich. I help businesses
-                create websites, online stores, booking systems and AI automation, with a personal,
-                hands-on approach.
-              </p>
-              <p>
-                I founded Agence 25 in 2024. You can speak with me in German, French or English.
-              </p>
-            </div>
-
-            {/* Info strip */}
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1 font-label uppercase text-[#0B1220]">
-              <div className="inline-flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#0693E3]" aria-hidden="true" />
-                <span>Based in Zürich</span>
-              </div>
-              <div className="inline-flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-[#0693E3]" aria-hidden="true" />
-                <span className="tabular-nums">Founded in 2024</span>
-              </div>
-              <div className="inline-flex items-center gap-2">
-                <Globe className="w-4 h-4 text-[#0693E3]" aria-hidden="true" />
-                <span>DE / FR / EN</span>
-              </div>
-            </div>
 
             <div className="pt-2">
               <button
@@ -141,42 +97,48 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-6 relative">
-            <BlueRibbonBackdrop
-              variant="right-sweep"
-              theme="light"
-              className="absolute -inset-8 w-[115%] h-[115%] opacity-85"
-            />
-            <div className="relative rounded-none border border-[#CBE6FA] bg-[#E8F5FD] aspect-[4/3] flex flex-col items-center justify-center p-8 text-center">
-              <div className="w-16 h-16 rounded-none bg-white border border-[#CBE6FA] inline-flex items-center justify-center text-[#006DAA] mb-4">
-                <User className="w-8 h-8" aria-hidden="true" />
-              </div>
-              <p className="font-label uppercase text-[#006DAA]">
-                Missing asset — Genuine founder photograph
+          <div className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-[#D9E5EF] space-y-6">
+            <div className="space-y-4 text-[#334155] text-base leading-[1.55]">
+              <p>
+                Hi, I’m Mario, the founder of Agence 25, based in Zürich. I help businesses
+                create websites, online stores, booking systems and AI automation, with a personal,
+                hands-on approach.
               </p>
-              <p className="text-sm text-[#334155] max-w-sm mt-2 leading-[1.55]">
-                Reserved for Mario’s approved portrait. Fictional AI portraits are intentionally
-                excluded.
+              <p>
+                I founded Agence 25 in 2024. You can speak with me in German, French or English.
               </p>
             </div>
+
+            <dl className="grid grid-cols-3 gap-4 pt-5 border-t border-[#D9E5EF]">
+              <div>
+                <dt className="font-label uppercase text-[#64748B]">Location</dt>
+                <dd className="text-sm font-semibold text-[#0B1220] mt-1">Zürich</dd>
+              </div>
+              <div>
+                <dt className="font-label uppercase text-[#64748B]">Founded</dt>
+                <dd className="text-sm font-semibold text-[#0B1220] mt-1 tabular-nums">2024</dd>
+              </div>
+              <div>
+                <dt className="font-label uppercase text-[#64748B]">Languages</dt>
+                <dd className="text-sm font-semibold text-[#0B1220] mt-1">DE / FR / EN</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
 
       {/* ============================================================
-          14.2 — WHY I STARTED AGENCE 25
+          02 — WHY I STARTED AGENCE 25 (Clean editorial story)
           ============================================================ */}
       <section
         id="why-agence25"
         aria-labelledby="about-story-heading"
-        className="relative py-20 sm:py-24 bg-[#FAFAF8] border-t border-[#D9E5EF] overflow-hidden"
+        className="section bg-[#FAFAF8] border-t border-[#D9E5EF]"
       >
-        <div className="container-agence grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 space-y-6">
+        <div className="container-standard grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div className="lg:col-span-5 space-y-3">
             <div className="flex items-center gap-3">
-              <p className="font-label uppercase text-[#334155]">
-                02 / MY STORY
-              </p>
+              <p className="font-label uppercase text-[#334155]">02 / MY STORY</p>
               <span className="w-10 h-[2px] bg-[#0693E3]" aria-hidden="true" />
             </div>
 
@@ -188,8 +150,10 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               <span className="block text-[#0B1220]">Why I started</span>
               <span className="block text-[#0693E3]">Agence 25.</span>
             </h2>
+          </div>
 
-            <div className="space-y-4 text-[#334155] text-base leading-[1.55] max-w-xl">
+          <div className="lg:col-span-7 space-y-6 max-w-2xl">
+            <div className="space-y-4 text-[#334155] text-base leading-[1.55]">
               <p>
                 I founded Agence 25 in 2024 to help business owners get real value from their
                 online presence.
@@ -200,57 +164,11 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               </p>
             </div>
 
-            <div className="rounded-none bg-[#E8F5FD] border border-[#CBE6FA] p-5 sm:p-6 flex items-start gap-4">
-              <span className="w-12 h-12 rounded-none bg-white border border-[#CBE6FA] inline-flex items-center justify-center shrink-0 text-[#0693E3]">
-                <Handshake className="w-6 h-6" aria-hidden="true" />
-              </span>
-              <div className="space-y-1">
-                <h3 className="text-base font-extrabold text-[#0B1220]">What drives me?</h3>
-                <p className="text-sm text-[#334155] leading-[1.55]">
-                  Working with business owners, understanding their goals and turning them into
-                  clear, practical digital solutions.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 relative">
-            <BlueRibbonBackdrop
-              variant="top-corner"
-              theme="light"
-              className="absolute -right-8 -top-10 w-[480px] opacity-75"
-            />
-            <div className="relative rounded-none border border-[#D9E5EF] bg-white p-7 sm:p-9 space-y-6">
-              <div className="flex items-center justify-between border-b border-[#D9E5EF] pb-4">
-                <span className="font-label uppercase text-[#006DAA]">
-                  Illustrative studio overview
-                </span>
-                <span className="font-label uppercase text-[#334155]">Zürich · Est. 2024</span>
-              </div>
-
-              {/* Clean architectural wireframe diagram instead of fake office photo */}
-              <div className="grid grid-cols-3 gap-3">
-                <div className="col-span-2 rounded-none bg-[#E8F5FD] border border-[#CBE6FA] p-4 space-y-2.5">
-                  <div className="h-2.5 w-20 rounded-none bg-[#0693E3]/35" />
-                  <div className="h-16 rounded-none bg-white border border-[#D9E5EF]" />
-                  <div className="grid grid-cols-2 gap-2">
-                    <div className="h-8 rounded-none bg-white border border-[#D9E5EF]" />
-                    <div className="h-8 rounded-none bg-white border border-[#CBE6FA]" />
-                  </div>
-                </div>
-                <div className="rounded-none bg-[#0B1220] p-4 text-white flex flex-col justify-between border border-[#1E2E4A]">
-                  <span className="font-label text-[#56C4FF]">SYSTEM</span>
-                  <div className="space-y-1.5">
-                    <div className="h-2 w-full rounded-none bg-white/25" />
-                    <div className="h-2 w-3/4 rounded-none bg-[#0693E3]" />
-                    <div className="h-2 w-5/6 rounded-none bg-white/15" />
-                  </div>
-                </div>
-              </div>
-
-              <p className="text-xs text-[#334155]">
-                Illustrative wireframe composition. A genuine workspace photograph can replace this
-                panel if you choose to feature one.
+            <div className="border-l-2 border-[#0693E3] bg-[#E8F5FD] p-6 space-y-1.5">
+              <h3 className="text-base font-extrabold text-[#0B1220]">What drives me?</h3>
+              <p className="text-base text-[#334155] leading-[1.55]">
+                Working with business owners, understanding their goals and turning them into clear,
+                practical digital solutions.
               </p>
             </div>
           </div>
@@ -258,73 +176,77 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       {/* ============================================================
-          14.3 — WHO I WORK WITH
+          03 — WHO I WORK WITH (Accurate project imagery, reduced nested boxes)
           ============================================================ */}
       <section
         id="who-i-work-with"
         aria-labelledby="about-who-heading"
-        className="relative py-20 sm:py-24 bg-[#E8F5FD] border-t border-[#CBE6FA] overflow-hidden"
+        className="section bg-[#E8F5FD] border-t border-[#CBE6FA]"
       >
-        <BlueRibbonBackdrop
-          variant="top-corner"
-          theme="light"
-          className="absolute right-0 top-0 w-[560px] opacity-65"
-        />
+        <div className="container-standard">
+          <div className="split-head">
+            <div className="lg:col-span-7 space-y-3">
+              <div className="flex items-center gap-3">
+                <p className="font-label uppercase text-[#334155]">03 / WHO I WORK WITH</p>
+                <span className="w-10 h-[2px] bg-[#0693E3]" aria-hidden="true" />
+              </div>
 
-        <div className="container-agence relative z-10">
-          <div className="max-w-3xl space-y-3 mb-12">
-            <div className="flex items-center gap-3">
-              <p className="font-label uppercase text-[#334155]">
-                03 / WHO I WORK WITH
-              </p>
-              <span className="w-10 h-[2px] bg-[#0693E3]" aria-hidden="true" />
+              <h2
+                id="about-who-heading"
+                className="font-extrabold tracking-[-0.03em] leading-[1.05]"
+                style={{ fontSize: 'var(--h2-size)' }}
+              >
+                <span className="block text-[#0B1220]">I work with businesses</span>
+                <span className="block text-[#0693E3]">
+                  that want a stronger online presence.
+                </span>
+              </h2>
             </div>
 
-            <h2
-              id="about-who-heading"
-              className="font-extrabold tracking-[-0.03em] leading-[1.05]"
-              style={{ fontSize: 'var(--h2-size)' }}
-            >
-              <span className="block text-[#0B1220]">I work with businesses</span>
-              <span className="block text-[#0693E3]">
-                that want a stronger online presence.
-              </span>
-            </h2>
-
-            <p className="text-[#334155] text-base leading-[1.55]">
-              Different businesses, similar goals: be found, build trust and make it easy for
-              customers to take action.
-            </p>
+            <div className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-[#CBE6FA]">
+              <p className="text-[#334155] text-base leading-[1.55] max-w-md">
+                Different businesses, similar goals: be found, build trust and make it easy for
+                customers to take action.
+              </p>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <div className="hairline-grid bg-[#CBE6FA] border border-[#CBE6FA] grid-cols-1 md:grid-cols-3">
             {AUDIENCES.map((item) => {
-              const proj = PROJECTS.find((p) => p.id === item.projectId)!;
-              const Icon = item.icon;
+              const proj = item.projectId
+                ? PROJECTS.find((p) => p.id === item.projectId)
+                : undefined;
               return (
                 <article
                   key={item.title}
-                  className="rounded-none bg-white border border-[#D9E5EF] overflow-hidden flex flex-col"
+                  className="bg-white flex flex-col justify-between"
                 >
-                  <div className="aspect-[16/10] bg-[#050B17] overflow-hidden border-b border-[#D9E5EF]">
-                    <img
-                      src={proj.image}
-                      alt={proj.imageAlt}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div className="p-6 flex items-start gap-4 flex-1">
-                    <span className="w-11 h-11 rounded-none bg-[#E8F5FD] border border-[#CBE6FA] inline-flex items-center justify-center shrink-0 text-[#0693E3]">
-                      <Icon className="w-5 h-5" aria-hidden="true" />
-                    </span>
-                    <div className="space-y-1.5">
-                      <h3 className="text-lg font-extrabold text-[#0B1220]">{item.title}</h3>
-                      <p className="text-sm text-[#334155] leading-[1.55]">
-                        {item.description}
-                      </p>
-                      {item.captionNote && (
-                        <p className="text-xs text-[#64748B] pt-1">{item.captionNote}</p>
-                      )}
+                  <div>
+                    {proj ? (
+                      <div className="aspect-[16/10] bg-[#050B17] overflow-hidden border-b border-[#D9E5EF]">
+                        <img
+                          src={sitePath(proj.image)}
+                          alt={proj.imageAlt}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <div className="aspect-[16/10] bg-[#0B1526] text-white p-7 flex flex-col justify-between border-b border-[#D9E5EF]">
+                        <span className="font-label uppercase text-[#56C4FF]">
+                          Custom online stores
+                        </span>
+                        <p className="text-lg font-extrabold leading-[1.2]">
+                          Structured product discovery, clear pricing, and seamless checkout.
+                        </p>
+                      </div>
+                    )}
+
+                    <div className="p-6 sm:p-7 space-y-2.5">
+                      <span className="font-label text-[#006DAA] tabular-nums block">
+                        {item.number}
+                      </span>
+                      <h3 className="text-xl font-extrabold text-[#0B1220]">{item.title}</h3>
+                      <p className="text-base text-[#334155] leading-[1.55]">{item.description}</p>
                     </div>
                   </div>
                 </article>
@@ -332,44 +254,28 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             })}
           </div>
 
-          {/* Industry Strip */}
+          {/* Minimal Hairline Industry Strip */}
           <div className="mt-10 pt-8 border-t border-[#CBE6FA] flex flex-wrap items-center justify-between gap-4">
-            <span className="font-label uppercase text-[#334155]">
-              Industries
-            </span>
-            <div className="flex flex-wrap items-center gap-6 sm:gap-8">
-              {INDUSTRIES.map((ind) => {
-                const Icon = ind.icon;
-                return (
-                  <div key={ind.label} className="inline-flex items-center gap-2.5 text-sm font-medium text-[#0B1220]">
-                    <span className="w-8 h-8 rounded-none bg-white border border-[#D9E5EF] inline-flex items-center justify-center text-[#0693E3]">
-                      <Icon className="w-4 h-4" aria-hidden="true" />
-                    </span>
-                    <span>{ind.label}</span>
-                  </div>
-                );
-              })}
+            <span className="font-label uppercase text-[#334155]">Industries</span>
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-2 text-sm font-semibold text-[#0B1220]">
+              {INDUSTRIES.map((label) => (
+                <span key={label}>{label}</span>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
       {/* ============================================================
-          14.4 — WHAT IT'S LIKE TO WORK WITH ME (Selected 5-card light layout)
+          04 — WHAT IT'S LIKE TO WORK WITH ME (5-col hairline editorial grid)
           ============================================================ */}
       <section
         id="working-together"
         aria-labelledby="about-collab-heading"
-        className="relative py-20 sm:py-24 bg-[#FAFAF8] border-t border-[#D9E5EF] overflow-hidden"
+        className="section bg-[#FAFAF8] border-t border-[#D9E5EF]"
       >
-        <BlueRibbonBackdrop
-          variant="right-sweep"
-          theme="light"
-          className="absolute right-0 top-0 w-[640px] opacity-70"
-        />
-
-        <div className="container-agence relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
+        <div className="container-standard">
+          <div className="split-head">
             <div className="lg:col-span-7 space-y-3">
               <div className="flex items-center gap-3">
                 <p className="font-label uppercase text-[#334155]">
@@ -388,75 +294,48 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   from idea to a successful launch.
                 </span>
               </h2>
+            </div>
 
-              <p className="text-[#334155] text-base leading-[1.55] max-w-2xl">
+            <div className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-[#D9E5EF] space-y-3">
+              <p className="text-[#334155] text-base leading-[1.55]">
                 I work closely with you at every step, from understanding your goals to launch and
                 beyond, so you always feel informed, involved and supported.
               </p>
-            </div>
-
-            {/* Working principle callout — NO quotation marks per Copy.md */}
-            <div className="lg:col-span-5 rounded-none bg-[#E8F5FD] border border-[#CBE6FA] p-5 flex items-center gap-4">
-              <span className="w-11 h-11 rounded-none bg-white border border-[#CBE6FA] inline-flex items-center justify-center shrink-0 text-[#0693E3]">
-                <MessageSquare className="w-5 h-5" aria-hidden="true" />
-              </span>
-              <p className="text-sm sm:text-base font-medium text-[#0B1220]">
+              <p className="text-sm font-semibold text-[#006DAA]">
                 My goal is to keep you informed about what happens next.
               </p>
             </div>
           </div>
 
-          {/* 5 Collaborative Step Cards with thin blue connector */}
-          <div className="relative">
-            <div
-              aria-hidden="true"
-              className="hidden lg:block absolute left-10 right-10 top-[106px] h-[1px] bg-[#0693E3]/40"
-            />
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-5 relative z-10">
-              {ABOUT_COLLABORATION_STEPS.map((step, idx) => {
-                const Icon = COLLAB_ICONS[idx] ?? Handshake;
-                return (
-                  <article
-                    key={step.step}
-                    className="rounded-none bg-white border border-[#D9E5EF] p-6 flex flex-col"
-                  >
-                    <div className="flex items-center justify-between mb-5 pb-4 border-b border-[#D9E5EF]">
-                      <span className="font-label px-2.5 py-1 rounded-none bg-[#E8F5FD] border border-[#CBE6FA] text-[#006DAA] tabular-nums">
-                        {step.step}
-                      </span>
-                      <span className="w-11 h-11 rounded-none bg-[#E8F5FD] border border-[#CBE6FA] inline-flex items-center justify-center text-[#0693E3]">
-                        <Icon className="w-5 h-5" aria-hidden="true" />
-                      </span>
-                    </div>
-
-                    <h3 className="text-lg font-extrabold text-[#0B1220] mb-2">{step.title}</h3>
-                    <p className="text-sm text-[#334155] leading-[1.55]">{step.description}</p>
-                  </article>
-                );
-              })}
-            </div>
+          <div className="hairline-grid bg-[#D9E5EF] border border-[#D9E5EF] grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
+            {ABOUT_COLLABORATION_STEPS.map((step) => (
+              <article key={step.step} className="bg-white p-6 sm:p-7 flex flex-col gap-4">
+                <div className="text-3xl font-extrabold text-[#0693E3] tabular-nums pb-3 border-b border-[#D9E5EF]">
+                  {step.step}
+                </div>
+                <h3 className="text-lg font-extrabold text-[#0B1220]">{step.title}</h3>
+                <p className="text-sm text-[#334155] leading-[1.55]">{step.description}</p>
+              </article>
+            ))}
           </div>
 
-          <div className="mt-8 flex items-center gap-3 text-sm sm:text-base font-semibold text-[#0B1220]">
-            <span className="w-9 h-9 rounded-none bg-[#E8F5FD] border border-[#CBE6FA] inline-flex items-center justify-center text-[#0693E3] shrink-0">
-              <ShieldCheck className="w-5 h-5" aria-hidden="true" />
-            </span>
-            <p>A clear process, direct communication, and support after launch.</p>
-          </div>
+          <p className="mt-8 text-base font-semibold text-[#0B1220]">
+            A clear process, direct communication, and support after launch.
+          </p>
         </div>
       </section>
 
       {/* ============================================================
-          14.5 — A PROJECT THAT SHOWS HOW I THINK
+          05 — A PROJECT THAT SHOWS HOW I THINK (Single featured TCM example)
           ============================================================ */}
       <section
         id="design-decisions"
         aria-labelledby="about-thinking-heading"
-        className="relative py-20 sm:py-24 bg-[#E8F5FD] border-t border-[#CBE6FA] overflow-hidden"
+        className="section bg-[#E8F5FD] border-t border-[#CBE6FA]"
       >
-        <div className="container-agence relative z-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div className="space-y-3 max-w-2xl">
+        <div className="container-standard">
+          <div className="split-head">
+            <div className="lg:col-span-7 space-y-3">
               <div className="flex items-center gap-3">
                 <p className="font-label uppercase text-[#334155]">
                   05 / A PROJECT THAT SHOWS HOW I THINK
@@ -472,90 +351,50 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 <span className="text-[#0B1220]">The thinking behind </span>
                 <span className="text-[#0693E3]">the design.</span>
               </h2>
+            </div>
 
+            <div className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-[#CBE6FA]">
               <p className="text-[#334155] text-base leading-[1.55]">
                 A closer look at one decision behind a real project and the problem it was intended
                 to solve.
               </p>
             </div>
-
-            {/* Accessible manual switcher (since featured project selection is pending owner choice) */}
-            <div
-              role="group"
-              aria-label="Featured project example"
-              className="inline-flex items-center gap-1 p-1 rounded-none bg-white border border-[#D9E5EF] self-start"
-            >
-              <button
-                type="button"
-                onClick={() => setFeaturedId('tcm')}
-                aria-pressed={featuredId === 'tcm'}
-                className={`min-h-[38px] px-3.5 py-1.5 rounded-none text-xs font-semibold transition-colors cursor-pointer ${
-                  featuredId === 'tcm'
-                    ? 'bg-[#0693E3] text-white'
-                    : 'text-[#334155] hover:text-[#0B1220]'
-                }`}
-              >
-                TCM Praxis
-              </button>
-              <button
-                type="button"
-                onClick={() => setFeaturedId('samaritains')}
-                aria-pressed={featuredId === 'samaritains'}
-                className={`min-h-[38px] px-3.5 py-1.5 rounded-none text-xs font-semibold transition-colors cursor-pointer ${
-                  featuredId === 'samaritains'
-                    ? 'bg-[#0693E3] text-white'
-                    : 'text-[#334155] hover:text-[#0B1220]'
-                }`}
-              >
-                Samaritains Fribourg
-              </button>
-            </div>
           </div>
 
           {featuredProject.designDecision && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
               <div className="lg:col-span-5 space-y-6">
-                <div>
+                <div className="pb-4 border-b border-[#CBE6FA]">
                   <p className="font-label text-[#006DAA] uppercase">
-                    {featuredProject.designDecision.context}
+                    {featuredProject.industry}
                   </p>
-                  <h3 className="text-2xl font-extrabold text-[#0B1220] mt-1">
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0B1220] mt-1">
                     {featuredProject.title}
                   </h3>
-                  <p className="font-label uppercase text-[#334155] mt-1">
-                    {featuredProject.subtitle}
-                  </p>
                 </div>
 
-                <div className="space-y-2">
-                  <h4 className="text-base font-extrabold text-[#0B1220]">
-                    Design decision (proposed rationale)
-                  </h4>
+                <div className="space-y-3">
+                  <h4 className="text-base font-extrabold text-[#0B1220]">Design decision</h4>
                   <p className="text-base text-[#334155] leading-[1.55]">
                     {featuredProject.designDecision.decision}
                   </p>
-                  <p className="text-xs text-[#334155]">
-                    Intended benefit: {featuredProject.designDecision.intendedBenefit}
+                </div>
+
+                <div className="space-y-2 pt-2 border-t border-[#CBE6FA]">
+                  <p className="font-label uppercase text-[#006DAA]">Intended benefit</p>
+                  <p className="text-base text-[#334155] leading-[1.55]">
+                    {featuredProject.designDecision.intendedBenefit}
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-[#CBE6FA]">
-                  {featuredProject.designDecision.points.map((pt) => (
-                    <div key={pt.title} className="space-y-1">
-                      <div className="text-xs font-extrabold text-[#0B1220]">{pt.title}</div>
-                      <p className="text-xs text-[#334155] leading-relaxed">{pt.detail}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <div>
+                <div className="pt-2">
                   <a
                     href={sitePath(featuredProject.route)}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(featuredProject.route);
                     }}
-                    className="inline-flex items-center gap-2 min-h-[46px] px-6 py-2.5 rounded-none bg-[#0693E3] hover:bg-[#006DAA] text-white text-sm font-semibold transition-colors"
+                    className="inline-flex items-center gap-2 min-h-[48px] px-6 py-2.5 rounded-none bg-[#0693E3] hover:bg-[#006DAA] text-white text-sm font-semibold transition-colors"
                   >
                     <span>View the full project</span>
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -564,15 +403,9 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               </div>
 
               <div className="lg:col-span-7">
-                <div className="rounded-none overflow-hidden border border-[#D9E5EF] bg-[#0B1220]">
-                  <div className="flex items-center justify-between gap-2 px-4 py-2.5 bg-[#0A1428] border-b border-[#1E2E4A]">
-                    <span className="font-label uppercase text-[#D1D5DB] truncate">
-                      {featuredProject.title}
-                    </span>
-                    <span className="font-label uppercase text-[#9CA3AF]">PROJECT PREVIEW</span>
-                  </div>
+                <div className="overflow-hidden border border-[#CBE6FA] bg-white">
                   <img
-                    src={featuredProject.image}
+                    src={sitePath(featuredProject.image)}
                     alt={featuredProject.imageAlt}
                     className="w-full h-auto block object-cover"
                   />
@@ -584,111 +417,25 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       {/* ============================================================
-          14.6 — A CLIENT'S VIEW (Variant 6 geometry; honest pending state — no fake quote or stars)
+          06 — A CLIENT'S VIEW (Hidden until approved client quote is available)
           ============================================================ */}
-      <section
-        id="client-feedback"
-        aria-labelledby="about-client-view-heading"
-        className="relative py-20 sm:py-24 bg-[#FAFAF8] border-t border-[#D9E5EF] overflow-hidden"
-      >
-        <BlueRibbonBackdrop
-          variant="right-sweep"
-          theme="light"
-          className="absolute right-0 top-0 w-[600px] opacity-60"
-        />
-
-        <div className="container-agence relative z-10">
-          <div className="max-w-2xl space-y-3 mb-10">
-            <div className="flex items-center gap-3">
-              <p className="font-label uppercase text-[#334155]">
-                06 / A CLIENT’S VIEW
-              </p>
-              <span className="w-10 h-[2px] bg-[#0693E3]" aria-hidden="true" />
-            </div>
-            <h2
-              id="about-client-view-heading"
-              className="font-extrabold tracking-[-0.03em] leading-[1.05]"
-              style={{ fontSize: 'var(--h2-size)' }}
-            >
-              <span className="text-[#0B1220]">A client’s </span>
-              <span className="text-[#0693E3]">view.</span>
-            </h2>
-            <p className="text-[#334155] text-base leading-[1.55]">
-              What it’s like to work with Agence 25, in the words of a client.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6 space-y-3">
-              <div className="rounded-none overflow-hidden border border-[#D9E5EF] bg-white">
-                <div className="flex items-center justify-between px-4 py-2.5 bg-[#E8F5FD] border-b border-[#CBE6FA]">
-                  <span className="font-label uppercase text-[#006DAA] truncate">
-                    {tcmProject.title}
-                  </span>
-                  <span className="font-label uppercase text-[#334155]">CASE REFERENCE</span>
-                </div>
-                <img
-                  src={tcmProject.image}
-                  alt={tcmProject.imageAlt}
-                  className="w-full h-auto block object-cover"
-                />
-              </div>
-              <div className="flex items-center justify-between gap-4 pt-1">
-                <div>
-                  <div className="text-sm font-extrabold text-[#0B1220]">{tcmProject.title}</div>
-                  <div className="font-label uppercase text-[#334155] mt-0.5">
-                    {tcmProject.subtitle}
-                  </div>
-                </div>
-                <a
-                  href={sitePath(tcmProject.route)}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(tcmProject.route);
-                  }}
-                  className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-none border border-[#0693E3] text-[#006DAA] hover:bg-[#E8F5FD] text-xs font-semibold transition-colors"
-                >
-                  <span>View the project</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="rounded-none bg-[#E8F5FD] border border-[#CBE6FA] p-7 sm:p-9 space-y-4">
-                <div className="w-11 h-11 rounded-none bg-white border border-[#CBE6FA] inline-flex items-center justify-center text-[#006DAA]">
-                  <FileText className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <p className="font-label uppercase text-[#006DAA]">
-                  Review gate — Approved client quote needed
-                </p>
-                <p className="text-base text-[#334155] leading-[1.55]">
-                  Client testimonial wording and attribution are awaiting owner approval. In
-                  accordance with project guidelines, no placeholder quotes, fabricated portraits,
-                  or unverified star ratings are displayed here. This section will be hidden in
-                  production until an approved quote is provided.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ClientFeedbackSection testimonials={APPROVED_TESTIMONIALS} onNavigate={onNavigate} />
 
       {/* ============================================================
-          14.7 — TALK ABOUT YOUR PROJECT (Selected variant 1 split form)
+          07 — TALK ABOUT YOUR PROJECT
           ============================================================ */}
       <section
         id="talk-about-your-project"
         aria-labelledby="about-contact-heading"
-        className="relative py-20 sm:py-24 bg-[#E8F5FD] border-t border-[#CBE6FA] overflow-hidden"
+        className="section relative bg-[#FAFAF8] border-t border-[#D9E5EF] overflow-hidden"
       >
         <BlueRibbonBackdrop
           variant="right-sweep"
           theme="light"
-          className="absolute right-0 top-0 w-[620px] opacity-65"
+          className="absolute right-0 top-0 w-[560px] opacity-50"
         />
 
-        <div className="container-agence relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="container-standard relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-5 space-y-5">
             <div className="flex items-center gap-3">
               <p className="font-label uppercase text-[#334155]">
@@ -706,23 +453,19 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               <span className="text-[#0693E3]">your project.</span>
             </h2>
 
-            <p className="text-[#334155] text-base leading-[1.55]">
+            <p className="text-[#334155] text-base leading-[1.55] max-w-md">
               Share what you’d like to improve, and we can talk about how I can help your business
               move forward.
             </p>
 
-            <div className="inline-flex items-center gap-4 pt-2 font-label uppercase text-[#0B1220]">
-              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-none bg-white border border-[#CBE6FA]">
-                <MapPin className="w-4 h-4 text-[#0693E3]" aria-hidden="true" />
-                <span>Zürich</span>
-              </span>
-              <span className="text-[#334155]">DE / FR / EN</span>
-            </div>
+            <p className="font-label uppercase text-[#334155] pt-2 border-t border-[#D9E5EF]">
+              Zürich · DE / FR / EN
+            </p>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-none bg-white border border-[#D9E5EF] p-6 sm:p-9">
-              <EnquiryForm mode="about" />
+            <div className="bg-white border border-[#D9E5EF] p-6 sm:p-10">
+              <EnquiryForm mode="about" onNavigate={onNavigate} />
             </div>
           </div>
         </div>

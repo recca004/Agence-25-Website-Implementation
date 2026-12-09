@@ -1,6 +1,6 @@
-import { sitePath } from '../../utils/sitePath';
 import { ArrowRight, ArrowUpRight, Calendar, Code2, ShieldCheck, ShoppingCart, Sparkles } from 'lucide-react';
 import { HOME_SERVICES_ORDER, SERVICES, ServiceId } from '../../data/services';
+import { sitePath } from '../../utils/navigation';
 
 interface ServicesSectionProps {
   onNavigate: (path: string) => void;
@@ -159,16 +159,14 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
     <section
       id="services"
       aria-labelledby="home-services-heading"
-      className="relative bg-[#050B17] text-white py-20 sm:py-28 border-t border-[#1E2E4A] overflow-hidden"
+      className="section relative bg-[#050B17] text-white border-t border-[#1E2E4A] overflow-hidden"
     >
-      <div className="container-agence relative z-10">
-        {/* Top split header matching 03-services.png */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 sm:mb-14">
+      <div className="container-standard relative z-10">
+        {/* Top split header */}
+        <div className="split-head">
           <div className="lg:col-span-7 space-y-3">
             <div className="flex items-center gap-3">
-              <p className="font-label uppercase text-[#D1D5DB]">
-                03 / SERVICES
-              </p>
+              <p className="font-label uppercase text-[#D1D5DB]">03 / SERVICES</p>
               <span className="w-10 h-[2px] bg-[#0693E3]" aria-hidden="true" />
             </div>
             <h2
@@ -199,9 +197,9 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
           </div>
         </div>
 
-        {/* 4 Equal Cards across desktop */}
+        {/* 4 Equal Cards across desktop with 1px hairline border rhythm */}
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-6">
-          {mainServices.map((svc) => (
+          {mainServices.map((svc, idx) => (
             <article
               key={svc.id}
               className="group rounded-none bg-[#0A1428] border border-[#1E2E4A] hover:border-[#25A4F0] pt-6 px-6 pb-0 flex flex-col min-h-[340px] overflow-hidden transition-colors duration-200"
@@ -209,12 +207,12 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
               <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#1E2E4A]">
                 <ServiceIcon id={svc.id} />
                 <span className="font-label text-[#9CA3AF] tabular-nums">
-                  {svc.number}
+                  {String(idx + 1).padStart(2, '0')}
                 </span>
               </div>
 
               <h3 className="text-xl font-extrabold text-white mb-3">{svc.homeTitle}</h3>
-              <p className="text-sm text-[#D1D5DB] leading-[1.55] mb-4">
+              <p className="text-sm text-[#D1D5DB] leading-[1.55] mb-5 flex-1">
                 {svc.homeDescription}
               </p>
 
@@ -237,7 +235,7 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
           ))}
         </div>
 
-        {/* Proposed full-width 05 Website Maintenance row beneath */}
+        {/* 05 Website Maintenance row beneath */}
         <div className="mt-5 lg:mt-6 rounded-none bg-[#0A1428] border border-[#1E2E4A] px-6 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start sm:items-center gap-4">
             <span className="w-11 h-11 rounded-none bg-[#0693E3]/15 border border-[#0693E3]/40 inline-flex items-center justify-center shrink-0">
@@ -245,9 +243,7 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
             </span>
             <div>
               <div className="flex items-center gap-3">
-                <span className="font-label text-[#9CA3AF] tabular-nums">
-                  {maintenance.number}
-                </span>
+                <span className="font-label text-[#9CA3AF] tabular-nums">05</span>
                 <h3 className="text-lg font-extrabold text-white">{maintenance.homeTitle}</h3>
               </div>
               <p className="text-sm text-[#D1D5DB] mt-0.5 leading-[1.55]">

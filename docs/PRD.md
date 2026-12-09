@@ -1,7 +1,7 @@
 # Agence 25 — PRD.md
 
-Version 1.6 · 8 December 2026
-Status: Phase 2 multi-page structure implemented with Global Design System (`Inter Variable`, `Geist Mono Variable`, `0px` UI geometry, `1px` hairline borders) as design-review prototype (pending page visual passes, case study copy, missing real assets, and backend configuration)
+Version 1.7 · 9 December 2026
+Status: Phase 3 Full-Width Layout, Visual Cleanup and Legal Pages implemented across 17 public routes + 404 fallback (`Inter Variable`, `Geist Mono Variable`, `.container-wide/.container-standard/.container-reading`, `0px` UI geometry, dedicated `/privacy-policy/` and `/legal-notice/` routes, GitHub Pages subpath build) as a static website preview (`"This is a website preview. Enquiries are not sent."`).
 
 ## 1. Product goal
 
@@ -24,10 +24,12 @@ The primary outcome is qualified project enquiries. The site should let visitors
 | AI & automation | `/services/ai-automation/` | Phase 2 draft service template implemented (awaiting dedicated design pass) |
 | Website care & maintenance | `/services/website-care/` | Phase 2 draft service template implemented (awaiting dedicated design pass) |
 | Process | `/process/` | Phase 2 draft five-stage overview implemented (awaiting dedicated design pass) |
-| Contact | `/contact/` | Phase 2 dedicated enquiry page implemented using shared `EnquiryForm` (prototype mode) |
-| Not Found | Unknown URLs | Phase 2 accessible 404 fallback (`NotFoundPage`) implemented |
+| Contact | `/contact/` | Dedicated enquiry page implemented using shared `EnquiryForm` (website preview disclaimer active) |
+| Privacy policy | `/privacy-policy/` | Dedicated `720px` legal document page (Swiss FADP + GDPR note, TOC, `noindex, nofollow`) |
+| Legal notice | `/legal-notice/` | Dedicated `720px` imprint page (unconfirmed business/address/tax fields kept clean, `noindex, nofollow`) |
+| Not Found | Unknown URLs | Accessible 404 fallback (`NotFoundPage` + `dist/404.html` on GitHub Pages) |
 
-All 15 public routes plus the 404 fallback are wired via client-side History API routing with direct URL access, refresh, and back/forward support. Individual service detail pages, detailed case studies, legal pages, backend submission, and DE/FR translations remain pending owner content and visual approval before production launch.
+All 17 public routes plus the 404 fallback are wired via base-aware History API routing (`src/utils/sitePath.ts`, `src/utils/navigation.ts`, `src/App.tsx`) with direct URL access, refresh, back/forward navigation, and static HTML route entry points (`scripts/prepare-pages-preview.mjs`). Verified business/legal entity fields, real portrait/testimonials, dedicated case studies, backend enquiry submission, and DE/FR translations remain pending owner confirmation before live launch (see `docs/LEGAL-REVIEW.md`).
 
 ## 3. Source of truth and design states
 
@@ -212,3 +214,4 @@ Read PRD.md, DESIGN.md, Copy.md and IMAGE-INDEX.md. Review the selected images a
 | 1.4 | 2026-12-08 | Split v1.3 into PRD, design and copy files; attached described image catalogue and original image files. No new page design or approval. |
 | 1.5 | 2026-12-08 | Phase 2 structure update: added Work, 4 Project detail pages, 5 Service detail pages, Process, Contact, and 404 routes as draft templates; preserved Phase 1 Home, About, and Services overview layouts. |
 | 1.6 | 2026-12-08 | Global Design System update: switched typography to `Inter Variable` (display `800` / body `400`) and `Geist Mono Variable` (`750` labels), enforced `0px` rectangular UI geometry and `1px` hairline dividers while preserving the 3D Hero sculpture, SVG illustrations, and Hero-to-Work transition. |
+| 1.7 | 2026-12-09 | Phase 3 Full-Width Layout, Visual Cleanup & Legal Pages: introduced `1760px/1600px/720px` container hierarchy, enlarged hero 3D visual framing and stabilised ScrollTrigger measurement, simplified About page, aligned `01–05` service numbering, removed internal wording from public UI, added `/privacy-policy/` & `/legal-notice/`, and added GitHub Pages subpath routing + static build (`docs/GITHUB-PREVIEW.md`, `docs/LEGAL-REVIEW.md`). |

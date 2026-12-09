@@ -1,8 +1,8 @@
 # Image reference index
 
-Version 1.6 · 8 December 2026
+Version 1.7 · 9 December 2026
 
-All 59 available top-level image files (58 unique by SHA-256) from the design conversation are included, with original bytes. The four project screenshots are owner-supplied evidence served unmodified under the Global Design System (`0px` container framing); all other images are layout references, not production artwork. Some images are copies or closely related versions. Selected images and current working references take precedence over alternatives. The generated mockups can contain invented text, logos, client photos, star ratings, UI and claims; use Copy.md and actual assets for the build.
+All 59 available top-level image files (58 unique by SHA-256) from the design conversation are indexed below. The four real project screenshots are owner-supplied evidence served unmodified from `public/images/projects/*.webp` via `sitePath(...)` under the Global Design System (`0px` container framing); all other images are visual design references, not production artwork. Use `Copy.md` and real project assets for the build.
 
 ## home
 
@@ -100,9 +100,5 @@ All 59 available top-level image files (58 unique by SHA-256) from the design co
 
 ## Missing or unresolved assets
 
-- Real Mario portrait, official vector/SVG wordmark exports (currently rendered via `BrandWordmark`), approved client testimonial and any rating evidence, original Blender/3D sculpture assets and optimized poster, real booking-flow screenshots, actual reel/introduction video, and dedicated visual designs for Phase 2 draft pages (`/work/`, `/work/<slug>/`, `/services/<slug>/`, `/process/`, `/contact/`).
-- The four real owner-supplied project screenshots are served from `public/images/projects/` and reused across Homepage, About, Services, Work overview, and individual Project/Service pages.
-- No verified portfolio screenshots currently exist for E-commerce, AI & automation, or Website care & maintenance; those service pages show an honest pending-examples notice rather than substituting unrelated or invented visuals.
-- The two pending Services modules (`15.3` and `15.4`) have no approved visual mockup.
-- The alternate project screenshots inside AI-generated images are not substitutes for the four original screenshots.
-
+- Real Mario portrait (text-led founder panels are rendered cleanly in `AboutTeaserSection.tsx` and `AboutPage.tsx` without empty placeholder frames), official vector/SVG wordmark exports (`BrandWordmark` renders typographically), approved client testimonial (`ClientFeedbackSection.tsx` stays hidden until supplied), original 3D sculpture exports/poster, real booking-flow screenshots, actual reel/introduction video, and verified E-commerce / AI automation / Website care screenshots (UI avoids misattributing unrelated screenshots or showing empty mockup boxes).
+- The four real owner-supplied project screenshots are served from `public/images/projects/` and resolved through `sitePath(...)` across `/` and GitHub Pages `/Agence-25-Website-Implementation/`.

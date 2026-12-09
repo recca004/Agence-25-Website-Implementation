@@ -1,76 +1,52 @@
-# Agence 25 — Implementation Status (Phase 2 · v1.6 Global Design System)
+# Agence 25 — Implementation Status (Phase 3 · v1.7 Full-Width Layout, Visual Cleanup & Legal Pages)
 
-Date: 8 December 2026  
+Date: 9 December 2026  
 Stack: React 19, TypeScript, Vite, Tailwind CSS v4, `@fontsource-variable/inter`, `@fontsource-variable/geist-mono`, Three.js, GSAP ScrollTrigger  
-Prototype State: Design-review multi-page prototype updated with the Global Design System (forms operate in client-side validation/preview mode; no live data transmission).
+Preview State: Static website preview (`"This is a website preview. Enquiries are not sent."`) across 17 public routes + accessible 404 fallback.
 
 ---
 
-## 1. Completed Pages & Routes (15 Public Routes + 404 Fallback)
+## 1. Completed Pages & Routes (17 Public Routes + 404 Fallback)
 
 | Page / Template | Route(s) | Status | Source File(s) |
 |---|---|---|---|
-| Homepage | `/` | Phase 1 approved layout preserved (Three.js hero sculpture + Hero-to-Work ScrollTrigger transition, updated internal links) | `src/pages/HomePage.tsx`, `src/components/home/*` |
-| About | `/about/` | Phase 1 seven-section layout preserved; project CTAs linked to `/work/<slug>/` | `src/pages/AboutPage.tsx` |
-| Work overview | `/work/` | Phase 2 draft structure implemented with real project screenshots | `src/pages/WorkPage.tsx` |
-| Individual project pages (×4) | `/work/tcm-praxis-weissenberger-lu/`, `/work/samaritains-fribourg/`, `/work/lia-noble/`, `/work/ecrin-du-felin/` | Phase 2 reusable draft case study template (`ProjectDetailPage`) | `src/pages/ProjectDetailPage.tsx` |
-| Services overview | `/services/` | Phase 1 selected four-section layout preserved; temporary scroll-to-form workaround replaced with links to `/services/<slug>/` | `src/pages/ServicesPage.tsx` |
-| Individual service pages (×5) | `/services/web-design/`, `/services/online-booking/`, `/services/e-commerce/`, `/services/ai-automation/`, `/services/website-care/` | Phase 2 reusable draft service template (`ServiceDetailPage`) | `src/pages/ServiceDetailPage.tsx` |
-| Process | `/process/` | Phase 2 draft five-stage overview (`ProcessPage`) | `src/pages/ProcessPage.tsx` |
-| Contact | `/contact/` | Dedicated enquiry page reusing shared `EnquiryForm` | `src/pages/ContactPage.tsx` |
-| 404 Not Found | Any unknown path | Accessible fallback showing requested path and primary navigation links | `src/pages/NotFoundPage.tsx` |
+| Homepage | `/` | Phase 3 refined full-width hero (`container-wide`, balanced H1, enlarged Three.js sculpture zone, unified ScrollTrigger) + `.container-standard` sections | `src/pages/HomePage.tsx`, `src/components/home/*`, `src/components/HeroSculptureCanvas.tsx` |
+| About | `/about/` | Phase 3 simplified text-led hero & editorial layout; real screenshots only; hidden testimonial slot (`ClientFeedbackSection`) until quote approval | `src/pages/AboutPage.tsx`, `src/components/ClientFeedbackSection.tsx` |
+| Work overview | `/work/` | Full-width editorial project grid with real screenshots (`container-wide`) | `src/pages/WorkPage.tsx` |
+| Individual project pages (×4) | `/work/tcm-praxis-weissenberger-lu/`, `/work/samaritains-fribourg/`, `/work/lia-noble/`, `/work/ecrin-du-felin/` | Clean editorial case-study layout without internal development notes | `src/pages/ProjectDetailPage.tsx` |
+| Services overview | `/services/` | Sequential `01–05` service cards/rows with clean UI and FAQ accordion (`container-standard`) | `src/pages/ServicesPage.tsx` |
+| Individual service pages (×5) | `/services/web-design/`, `/services/online-booking/`, `/services/e-commerce/`, `/services/ai-automation/`, `/services/website-care/` | Consistent `01–05` sequential service detail pages linking cleanly to `/contact/` | `src/pages/ServiceDetailPage.tsx` |
+| Process | `/process/` | Clean five-stage `.numbered-row` delivery guide (`container-standard`) | `src/pages/ProcessPage.tsx` |
+| Contact | `/contact/` | Shared `EnquiryForm` with clear preview disclaimer (`"This is a website preview. Enquiries are not sent."`) | `src/pages/ContactPage.tsx` |
+| Privacy policy | `/privacy-policy/` | Dedicated `.container-reading` (`720px`) Swiss FADP privacy policy with TOC, factual preview audit, GDPR note, and `noindex, nofollow` | `src/pages/PrivacyPolicyPage.tsx` |
+| Legal notice | `/legal-notice/` | Dedicated `.container-reading` (`720px`) imprint/legal notice with structured hairline operator rows, unconfirmed legal placeholders, and `noindex, nofollow` | `src/pages/LegalNoticePage.tsx` |
+| 404 Not Found | Any unknown path | Accessible 404 fallback (`dist/404.html` on GitHub Pages) | `src/pages/NotFoundPage.tsx` |
 
 ---
 
-## 2. Shared Components & Data Sources
+## 2. Shared Components, Routing & Layout System
 
-- **Navigation & History Routing:** `src/utils/navigation.ts` (`AppRoute` union, `parseRoute`, `getCanonicalPath`) paired with `window.history.pushState` / `popstate` in `src/App.tsx` for direct URL access, refresh, back/forward navigation, per-route `<title>` and `<meta name="description">`, and automatic light/dark header adaptation.
-- **Global Chrome:** `SiteHeader.tsx` (fixed 3-zone header linking to `/work/`, `/services/`, `/process/`, `/about/`, and `/contact/`, with keyboard-accessible mobile drawer, Escape close, outside click close, and focus return) and `SiteFooter.tsx` (navigation links, all 5 individual service links, `/contact/` CTA, and prototype Privacy/Legal dialogs).
-- **Reusable Content Data:**
-  - `src/data/projects.ts` — Single source of truth for the 4 confirmed projects, client/industry metadata, confirmed services, and documented design decisions.
-  - `src/data/services.ts` — Single source of truth for all 5 services, draft detail copy, problems/goals, typical inclusions, confirmed project mappings, and service FAQs.
-  - `src/data/process.ts` — Shared summary steps for Homepage/About and expanded 5-stage client expectations/approval checkpoints for `/process/` and service detail pages.
-  - `src/data/faq.ts` — Shared accordion items for Homepage and Services overview.
-- **Forms & Interactive UI:** `EnquiryForm.tsx`, `EnquiryModal.tsx`, `Accordion.tsx`, `BlueRibbonBackdrop.tsx`, `BrandWordmark.tsx`, `HeroSculptureCanvas.tsx`.
-- **Global Design System (`src/index.css`):** Self-hosted `@fontsource-variable/inter` (display `800`, `-0.03em`, `1.05`; body `16px`, `400`, `1.55`) and `@fontsource-variable/geist-mono` (`.font-label`: `12px`, `750`, `0.08em`); `0px` UI border radius (`--radius-ui: 0px`) and `1px` hairline structural borders across all controls, cards, modals, accordions, and media frames; `Rethink Sans` removed; organic SVG artworks and Three.js hero sculpture preserved.
-- **Internal Documentation Separation:** Source docs organized in `/docs/` (`PRD.md`, `DESIGN.md`, `DESIGN-SYSTEM.md`, `Copy.md`, `IMAGE-INDEX.md`, `CHANGELOG.md`, `IMPLEMENTATION-STATUS.md`); `public/` contains only runtime images under `public/images/projects/`.
+- **Full-Width Breakpoint Container System (`src/index.css`):** `.container-wide` (`1760px`), `.container-standard` (`1600px`), `.container-reading` (`720px`), responsive `--gutter` (`20px` / `32px` / `40px` / `64px`), and `--section-space` (`64px` / `80px` / `96px` / `128px`), plus reusable layout patterns (`.section`, `.split-head`, `.hairline-grid`, `.numbered-row`, `.hero-grid`).
+- **Base-Aware History API Routing (`src/utils/sitePath.ts`, `src/utils/navigation.ts`, `src/App.tsx`):** `getSiteBase()`, `stripSiteBase()`, and idempotent `sitePath()` handle both `'/'` and `'/Agence-25-Website-Implementation/'`, supporting 17 routes + `404`, back/forward navigation, per-route `<title>` / `<meta name="description">`, and runtime `noindex, nofollow` meta management on `/privacy-policy/` and `/legal-notice/`.
+- **Global Chrome (`SiteHeader.tsx`, `SiteFooter.tsx`):** Clean customer-facing language indicator (`English (EN)`), `sitePath`-wrapped routes, and real footer navigation links to `/privacy-policy/` and `/legal-notice/` (legal modals removed).
+- **Consistent Sequential Service Numbering (`src/data/services.ts`):** `01` Web Design, `02` Online Booking, `03` E-commerce, `04` AI Automation, `05` Website Care while keeping all internal IDs (`online-booking`, `e-commerce`, etc.) and `HOME_SERVICES_ORDER` unchanged.
+- **GitHub Pages Build & Preview (`package.json`, `scripts/prepare-pages-preview.mjs`, `.github/workflows/preview-pages.yml`):** Generates all 17 static HTML entry files + `dist/404.html` + `.nojekyll`, injects preview `noindex, nofollow`, verifies all bundled images, and excludes internal docs.
 
 ---
 
-## 3. Working Interactions
+## 3. Pending Owner Content & Pre-Launch Confirmations
 
-- Continuous GSAP ScrollTrigger + Three.js Hero-to-Work transition on desktop Homepage (`>= 1024px` without reduced motion) with static/mobile fallback and reduced-motion support.
-- Orbiting service buttons in Hero and cards in Homepage Services link directly to individual `/services/<slug>/` routes.
-- Selected Work cards (Hero mobile preview, Work grid, and caption links), Work overview cards, and About page project CTAs open individual `/work/<slug>/` pages.
-- Service cards and rows on `/services/` open individual `/services/<slug>/` pages; Contact CTAs from service and project detail pages pre-select the corresponding service in `/contact/` via React state (no personal data in URLs).
-- Accessible FAQ/Help Choosing accordions (`aria-expanded`, `aria-controls`, keyboard operable).
-- Prototype `EnquiryForm` validates required fields (`name`, `email`, `message`) with error summary and inline field messages, preserves state on error, and displays a clear design-review preview banner (no live transmission).
+1. **Legal & Business Verification (`docs/LEGAL-REVIEW.md`):** Confirmed legal entity/form, registered Zürich street address, verified direct email/phone, commercial register/UID/VAT status, final hosting DPA, live form backend + retention period, and GDPR scope before removing `noindex, nofollow`.
+2. **Visual & Editorial Content:** Genuine portrait photograph of Mario, approved client testimonial for `ClientFeedbackSection`, dedicated case-study details for `Lia Noble`, `Écrin du félin`, and `Samaritains Fribourg`, e-commerce/automation/care screenshots, optional DE/FR translations, and guide pricing/timeline approvals.
 
 ---
 
-## 4. Missing Content, Missing Assets & Pending Owner Approvals
+## 4. Verification & Test Results (9 December 2026)
 
-1. **Assets:**
-   - Genuine founder portrait of Mario (Homepage About teaser & About hero currently display clearly labelled neutral placeholders).
-   - Dedicated booking-flow screenshots (beyond `tcm-praxis-weissenberger-lu.webp`), approved e-commerce / AI automation / website care project examples, and introduction/reel video (buttons kept hidden until assets exist).
-   - Official vector logo asset exports if different from CSS/typographic `BrandWordmark`.
-2. **Copy & Content Approvals:**
-   - Dedicated copywriting and visual design passes for all Phase 2 draft pages (`/work/`, `/work/<slug>/`, `/services/<slug>/`, `/process/`, `/contact/`).
-   - Documented business challenges, design rationales, and outcomes for `Lia Noble`, `Écrin du félin`, and `Samaritains Fribourg`, plus verification of `TCM Praxis` rationale.
-   - Owner-approved client testimonial & attribution for About section `06` (currently rendered as an honest review-gate notice without fake quotes, ratings, or portraits).
-   - Final approval of pricing bands, VAT/third-party fee disclosures, delivery timelines, monthly care terms, Privacy policy / Legal notice wording (Swiss FADP), and DE/FR translations.
-3. **Production Integration:**
-   - Real server-side enquiry submission endpoint, spam protection, and verified receiving email address for `EnquiryForm`.
-
----
-
-## 5. Verification & Test Results
-
-Performed on 8 December 2026 after the v1.6 Global Design System update and documentation edits:
-
-- **TypeScript Lint (`lint_applet` / `tsc --noEmit`):** Passed with exit code `0` (0 errors).
-- **Production Build (`compile_applet` & `npm run build` / `vite build`):** Passed with exit code `0`; verified `dist/assets/` bundles `@fontsource-variable/inter` (`inter-*-wght-normal-*.woff2`) and `@fontsource-variable/geist-mono` (`geist-mono-*-wght-normal-*.woff2`) variable fonts with zero `Rethink Sans` font files, and `dist/` excludes internal markdown documentation.
-- **Source Audit (`grep` across `src/`):** Confirmed zero occurrences of curved UI utility classes, `shadow-*`, `backdrop-blur`, `bg-gradient`, `Rethink Sans`, sub-`12px` text classes, or the discarded `"Swiss Digital Craft"` tagline.
-- **Route & Data Verification Script (`npx tsx`):** Verified all 15 canonical routes (with and without trailing slashes) resolve via `parseRoute` and `getCanonicalPath`, 4 unknown paths resolve to `not-found`, `PROJECTS` (`4`), `SERVICES` (`5`), and `DETAILED_PROCESS_STAGES` (`5`) validate cleanly, and all `public/images/projects/*.webp` files exist on disk (`Failures: 0`).
-- **Local Dev Server HTTP Check (`http://localhost:3000`):** Verified `/` and representative internal/fallback routes (`/about/`, `/work/`, `/work/tcm-praxis-weissenberger-lu/`, `/services/`, `/services/web-design/`, `/process/`, `/contact/`, `/unknown-check/`) return `HTTP 200`.
-- **Not Yet Automated in Headless Browser:** Chromium and Playwright are not installed in this sandbox environment, so live computed font-weight checks, Hero-to-Work scroll choreography timing, and visual pixel inspection across `320px`–`1920px` viewports should be verified in a local browser/Playwright session during design review.
+- **`tsc --noEmit` (`lint_applet`):** Passed with exit code `0` (0 errors).
+- **Standard Build (`compile_applet` & `npm run build`):** Passed with exit code `0`; bundled self-hosted `@fontsource-variable/inter` and `@fontsource-variable/geist-mono` `.woff2` files cleanly.
+- **GitHub Pages Subpath Build (`npm run build:gh-pages`):** Passed with exit code `0`; verified `dist/` contains root `index.html`, 16 sub-route `index.html` files (all 17 routes), `404.html`, `.nojekyll`, `4` project `.webp` assets, rewritten `/Agence-25-Website-Implementation/assets/*` references, `<meta name="robots" content="noindex, nofollow" />`, and zero `/docs/` leakage.
+- **Static & Copy Audits (`grep` across `src/` & `index.html`):** Zero `rounded-(sm|md|lg|xl|2xl|3xl|full)`, zero `shadow-`, zero `Rethink`, zero external Google Font CDN links, zero internal placeholder/draft/pending wording in UI TSX files, and zero hardcoded root `href="/` or `src="/` links bypassing `sitePath`.
+- **Route, Data & Contrast Check (`npx tsx`):** Verified `17` canonical routes + `not-found` fallback (`Failures: 0`), `01,02,03,04,05` service ordering, `4/4` `public/images/projects/*.webp` files on disk, and WCAG 2.1 contrast calculation (`17.92:1` ink on light, `19.69:1` white on dark, `10.06:1` `#56C4FF` on dark, `5.33:1` `#006DAA` on `#FAFAF8`, `4.55:1` `#64748B` on `#FAFAF8`, `5.57:1` white on `#006DAA`, and `3.34:1` white on `#0693E3` resting button logged in `docs/LEGAL-REVIEW.md`).
+- **Dev Server HTTP Verification (`http://localhost:3000`):** Verified `GET` requests across `/`, `/about/`, `/work/`, `/services/`, `/process/`, `/contact/`, `/privacy-policy/`, `/legal-notice/` all return `HTTP 200`.
+- **Environment Constraints (Not Executed in Sandbox):** Headless browser rendering/screenshots (`320px`–`1920px`) could not be run because Chromium/Playwright binaries are not installed in this sandbox. Git commit/push and GitHub Actions deployment could not run because this sandbox workspace has no `.git` repository or GitHub credentials.

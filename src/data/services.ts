@@ -97,7 +97,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'online-booking',
     slug: 'online-booking',
     route: '/services/online-booking/',
-    number: '03',
+    number: '02',
     homeTitle: 'Online Booking',
     homeDescription:
       'Simple and efficient booking solutions that save time and streamline your business.',
@@ -154,7 +154,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'e-commerce',
     slug: 'e-commerce',
     route: '/services/e-commerce/',
-    number: '02',
+    number: '03',
     homeTitle: 'E-commerce',
     homeDescription:
       'Custom online stores that deliver a seamless experience and drive sales.',

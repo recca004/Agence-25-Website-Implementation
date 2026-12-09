@@ -1,15 +1,37 @@
-# GitHub Pages design preview
+# Agence 25 — GitHub Pages Preview Guide
 
-This is a static, manual preview of the existing React/Vite prototype. It is not the live Agence 25 site.
+Version 1.7 · 9 December 2026  
+Preview URL target: `https://recca004.github.io/Agence-25-Website-Implementation/`
 
-## Setup
-1. In repository Settings > Pages, select GitHub Actions as the publishing source.
-2. Check the site's visibility and GitHub plan. A personal private repository may require GitHub Pro, and the published Pages site may be public. Do not publish confidential material.
-3. In Actions, select "Deploy design preview to GitHub Pages", then Run workflow on main.
-4. Open the deployment URL from the completed job. The default project URL is https://recca004.github.io/Agence-25-Website-Implementation/ unless Pages is configured with another URL.
-5. Repeat the manual workflow after pushing changes.
+---
 
-The workflow builds only dist, adds noindex/nofollow to the HTML, creates static entry points for all 15 routes and a 404 fallback, and checks that internal docs and env files are not included. Search indexing directives are not access control. Contact forms remain prototype-only. Do not use this preview for real enquiries.
+## 1. Subpath Configuration
 
-## Verification
-The workflow runs the TypeScript check and production build. After deployment, test the homepage, all routes, direct refresh, back/forward, original project images, mobile menu, and Hero-to-Work motion. Browser visual QA remains a separate task.
+- `vite.config.ts` reads `VITE_SITE_BASE || '/'` (and GitHub Actions `preview-pages.yml` passes `--base "$base"` using `actions/configure-pages@v5`).
+- Default root development and builds (`npm run dev`, `npm run build`) run with `'/'`.
+- Local GitHub Pages preview builds (`npm run build:gh-pages`) set `VITE_SITE_BASE=/Agence-25-Website-Implementation/`.
+- `src/utils/sitePath.ts` (re-exported by `src/utils/navigation.ts`) provides idempotent `getSiteBase()`, `sitePath()`, and `stripSiteBase()` helpers so all client routes, `pushState` navigation, and `/images/projects/*.webp` references resolve cleanly under both `/` and `/Agence-25-Website-Implementation/`.
+
+---
+
+## 2. Static Multi-Route Generation (`scripts/prepare-pages-preview.mjs`)
+
+After `vite build`, `scripts/prepare-pages-preview.mjs` generates `index.html` entry points inside `dist/` for all 17 canonical routes, injects `<meta name="robots" content="noindex, nofollow" />`, creates `.nojekyll` and `dist/404.html`, verifies all 4 bundled project `.webp` files, and asserts private files (`docs`, `.env`, `.env.example`, `assets/aistudio`) are excluded:
+
+- `/` (`dist/index.html`)
+- `/about/`
+- `/work/`, `/work/tcm-praxis-weissenberger-lu/`, `/work/samaritains-fribourg/`, `/work/lia-noble/`, `/work/ecrin-du-felin/`
+- `/services/`, `/services/web-design/`, `/services/online-booking/`, `/services/e-commerce/`, `/services/ai-automation/`, `/services/website-care/`
+- `/process/`
+- `/contact/`
+- `/privacy-policy/`
+- `/legal-notice/`
+- `dist/404.html` fallback (renders SPA `NotFoundPage`)
+
+---
+
+## 3. Manual Workflow Deployment (`.github/workflows/preview-pages.yml`)
+
+The existing manual `workflow_dispatch` workflow in `.github/workflows/preview-pages.yml` runs `bun install --frozen-lockfile`, `bun run lint`, `bun run build --base "$base"`, `bun scripts/prepare-pages-preview.mjs`, and deploys `dist/` via `actions/deploy-pages@v4`.
+
+> Note: Sandbox environments without `.git` / GitHub CLI credentials cannot commit or push directly to GitHub. When synced to the repository, trigger **Deploy design preview to GitHub Pages** from the repository's **Actions** tab.

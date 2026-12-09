@@ -1,19 +1,17 @@
 # Agence 25 — Copy.md
 
-Version 1.6 · 8 December 2026 · English master (aligned with Global Design System update)
+Version 1.7 · 9 December 2026 · English master (aligned with Phase 3 visual cleanup & legal pages)
 
-This is the source for public words. Derived from the v1.3–v1.6 specification and owner-supplied text; all approved English copy remains unchanged. Layout approval is not final copy approval. Notes marked as review or pending are internal; do not render them on the website. Keep 2024 as the founding year. No earlier career dates or discarded tagline. Do not publish invented testimonials, statistics, results or promises. German and French translations follow English approval.
+This is the source for public words. Derived from the v1.3–v1.7 specification and owner-supplied text; all approved English copy remains unchanged. Layout approval is not final copy approval. Notes marked as review or pending are internal; do not render them on the website. Keep 2024 as the founding year. No earlier career dates or discarded tagline. Do not publish invented testimonials, statistics, results or promises. German and French translations follow English approval.
 
 ## Global header
-
-
 
 - Logo: `agence25` (use the real wordmark; blue 25)
 - Work
 - Services
 - Process
 - About
-- Language: EN (FR / DE when translations are ready)
+- Language: `EN` (`English (EN)` active; `"French and German versions coming soon."`)
 - Main button: **Start a project ↗**
 
 # Homepage
@@ -564,12 +562,13 @@ Review founding story, service descriptions, project scope, quote consent, caree
 
 ---
 
-# Phase 2 draft page copy notes (awaiting owner approval)
+# Phase 2 & Phase 3 page copy notes
 
 - **Work overview (`/work/`):** Uses approved Selected Work heading (`Different businesses. Real digital impact.`) and existing project records (`src/data/projects.ts`).
-- **Project detail pages (`/work/<slug>/`):** Reusable draft template using confirmed client/industry metadata, scope summaries, documented design decisions (`TCM Praxis Weissenberger-Lu`, `Samaritains Fribourg`), and honest pending notices for undocumented challenges, rationales, and outcomes.
-- **Individual service pages (`/services/<slug>/`):** Reusable draft template built from approved service titles, overview descriptions, FAQ answers, and five-stage process summaries (`src/data/services.ts`). Excludes fixed prices, service packages, delivery timelines, guarantees, and unconfirmed portfolio links.
-- **Process page (`/process/`):** Five-stage client-focused draft overview (`Research and strategy`, `Design and experience`, `Development`, `Testing and launch`, `Support and growth`) with explicit expectations and review/approval checkpoints (`src/data/process.ts`).
-- **Contact page (`/contact/`):** Dedicated enquiry page reusing the approved `EnquiryForm` wording, Zürich / DE–FR–EN indicators, and the three-step post-submission overview without unapproved reply-time promises.
+- **Project detail pages (`/work/<slug>/`):** Clean editorial case study layout using confirmed client/industry metadata, scope summaries, and documented design decisions (`TCM Praxis Weissenberger-Lu`, `Samaritains Fribourg`) without rendering internal review notes.
+- **Individual service pages (`/services/<slug>/`):** Consistent sequential numbering (`01` Web Design, `02` Online Booking, `03` E-commerce, `04` AI Automation, `05` Website Care) built from approved service titles, overview descriptions, FAQ answers, and five-stage process summaries (`src/data/services.ts`).
+- **Process page (`/process/`):** Five-stage client-focused overview (`Research and strategy`, `Design and experience`, `Development`, `Testing and launch`, `Support and growth`) with clean `.numbered-row` presentation (`src/data/process.ts`).
+- **Contact & Enquiry Forms:** Shared `EnquiryForm` displays `"This is a website preview. Enquiries are not sent."` and links cleanly to `/privacy-policy/` without fake sent states or internal prototype terminology.
+- **Privacy policy (`/privacy-policy/`) & Legal notice (`/legal-notice/`):** Draft legal pages marked `noindex, nofollow` and written against factual audit of the static preview without inventing corporate details (see `docs/LEGAL-REVIEW.md`).
 - **404 fallback:** Accessible navigation helper listing the main public pages when an unknown URL is requested.
 

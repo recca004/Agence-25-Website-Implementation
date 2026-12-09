@@ -30,23 +30,21 @@ export function FaqAndContactSection({ onOpenEnquiry }: FaqAndContactSectionProp
     <section
       id="faq"
       aria-labelledby="home-faq-heading"
-      className="relative bg-[#050B17] text-white py-20 sm:py-28 overflow-hidden"
+      className="section relative bg-[#050B17] text-white overflow-hidden"
     >
       <BlueRibbonBackdrop
         variant="right-sweep"
         theme="dark"
-        className="absolute right-0 bottom-0 w-[680px] max-w-[90vw] opacity-85"
+        className="absolute right-0 bottom-0 w-[680px] max-w-[90vw] opacity-75"
       />
 
-      <div className="container-agence relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-12 items-start">
-          {/* Left: FAQ (~58% = 7 cols) */}
+      <div className="container-standard relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-start">
+          {/* Left: FAQ (7 cols) */}
           <div className="lg:col-span-7 space-y-6">
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <p className="font-label uppercase text-[#D1D5DB]">
-                  06 / FAQ
-                </p>
+                <p className="font-label uppercase text-[#D1D5DB]">06 / FAQ</p>
                 <span className="w-10 h-[2px] bg-[#0693E3]" aria-hidden="true" />
               </div>
               <h2
@@ -65,16 +63,14 @@ export function FaqAndContactSection({ onOpenEnquiry }: FaqAndContactSectionProp
             <Accordion items={HOME_FAQ} variant="dark" defaultOpenId="cost" />
           </div>
 
-          {/* Right: Light Contact Panel (~42% = 5 cols) */}
+          {/* Right: Light Contact Panel (5 cols) */}
           <div
             id="contact"
-            className="lg:col-span-5 rounded-none bg-[#FAFAF8] text-[#0B1220] p-7 sm:p-9 border border-[#D9E5EF] space-y-6"
+            className="lg:col-span-5 rounded-none bg-[#FAFAF8] text-[#0B1220] p-7 sm:p-10 border border-[#D9E5EF] space-y-6"
           >
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <p className="font-label uppercase text-[#334155]">
-                  GET IN TOUCH
-                </p>
+                <p className="font-label uppercase text-[#334155]">GET IN TOUCH</p>
                 <span className="w-10 h-[2px] bg-[#0693E3]" aria-hidden="true" />
               </div>
 
@@ -89,19 +85,17 @@ export function FaqAndContactSection({ onOpenEnquiry }: FaqAndContactSectionProp
               </p>
             </div>
 
-            <div className="space-y-4 pt-1">
+            <div className="space-y-4 pt-2 border-t border-[#D9E5EF]">
               {CONTACT_STEPS.map((step) => {
                 const Icon = step.icon;
                 return (
-                  <div key={step.title} className="flex items-start gap-3.5">
+                  <div key={step.title} className="flex items-start gap-3.5 pt-2">
                     <span className="w-10 h-10 rounded-none bg-[#E8F5FD] border border-[#CBE6FA] inline-flex items-center justify-center shrink-0 text-[#0693E3]">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </span>
                     <div>
                       <h3 className="text-sm font-extrabold text-[#0B1220]">{step.title}</h3>
-                      <p className="text-xs sm:text-sm text-[#334155] leading-snug mt-0.5">
-                        {step.detail}
-                      </p>
+                      <p className="text-sm text-[#334155] leading-snug mt-0.5">{step.detail}</p>
                     </div>
                   </div>
                 );
