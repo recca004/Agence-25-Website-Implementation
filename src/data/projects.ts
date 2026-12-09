@@ -23,7 +23,10 @@ export interface ProjectItem {
   image: string;
   imageAlt: string;
   scopeSummary: string;
+  roleSummary: string;
+  deliverables: string[];
   businessChallenge?: string;
+  visitorCapabilities: string[];
   confirmedServices: ServiceSlug[];
   missingNotes: string[];
   designDecision?: {
@@ -51,8 +54,20 @@ export const PROJECTS: ProjectItem[] = [
       'TCM Praxis Weissenberger-Lu website homepage featuring German treatment introduction, green booking buttons, language switcher, and practice waiting-room photo.',
     scopeSummary:
       'Bilingual German and English practice website with structured treatment information and an integrated online booking entry point.',
+    roleSummary:
+      'Website design, bilingual German and English page structure, and online booking entry-point integration.',
+    deliverables: [
+      'Bilingual German and English practice website',
+      'Structured treatment information and first-visit guidance',
+      'Direct online booking actions in both navigation bar and hero',
+    ],
     businessChallenge:
       'Help patients in Zürich-Seebach quickly understand available TCM treatments in German or English and reach appointment booking without friction.',
+    visitorCapabilities: [
+      'Review TCM treatments and first-visit guidance from the main navigation',
+      'Switch between German (DE) and English (EN) via the header language switcher',
+      'Open the online appointment booking flow directly from the navigation bar or hero',
+    ],
     confirmedServices: ['web-design', 'online-booking'],
     missingNotes: [
       'Detailed case study narrative and approved patient booking-flow screenshots pending owner review.',
@@ -94,6 +109,17 @@ export const PROJECTS: ProjectItem[] = [
       'Samaritains Fribourg website screenshot showing first-aid training photo, French headline Chacun·e peut sauver une vie, and red online registration button.',
     scopeSummary:
       'Information and course directory website highlighting first-aid training, AED resources, and direct online course registration.',
+    roleSummary:
+      'Website design and information architecture organising first-aid courses, AED resources, and online registration access.',
+    deliverables: [
+      'Structured French-language course directory and information website',
+      'Separated sections for first-aid courses, defibrillators, and medico-sanitary services',
+      'High-contrast online course registration entry point in the hero',
+    ],
+    visitorCapabilities: [
+      'Browse first-aid courses, defibrillator (AED) resources, and medico-sanitary services in French',
+      'Follow the direct online registration action paired with the homepage introduction',
+    ],
     confirmedServices: ['web-design'],
     missingNotes: [
       'Original business brief, challenge details, and confirmation of registration-system scope pending owner review.',
@@ -134,6 +160,15 @@ export const PROJECTS: ProjectItem[] = [
       'Lia Noble personal website screenshot with pink background and illustrated visual cards for Ma bio, Blog, Librairie, and Coffee.',
     scopeSummary:
       'Personal brand website organising biography, blog writing, book showcase, and reader touchpoints into an illustrated visual menu.',
+    roleSummary:
+      'Personal website design and layout organising biography, blog writing, book showcase, and reader touchpoints.',
+    deliverables: [
+      'Personal brand website with illustrated visual card navigation',
+      'Dedicated pathways for biography, blog, book showcase, and reader support',
+    ],
+    visitorCapabilities: [
+      'Explore Ma bio, Blog, Librairie, and Coffee sections directly from the visual card menu',
+    ],
     confirmedServices: ['web-design'],
     missingNotes: [
       'Full project scope, design rationale, and whether any commerce/shop functionality was included remain unconfirmed.',
@@ -153,6 +188,16 @@ export const PROJECTS: ProjectItem[] = [
       'Écrin du félin showcase website featuring a kitten on dark fabric, French introduction text, language menu, and green Notre histoire button.',
     scopeSummary:
       'Multilingual showcase website introducing a family Maine Coon and Norwegian Forest cattery with breed navigation and story access.',
+    roleSummary:
+      'Multilingual showcase website design presenting the cattery introduction, breed navigation, and story access.',
+    deliverables: [
+      'Multilingual showcase website with top-bar language menu',
+      'Breed presentation for Maine Coon and Norwegian Forest cats and cattery story access',
+    ],
+    visitorCapabilities: [
+      'Switch site language from the top language menu',
+      'Read the cattery introduction and navigate to Notre histoire and breed pages',
+    ],
     confirmedServices: ['web-design'],
     missingNotes: [
       'Documented business challenge, design rationale, and full service breakdown pending owner input.',

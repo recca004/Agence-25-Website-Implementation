@@ -146,7 +146,7 @@ export function ProcessSection({ onNavigate }: ProcessSectionProps) {
     <section
       id="process"
       aria-labelledby="home-process-heading"
-      className="section relative bg-[var(--theme-background)] text-[var(--theme-text)] border-t border-[var(--theme-border)] overflow-hidden transition-colors duration-200"
+      className="section scroll-mt-[72px] relative bg-[var(--theme-background)] text-[var(--theme-text)] border-t border-[var(--theme-border)] overflow-hidden transition-colors duration-200"
     >
       <BlueRibbonBackdrop
         variant="right-sweep"
@@ -231,6 +231,16 @@ export function ProcessSection({ onNavigate }: ProcessSectionProps) {
               <p className="text-sm text-[var(--theme-text-secondary)] leading-[1.55] mb-4">
                 {item.description}
               </p>
+              {item.clientInput && (
+                <div className="pt-3 mb-4 border-t border-[var(--theme-border)]">
+                  <span className="font-label uppercase text-[var(--theme-text-muted)] block mb-1">
+                    Your input
+                  </span>
+                  <p className="text-xs text-[var(--theme-accent-text)] font-medium leading-[1.5]">
+                    {item.clientInput}
+                  </p>
+                </div>
+              )}
               <ProcessIllustration index={idx} />
             </article>
           ))}

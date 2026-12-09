@@ -104,14 +104,38 @@ export default function App() {
     undefined,
   );
 
+  const scrollToHash = useCallback((hash: string, attempt = 0) => {
+    const cleanId = hash.replace(/^#/, '');
+    if (!cleanId) return;
+    const el = document.getElementById(cleanId);
+    if (el) {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+      return;
+    }
+    if (attempt < 10) {
+      window.setTimeout(() => scrollToHash(cleanId, attempt + 1), 40);
+    }
+  }, []);
+
+  // Scroll to hash if landing directly with one (e.g. /#process)
+  useEffect(() => {
+    if (window.location.hash) {
+      scrollToHash(window.location.hash);
+    }
+  }, [scrollToHash]);
+
   // Sync browser back/forward history
   useEffect(() => {
     const handlePopState = () => {
       setCurrentRoute(parseRoute(window.location.pathname));
+      if (window.location.hash) {
+        scrollToHash(window.location.hash);
+      }
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
+  }, [scrollToHash]);
 
   // Update page title, meta description, and draft legal robots meta tag per route
   useEffect(() => {
@@ -183,16 +207,12 @@ export default function App() {
     }
 
     if (hash) {
-      window.setTimeout(() => {
-        const el = document.getElementById(hash);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 60);
+      scrollToHash(hash);
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
     }
-  }, []);
+  }, [scrollToHash]);
 
   const handleSelectProject = useCallback(
     (project: ProjectItem) => {
@@ -266,7 +286,7 @@ export default function App() {
         <NotFoundPage requestedPath={currentRoute.path} onNavigate={navigate} />
       )}
 
-      <SiteFooter onNavigate={navigate} />
+      <SiteFooter currentRoute={currentRoute} onNavigate={navigate} />
 
       <EnquiryModal
         isOpen={enquiryOpen}

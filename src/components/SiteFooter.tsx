@@ -1,18 +1,21 @@
 import { BrandWordmark } from './BrandWordmark';
 import { SERVICES } from '../data/services';
-import { sitePath } from '../utils/navigation';
+import { AppRoute, getCanonicalPath, sitePath } from '../utils/navigation';
 
 interface SiteFooterProps {
+  currentRoute: AppRoute;
   onNavigate: (path: string) => void;
 }
 
-export function SiteFooter({ onNavigate }: SiteFooterProps) {
+export function SiteFooter({ currentRoute, onNavigate }: SiteFooterProps) {
   const year = new Date().getFullYear();
+  const currentEnglishPath =
+    currentRoute.name === 'not-found' ? '/' : getCanonicalPath(currentRoute);
 
   const footerLinks = [
     { label: 'Work', href: '/work/' },
     { label: 'Services', href: '/services/' },
-    { label: 'Process', href: '/process/' },
+    { label: 'Process', href: '/#process' },
     { label: 'About', href: '/about/' },
     { label: 'FAQ', href: '/#faq' },
     { label: 'Contact', href: '/contact/' },
@@ -85,7 +88,7 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
             </ul>
           </div>
 
-          <div className="lg:col-span-3 flex flex-col items-start justify-between gap-4">
+          <div className="lg:col-span-3 flex flex-col items-start justify-between gap-6">
             <div>
               <p className="font-label uppercase text-[var(--theme-text-muted)] mb-3">
                 Enquiries
@@ -100,6 +103,28 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
               >
                 Start a project ↗
               </a>
+            </div>
+
+            <div>
+              <p className="font-label uppercase text-[var(--theme-text-muted)] mb-2">
+                Languages
+              </p>
+              <div className="flex flex-col items-start gap-1">
+                <a
+                  href={sitePath(currentEnglishPath)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(currentEnglishPath);
+                  }}
+                  aria-current="page"
+                  className="inline-flex items-center min-h-[32px] text-sm font-semibold text-[var(--theme-accent-text)] hover:text-[var(--theme-text)] transition-colors"
+                >
+                  English (EN)
+                </a>
+                <p className="text-xs text-[var(--theme-text-secondary)] leading-snug">
+                  French and German versions coming soon.
+                </p>
+              </div>
             </div>
           </div>
         </div>

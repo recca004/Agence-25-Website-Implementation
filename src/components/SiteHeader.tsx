@@ -41,7 +41,7 @@ export function SiteHeader({
     },
     {
       label: 'Process',
-      href: '/process/',
+      href: '/#process',
       active:
         currentRoute.name === 'process' ||
         (currentRoute.name === 'home' && activeHomeSection === 'process'),

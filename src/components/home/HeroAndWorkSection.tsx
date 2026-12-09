@@ -281,7 +281,12 @@ export function HeroAndWorkSection({
           <div className="hero-grid">
             {/* Left Copy Column (5 of 12 columns) */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
+              <div className="flex items-center gap-3">
+                <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                  Zürich, Switzerland
+                </p>
+                <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
+              </div>
 
               <h1
                 className="font-extrabold tracking-[-0.03em] leading-[1.05] max-w-[14ch]"
@@ -309,6 +314,18 @@ export function HeroAndWorkSection({
                 >
                   <span>See our work</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+
+                <a
+                  href={sitePath('/contact/')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/contact/');
+                  }}
+                  className="inline-flex items-center gap-2 min-h-[48px] px-6 py-3 rounded-none bg-[var(--theme-surface)] border border-[var(--theme-border)] hover:border-[var(--theme-accent)] text-[var(--theme-text)] text-sm sm:text-base font-semibold transition-colors duration-200"
+                >
+                  <span>Start a project</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -540,19 +557,22 @@ export function HeroAndWorkSection({
                   ref={(el) => {
                     captionRefs.current[project.id] = el;
                   }}
-                  className="flex items-center justify-between gap-4 pt-3 border-t border-[var(--theme-border)]"
+                  className="flex items-start justify-between gap-4 pt-3 border-t border-[var(--theme-border)]"
                 >
-                  <div className="min-w-0">
+                  <div className="min-w-0 space-y-1.5">
                     <div className="flex items-center gap-2.5">
-                      <span className="font-label text-[var(--theme-accent-text)] tabular-nums">
+                      <span className="font-label text-[var(--theme-accent-text)] tabular-nums shrink-0">
                         0{idx + 1}
                       </span>
-                      <h3 className="text-lg sm:text-xl font-extrabold text-[var(--theme-text)] truncate">
+                      <h3 className="text-lg sm:text-xl font-extrabold text-[var(--theme-text)] leading-snug">
                         {project.title}
                       </h3>
                     </div>
-                    <p className="font-label uppercase text-[var(--theme-text-muted)] mt-1">
+                    <p className="font-label uppercase text-[var(--theme-text-muted)]">
                       {project.subtitle}
+                    </p>
+                    <p className="text-sm text-[var(--theme-text-secondary)] leading-[1.55] pt-0.5">
+                      {project.scopeSummary}
                     </p>
                   </div>
                   <a

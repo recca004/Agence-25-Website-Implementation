@@ -51,7 +51,10 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
   const contactSectionNumber = APPROVED_TESTIMONIALS.length > 0 ? '06' : '05';
 
   const scrollToEnquiry = () => {
-    document.getElementById('talk-about-your-project')?.scrollIntoView({ behavior: 'smooth' });
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document
+      .getElementById('talk-about-your-project')
+      ?.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
   };
 
   return (
@@ -346,6 +349,53 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 </p>
               </article>
             ))}
+          </div>
+
+          <div className="mt-8 hairline-grid bg-[var(--theme-border)] border border-[var(--theme-border)] grid-cols-1 md:grid-cols-3">
+            <div className="bg-[var(--theme-surface-alt)] p-6 sm:p-7 space-y-3">
+              <p className="font-label uppercase text-[var(--theme-accent-text)]">
+                WHAT MARIO HANDLES
+              </p>
+              <h3 className="text-lg font-extrabold text-[var(--theme-text)]">
+                Strategy, design, and build
+              </h3>
+              <ul className="list-disc pl-4 space-y-2 text-sm text-[var(--theme-text-secondary)] leading-[1.55]">
+                <li>Project structure, layout concept, and visual design</li>
+                <li>Responsive front-end development and clean code</li>
+                <li>Agreed booking, e-commerce, or workflow integrations</li>
+                <li>Testing, launch preparation, and agreed post-launch care</li>
+              </ul>
+            </div>
+
+            <div className="bg-[var(--theme-surface-alt)] p-6 sm:p-7 space-y-3">
+              <p className="font-label uppercase text-[var(--theme-accent-text)]">
+                WHAT YOU PROVIDE
+              </p>
+              <h3 className="text-lg font-extrabold text-[var(--theme-text)]">
+                Business context and materials
+              </h3>
+              <ul className="list-disc pl-4 space-y-2 text-sm text-[var(--theme-text-secondary)] leading-[1.55]">
+                <li>Your goals, services, pricing, and practical priorities</li>
+                <li>Existing website, tool, or hosting access where relevant</li>
+                <li>Text, imagery, and real business information to feature</li>
+                <li>Decisions and feedback at each agreed milestone</li>
+              </ul>
+            </div>
+
+            <div className="bg-[var(--theme-surface-alt)] p-6 sm:p-7 space-y-3">
+              <p className="font-label uppercase text-[var(--theme-accent-text)]">
+                WHEN YOU REVIEW
+              </p>
+              <h3 className="text-lg font-extrabold text-[var(--theme-text)]">
+                Clear checkpoints before each step
+              </h3>
+              <ul className="list-disc pl-4 space-y-2 text-sm text-[var(--theme-text-secondary)] leading-[1.55]">
+                <li>Scope and schedule agreed before design starts</li>
+                <li>Design concept reviewed before development begins</li>
+                <li>Feedback via comments, call, or shared list incorporated</li>
+                <li>Working preview checked and signed off prior to launch</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>

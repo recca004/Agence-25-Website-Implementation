@@ -2,6 +2,7 @@ export interface ProcessStep {
   step: string;
   title: string;
   description: string;
+  clientInput?: string;
 }
 
 export interface DetailedProcessStage {
@@ -17,31 +18,36 @@ export const HOME_PROCESS_STEPS: ProcessStep[] = [
     step: '01',
     title: 'Research',
     description:
-      'We listen to your needs, understand your goals and define the right plan.',
+      'We start with a first conversation to understand your goals, review existing tools, and define the right plan.',
+    clientInput: 'Share your goals and approve the scope and schedule.',
   },
   {
     step: '02',
     title: 'Design',
     description:
       'We turn your goals into a clear, modern and user-focused design.',
+    clientInput: 'Review the concept and give feedback before build starts.',
   },
   {
     step: '03',
     title: 'Build',
     description:
       'We bring the design to life with clean, scalable and high-performance code.',
+    clientInput: 'Test the working preview and verify content and links.',
   },
   {
     step: '04',
     title: 'Launch',
     description:
       'We test, fine-tune and launch your solution with confidence.',
+    clientInput: 'Final review and sign-off prior to going live.',
   },
   {
     step: '05',
     title: 'Grow',
     description:
       'We keep your solution running smoothly and help it evolve over time.',
+    clientInput: 'Request updates and agree on next steps under your support plan.',
   },
 ];
 

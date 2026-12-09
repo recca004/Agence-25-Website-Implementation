@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PROJECTS } from '../data/projects';
+import { getServiceBySlug } from '../data/services';
 import { sitePath } from '../utils/navigation';
 
 interface WorkPageProps {
@@ -48,36 +49,41 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
       {/* Wide 2-Column Projects Grid with clean hairline framing */}
       <section aria-label="Selected projects" className="section">
         <div className="container-wide grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12">
-          {PROJECTS.map((project, idx) => (
-            <article
-              key={project.id}
-              className="group flex flex-col justify-between pb-6 border-b border-[var(--theme-border)]"
-            >
-              <div className="space-y-5">
-                <a
-                  href={sitePath(project.route)}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(project.route);
-                  }}
-                  aria-label={`View ${project.title}`}
-                  className="block aspect-[16/10] bg-[var(--theme-surface)] overflow-hidden border border-[var(--theme-border)] hover:border-[var(--theme-accent)] transition-colors"
-                >
-                  <img
-                    src={sitePath(project.image)}
-                    alt={project.imageAlt}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                  />
-                </a>
+          {PROJECTS.map((project, idx) => {
+            const deliveredServices = project.confirmedServices
+              .map((slug) => getServiceBySlug(slug)?.overviewTitle)
+              .filter((label): label is string => Boolean(label));
+            const linkLabel = project.designDecision ? 'Read case study' : 'View project overview';
 
-                <div className="flex items-start justify-between gap-4">
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-3">
+            return (
+              <article
+                key={project.id}
+                className="group flex flex-col justify-between pb-6 border-b border-[var(--theme-border)]"
+              >
+                <div className="space-y-5">
+                  <a
+                    href={sitePath(project.route)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(project.route);
+                    }}
+                    aria-label={`${linkLabel}: ${project.title}`}
+                    className="block aspect-[16/10] bg-[var(--theme-surface)] overflow-hidden border border-[var(--theme-border)] hover:border-[var(--theme-accent)] transition-colors"
+                  >
+                    <img
+                      src={sitePath(project.image)}
+                      alt={project.imageAlt}
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  </a>
+
+                  <div className="space-y-2.5">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                       <span className="font-label text-[var(--theme-accent-text)] tabular-nums">
                         0{idx + 1}
                       </span>
                       <p className="font-label text-[var(--theme-text-muted)] uppercase">
-                        {project.subtitle}
+                        {project.industry}
                       </p>
                     </div>
                     <h2 className="text-xl sm:text-2xl font-extrabold text-[var(--theme-text)]">
@@ -87,6 +93,12 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
                       {project.scopeSummary}
                     </p>
                   </div>
+                </div>
+
+                <div className="mt-5 pt-4 border-t border-[var(--theme-border)] flex flex-wrap items-center justify-between gap-4">
+                  <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                    Delivered: {deliveredServices.join(' · ')}
+                  </p>
 
                   <a
                     href={sitePath(project.route)}
@@ -94,15 +106,15 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
                       e.preventDefault();
                       onNavigate(project.route);
                     }}
-                    aria-label={`View ${project.title}`}
-                    className="w-11 h-11 border border-[var(--theme-border)] hover:border-[var(--theme-accent)] hover:bg-[var(--theme-surface-alt)] text-[var(--theme-text)] hover:text-[var(--theme-accent-text)] inline-flex items-center justify-center shrink-0 transition-colors"
+                    className="inline-flex items-center gap-2 min-h-[44px] font-label uppercase text-[var(--theme-accent-text)] hover:text-[var(--theme-text)] transition-colors"
                   >
+                    <span>{linkLabel}</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </a>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </section>
 
@@ -110,9 +122,11 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
       <section className="section bg-[var(--theme-surface)] text-[var(--theme-text)] border-t border-[var(--theme-border)]">
         <div className="container-standard flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-2 max-w-xl">
-            <p className="font-label uppercase text-[var(--theme-accent-text)]">START A PROJECT</p>
+            <p className="font-label uppercase text-[var(--theme-accent-text)]">
+              DISCUSS A SIMILAR PROJECT
+            </p>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em]">
-              Have a project in mind?
+              Planning a similar website or booking setup?
             </h2>
             <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55]">
               Tell us about your business, your goals, and what you need. We’ll get back to you

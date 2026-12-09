@@ -45,8 +45,10 @@ export function EnquiryForm({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
+  const [currentWebsite, setCurrentWebsite] = useState('');
   const [service, setService] = useState(preselectedService);
   const [budget, setBudget] = useState('');
+  const [targetDate, setTargetDate] = useState('');
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -54,8 +56,10 @@ export function EnquiryForm({
     name: string;
     email: string;
     company?: string;
+    currentWebsite?: string;
     service?: string;
     budget?: string;
+    targetDate?: string;
     message: string;
   } | null>(null);
 
@@ -97,8 +101,10 @@ export function EnquiryForm({
         name: name.trim(),
         email: email.trim(),
         company: company.trim() || undefined,
+        currentWebsite: currentWebsite.trim() || undefined,
         service: service || undefined,
         budget: budget || undefined,
+        targetDate: targetDate.trim() || undefined,
         message: message.trim(),
       });
       onSuccess?.();
@@ -166,6 +172,12 @@ export function EnquiryForm({
               <dd>{submittedPayload.company}</dd>
             </div>
           )}
+          {submittedPayload.currentWebsite && (
+            <div className="flex justify-between gap-4">
+              <dt className="font-semibold text-[var(--theme-text)]">Current website</dt>
+              <dd className="break-all text-right">{submittedPayload.currentWebsite}</dd>
+            </div>
+          )}
           {submittedPayload.service && (
             <div className="flex justify-between gap-4">
               <dt className="font-semibold text-[var(--theme-text)]">Service</dt>
@@ -178,8 +190,16 @@ export function EnquiryForm({
               <dd>{submittedPayload.budget}</dd>
             </div>
           )}
+          {submittedPayload.targetDate && (
+            <div className="flex justify-between gap-4">
+              <dt className="font-semibold text-[var(--theme-text)]">Target date</dt>
+              <dd className="text-right">{submittedPayload.targetDate}</dd>
+            </div>
+          )}
           <div className="pt-2 border-t border-[var(--theme-border)]">
-            <dt className="font-semibold text-[var(--theme-text)] mb-1">Project details</dt>
+            <dt className="font-semibold text-[var(--theme-text)] mb-1">
+              {mode === 'home' ? 'Project goal & description' : 'Project details'}
+            </dt>
             <dd className="leading-relaxed">{submittedPayload.message}</dd>
           </div>
         </dl>
@@ -310,24 +330,53 @@ export function EnquiryForm({
       </div>
 
       {(mode === 'about' || mode === 'home') && (
-        <div>
-          <label
-            htmlFor={`enquiry-company-${mode}`}
-            className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
-          >
-            {mode === 'about' ? 'Business' : 'Company'}{' '}
-            <span className="font-normal text-[var(--theme-text-muted)]">(optional)</span>
-          </label>
-          <input
-            id={`enquiry-company-${mode}`}
-            name="company"
-            type="text"
-            autoComplete="organization"
-            value={company}
-            onChange={(e) => setCompany(e.target.value)}
-            placeholder="Company or practice name"
-            className={`${inputBase} border-[var(--theme-input-border)]`}
-          />
+        <div
+          className={
+            mode === 'home' ? 'grid grid-cols-1 sm:grid-cols-2 gap-4' : 'grid grid-cols-1 gap-4'
+          }
+        >
+          <div>
+            <label
+              htmlFor={`enquiry-company-${mode}`}
+              className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
+            >
+              {mode === 'about' ? 'Business' : 'Company'}{' '}
+              <span className="font-normal text-[var(--theme-text-muted)]">(optional)</span>
+            </label>
+            <input
+              id={`enquiry-company-${mode}`}
+              name="company"
+              type="text"
+              autoComplete="organization"
+              value={company}
+              onChange={(e) => setCompany(e.target.value)}
+              placeholder="Company or practice name"
+              className={`${inputBase} border-[var(--theme-input-border)]`}
+            />
+          </div>
+
+          {mode === 'home' && (
+            <div>
+              <label
+                htmlFor="enquiry-website-home"
+                className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
+              >
+                Current website{' '}
+                <span className="font-normal text-[var(--theme-text-muted)]">(optional)</span>
+              </label>
+              <input
+                id="enquiry-website-home"
+                name="currentWebsite"
+                type="url"
+                inputMode="url"
+                autoComplete="url"
+                value={currentWebsite}
+                onChange={(e) => setCurrentWebsite(e.target.value)}
+                placeholder="https://yourwebsite.ch"
+                className={`${inputBase} border-[var(--theme-input-border)]`}
+              />
+            </div>
+          )}
         </div>
       )}
 
@@ -389,6 +438,27 @@ export function EnquiryForm({
         </div>
       )}
 
+      {mode === 'home' && (
+        <div>
+          <label
+            htmlFor="enquiry-target-date-home"
+            className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
+          >
+            Target date{' '}
+            <span className="font-normal text-[var(--theme-text-muted)]">(optional)</span>
+          </label>
+          <input
+            id="enquiry-target-date-home"
+            name="targetDate"
+            type="text"
+            value={targetDate}
+            onChange={(e) => setTargetDate(e.target.value)}
+            placeholder="e.g. Spring 2026, next month, or flexible"
+            className={`${inputBase} border-[var(--theme-input-border)]`}
+          />
+        </div>
+      )}
+
       <div>
         <label
           htmlFor={`enquiry-message-${mode}`}
@@ -398,7 +468,7 @@ export function EnquiryForm({
             ? 'Message'
             : mode === 'services'
             ? 'Tell me about your project'
-            : 'Project description'}{' '}
+            : 'Project goal & description'}{' '}
           <span className="text-[var(--theme-accent-text)]" aria-hidden="true">
             *
           </span>

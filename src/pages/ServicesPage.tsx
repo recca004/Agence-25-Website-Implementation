@@ -12,8 +12,8 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { PROJECTS } from '../data/projects';
-import { SERVICES, ServiceId } from '../data/services';
-import { SERVICES_HELP_FAQ } from '../data/faq';
+import { getServiceById, SERVICES, ServiceId } from '../data/services';
+import { GUIDE_PRICES, SERVICES_HELP_FAQ } from '../data/faq';
 import { sitePath } from '../utils/navigation';
 import { BlueRibbonBackdrop } from '../components/BlueRibbonBackdrop';
 import { Accordion } from '../components/Accordion';
@@ -338,7 +338,267 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       </section>
 
       {/* ============================================================
-          03 — HELP CHOOSING
+          03 — HOW SERVICES WORK TOGETHER
+          ============================================================ */}
+      <section
+        id="services-together"
+        aria-labelledby="services-together-heading"
+        className="section bg-[var(--theme-background)] border-t border-[var(--theme-border)]"
+      >
+        <div className="container-standard">
+          <div className="split-head">
+            <div className="lg:col-span-7 space-y-3">
+              <div className="flex items-center gap-3">
+                <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                  CONNECTED SERVICES
+                </p>
+                <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
+              </div>
+
+              <h2
+                id="services-together-heading"
+                className="font-extrabold tracking-[-0.03em] leading-[1.05]"
+                style={{ fontSize: 'var(--h2-size)' }}
+              >
+                <span className="text-[var(--theme-text)]">One website. </span>
+                <span className="text-[var(--theme-accent)]">Several connected services.</span>
+              </h2>
+            </div>
+
+            <div className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-[var(--theme-border)]">
+              <p className="text-[var(--theme-text-secondary)] text-base leading-[1.55]">
+                A bilingual website and an online booking system can work together to help patients
+                find treatment information and take the next step.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-6 space-y-4">
+              <div className="overflow-hidden border border-[var(--theme-border)] bg-[var(--theme-surface)]">
+                <img
+                  src={sitePath(tcmProject.image)}
+                  alt={tcmProject.imageAlt}
+                  className="w-full h-auto block object-cover"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[var(--theme-border)]">
+                <div>
+                  <h3 className="text-base font-extrabold text-[var(--theme-text)]">
+                    {tcmProject.title}
+                  </h3>
+                  <p className="font-label uppercase text-[var(--theme-text-muted)] mt-0.5">
+                    {tcmProject.location} · Website design &amp; redesign / Online booking
+                  </p>
+                </div>
+
+                <a
+                  href={sitePath(tcmProject.route)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(tcmProject.route);
+                  }}
+                  className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 border border-[var(--theme-border)] hover:border-[var(--theme-accent)] bg-[var(--theme-surface)] text-sm font-semibold text-[var(--theme-accent-text)] hover:text-[var(--theme-text)] transition-colors"
+                >
+                  <span>View the full project</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 space-y-6">
+              <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55]">
+                {tcmProject.scopeSummary}
+              </p>
+
+              {tcmProject.designDecision && (
+                <div className="divide-y divide-[var(--theme-border)] border-y border-[var(--theme-border)]">
+                  {tcmProject.designDecision.points.map((pt, idx) => (
+                    <div key={pt.title} className="py-4 flex items-start gap-4">
+                      <span className="font-label text-[var(--theme-accent-text)] tabular-nums pt-0.5 shrink-0">
+                        0{idx + 1}
+                      </span>
+                      <div className="space-y-1">
+                        <h4 className="text-base font-extrabold text-[var(--theme-text)]">
+                          {pt.title}
+                        </h4>
+                        <p className="text-sm text-[var(--theme-text-secondary)] leading-[1.55]">
+                          {pt.detail}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div className="flex flex-wrap gap-3">
+                {(['web-design', 'online-booking'] as const).map((id) => {
+                  const svc = getServiceById(id);
+                  if (!svc) return null;
+                  return (
+                    <a
+                      key={svc.id}
+                      href={sitePath(svc.route)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(svc.route);
+                      }}
+                      className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 bg-[var(--theme-surface)] border border-[var(--theme-border)] hover:border-[var(--theme-accent)] text-sm font-semibold text-[var(--theme-text)] hover:text-[var(--theme-accent-text)] transition-colors"
+                    >
+                      <OverviewServiceIcon id={svc.id} />
+                      <span>{svc.overviewTitle}</span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          04 — BUDGET AND ONGOING COSTS
+          ============================================================ */}
+      <section
+        id="service-budget"
+        aria-labelledby="services-budget-heading"
+        className="section bg-[var(--theme-background)] border-t border-[var(--theme-border)]"
+      >
+        <div className="container-standard">
+          <div className="split-head">
+            <div className="lg:col-span-7 space-y-3">
+              <div className="flex items-center gap-3">
+                <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                  GUIDE PRICES
+                </p>
+                <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
+              </div>
+
+              <h2
+                id="services-budget-heading"
+                className="font-extrabold tracking-[-0.03em] leading-[1.05]"
+                style={{ fontSize: 'var(--h2-size)' }}
+              >
+                <span className="text-[var(--theme-text)]">A clear guide to </span>
+                <span className="text-[var(--theme-accent)]">your project budget.</span>
+              </h2>
+            </div>
+
+            <div className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-[var(--theme-border)]">
+              <p className="text-[var(--theme-text-secondary)] text-base leading-[1.55]">
+                One-off project build ranges and ongoing monthly website care are separated clearly
+                below. We provide a project quote based on your needs and agreed scope.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* One-off project bands */}
+            <div className="lg:col-span-8 bg-[var(--theme-surface)] border border-[var(--theme-border)]">
+              <div className="px-6 py-4 border-b border-[var(--theme-border)] flex items-center justify-between gap-4">
+                <h3 className="font-label uppercase text-[var(--theme-text)]">
+                  One-off project guide
+                </h3>
+                <span className="font-label uppercase text-[var(--theme-text-muted)]">CHF</span>
+              </div>
+
+              <div className="divide-y divide-[var(--theme-border)]">
+                {[
+                  {
+                    row: GUIDE_PRICES[0],
+                    linkLabel: 'Website design & redesign',
+                    route: '/services/web-design/',
+                  },
+                  {
+                    row: GUIDE_PRICES[1],
+                    linkLabel: 'Online booking',
+                    route: '/services/online-booking/',
+                  },
+                  {
+                    row: GUIDE_PRICES[2],
+                    linkLabel: 'E-commerce & AI automation',
+                    route: '/services/e-commerce/',
+                  },
+                  {
+                    row: GUIDE_PRICES[3],
+                    linkLabel: 'AI & automation',
+                    route: '/services/ai-automation/',
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.row.type}
+                    className="px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  >
+                    <div className="space-y-1">
+                      <div className="text-base font-extrabold text-[var(--theme-text)]">
+                        {item.row.type}
+                      </div>
+                      <a
+                        href={sitePath(item.route)}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate(item.route);
+                        }}
+                        className="inline-flex items-center gap-1.5 min-h-[28px] text-xs font-semibold text-[var(--theme-accent-text)] hover:text-[var(--theme-text)] transition-colors"
+                      >
+                        <span>{item.linkLabel}</span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
+
+                    <div className="text-lg font-extrabold text-[var(--theme-text)] tabular-nums sm:text-right shrink-0">
+                      {item.row.range}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Ongoing monthly care */}
+            <div className="lg:col-span-4 bg-[var(--theme-surface-alt)] border border-[var(--theme-border)] p-6 sm:p-7 space-y-5">
+              <div className="space-y-1.5 pb-4 border-b border-[var(--theme-border)]">
+                <p className="font-label uppercase text-[var(--theme-accent-text)]">
+                  Ongoing monthly care
+                </p>
+                <div className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)] tabular-nums">
+                  CHF 150–500
+                  <span className="text-sm font-normal text-[var(--theme-text-secondary)]">
+                    {' '}
+                    / month
+                  </span>
+                </div>
+              </div>
+
+              <p className="text-sm text-[var(--theme-text-secondary)] leading-[1.55]">
+                Ongoing maintenance, hosting, updates and technical support, based on the level of
+                support agreed before launch.
+              </p>
+
+              <a
+                href={sitePath('/services/website-care/')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/services/website-care/');
+                }}
+                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-[var(--theme-surface)] border border-[var(--theme-border)] hover:border-[var(--theme-accent)] text-sm font-semibold text-[var(--theme-text)] hover:text-[var(--theme-accent-text)] transition-colors"
+              >
+                <span>Explore website care</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <p className="mt-5 text-xs text-[var(--theme-text-muted)] leading-relaxed">
+            Guide ranges only, not a binding quote. VAT, hosting, paid plugins and third-party fees
+            are clarified in your project scope.
+          </p>
+        </div>
+      </section>
+
+      {/* ============================================================
+          05 — HELP CHOOSING
           ============================================================ */}
       <section
         id="help-choosing"

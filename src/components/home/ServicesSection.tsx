@@ -220,10 +220,10 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
               </div>
 
               <h3 className="text-xl font-extrabold text-[var(--theme-text)] mb-3">
-                {svc.homeTitle}
+                {svc.overviewTitle}
               </h3>
               <p className="text-sm text-[var(--theme-text-secondary)] leading-[1.55] mb-5 flex-1">
-                {svc.homeDescription}
+                {svc.overviewDescription}
               </p>
 
               <a
@@ -245,7 +245,7 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
           ))}
         </div>
 
-        {/* 05 Website Maintenance row beneath */}
+        {/* 05 Website care & maintenance row beneath */}
         <div className="mt-5 lg:mt-6 rounded-none bg-[var(--theme-surface)] border border-[var(--theme-border)] px-6 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start sm:items-center gap-4">
             <span className="w-11 h-11 rounded-none bg-[var(--theme-surface-alt)] border border-[var(--theme-border)] inline-flex items-center justify-center shrink-0">
@@ -255,11 +255,11 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
               <div className="flex items-center gap-3">
                 <span className="font-label text-[var(--theme-text-muted)] tabular-nums">05</span>
                 <h3 className="text-lg font-extrabold text-[var(--theme-text)]">
-                  {maintenance.homeTitle}
+                  {maintenance.overviewTitle}
                 </h3>
               </div>
               <p className="text-sm text-[var(--theme-text-secondary)] mt-0.5 leading-[1.55]">
-                {maintenance.homeDescription}
+                {maintenance.overviewDescription}
               </p>
             </div>
           </div>
@@ -272,9 +272,73 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
             }}
             className="inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2 rounded-none border border-[var(--theme-border)] hover:border-[var(--theme-accent)] bg-[var(--theme-background)] text-sm font-semibold text-[var(--theme-text)] hover:text-[var(--theme-accent-text)] whitespace-nowrap self-start md:self-center transition-colors"
           >
-            <span>Explore website care</span>
+            <span>{maintenance.overviewCta}</span>
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
           </a>
+        </div>
+
+        {/* Choose by business goal / industry needs */}
+        <div className="mt-10 pt-8 border-t border-[var(--theme-border)] space-y-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+              CHOOSE BY BUSINESS GOAL
+            </p>
+            <p className="text-sm text-[var(--theme-text-secondary)]">
+              Find the right starting point for what your customers need to do.
+            </p>
+          </div>
+
+          <div className="hairline-grid bg-[var(--theme-border)] border border-[var(--theme-border)] grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                sector: 'Beauty & personal care',
+                goal: 'Help customers compare services, see prices, and book with a stylist or practitioner.',
+                cta: 'Online booking',
+                href: '/services/online-booking/',
+              },
+              {
+                sector: 'Health & wellness',
+                goal: 'Help visitors understand a service, choose a practitioner, and find an appointment.',
+                cta: 'Online booking',
+                href: '/services/online-booking/',
+              },
+              {
+                sector: 'Retail & e-commerce',
+                goal: 'Help shoppers find products and complete a purchase, including on mobile.',
+                cta: 'E-commerce',
+                href: '/services/e-commerce/',
+              },
+              {
+                sector: 'Local service businesses',
+                goal: 'Help customers check services and coverage, review past work, and request a quote.',
+                cta: 'Website design & redesign',
+                href: '/services/web-design/',
+              },
+            ].map((item) => (
+              <a
+                key={item.sector}
+                href={sitePath(item.href)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(item.href);
+                }}
+                className="group bg-[var(--theme-surface)] hover:bg-[var(--theme-surface-alt)] p-5 flex flex-col justify-between gap-4 transition-colors"
+              >
+                <div className="space-y-2">
+                  <h3 className="text-base font-extrabold text-[var(--theme-text)]">
+                    {item.sector}
+                  </h3>
+                  <p className="text-sm text-[var(--theme-text-secondary)] leading-[1.55]">
+                    {item.goal}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 font-label uppercase text-[var(--theme-accent-text)] group-hover:text-[var(--theme-text)] transition-colors">
+                  <span>{item.cta}</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>

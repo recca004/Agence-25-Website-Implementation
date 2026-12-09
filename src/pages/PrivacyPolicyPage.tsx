@@ -26,7 +26,8 @@ const TOC_ITEMS = [
 export function PrivacyPolicyPage({ onNavigate }: PrivacyPolicyPageProps) {
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById(id)?.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
   };
 
   return (
@@ -193,7 +194,8 @@ export function PrivacyPolicyPage({ onNavigate }: PrivacyPolicyPageProps) {
               <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55]">
                 The enquiry forms on the Homepage, About page, Services overview page, and Contact
                 page ask for your name, email address, optional company or business name, optional
-                service of interest, optional estimated budget, and a project description.
+                current website, optional service of interest, optional estimated budget, optional
+                target date, and a project goal and description.
               </p>
               <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55]">
                 <strong className="font-semibold text-[var(--theme-text)]">

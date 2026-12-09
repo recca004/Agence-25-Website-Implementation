@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { PROJECTS, ProjectItem } from '../data/projects';
 import { getServiceBySlug } from '../data/services';
 import { sitePath } from '../utils/navigation';
@@ -14,6 +14,8 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
   const relatedProjects = PROJECTS.filter((p) => p.slug !== project.slug);
+  const capabilitiesNumber = project.businessChallenge ? '03' : '02';
+  const decisionNumber = project.businessChallenge ? '04' : '03';
 
   return (
     <main
@@ -97,22 +99,32 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
       <section className="section bg-[var(--theme-background)]">
         <div className="container-standard grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
           <div className="lg:col-span-8 space-y-10">
-            <div className="space-y-3">
+            <div className="space-y-4">
               <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                01 / PROJECT SCOPE
+                01 / PROJECT SCOPE &amp; MARIO’S ROLE
               </p>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
-                Scope overview
+                Scope &amp; deliverables
               </h2>
               <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55] max-w-2xl">
-                {project.scopeSummary}
+                {project.roleSummary}
               </p>
+              <ul className="space-y-2.5 pt-2 max-w-2xl">
+                {project.deliverables.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-base text-[var(--theme-text)]">
+                    <span className="w-6 h-6 bg-[var(--theme-surface)] border border-[var(--theme-border)] text-[var(--theme-accent-text)] inline-flex items-center justify-center shrink-0 mt-0.5">
+                      <Check className="w-4 h-4" aria-hidden="true" />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             {project.businessChallenge && (
               <div className="space-y-3 pt-8 border-t border-[var(--theme-border)]">
                 <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  02 / BUSINESS CHALLENGE
+                  02 / ORIGINAL PROBLEM OR NEED
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
                   Business challenge
@@ -123,10 +135,31 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
               </div>
             )}
 
+            <div className="space-y-4 pt-8 border-t border-[var(--theme-border)]">
+              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                {capabilitiesNumber} / ON THE FINISHED SITE
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
+                What visitors can do
+              </h2>
+              <ul className="divide-y divide-[var(--theme-border)] border-y border-[var(--theme-border)] max-w-2xl">
+                {project.visitorCapabilities.map((cap, idx) => (
+                  <li key={cap} className="py-3.5 flex items-start gap-4">
+                    <span className="font-label text-[var(--theme-accent-text)] tabular-nums pt-0.5 shrink-0">
+                      0{idx + 1}
+                    </span>
+                    <span className="text-base text-[var(--theme-text-secondary)] leading-[1.55]">
+                      {cap}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             {project.designDecision && (
               <div className="space-y-5 pt-8 border-t border-[var(--theme-border)]">
                 <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  {project.businessChallenge ? '03' : '02'} / DESIGN DECISION &amp; INTENDED BENEFITS
+                  {decisionNumber} / DESIGN DECISION &amp; INTENDED BENEFITS
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
                   Design decision and intended benefits

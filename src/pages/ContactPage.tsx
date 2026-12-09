@@ -59,12 +59,12 @@ export function ContactPage({ preselectedService, onNavigate }: ContactPageProps
 
             <div className="flex flex-wrap items-center gap-3 font-label uppercase text-[var(--theme-text)]">
               <span className="inline-flex items-center gap-2 px-3.5 py-2 bg-[var(--theme-surface)] border border-[var(--theme-border)]">
-                <MapPin className="w-4 h-4 text-[var(--theme-accent-text)]" aria-hidden="true" />
+                <MapPin className="w-4 h-4 text-[var(--theme-accent-text)] shrink-0" aria-hidden="true" />
                 <span>Zürich, Switzerland</span>
               </span>
               <span className="inline-flex items-center gap-2 px-3.5 py-2 bg-[var(--theme-surface)] border border-[var(--theme-border)]">
-                <Globe className="w-4 h-4 text-[var(--theme-accent-text)]" aria-hidden="true" />
-                <span>DE / FR / EN</span>
+                <Globe className="w-4 h-4 text-[var(--theme-accent-text)] shrink-0" aria-hidden="true" />
+                <span>German · French · English</span>
               </span>
             </div>
 
