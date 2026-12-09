@@ -2,7 +2,7 @@ name: Deploy design preview to GitHub Pages
 
 # Manual review deployments remain available. A change to this workflow can also
 # trigger a preview deployment; ordinary application pushes do not publish it.
-# v1.7 preview retry: obsolete non-variable font entries removed from bun.lock.
+# v1.8.1 approved preview: mobile layout refinements and global theme.
 on:
   workflow_dispatch:
   push:
