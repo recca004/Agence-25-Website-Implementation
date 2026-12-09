@@ -225,3 +225,7 @@ This update supersedes earlier 1760px wide / 1600px standard layout rules. All p
 Desktop uses a single full-bleed Three.js canvas behind the content grid, with a larger initial sculpture and a measured right-side rotation target. The existing shared project anchors are 22–24% of the right frame (previously 30–33%). Final Work grid sizes remain unchanged. Mobile artwork and static Selected Work behavior are preserved. The fixed right-side section index is removed. Header and footer Process links open /process/; active header states reflect page routes, not homepage scrolling. Intentional in-page CTAs and FAQ links remain.
 
 Verification status: source changes committed for GitHub Pages preview; CI build and visual browser review are separate checks. No new responsive or animation test results are asserted here.
+
+## v1.9.1 visual refinement — 9 December 2026
+
+v1.9.1 refines the approved v1.9 artwork system without changing the business scope, copy, routes, themes, enquiry behaviour or homepage sculpture. Approved changes: grouped two-column service heroes, integrated unframed service-card artwork, reusable vertical spacing categories, three distinct service-illustration detail levels, directional/faded particle fields, a dedicated mobile process timeline gutter, stronger hit targets, and expanded rendered browser measurements. Detailed evidence and MCP design decisions are recorded in `docs/V1.9.1-VISUAL-REVIEW.md`.

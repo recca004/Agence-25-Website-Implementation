@@ -345,7 +345,7 @@ export function HeroAndWorkSection({
                         key={item.serviceId}
                         type="button"
                         onClick={() => onNavigateService(item.serviceId)}
-                        className={`pointer-events-auto absolute ${item.pos} inline-flex items-center gap-2 min-h-[38px] px-3 py-1.5 rounded-none bg-[var(--theme-surface)]/95 border border-[var(--theme-border)] text-[var(--theme-text-secondary)] font-label uppercase hover:border-[var(--theme-accent)] hover:text-[var(--theme-text)] transition-colors duration-200 cursor-pointer`}
+                        className={`pointer-events-auto absolute ${item.pos} inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-none bg-[var(--theme-surface)]/95 border border-[var(--theme-border)] text-[var(--theme-text-secondary)] font-label uppercase hover:border-[var(--theme-accent)] hover:text-[var(--theme-text)] transition-colors duration-200 cursor-pointer`}
                       >
                         <Icon
                           className="w-3.5 h-3.5 text-[var(--theme-accent-text)]"
@@ -438,7 +438,7 @@ export function HeroAndWorkSection({
       <section
         id="work"
         aria-labelledby="selected-work-heading"
-        className="section relative"
+        className="section section-showcase relative"
       >
         <div className="container-wide relative z-20">
           <div className="split-head">

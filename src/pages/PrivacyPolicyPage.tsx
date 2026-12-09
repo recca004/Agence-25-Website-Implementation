@@ -37,7 +37,7 @@ export function PrivacyPolicyPage({ onNavigate }: PrivacyPolicyPageProps) {
     >
       <section
         aria-labelledby="privacy-page-heading"
-        className="section bg-[var(--theme-background)]"
+        className="section section-standard bg-[var(--theme-background)]"
       >
         <div className="container-site">
           <div className="container-reading">
@@ -98,7 +98,7 @@ export function PrivacyPolicyPage({ onNavigate }: PrivacyPolicyPageProps) {
                   <a
                     href={`#${item.id}`}
                     onClick={(e) => scrollToSection(e, item.id)}
-                    className="inline-flex items-center min-h-[28px] text-[var(--theme-accent-text)] hover:text-[var(--theme-text)] hover:underline underline-offset-2 transition-colors"
+                    className="inline-flex items-center min-h-[44px] lg:min-h-[36px] text-[var(--theme-accent-text)] hover:text-[var(--theme-text)] hover:underline underline-offset-2 transition-colors"
                   >
                     {item.label}
                   </a>

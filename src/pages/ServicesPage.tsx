@@ -75,7 +75,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       <section
         id="services-intro"
         aria-labelledby="services-hero-heading"
-        className="pt-10 pb-12 md:pt-12 md:pb-14 lg:py-[var(--section-space)] relative overflow-hidden bg-[var(--theme-background)]"
+        className="pt-10 pb-12 md:pt-12 md:pb-14 lg:py-[var(--space-showcase)] relative overflow-hidden bg-[var(--theme-background)]"
       >
         {isDesktop && (
           <ParticleFieldBackdrop
@@ -257,27 +257,25 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 key={svc.id}
                 className="relative bg-[var(--theme-surface)] border border-[var(--theme-border)] p-7 flex flex-col hover:border-[var(--theme-accent)] transition-colors"
               >
-                <div className="flex items-center justify-between mb-6 pb-4 border-b border-[var(--theme-border)]">
-                  <span className="w-12 h-12 bg-[var(--theme-surface-alt)] border border-[var(--theme-border)] inline-flex items-center justify-center">
-                    <OverviewServiceIcon id={svc.id} />
-                  </span>
+                <div className="flex items-center justify-end mb-4">
                   <span className="font-label text-[var(--theme-accent-text)] tabular-nums">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
+                </div>
+
+                <div className="pb-5 mb-5 border-b border-[var(--theme-border)]">
+                  <ServiceIllustration service={svc.id} size="standard" />
                 </div>
 
                 <h3 className="text-xl font-extrabold text-[var(--theme-text)] mb-3">
                   {svc.overviewTitle}
                 </h3>
 
-                <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55] pb-5 flex-1">
+                <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55] pb-5">
                   {svc.overviewDescription}
                 </p>
 
-                <div className="mb-4 border border-[var(--theme-border)] bg-[var(--theme-surface-alt)] p-3">
-                  <ServiceIllustration service={svc.id} size="standard" />
-                </div>
-                <div className="pt-2">
+                <div className="pt-2 mt-auto">
                   <a
                     href={sitePath(svc.route)}
                     onClick={(e) => {
@@ -306,9 +304,6 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 className="bg-[var(--theme-surface)] border border-[var(--theme-border)] p-6 sm:px-7 flex flex-col md:flex-row md:items-center justify-between gap-5 hover:border-[var(--theme-accent)] transition-colors"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 flex-1">
-                  <span className="w-12 h-12 bg-[var(--theme-surface-alt)] border border-[var(--theme-border)] inline-flex items-center justify-center shrink-0">
-                    <OverviewServiceIcon id={svc.id} />
-                  </span>
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-6 items-center flex-1">
                     <div className="lg:col-span-4 space-y-1">
                       <span className="font-label text-[var(--theme-accent-text)] tabular-nums block">
@@ -353,7 +348,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       <section
         id="services-together"
         aria-labelledby="services-together-heading"
-        className="section bg-[var(--theme-background)] border-t border-[var(--theme-border)]"
+        className="section section-compact bg-[var(--theme-background)] border-t border-[var(--theme-border)]"
       >
         <div className="container-standard">
           <div className="split-head">
@@ -474,7 +469,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       <section
         id="service-budget"
         aria-labelledby="services-budget-heading"
-        className="section bg-[var(--theme-background)] border-t border-[var(--theme-border)]"
+        className="section section-compact bg-[var(--theme-background)] border-t border-[var(--theme-border)]"
       >
         <div className="container-standard">
           <div className="split-head">
@@ -551,7 +546,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                           e.preventDefault();
                           onNavigate(item.route);
                         }}
-                        className="inline-flex items-center gap-1.5 min-h-[28px] text-xs font-semibold text-[var(--theme-accent-text)] hover:text-[var(--theme-text)] transition-colors"
+                        className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[36px] text-xs font-semibold text-[var(--theme-accent-text)] hover:text-[var(--theme-text)] transition-colors"
                       >
                         <span>{item.linkLabel}</span>
                         <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -613,7 +608,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       <section
         id="help-choosing"
         aria-labelledby="services-help-heading"
-        className="section bg-[var(--theme-background)] border-t border-[var(--theme-border)]"
+        className="section section-compact bg-[var(--theme-background)] border-t border-[var(--theme-border)]"
       >
         <div className="container-standard grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-5 space-y-6">
@@ -678,7 +673,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       <section
         id="talk-about-your-project"
         aria-labelledby="services-contact-heading"
-        className="section bg-[var(--theme-background)] border-t border-[var(--theme-border)]"
+        className="section section-cta bg-[var(--theme-background)] border-t border-[var(--theme-border)]"
       >
         <div className="container-standard grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-5 space-y-6">

@@ -118,7 +118,7 @@ export function SiteHeader({
               href={sitePath(item.href)}
               onClick={(e) => handleLinkClick(e, item.href)}
               aria-current={item.active ? 'page' : undefined}
-              className={`relative py-2 text-[0.95rem] font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${
+              className={`relative py-3 lg:py-2 text-[0.95rem] font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${
                 item.active
                   ? 'text-[var(--theme-text)]'
                   : 'text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)]'

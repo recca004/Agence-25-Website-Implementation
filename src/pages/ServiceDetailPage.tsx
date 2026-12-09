@@ -35,9 +35,9 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
       {/* 1. Service Hero */}
       <section
         aria-labelledby="service-detail-heading"
-        className="section bg-[var(--theme-background)] border-b border-[var(--theme-border)]"
+        className="section section-showcase bg-[var(--theme-background)] border-b border-[var(--theme-border)]"
       >
-        <div className="container-standard space-y-6">
+        <div className="container-standard">
           <a
             href={sitePath('/services/')}
             onClick={(e) => {
@@ -50,8 +50,8 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
             <span>Back to all services</span>
           </a>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-7 space-y-4">
+          <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-7 space-y-5">
               <div className="flex items-center gap-3">
                 <p className="font-label uppercase text-[var(--theme-accent-text)] tabular-nums">
                   {service.number} / SERVICE OVERVIEW
@@ -66,24 +66,19 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
               >
                 {service.overviewTitle}
               </h1>
-            </div>
 
-            <div className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-[var(--theme-border)] space-y-5">
-              <div className="hidden lg:block border border-[var(--theme-border)] bg-[var(--theme-surface)] p-4">
-                <ServiceIllustration service={service.id} size="hero" />
-              </div>
-              <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55]">
+              <p className="text-base sm:text-lg text-[var(--theme-text-secondary)] leading-[1.55] max-w-2xl">
                 {service.heroSubtitle}
               </p>
 
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 pt-2">
                 <a
                   href={sitePath('/contact/')}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('/contact/', service.formOptionLabel);
                   }}
-                  className="inline-flex items-center gap-2 min-h-[48px] px-7 py-3 bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-sm sm:text-base font-semibold transition-colors"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-sm sm:text-base font-semibold transition-colors"
                 >
                   <span>{service.ctaLabel}</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -95,11 +90,21 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
                     e.preventDefault();
                     onNavigate('/process/');
                   }}
-                  className="inline-flex items-center gap-2 min-h-[48px] px-6 py-3 bg-[var(--theme-surface)] border border-[var(--theme-border)] hover:border-[var(--theme-accent)] text-[var(--theme-text)] text-sm sm:text-base font-semibold transition-colors"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 bg-[var(--theme-surface)] border border-[var(--theme-border)] hover:border-[var(--theme-accent)] text-[var(--theme-text)] text-sm sm:text-base font-semibold transition-colors"
                 >
                   <span>See our process</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
+              </div>
+
+              <div className="sm:hidden max-w-[280px] pt-2">
+                <ServiceIllustration service={service.id} size="compact" />
+              </div>
+            </div>
+
+            <div className="hidden sm:block lg:col-span-5">
+              <div className="mx-auto max-w-[560px] lg:max-w-none">
+                <ServiceIllustration service={service.id} size="hero" />
               </div>
             </div>
           </div>
@@ -107,7 +112,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
       </section>
 
       {/* 2. Who it suits & Problems solved */}
-      <section className="section bg-[var(--theme-background)]">
+      <section className="section section-compact bg-[var(--theme-background)]">
         <div className="container-standard space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
             <div className="lg:col-span-6 space-y-4">
@@ -165,7 +170,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
       {service.detailSections.map((section) => (
         <section
           key={section.heading}
-          className="section bg-[var(--theme-background)] border-t border-[var(--theme-border)]"
+          className="section section-compact bg-[var(--theme-background)] border-t border-[var(--theme-border)]"
         >
           <div className="container-standard space-y-8">
             <div className="split-head mb-0">
@@ -214,7 +219,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
 
       {/* 4. Relevant Project Examples (when documented) */}
       {relevantProjects.length > 0 && (
-        <section className="section bg-[var(--theme-background)] border-t border-[var(--theme-border)]">
+        <section className="section section-standard bg-[var(--theme-background)] border-t border-[var(--theme-border)]">
           <div className="container-wide space-y-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="space-y-2">
@@ -281,7 +286,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
       )}
 
       {/* 5. What's Included */}
-      <section className="section bg-[var(--theme-background)] border-t border-[var(--theme-border)]">
+      <section className="section section-compact bg-[var(--theme-background)] border-t border-[var(--theme-border)]">
         <div className="container-standard grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 space-y-3">
             <p className="font-label uppercase text-[var(--theme-text-secondary)]">
@@ -311,7 +316,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
       </section>
 
       {/* 6. Price Guidance, Setup Options & Timing */}
-      <section className="section bg-[var(--theme-background)] border-t border-[var(--theme-border)]">
+      <section className="section section-standard bg-[var(--theme-background)] border-t border-[var(--theme-border)]">
         <div className="container-standard space-y-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 space-y-3">
@@ -400,7 +405,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
       </section>
 
       {/* 7. FAQ & Related Services */}
-      <section className="section bg-[var(--theme-background)] border-t border-[var(--theme-border)]">
+      <section className="section section-standard bg-[var(--theme-background)] border-t border-[var(--theme-border)]">
         <div className="container-standard grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-7 space-y-6">
             <div className="space-y-2">
@@ -458,7 +463,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
       </section>
 
       {/* 8. Service-specific CTA */}
-      <section className="section bg-[var(--theme-surface-alt)] border-t border-[var(--theme-border)]">
+      <section className="section section-cta bg-[var(--theme-surface-alt)] border-t border-[var(--theme-border)]">
         <div className="container-standard flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-2 max-w-xl">
             <p className="font-label uppercase text-[var(--theme-accent-text)]">GET STARTED</p>

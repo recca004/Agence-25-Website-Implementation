@@ -75,6 +75,11 @@
 
   --gutter: 20px;
   --section-space: 64px;
+  --space-showcase: 64px;
+  --space-standard: 56px;
+  --space-compact: 40px;
+  --space-cta: 48px;
+  --space-strip: 24px;
   --grid-gap: clamp(16px, 2vw, 32px);
 
   --radius-ui: 0px;
@@ -98,6 +103,11 @@
   :root {
     --gutter: 32px;
     --section-space: 80px;
+    --space-showcase: 88px;
+    --space-standard: 72px;
+    --space-compact: 48px;
+    --space-cta: 56px;
+    --space-strip: 28px;
   }
 }
 
@@ -105,6 +115,11 @@
   :root {
     --gutter: 40px;
     --section-space: 96px;
+    --space-showcase: 104px;
+    --space-standard: 88px;
+    --space-compact: 56px;
+    --space-cta: 64px;
+    --space-strip: 32px;
   }
 }
 
@@ -112,6 +127,11 @@
   :root {
     --gutter: 48px;
     --section-space: 112px;
+    --space-showcase: 112px;
+    --space-standard: 96px;
+    --space-compact: 64px;
+    --space-cta: 72px;
+    --space-strip: 36px;
   }
 }
 
@@ -119,6 +139,11 @@
   :root {
     --gutter: 64px;
     --section-space: 128px;
+    --space-showcase: 128px;
+    --space-standard: 96px;
+    --space-compact: 64px;
+    --space-cta: 80px;
+    --space-strip: 40px;
   }
 }
 
@@ -159,6 +184,15 @@
   :focus-visible {
     outline: 2px solid var(--theme-focus);
     outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: var(--color-dark);
+  }
+
+  input, textarea {
+    caret-color: var(--theme-accent);
   }
 }
 
@@ -202,8 +236,14 @@
 
 .section {
   width: 100%;
-  padding-block: var(--section-space);
+  padding-block: var(--space-standard);
 }
+
+.section-showcase { padding-block: var(--space-showcase); }
+.section-standard { padding-block: var(--space-standard); }
+.section-compact { padding-block: var(--space-compact); }
+.section-cta { padding-block: var(--space-cta); }
+.section-strip { padding-block: var(--space-strip); }
 
 .section-header {
   display: grid;
@@ -364,3 +404,34 @@
   .process-page-row:not(:last-child)::after { left: calc(0.65rem + 4px); }
 }
 .particle-field-paused .particle-field-motion { animation-play-state: paused; }
+
+
+/* v1.9.1 service illustration motion */
+.service-illustration .service-signal {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .service-illustration-hero .service-signal {
+    animation: service-signal-pulse 3.8s ease-in-out infinite;
+  }
+  .service-illustration-hero .service-signal:nth-of-type(2n) { animation-delay: 1.1s; }
+  .service-illustration-hero .service-signal:nth-of-type(3n) { animation-delay: 2s; }
+}
+@keyframes service-signal-pulse {
+  0%, 100% { opacity: .22; transform: scale(.82); }
+  45% { opacity: .95; transform: scale(1.18); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-illustration .service-signal { animation: none !important; }
+}
+
+/* v1.9.1 tablet process layout */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .process-final-card {
+    min-height: 220px;
+  }
+  .process-final-card .process-card-artwork {
+    max-width: 220px;
+  }
+}

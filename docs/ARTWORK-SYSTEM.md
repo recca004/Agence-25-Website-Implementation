@@ -137,3 +137,19 @@ Authoritative local reports are stored in `test-results/v1.9/`:
 - PNG captures for homepage, services, process and individual service heroes.
 
 Current implementation status and exact executed results are recorded in `docs/IMPLEMENTATION-STATUS.md`. Any unchecked item must remain listed as a limitation rather than being described as passed.
+
+## 10. v1.9.1 refinement record
+
+v1.9.1 keeps the same code-generated SVG artwork strategy and adds three genuine illustration detail levels:
+
+- `compact`: simplified service shape, minimal connectors and reduced particles for rows/cards/mobile.
+- `standard`: complete service concept with intermediate states and technical guides for overview cards.
+- `hero`: expanded composition, orbital/directional guides, additional state panels and restrained signal motion for service detail pages.
+
+The five service narratives are responsive web frames; booking slot selection/confirmation; catalogue/product/basket/checkout; input/processing/human review/outputs; and monitoring/backup/update/protection. `maintenance` remains the internal service ID while `/services/website-care/` remains the public route.
+
+Particle fields now use curved directional distribution, cluster density variation, smaller distant particles, mathematical edge fading and clearer negative space. An intensity of zero resolves to a fully invisible field. React Bits canvas effects were researched but rejected; no new renderer or dependency was added.
+
+The mobile homepage process timeline is outside card surfaces in a measured left gutter. The line starts at the first node and ends at the final node. Tablet keeps wrapped rows connector-free, with the fifth card spanning the row.
+
+Contact sheets and verification evidence are listed in `docs/V1.9.1-VISUAL-REVIEW.md`.

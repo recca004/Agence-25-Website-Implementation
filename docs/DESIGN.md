@@ -684,3 +684,13 @@ Verification status: source changes committed for GitHub Pages preview; CI build
 ## v1.9 - Artwork System and Responsive Process Refinement
 
 The repeated decorative blue ribbon background is retired. Secondary artwork now uses the documented particle-field and service illustration system in `docs/ARTWORK-SYSTEM.md`. Homepage process artwork is measured from real card positions; detailed process content uses a responsive numbered timeline. All approved typography, colour, spacing, rectangular geometry, dark/light themes, real project imagery, Three.js hero and Hero-to-Work animation remain locked.
+
+## v1.9.1 — Service artwork, spacing and responsive refinement
+
+v1.9.1 preserves the locked Agence 25 design language while refining composition and density. Service detail heroes now use a tested 7/5 desktop grid: back link, service label, H1, description and both CTAs remain together in the left column; the unframed service illustration occupies the right column. Tablet uses a single-column composition when two columns would become cramped. Mobile keeps the information order and uses compact artwork after the CTAs.
+
+Services overview and homepage cards use an artwork-first structure: number, integrated illustration, hairline divider, title, description and bottom-aligned CTA. Duplicate large-card icons and nested artwork frames are removed. Primary/secondary hierarchy remains unchanged.
+
+Vertical rhythm is no longer one universal section size. Reusable utilities are `section-showcase`, `section-standard`, `section-compact`, `section-cta` and `section-strip`. The shared 1760px container, horizontal gutters, typography, rectangular geometry, hairlines and themes are unchanged.
+
+The responsive process system keeps measured desktop alignment, omits misleading tablet connectors, spans the fifth tablet card across the row, and places the mobile timeline in a dedicated gutter outside cards. Full research, accepted/rejected MCP recommendations, test evidence and performance comparison are documented in `docs/V1.9.1-VISUAL-REVIEW.md`.

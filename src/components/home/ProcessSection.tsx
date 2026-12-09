@@ -17,7 +17,7 @@ function ProcessIllustration({ index }: { index: number }) {
 
   if (index === 0) {
     return (
-      <svg viewBox="0 0 180 110" fill="none" className="w-full h-24 mt-auto" aria-hidden="true">
+      <svg viewBox="0 0 180 110" fill="none" className="process-card-artwork w-full h-24 mt-auto" aria-hidden="true">
         <ellipse
           cx="90"
           cy="74"
@@ -44,7 +44,7 @@ function ProcessIllustration({ index }: { index: number }) {
   }
   if (index === 1) {
     return (
-      <svg viewBox="0 0 180 110" fill="none" className="w-full h-24 mt-auto" aria-hidden="true">
+      <svg viewBox="0 0 180 110" fill="none" className="process-card-artwork w-full h-24 mt-auto" aria-hidden="true">
         <rect
           x="18"
           y="50"
@@ -82,7 +82,7 @@ function ProcessIllustration({ index }: { index: number }) {
   }
   if (index === 2) {
     return (
-      <svg viewBox="0 0 180 110" fill="none" className="w-full h-24 mt-auto" aria-hidden="true">
+      <svg viewBox="0 0 180 110" fill="none" className="process-card-artwork w-full h-24 mt-auto" aria-hidden="true">
         <path
           d="M54 34 L30 56 L54 78"
           stroke={strokeBright}
@@ -111,7 +111,7 @@ function ProcessIllustration({ index }: { index: number }) {
   }
   if (index === 3) {
     return (
-      <svg viewBox="0 0 180 110" fill="none" className="w-full h-24 mt-auto" aria-hidden="true">
+      <svg viewBox="0 0 180 110" fill="none" className="process-card-artwork w-full h-24 mt-auto" aria-hidden="true">
         <path
           d="M28 54 L148 22 L114 92 L82 68 Z"
           fill="#0693E3"
@@ -125,7 +125,7 @@ function ProcessIllustration({ index }: { index: number }) {
     );
   }
   return (
-    <svg viewBox="0 0 180 110" fill="none" className="w-full h-24 mt-auto" aria-hidden="true">
+    <svg viewBox="0 0 180 110" fill="none" className="process-card-artwork w-full h-24 mt-auto" aria-hidden="true">
       <rect x="26" y="72" width="22" height="32" rx="4" fill="#0693E3" fillOpacity="0.25" stroke={strokeBright} />
       <rect x="60" y="54" width="22" height="50" rx="4" fill="#0693E3" fillOpacity="0.34" stroke={strokeBright} />
       <rect x="94" y="36" width="22" height="68" rx="4" fill="#0693E3" fillOpacity="0.45" stroke={strokeBright} />
@@ -147,7 +147,7 @@ export function ProcessSection({ onNavigate }: ProcessSectionProps) {
     <section
       id="process"
       aria-labelledby="home-process-heading"
-      className="section scroll-mt-[72px] relative bg-[var(--theme-background)] text-[var(--theme-text)] border-t border-[var(--theme-border)] overflow-hidden transition-colors duration-200"
+      className="section section-showcase scroll-mt-[72px] relative bg-[var(--theme-background)] text-[var(--theme-text)] border-t border-[var(--theme-border)] overflow-hidden transition-colors duration-200"
     >
       <ParticleFieldBackdrop
         variant="orbital"
@@ -201,9 +201,9 @@ export function ProcessSection({ onNavigate }: ProcessSectionProps) {
             <article
               key={item.step}
               data-process-step
-              className={`rounded-none bg-[var(--theme-surface-alt)] border border-[var(--theme-border)] p-6 pl-12 md:pl-6 flex flex-col min-h-[290px] ${
-                STEP_OFFSETS[idx] || ''
-              }`}
+              className={`rounded-none bg-[var(--theme-surface-alt)] border border-[var(--theme-border)] p-6 ml-8 md:ml-0 flex flex-col min-h-[290px] ${
+                idx === 4 ? 'process-final-card md:col-span-2 xl:col-span-1 ' : ''
+              }${STEP_OFFSETS[idx] || ''}`}
             >
               <span className="font-label text-[var(--theme-accent-text)] tabular-nums pb-2 mb-3 border-b border-[var(--theme-border)]">
                 {item.step}

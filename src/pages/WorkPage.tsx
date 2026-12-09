@@ -16,7 +16,7 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
       {/* Intro Header */}
       <section
         aria-labelledby="work-page-heading"
-        className="section border-b border-[var(--theme-border)]"
+        className="section section-showcase border-b border-[var(--theme-border)]"
       >
         <div className="container-wide split-head mb-0">
           <div className="lg:col-span-7 space-y-4">
@@ -119,7 +119,7 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
       </section>
 
       {/* Final Project Enquiry CTA */}
-      <section className="section bg-[var(--theme-surface)] text-[var(--theme-text)] border-t border-[var(--theme-border)]">
+      <section className="section section-cta bg-[var(--theme-surface)] text-[var(--theme-text)] border-t border-[var(--theme-border)]">
         <div className="container-standard flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-2 max-w-xl">
             <p className="font-label uppercase text-[var(--theme-accent-text)]">

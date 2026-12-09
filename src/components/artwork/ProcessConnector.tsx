@@ -43,7 +43,7 @@ export function ProcessConnector({ children, className = '' }: { children: React
     const p = state.points;
     if (p.length < 2) return '';
     if (state.mode === 'vertical') {
-      const x = Math.max(18, Math.min(...p.map((q) => q.left)) + 20);
+      const x = Math.max(12, Math.min(...p.map((q) => q.left)) - 16);
       const first = p[0].y + 12;
       const last = p[p.length - 1].y + 12;
       return `M ${x} ${first} L ${x} ${last}`;
@@ -60,7 +60,7 @@ export function ProcessConnector({ children, className = '' }: { children: React
             <line key={`tick-${i}`} x1={p.x} y1={p.y - 18} x2={p.x} y2={p.y} stroke="var(--theme-accent)" strokeOpacity="0.32" strokeWidth="1" />
           ))}
           {state.points.map((p, i) => {
-            const x = state.mode === 'vertical' ? Math.max(18, Math.min(...state.points.map((q) => q.left)) + 20) : p.x;
+            const x = state.mode === 'vertical' ? Math.max(12, Math.min(...state.points.map((q) => q.left)) - 16) : p.x;
             const y = state.mode === 'vertical' ? p.y + 12 : p.y - 18;
             return <circle key={i} cx={x} cy={y} r="4.5" fill="var(--theme-accent)" stroke="var(--theme-background)" strokeWidth="2" />;
           })}

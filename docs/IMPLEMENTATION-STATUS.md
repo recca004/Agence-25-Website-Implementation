@@ -119,3 +119,27 @@ Final screenshots and contact sheets are stored in `test-results/v1.9/final/`. E
 - `THREE.Clock` deprecation and headless screenshot WebGL `ReadPixels` performance warnings may still appear; no runtime page errors were observed.
 - The local dev server serves unknown routes as the React SPA fallback with HTTP 200; the static GitHub Pages build generates a physical `404.html` through `prepare-pages-preview.mjs`.
 - No production backend, paid service or external artwork dependency was added. Generated screenshots remain local validation artifacts rather than website assets.
+
+## 6. v1.9.1 Verification & Test Results (9 December 2026)
+
+### Implemented
+
+- Grouped 7/5 service heroes on all five service detail pages, with responsive tablet/mobile ordering and unframed hero artwork.
+- Artwork-first homepage and Services overview cards without duplicate large-card icons or nested artwork frames.
+- Reusable vertical spacing utilities and page-level section category assignments.
+- Compact, standard and hero variants for all five service illustrations.
+- Directional, faded, depth-varied particle fields and corrected zero-intensity handling.
+- Mobile process timeline gutter, full-row fifth tablet card and preserved measured desktop connector.
+- Stronger mobile/tablet hit targets for primary navigation, footer, guide, legal/privacy index and hero orbital links.
+
+### Executed checks
+
+- `bun install --frozen-lockfile`: passed.
+- `bun run lint` / TypeScript validation: passed.
+- `bun run build:gh-pages`: passed; 17 preview routes, 4 project images and 404 fallback generated.
+- `node tests/v1.9.1/v191-acceptance.cjs`: zero homepage overflow failures, zero route overflow failures, desktop connector deltas `[0,0,0,0,0]`, mobile gutter pass, tablet pass, service hero pass, illustration variant pass, particle edge pass, off-screen pause pass, reduced-motion pass, one homepage canvas, four mobile Work images, no duplicate moving layer, minimum measured mobile hero button height 44px, standalone touch-target pass, zero page errors and zero console errors.
+- Retained v1.9 scripts `final-acceptance`, `supplemental-acceptance`, `boundary-check`, `link-regression-check`, `form-regression-check`, `zoom-check` and `zoom-layout-check`: all passed locally.
+
+### Evidence
+
+Generated evidence is under ignored `test-results/v1.9.1/`, including baseline captures, responsive review captures, hero-ratio comparison, process captures, dark/light service cards and illustration contact sheets. Detailed decisions are in `docs/V1.9.1-VISUAL-REVIEW.md`.

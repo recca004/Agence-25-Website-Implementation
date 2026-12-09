@@ -21,7 +21,7 @@ export function NotFoundPage({ requestedPath, onNavigate }: NotFoundPageProps) {
       id="main-content"
       className="flex-1 bg-[var(--theme-background)] text-[var(--theme-text)] pt-[72px] flex items-center transition-colors duration-200"
     >
-      <section aria-labelledby="not-found-heading" className="section">
+      <section aria-labelledby="not-found-heading" className="section section-compact">
         <div className="container-site">
           <div className="max-w-3xl space-y-6">
           <div className="flex items-center gap-3">

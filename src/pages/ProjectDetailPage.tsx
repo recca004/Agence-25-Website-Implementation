@@ -25,7 +25,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
       {/* Hero / Project Introduction (Wide 1760px container) */}
       <section
         aria-labelledby="project-detail-heading"
-        className="section bg-[var(--theme-background)] border-b border-[var(--theme-border)]"
+        className="section section-showcase bg-[var(--theme-background)] border-b border-[var(--theme-border)]"
       >
         <div className="container-wide space-y-10">
           <div>
@@ -234,7 +234,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
       {/* Related Projects */}
       <section
         aria-labelledby="related-projects-heading"
-        className="section bg-[var(--theme-background)] border-t border-[var(--theme-border)]"
+        className="section section-cta bg-[var(--theme-background)] border-t border-[var(--theme-border)]"
       >
         <div className="container-standard space-y-8">
           <div className="flex flex-wrap items-end justify-between gap-4">

@@ -57,7 +57,7 @@ export function SiteFooter({ currentRoute, onNavigate }: SiteFooterProps) {
                       e.preventDefault();
                       onNavigate(link.href);
                     }}
-                    className="inline-flex items-center min-h-[32px] text-sm text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)] transition-colors"
+                    className="inline-flex items-center min-h-[44px] lg:min-h-[36px] text-sm text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)] transition-colors"
                   >
                     {link.label}
                   </a>
@@ -79,7 +79,7 @@ export function SiteFooter({ currentRoute, onNavigate }: SiteFooterProps) {
                       e.preventDefault();
                       onNavigate(svc.route);
                     }}
-                    className="inline-flex items-center min-h-[28px] text-sm text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)] transition-colors"
+                    className="inline-flex items-center min-h-[44px] lg:min-h-[36px] text-sm text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)] transition-colors"
                   >
                     {svc.overviewTitle}
                   </a>
@@ -117,7 +117,7 @@ export function SiteFooter({ currentRoute, onNavigate }: SiteFooterProps) {
                     onNavigate(currentEnglishPath);
                   }}
                   aria-current="page"
-                  className="inline-flex items-center min-h-[32px] text-sm font-semibold text-[var(--theme-accent-text)] hover:text-[var(--theme-text)] transition-colors"
+                  className="inline-flex items-center min-h-[44px] lg:min-h-[36px] text-sm font-semibold text-[var(--theme-accent-text)] hover:text-[var(--theme-text)] transition-colors"
                 >
                   English (EN)
                 </a>
@@ -138,7 +138,7 @@ export function SiteFooter({ currentRoute, onNavigate }: SiteFooterProps) {
                 e.preventDefault();
                 onNavigate('/privacy-policy/');
               }}
-              className="inline-flex items-center min-h-[32px] text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)] transition-colors"
+              className="inline-flex items-center min-h-[44px] lg:min-h-[36px] text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)] transition-colors"
             >
               Privacy policy
             </a>
@@ -148,7 +148,7 @@ export function SiteFooter({ currentRoute, onNavigate }: SiteFooterProps) {
                 e.preventDefault();
                 onNavigate('/legal-notice/');
               }}
-              className="inline-flex items-center min-h-[32px] text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)] transition-colors"
+              className="inline-flex items-center min-h-[44px] lg:min-h-[36px] text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)] transition-colors"
             >
               Legal notice
             </a>

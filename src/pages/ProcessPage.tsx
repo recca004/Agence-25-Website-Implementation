@@ -16,7 +16,7 @@ export function ProcessPage({ onNavigate }: ProcessPageProps) {
       {/* Intro Hero */}
       <section
         aria-labelledby="process-page-heading"
-        className="section bg-[var(--theme-background)] border-b border-[var(--theme-border)]"
+        className="section section-showcase bg-[var(--theme-background)] border-b border-[var(--theme-border)]"
       >
         <div className="container-standard split-head mb-0">
           <div className="lg:col-span-7 space-y-4">
@@ -108,7 +108,7 @@ export function ProcessPage({ onNavigate }: ProcessPageProps) {
       </section>
 
       {/* Client Collaboration & After-Launch Summary */}
-      <section className="section bg-[var(--theme-background)] text-[var(--theme-text)] border-t border-[var(--theme-border)]">
+      <section className="section section-cta bg-[var(--theme-background)] text-[var(--theme-text)] border-t border-[var(--theme-border)]">
         <div className="container-standard grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-4">
             <div className="inline-flex items-center gap-2 text-[var(--theme-accent-text)] font-label uppercase">

@@ -4,6 +4,26 @@ All notable implementation milestones across the Agence 25 website build are rec
 
 ---
 
+## [v1.9.1] - 2026-12-09 - Service Artwork, Layout and Responsive Process Refinement
+
+### Added
+- Reusable vertical spacing utilities: `section-showcase`, `section-standard`, `section-compact`, `section-cta` and `section-strip`.
+- Three genuine compact/standard/hero detail levels for all five service illustrations.
+- v1.9.1 rendered-measurement acceptance script and reproducible illustration contact-sheet generator.
+- Browser selection/caret styling and stronger mobile hit targets for compact standalone links.
+
+### Changed
+- Service heroes now group label, heading, description and CTAs in a tested 7/5 desktop composition with unframed hero artwork.
+- Homepage and Services overview cards use artwork-first compositions without nested artwork frames or duplicate large-card icons.
+- Particle fields use curved directional flows, density variation, depth scaling, negative space and mathematical edge fading; zero intensity is fully invisible.
+- Mobile process timeline moved into a dedicated gutter outside cards; fifth tablet process card spans the full row.
+
+### Preserved
+- All 17 routes, copy, service IDs/routes, brand colours, typography, rectangular geometry, themes, Three.js sculpture and Hero-to-Work animation.
+- No new runtime dependencies, raster artwork assets, commercial component source or additional WebGL renderer.
+
+---
+
 ## [v1.9] - 2026-12-09 - Artwork System and Responsive Process Refinement
 
 ### Added

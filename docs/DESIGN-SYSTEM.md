@@ -96,3 +96,19 @@ Verification status: source changes committed for GitHub Pages preview; CI build
 ## v1.9 Artwork additions
 
 Secondary artwork uses `ParticleFieldBackdrop`, `ServiceIllustration` and `ProcessConnector` from `src/components/artwork/`. Artwork follows existing brand blues, 1px technical linework, 0px rectangular interface geometry, responsive gutters and the shared 1760px content container. Decorative SVG is aria-hidden, non-focusable, deterministic, lightweight and disabled or simplified where it would interfere with reading, small screens or reduced motion. The retired BlueRibbonBackdrop must not be reintroduced. Full rules: `docs/ARTWORK-SYSTEM.md`.
+
+## v1.9.1 spacing and interaction additions
+
+Vertical section spacing now uses reusable categories rather than one global size:
+
+| Utility | Mobile | Desktop | Use |
+|---|---:|---:|---|
+| `section-showcase` | 64px | 112–128px | major heroes/showcase artwork |
+| `section-standard` | 56px | 88–96px | normal content |
+| `section-compact` | 40px | 56–64px | short information sections |
+| `section-cta` | 48px | 64–80px | closing calls to action |
+| `section-strip` | 24px | 32–40px | compact strips/reserved |
+
+`.section` defaults to `section-standard`. Horizontal gutters and the shared 1760px container are unchanged.
+
+Standalone footer, guide, table-of-contents, primary navigation and orbital service links should use 44px minimum mobile/tablet hit targets where practical; compact 36px targets may be used at desktop widths. Inline sentence links remain text links. Browser selection uses the brand blue and form carets use the theme accent. Service illustration signal motion must remain restrained and disabled under reduced motion.

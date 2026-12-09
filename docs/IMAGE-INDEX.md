@@ -107,3 +107,7 @@ All 59 available top-level image files (58 unique by SHA-256) from the design co
 ## v1.9 generated SVG artwork
 
 v1.9 adds code-generated inline SVG artwork rather than raster image assets: `ParticleFieldBackdrop` (horizontal, diagonal, cluster, orbital variants), `ServiceIllustration` for `web-design`, `online-booking`, `e-commerce`, `ai-automation` and `maintenance`, and `ProcessConnector`. These assets have no external image requests and are documented in `docs/ARTWORK-SYSTEM.md`. The decorative BlueRibbonBackdrop system is retired; the homepage Three.js sculpture remains the signature artwork. Real owner-supplied project screenshots remain the only client project imagery.
+
+## v1.9.1 generated SVG artwork
+
+v1.9.1 does not add raster artwork files. The inline `ServiceIllustration` family now has compact, standard and hero variants for all five service IDs. Reproducible evidence contact sheets can be generated locally with `tests/v1.9.1/render-illustration-contact-sheet.tsx`; generated PNG/HTML output belongs in ignored `test-results/v1.9.1/`, not in Git or the public website build.

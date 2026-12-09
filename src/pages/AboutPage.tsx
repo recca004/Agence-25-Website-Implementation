@@ -66,7 +66,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           ============================================================ */}
       <section
         aria-labelledby="about-hero-heading"
-        className="section relative overflow-hidden bg-[var(--theme-background)]"
+        className="section section-showcase relative overflow-hidden bg-[var(--theme-background)]"
       >
         <div className="container-standard relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end">
           <div className="lg:col-span-7 space-y-6">
@@ -138,7 +138,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       <section
         id="why-agence25"
         aria-labelledby="about-story-heading"
-        className="section bg-[var(--theme-background)] border-t border-[var(--theme-border)]"
+        className="section section-compact bg-[var(--theme-background)] border-t border-[var(--theme-border)]"
       >
         <div className="container-standard grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-5 space-y-3">
@@ -191,7 +191,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       <section
         id="who-i-work-with"
         aria-labelledby="about-who-heading"
-        className="section bg-[var(--theme-background)] border-t border-[var(--theme-border)]"
+        className="section section-compact bg-[var(--theme-background)] border-t border-[var(--theme-border)]"
       >
         <div className="container-standard">
           <div className="split-head">
@@ -287,7 +287,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       <section
         id="working-together"
         aria-labelledby="about-collab-heading"
-        className="section bg-[var(--theme-background)] border-t border-[var(--theme-border)]"
+        className="section section-compact bg-[var(--theme-background)] border-t border-[var(--theme-border)]"
       >
         <div className="container-standard">
           <div className="split-head">
@@ -409,7 +409,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       <section
         id="talk-about-your-project"
         aria-labelledby="about-contact-heading"
-        className="section relative bg-[var(--theme-background)] border-t border-[var(--theme-border)] overflow-hidden"
+        className="section section-cta relative bg-[var(--theme-background)] border-t border-[var(--theme-border)] overflow-hidden"
       >
         <div className="container-standard relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-5 space-y-5">

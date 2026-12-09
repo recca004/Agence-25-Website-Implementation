@@ -30,7 +30,7 @@ export function ContactPage({ preselectedService, onNavigate }: ContactPageProps
       id="main-content"
       className="bg-[var(--theme-background)] text-[var(--theme-text)] pt-[72px] transition-colors duration-200"
     >
-      <section aria-labelledby="contact-page-heading" className="section bg-[var(--theme-background)]">
+      <section aria-labelledby="contact-page-heading" className="section section-showcase bg-[var(--theme-background)]">
         <div className="container-standard grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column: Intro, Zürich & Languages, What Happens Next */}
           <div className="lg:col-span-5 space-y-8">
