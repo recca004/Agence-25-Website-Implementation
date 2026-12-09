@@ -2,7 +2,7 @@ name: Deploy design preview to GitHub Pages
 
 # Manual review deployments remain available. A change to this workflow can also
 # trigger a preview deployment; ordinary application pushes do not publish it.
-# v1.8.1 approved preview: mobile layout refinements and global theme.
+# Approved review items 1–7: deploy updated content and page navigation.
 on:
   workflow_dispatch:
   push:
