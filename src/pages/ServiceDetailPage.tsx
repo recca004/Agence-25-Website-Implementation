@@ -27,11 +27,14 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
   }));
 
   return (
-    <main id="main-content" className="bg-[#FAFAF8] text-[#0B1220] pt-[72px]">
+    <main
+      id="main-content"
+      className="bg-[var(--theme-background)] text-[var(--theme-text)] pt-[72px] transition-colors duration-200"
+    >
       {/* Service Hero */}
       <section
         aria-labelledby="service-detail-heading"
-        className="section bg-[#FAFAF8] border-b border-[#D9E5EF]"
+        className="section bg-[var(--theme-background)] border-b border-[var(--theme-border)]"
       >
         <div className="container-standard space-y-6">
           <a
@@ -40,7 +43,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
               e.preventDefault();
               onNavigate('/services/');
             }}
-            className="inline-flex items-center gap-2 min-h-[40px] font-label uppercase text-[#334155] hover:text-[#0B1220] transition-colors"
+            className="inline-flex items-center gap-2 min-h-[44px] font-label uppercase text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Back to all services</span>
@@ -49,10 +52,10 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end">
             <div className="lg:col-span-7 space-y-4">
               <div className="flex items-center gap-3">
-                <p className="font-label uppercase text-[#006DAA] tabular-nums">
+                <p className="font-label uppercase text-[var(--theme-accent-text)] tabular-nums">
                   {service.number} / SERVICE OVERVIEW
                 </p>
-                <span className="w-10 h-[2px] bg-[#0693E3]" aria-hidden="true" />
+                <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
               </div>
 
               <h1
@@ -64,8 +67,10 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
               </h1>
             </div>
 
-            <div className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-[#D9E5EF] space-y-5">
-              <p className="text-base text-[#334155] leading-[1.55]">{service.heroSubtitle}</p>
+            <div className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-[var(--theme-border)] space-y-5">
+              <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55]">
+                {service.heroSubtitle}
+              </p>
 
               <div className="flex flex-wrap items-center gap-4">
                 <a
@@ -74,7 +79,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
                     e.preventDefault();
                     onNavigate('/contact/', service.formOptionLabel);
                   }}
-                  className="inline-flex items-center gap-2 min-h-[48px] px-7 py-3 bg-[#0693E3] hover:bg-[#006DAA] text-white text-sm sm:text-base font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[48px] px-7 py-3 bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-sm sm:text-base font-semibold transition-colors"
                 >
                   <span>Discuss your project</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -86,7 +91,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
                     e.preventDefault();
                     onNavigate('/process/');
                   }}
-                  className="inline-flex items-center gap-2 min-h-[48px] px-6 py-3 bg-white border border-[#D9E5EF] hover:border-[#0693E3] text-[#0B1220] text-sm sm:text-base font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[48px] px-6 py-3 bg-[var(--theme-surface)] border border-[var(--theme-border)] hover:border-[var(--theme-accent)] text-[var(--theme-text)] text-sm sm:text-base font-semibold transition-colors"
                 >
                   <span>See our process</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -98,25 +103,31 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
       </section>
 
       {/* Customer Problems & Goals + Description */}
-      <section className="section bg-[#FAFAF8]">
+      <section className="section bg-[var(--theme-background)]">
         <div className="container-standard grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
           <div className="lg:col-span-6 space-y-4">
-            <p className="font-label uppercase text-[#334155]">THE APPROACH</p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1220]">
+            <p className="font-label uppercase text-[var(--theme-text-secondary)]">THE APPROACH</p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
               {service.overviewDescription}
             </h2>
-            <p className="text-base text-[#334155] leading-[1.55] max-w-xl">
+            <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55] max-w-xl">
               {service.detailedDescription}
             </p>
           </div>
 
           <div className="lg:col-span-6 space-y-4">
-            <p className="font-label uppercase text-[#334155]">CUSTOMER PROBLEMS &amp; GOALS</p>
-            <div className="divide-y divide-[#D9E5EF] border-y border-[#D9E5EF]">
+            <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+              CUSTOMER PROBLEMS &amp; GOALS
+            </p>
+            <div className="divide-y divide-[var(--theme-border)] border-y border-[var(--theme-border)]">
               {service.problemsAndGoals.map((item) => (
                 <div key={item.title} className="py-5 space-y-1.5">
-                  <h3 className="text-base font-extrabold text-[#0B1220]">{item.title}</h3>
-                  <p className="text-sm text-[#334155] leading-[1.55]">{item.detail}</p>
+                  <h3 className="text-base font-extrabold text-[var(--theme-text)]">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-[var(--theme-text-secondary)] leading-[1.55]">
+                    {item.detail}
+                  </p>
                 </div>
               ))}
             </div>
@@ -125,23 +136,25 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
       </section>
 
       {/* What's Included */}
-      <section className="section bg-[#E8F5FD] border-y border-[#CBE6FA]">
+      <section className="section bg-[var(--theme-background)] border-y border-[var(--theme-border)]">
         <div className="container-standard grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 space-y-3">
-            <p className="font-label uppercase text-[#334155]">WHAT’S INCLUDED</p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1220]">
+            <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+              WHAT’S INCLUDED
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
               Typical scope elements
             </h2>
-            <p className="text-base text-[#334155] leading-[1.55] max-w-md">
+            <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55] max-w-md">
               Exact deliverables are agreed in your project scope before work starts.
             </p>
           </div>
 
-          <div className="lg:col-span-7 bg-white border border-[#D9E5EF] p-6 sm:p-8">
+          <div className="lg:col-span-7 bg-[var(--theme-surface)] border border-[var(--theme-border)] p-6 sm:p-8">
             <ul className="space-y-3.5">
               {service.whatsIncluded.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-base text-[#0B1220]">
-                  <span className="w-6 h-6 bg-[#E8F5FD] border border-[#CBE6FA] text-[#0693E3] inline-flex items-center justify-center shrink-0 mt-0.5">
+                <li key={item} className="flex items-start gap-3 text-base text-[var(--theme-text)]">
+                  <span className="w-6 h-6 bg-[var(--theme-surface-alt)] border border-[var(--theme-border)] text-[var(--theme-accent-text)] inline-flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-4 h-4" aria-hidden="true" />
                   </span>
                   <span>{item}</span>
@@ -154,12 +167,14 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
 
       {/* Relevant Project Examples */}
       {relevantProjects.length > 0 && (
-        <section className="section bg-[#FAFAF8]">
+        <section className="section bg-[var(--theme-background)]">
           <div className="container-wide space-y-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="space-y-2">
-                <p className="font-label uppercase text-[#334155]">RELEVANT PROJECTS</p>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1220]">
+                <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                  RELEVANT PROJECTS
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
                   Related portfolio examples
                 </h2>
               </div>
@@ -169,7 +184,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
                   e.preventDefault();
                   onNavigate('/work/');
                 }}
-                className="inline-flex items-center gap-2 min-h-[40px] font-label uppercase text-[#006DAA] hover:text-[#0B1220]"
+                className="inline-flex items-center gap-2 min-h-[44px] font-label uppercase text-[var(--theme-accent-text)] hover:text-[var(--theme-text)]"
               >
                 <span>View all projects</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -185,9 +200,9 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
                     e.preventDefault();
                     onNavigate(proj.route);
                   }}
-                  className="group bg-white border border-[#D9E5EF] hover:border-[#0693E3] overflow-hidden flex flex-col transition-colors"
+                  className="group bg-[var(--theme-surface)] border border-[var(--theme-border)] hover:border-[var(--theme-accent)] overflow-hidden flex flex-col transition-colors"
                 >
-                  <div className="aspect-[16/10] bg-[#050B17] overflow-hidden border-b border-[#D9E5EF]">
+                  <div className="aspect-[16/10] bg-[var(--theme-background)] overflow-hidden border-b border-[var(--theme-border)]">
                     <img
                       src={sitePath(proj.image)}
                       alt={proj.imageAlt}
@@ -196,10 +211,17 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
                   </div>
                   <div className="p-5 flex items-center justify-between gap-4">
                     <div>
-                      <h3 className="text-lg font-extrabold text-[#0B1220]">{proj.title}</h3>
-                      <p className="font-label uppercase text-[#334155] mt-1">{proj.subtitle}</p>
+                      <h3 className="text-lg font-extrabold text-[var(--theme-text)]">
+                        {proj.title}
+                      </h3>
+                      <p className="font-label uppercase text-[var(--theme-text-muted)] mt-1">
+                        {proj.subtitle}
+                      </p>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-[#0693E3] shrink-0" aria-hidden="true" />
+                    <ArrowRight
+                      className="w-4 h-4 text-[var(--theme-accent-text)] shrink-0"
+                      aria-hidden="true"
+                    />
                   </div>
                 </a>
               ))}
@@ -209,11 +231,11 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
       )}
 
       {/* Compact Process Overview */}
-      <section className="section bg-[#050B17] text-white border-t border-[#1E2E4A]">
+      <section className="section bg-[var(--theme-background)] text-[var(--theme-text)] border-t border-[var(--theme-border)]">
         <div className="container-standard space-y-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="space-y-2">
-              <p className="font-label uppercase text-[#25A4F0]">HOW WE WORK</p>
+              <p className="font-label uppercase text-[var(--theme-accent-text)]">HOW WE WORK</p>
               <h2 className="text-2xl sm:text-3xl font-extrabold">Five-stage project process</h2>
             </div>
             <a
@@ -222,21 +244,25 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
                 e.preventDefault();
                 onNavigate('/process/');
               }}
-              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2 border border-[#1E2E4A] hover:border-[#25A4F0] text-sm font-semibold text-white hover:text-[#25A4F0] transition-colors"
+              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2 bg-[var(--theme-surface)] border border-[var(--theme-border)] hover:border-[var(--theme-accent)] text-sm font-semibold text-[var(--theme-text)] hover:text-[var(--theme-accent-text)] transition-colors"
             >
               <span>Full process overview</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
 
-          <div className="hairline-grid bg-[#1E2E4A] border border-[#1E2E4A] grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="hairline-grid bg-[var(--theme-border)] border border-[var(--theme-border)] grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
             {DETAILED_PROCESS_STAGES.map((stage) => (
-              <div key={stage.step} className="bg-[#0A1428] p-6 space-y-2">
-                <span className="font-label text-[#25A4F0] tabular-nums block">
+              <div key={stage.step} className="bg-[var(--theme-surface)] p-6 space-y-2">
+                <span className="font-label text-[var(--theme-accent-text)] tabular-nums block">
                   {stage.step}
                 </span>
-                <h3 className="text-base font-extrabold text-white">{stage.title}</h3>
-                <p className="text-xs text-[#D1D5DB] leading-relaxed">{stage.summary}</p>
+                <h3 className="text-base font-extrabold text-[var(--theme-text)]">
+                  {stage.title}
+                </h3>
+                <p className="text-xs text-[var(--theme-text-secondary)] leading-relaxed">
+                  {stage.summary}
+                </p>
               </div>
             ))}
           </div>
@@ -244,22 +270,26 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
       </section>
 
       {/* Related Services + FAQ */}
-      <section className="section bg-[#FAFAF8]">
+      <section className="section bg-[var(--theme-background)] border-t border-[var(--theme-border)]">
         <div className="container-standard grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-7 space-y-6">
             <div className="space-y-2">
-              <p className="font-label uppercase text-[#334155]">FREQUENTLY ASKED QUESTIONS</p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1220]">
+              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                FREQUENTLY ASKED QUESTIONS
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
                 Common questions
               </h2>
             </div>
-            <Accordion items={faqItems} variant="light" defaultOpenId={faqItems[0]?.id} />
+            <Accordion items={faqItems} defaultOpenId={faqItems[0]?.id} />
           </div>
 
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-2">
-              <p className="font-label uppercase text-[#334155]">RELATED SERVICES</p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1220]">
+              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                RELATED SERVICES
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
                 Services that pair well
               </h2>
             </div>
@@ -273,18 +303,23 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
                     e.preventDefault();
                     onNavigate(rel.route);
                   }}
-                  className="flex items-center justify-between gap-4 bg-white border border-[#D9E5EF] hover:border-[#0693E3] p-5 transition-colors"
+                  className="flex items-center justify-between gap-4 bg-[var(--theme-surface)] border border-[var(--theme-border)] hover:border-[var(--theme-accent)] p-5 transition-colors"
                 >
                   <div>
-                    <span className="font-label text-[#006DAA] tabular-nums block mb-1">
+                    <span className="font-label text-[var(--theme-accent-text)] tabular-nums block mb-1">
                       {rel.number}
                     </span>
-                    <h3 className="text-base font-extrabold text-[#0B1220]">
+                    <h3 className="text-base font-extrabold text-[var(--theme-text)]">
                       {rel.overviewTitle}
                     </h3>
-                    <p className="text-xs text-[#334155] mt-1">{rel.overviewDescription}</p>
+                    <p className="text-xs text-[var(--theme-text-secondary)] mt-1">
+                      {rel.overviewDescription}
+                    </p>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-[#0693E3] shrink-0" aria-hidden="true" />
+                  <ArrowRight
+                    className="w-4 h-4 text-[var(--theme-accent-text)] shrink-0"
+                    aria-hidden="true"
+                  />
                 </a>
               ))}
             </div>
@@ -293,14 +328,14 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
       </section>
 
       {/* Project Enquiry CTA */}
-      <section className="section bg-[#E8F5FD] border-t border-[#CBE6FA]">
+      <section className="section bg-[var(--theme-surface-alt)] border-t border-[var(--theme-border)]">
         <div className="container-standard flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-2 max-w-xl">
-            <p className="font-label uppercase text-[#006DAA]">GET STARTED</p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1220]">
+            <p className="font-label uppercase text-[var(--theme-accent-text)]">GET STARTED</p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
               Ready to discuss {service.overviewTitle.toLowerCase()}?
             </h2>
-            <p className="text-base text-[#334155] leading-[1.55]">
+            <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55]">
               Share what you have in mind. We’ll review your project and recommend the next step
               with no obligation.
             </p>
@@ -312,7 +347,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
               e.preventDefault();
               onNavigate('/contact/', service.formOptionLabel);
             }}
-            className="inline-flex items-center justify-center gap-2 min-h-[50px] px-7 py-3 bg-[#0693E3] hover:bg-[#006DAA] text-white text-base font-semibold whitespace-nowrap self-start md:self-center transition-colors"
+            className="inline-flex items-center justify-center gap-2 min-h-[50px] px-7 py-3 bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-base font-semibold whitespace-nowrap self-start md:self-center transition-colors"
           >
             <span>Tell Mario about your project</span>
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

@@ -1,7 +1,7 @@
 # Agence 25 — PRD.md
 
-Version 1.7 · 9 December 2026
-Status: Phase 3 Full-Width Layout, Visual Cleanup and Legal Pages implemented across 17 public routes + 404 fallback (`Inter Variable`, `Geist Mono Variable`, `.container-wide/.container-standard/.container-reading`, `0px` UI geometry, dedicated `/privacy-policy/` and `/legal-notice/` routes, GitHub Pages subpath build) as a static website preview (`"This is a website preview. Enquiries are not sent."`).
+Version 1.8 · 9 December 2026
+Status: Phase 4 Global Theme System and About Page Optimisation implemented across 17 public routes + 404 fallback (`data-theme="dark"` default with FOUC-free `agence25-theme` toggle, `#006DAA` WCAG AA CTA contrast, streamlined `/about/` sections `01–05`, simplified `/legal-notice/` `1–5`, updated `/privacy-policy/` storage disclosure, GitHub Pages subpath build) as a static website preview (`"This is a website preview. Enquiries are not sent."`).
 
 ## 1. Product goal
 
@@ -13,20 +13,20 @@ The primary outcome is qualified project enquiries. The site should let visitors
 
 | Page | Route | Design & implementation state |
 |---|---|---|
-| Home | `/` | Phase 1 approved direction implemented (Three.js sculpture + Hero-to-Work ScrollTrigger) |
-| About | `/about/` | Phase 1 seven sections implemented (featured project & client quote pending owner approval) |
-| Work overview | `/work/` | Phase 2 draft structure implemented using real project screenshots |
-| Project detail (×4) | `/work/tcm-praxis-weissenberger-lu/`, `/work/samaritains-fribourg/`, `/work/lia-noble/`, `/work/ecrin-du-felin/` | Phase 2 reusable draft case study template implemented |
-| Services overview | `/services/` | Phase 1 selected four-section layout implemented; linked to all 5 service pages |
-| Website design & redesign | `/services/web-design/` | Phase 2 draft service template implemented (awaiting dedicated design pass) |
-| Online booking | `/services/online-booking/` | Phase 2 draft service template implemented (awaiting dedicated design pass) |
-| E-commerce | `/services/e-commerce/` | Phase 2 draft service template implemented (awaiting dedicated design pass) |
-| AI & automation | `/services/ai-automation/` | Phase 2 draft service template implemented (awaiting dedicated design pass) |
-| Website care & maintenance | `/services/website-care/` | Phase 2 draft service template implemented (awaiting dedicated design pass) |
-| Process | `/process/` | Phase 2 draft five-stage overview implemented (awaiting dedicated design pass) |
-| Contact | `/contact/` | Dedicated enquiry page implemented using shared `EnquiryForm` (website preview disclaimer active) |
-| Privacy policy | `/privacy-policy/` | Dedicated `720px` legal document page (Swiss FADP + GDPR note, TOC, `noindex, nofollow`) |
-| Legal notice | `/legal-notice/` | Dedicated `720px` imprint page (unconfirmed business/address/tax fields kept clean, `noindex, nofollow`) |
+| Home | `/` | Phase 4 theme-unified hero & all 8 sections (`--theme-*`, reactive Three.js + SVG, Hero-to-Work ScrollTrigger) |
+| About | `/about/` | Phase 4 optimised: sections `01–04` + `/process/` link, retired old Section `05`, dynamic Contact (`05` / `06`), hidden testimonial until quote approval |
+| Work overview | `/work/` | Theme-unified project grid using unmodified real project screenshots |
+| Project detail (×4) | `/work/tcm-praxis-weissenberger-lu/`, `/work/samaritains-fribourg/`, `/work/lia-noble/`, `/work/ecrin-du-felin/` | Theme-unified editorial case study template |
+| Services overview | `/services/` | Theme-unified five-service selector, Help Choosing accordion, and Contact split |
+| Website design & redesign | `/services/web-design/` | Theme-unified `01` service detail page |
+| Online booking | `/services/online-booking/` | Theme-unified `02` service detail page |
+| E-commerce | `/services/e-commerce/` | Theme-unified `03` service detail page |
+| AI & automation | `/services/ai-automation/` | Theme-unified `04` service detail page |
+| Website care & maintenance | `/services/website-care/` | Theme-unified `05` service detail page |
+| Process | `/process/` | Theme-unified five-stage `.numbered-row` overview |
+| Contact | `/contact/` | Dedicated enquiry page using shared `EnquiryForm` (website preview disclaimer active) |
+| Privacy policy | `/privacy-policy/` | `720px` legal page updated with non-personal `agence25-theme` `localStorage` disclosure (`noindex, nofollow`) |
+| Legal notice | `/legal-notice/` | `720px` imprint simplified to sections `1–5` (unconfirmed business/address/tax fields kept clean, `noindex, nofollow`) |
 | Not Found | Unknown URLs | Accessible 404 fallback (`NotFoundPage` + `dist/404.html` on GitHub Pages) |
 
 All 17 public routes plus the 404 fallback are wired via base-aware History API routing (`src/utils/sitePath.ts`, `src/utils/navigation.ts`, `src/App.tsx`) with direct URL access, refresh, back/forward navigation, and static HTML route entry points (`scripts/prepare-pages-preview.mjs`). Verified business/legal entity fields, real portrait/testimonials, dedicated case studies, backend enquiry submission, and DE/FR translations remain pending owner confirmation before live launch (see `docs/LEGAL-REVIEW.md`).
@@ -39,34 +39,34 @@ PRD.md owns scope, requirements and acceptance; DESIGN.md owns layout and behavi
 
 ### Homepage
 
-| Order | Section | Background | Motion level | Main purpose |
+| Order | Section | Background (v1.8 Active Theme) | Motion level | Main purpose |
 |---|---|---|---|---|
-| 01 | Hero | Near-black / navy | High | Explain the offer and demonstrate creativity |
-| 02 | Selected Work | Near-black / navy | High at entry, low after settling | Show real client work |
-| 03 | Services | Dark navy | Low | Explain what the agency delivers |
-| 04 | Process | Warm off-white | Low | Explain how projects are delivered |
-| 05 | About Us | Warm off-white | Low | Build trust and introduce the founder |
-| 06 | FAQ | Dark navy | Low | Address common enquiry concerns |
-| 07 | Contact | Light panel on dark navy | Low | Start an enquiry |
-| 08 | Footer | Near-black / navy | Minimal | Links, legal information and contact access |
+| 01 | Hero | `--theme-background` | High | Explain the offer and demonstrate creativity |
+| 02 | Selected Work | `--theme-background` | High at entry, low after settling | Show real client work |
+| 03 | Services | `--theme-background` | Low | Explain what the agency delivers |
+| 04 | Process | `--theme-background` | Low | Explain how projects are delivered |
+| 05 | About Us | `--theme-background` | Low | Build trust and introduce the founder |
+| 06 | FAQ | `--theme-background` | Low | Address common enquiry concerns |
+| 07 | Contact | `--theme-surface` panel | Low | Start an enquiry |
+| 08 | Footer | `--theme-background` | Minimal | Links, legal information and contact access |
 
-The FAQ and Contact can share one desktop composition, as shown in the last mockup, with separate stacked sections on mobile. The footer was not previously designed; its content below is a proposed addition for a complete handover.
+The FAQ and Contact share one desktop composition (`6 / 6`), with separate stacked sections on mobile. Under v1.8, all homepage sections obey the global active theme (`dark` default or `light`) rather than decorative alternating dark/light section backgrounds.
 
-The selected hero and Work section must share the same project identities and visually continuous movement; the later sections are calm. Work cards link to real case studies or approved interim destinations. Homepage Services must present the five offers, with the proposed smaller maintenance row pending approval. FAQ must address guide pricing, time and ongoing support. Contact must explain what happens after the click.
+The selected hero and Work section share the same project identities and visually continuous movement; the later sections are calm. Work cards link to real case studies (`/work/<slug>/`). Homepage Services presents the five offers, with the smaller maintenance row beneath the 4 primary cards. FAQ addresses guide pricing, time and ongoing support. Contact explains what happens after the click.
 
-### About
+### About (v1.8 Optimised Sequence)
 
 | Order | Section | Selection status |
 |---|---|---|
-| 01 | Meet Mario, founder of Agence 25 | Owner liked hero |
-| 02 | Why I started Agence 25 | Concept explored; personal reason needs confirmation |
-| 03 | Who I work with | Concept explored; final copy needs review |
-| 04 | What it’s like to work with me | Owner selected five-card light layout |
-| 05 | A project that shows how I think | Several project versions explored; final featured project not selected |
-| 06 | A client’s view | Owner selected variant 6; no client portraits |
-| 07 | Talk about your project | Owner selected variant 1, with embedded form |
+| 01 | Meet Mario, founder of Agence 25 | Active (`#about-hero-heading`) |
+| 02 | Why I started Agence 25 | Active (`#why-agence25`) |
+| 03 | Who I work with | Active (`#who-i-work-with`) |
+| 04 | What it’s like to work with me | Active five-card layout with subtle link to `/process/` |
+| — | ~~A project that shows how I think~~ | **Removed in v1.8** (case studies remain on `/work/<slug>/`) |
+| 05 (when active) | A client’s view | Hidden in production (`APPROVED_TESTIMONIALS = []`) until owner supplies verified quote |
+| 05 (or 06) | Talk about your project | Active embedded 4-field enquiry form (`05` while testimonial hidden; `06` when active) |
 
-Introduce Mario directly; use first-person copy, Zürich, German/French/English and 2024 only. Featured project decision and genuine quote are pending. No client portrait; hide feedback in production until quote approval. The selected contact form requires only name, email and message; business optional.
+Introduce Mario directly; use first-person copy, Zürich, German/French/English and 2024 only. No client portrait; hide feedback in production until quote approval. The selected contact form requires only name, email and message; business optional.
 
 ### Services overview
 
@@ -215,3 +215,4 @@ Read PRD.md, DESIGN.md, Copy.md and IMAGE-INDEX.md. Review the selected images a
 | 1.5 | 2026-12-08 | Phase 2 structure update: added Work, 4 Project detail pages, 5 Service detail pages, Process, Contact, and 404 routes as draft templates; preserved Phase 1 Home, About, and Services overview layouts. |
 | 1.6 | 2026-12-08 | Global Design System update: switched typography to `Inter Variable` (display `800` / body `400`) and `Geist Mono Variable` (`750` labels), enforced `0px` rectangular UI geometry and `1px` hairline dividers while preserving the 3D Hero sculpture, SVG illustrations, and Hero-to-Work transition. |
 | 1.7 | 2026-12-09 | Phase 3 Full-Width Layout, Visual Cleanup & Legal Pages: introduced `1760px/1600px/720px` container hierarchy, enlarged hero 3D visual framing and stabilised ScrollTrigger measurement, simplified About page, aligned `01–05` service numbering, removed internal wording from public UI, added `/privacy-policy/` & `/legal-notice/`, and added GitHub Pages subpath routing + static build (`docs/GITHUB-PREVIEW.md`, `docs/LEGAL-REVIEW.md`). |
+| 1.8 | 2026-12-09 | Phase 4 Global Theme System & About Page Optimisation: added global `data-theme` dark/light system (`dark` default, FOUC-free `agence25-theme` script, `ThemeContext`, Sun/Moon header switcher, reactive WebGL & SVG colors, `#006DAA` WCAG AA CTA contrast across all buttons), removed route-based header/section colour switching, optimised `/about/` by retiring old Section `05` (*A project that shows how I think*) and adjusting sequential numbering (`01–05`/`06`), simplified `/legal-notice/` to sections `1–5`, and updated `/privacy-policy/` Section `6` to disclose non-personal `agence25-theme` local storage. |

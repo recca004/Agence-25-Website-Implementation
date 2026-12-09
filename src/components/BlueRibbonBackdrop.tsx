@@ -1,3 +1,6 @@
+import { useId } from 'react';
+import { useTheme } from '../context/ThemeContext';
+
 interface BlueRibbonBackdropProps {
   variant?: 'right-sweep' | 'left-sweep' | 'top-corner';
   theme?: 'dark' | 'light';
@@ -6,14 +9,19 @@ interface BlueRibbonBackdropProps {
 
 export function BlueRibbonBackdrop({
   variant = 'right-sweep',
-  theme = 'light',
+  theme: themeProp,
   className = '',
 }: BlueRibbonBackdropProps) {
-  const strokeMain = theme === 'dark' ? 'rgba(6, 147, 227, 0.34)' : 'rgba(6, 147, 227, 0.28)';
-  const strokeCore = theme === 'dark' ? 'rgba(86, 196, 255, 0.42)' : 'rgba(6, 147, 227, 0.45)';
+  const { theme: activeTheme } = useTheme();
+  const theme = themeProp ?? activeTheme;
+  const uid = useId();
+
+  const strokeMain = theme === 'dark' ? 'rgba(6, 147, 227, 0.34)' : 'rgba(6, 147, 227, 0.22)';
+  const strokeCore = theme === 'dark' ? 'rgba(86, 196, 255, 0.42)' : 'rgba(0, 109, 170, 0.38)';
   const fillGlow = theme === 'dark' ? 'rgba(6, 147, 227, 0.14)' : 'rgba(6, 147, 227, 0.08)';
 
   if (variant === 'top-corner') {
+    const gradId = `ribbon-top-${uid}`;
     return (
       <svg
         aria-hidden="true"
@@ -22,15 +30,15 @@ export function BlueRibbonBackdrop({
         className={`pointer-events-none select-none ${className}`}
       >
         <defs>
-          <linearGradient id={`ribbon-top-${theme}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#25A4F0" stopOpacity={theme === 'dark' ? '0.45' : '0.32'} />
-            <stop offset="60%" stopColor="#0693E3" stopOpacity="0.18" />
+          <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#25A4F0" stopOpacity={theme === 'dark' ? '0.45' : '0.28'} />
+            <stop offset="60%" stopColor="#0693E3" stopOpacity={theme === 'dark' ? '0.18' : '0.14'} />
             <stop offset="100%" stopColor="#006DAA" stopOpacity="0.02" />
           </linearGradient>
         </defs>
         <path
           d="M-40,260 C120,230 220,60 410,40 C520,28 590,95 630,175"
-          stroke={`url(#ribbon-top-${theme})`}
+          stroke={`url(#${gradId})`}
           strokeWidth="56"
           strokeLinecap="round"
         />
@@ -69,6 +77,7 @@ export function BlueRibbonBackdrop({
     );
   }
 
+  const gradSweepId = `ribbon-sweep-${uid}`;
   return (
     <svg
       aria-hidden="true"
@@ -77,15 +86,15 @@ export function BlueRibbonBackdrop({
       className={`pointer-events-none select-none ${className}`}
     >
       <defs>
-        <linearGradient id={`ribbon-sweep-${theme}`} x1="0%" y1="100%" x2="100%" y2="0%">
+        <linearGradient id={gradSweepId} x1="0%" y1="100%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="#006DAA" stopOpacity="0.06" />
-          <stop offset="45%" stopColor="#0693E3" stopOpacity={theme === 'dark' ? '0.45' : '0.32'} />
-          <stop offset="100%" stopColor="#56C4FF" stopOpacity={theme === 'dark' ? '0.55' : '0.38'} />
+          <stop offset="45%" stopColor="#0693E3" stopOpacity={theme === 'dark' ? '0.45' : '0.26'} />
+          <stop offset="100%" stopColor="#56C4FF" stopOpacity={theme === 'dark' ? '0.55' : '0.32'} />
         </linearGradient>
       </defs>
       <path
         d="M-40,460 C160,440 280,190 465,125 C610,74 715,155 830,310"
-        stroke={`url(#ribbon-sweep-${theme})`}
+        stroke={`url(#${gradSweepId})`}
         strokeWidth="64"
         strokeLinecap="round"
       />

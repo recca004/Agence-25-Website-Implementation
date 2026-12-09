@@ -1,8 +1,8 @@
 # Image reference index
 
-Version 1.7 · 9 December 2026
+Version 1.8 · 9 December 2026
 
-All 59 available top-level image files (58 unique by SHA-256) from the design conversation are indexed below. The four real project screenshots are owner-supplied evidence served unmodified from `public/images/projects/*.webp` via `sitePath(...)` under the Global Design System (`0px` container framing); all other images are visual design references, not production artwork. Use `Copy.md` and real project assets for the build.
+All 59 available top-level image files (58 unique by SHA-256) from the design conversation are indexed below. The four real project screenshots are owner-supplied evidence served unmodified from `public/images/projects/*.webp` via `sitePath(...)` under the Global Design System (`0px` container framing); all other images are historical layout references adapted in v1.8 into the global dark/light theme system (`data-theme="dark"` default). Use `Copy.md` and real project assets for the build.
 
 ## home
 
@@ -23,8 +23,8 @@ All 59 available top-level image files (58 unique by SHA-256) from the design co
 | [02-founder-story.png](images/about/02-founder-story.png) | Liked / working reference | Light editorial story layout, workspace visual and motivation callout. Workspace is illustrative; confirm first-person story. | `a_clean_modern_about_section_layout_for_a_web_p.png` | 1671 × 941 |
 | [03-who-i-work-with.png](images/about/03-who-i-work-with.png) | Liked / working reference | Three audience cards with project-inspired laptop images and an industry strip. Use actual project screenshots and verify category claims. | `a_polished_modern_clean_about_page_section_in.png` | 1671 × 941 |
 | [04-working-together-selected.webp](images/about/04-working-together-selected.webp) | Selected | Chosen five-card light collaboration sequence with blue connector, headline and working-principle callout. No fake client quote. | `image(20261208-131037).webp` | 1672 × 941 |
-| [05-featured-samaritains.png](images/about/05-featured-samaritains.png) | Proposed / review | Light project decision feature with first-aid registration screenshot composition. Confirm rationale and choose featured project. | `project_showcase_the_thinking_behind_design.png` | 1672 × 941 |
-| [05-featured-tcm.png](images/about/05-featured-tcm.png) | Proposed / review | Light TCM design-decision feature, large laptop and one rationale. Replace redrawn site with original screenshot; benefits are intended, not measured. | `a_clean_modern_high_fidelity_web_marketing_secti.png` | 1671 × 941 |
+| [05-featured-samaritains.png](images/about/05-featured-samaritains.png) | Retired in v1.8 (historical) | Light project decision feature with first-aid registration screenshot composition; section removed in About Page Optimisation (`v1.8`). | `project_showcase_the_thinking_behind_design.png` | 1672 × 941 |
+| [05-featured-tcm.png](images/about/05-featured-tcm.png) | Retired in v1.8 (historical) | Light TCM design-decision feature, large laptop and one rationale; section removed in About Page Optimisation (`v1.8`). | `a_clean_modern_high_fidelity_web_marketing_secti.png` | 1671 × 941 |
 | [06-client-view-selected-v6.png](images/about/06-client-view-selected-v6.png) | Selected | Selected browser preview left and quote panel right. No client portrait. Replace placeholder feedback with approved quote; remove unsupported stars. | `a_polished_modern_editorial_portfolio_case_study.png` | 1672 × 941 |
 | [07-contact-selected-v1.png](images/about/07-contact-selected-v1.png) | Selected | Selected split light CTA and inline four-field form (name, email, business, message). Use exact owner button and supporting line. | `talk_about_your_project.png` | 1672 × 941 |
 

@@ -4,6 +4,38 @@ All notable implementation milestones across the Agence 25 website build are rec
 
 ---
 
+## [v1.8.1] — 2026-12-09 — Mobile Layout Refinement
+
+### Changed
+- **Mobile Homepage Hero (`src/components/home/HeroAndWorkSection.tsx`, `src/pages/HomePage.tsx`):**
+  - Removed the compact `2×2` mobile hero portfolio preview grid (`< 1024px`) and its reserved spacing so each portfolio project appears only once on mobile inside `#work` Selected Work (`grid-cols-1` below `768px`, `md:grid-cols-2` at `768px+`).
+  - Conditionally mounted the unrotated `heroSlotRefs` container only when `isDesktopInteractive` is active (`>= 1024px` and motion allowed), eliminating empty reserved portfolio slot nodes below `1024px` while preserving the entire `>= 1024px` desktop floating cards and bidirectional GSAP ScrollTrigger animation.
+  - Respected `prefers-reduced-motion` during programmatic `scrollIntoView` calls (`'auto'` vs `'smooth'`).
+- **Mobile & Tablet Services Hero (`src/pages/ServicesPage.tsx`):**
+  - Unmounted the right-side hero visual stack (Online booking panel, Online shop panel, TCM Praxis screenshot + caption) and decorative `BlueRibbonBackdrop` below `1024px` (`isDesktop` + `hidden lg:block`) so hidden visuals occupy zero layout space and receive no keyboard focus.
+  - Tightened mobile and tablet hero padding (`pt-10 pb-12 md:pt-12 md:pb-14 lg:py-[var(--section-space)]`), let copy span full container width below `1024px`, and added `flex-wrap lg:flex-nowrap` to the `md+` 5-service anchor bar while leaving `>= 1024px` desktop unchanged.
+- **Responsive Footer (`src/components/SiteFooter.tsx`):** Changed footer grid from `md:grid-cols-12 gap-10` to `md:grid-cols-2 lg:grid-cols-12 gap-8` (`lg:col-span-4/2/3/3`), eliminating `26px` horizontal overflow caused by the `Start a project ↗` CTA column at `768px` and tightening `1024px` column balance.
+
+---
+
+## [v1.8] — 2026-12-09 — Phase 4: Global Theme System and About Page Optimisation
+
+### Added
+- **Global Dark & Light Theme Architecture (`index.html`, `src/index.css`, `src/context/ThemeContext.tsx`, `src/main.tsx`):**
+  - Default `data-theme="dark"` theme with persistent `localStorage` storage (`agence25-theme`) and `try/catch` safety.
+  - Synchronous pre-hydration `<script>` inside `index.html` applying `data-theme` and `color-scheme` prior to paint (no FOUC).
+  - Semantic CSS variables (`--theme-background`, `--theme-surface`, `--theme-surface-alt`, `--theme-text`, `--theme-text-secondary`, `--theme-text-muted`, `--theme-accent`, `--theme-accent-text`, `--theme-border`, `--theme-border-strong`, `--theme-button-*`, `--theme-input-*`, `--theme-focus`, `--theme-overlay`, `--theme-error-*`).
+- **Header Theme Switcher (`SiteHeader.tsx`):** Accessible Sun/Moon icon button (`44×44px`, `0px` radius, `aria-label="Switch to light mode"` / `"Switch to dark mode"`) positioned beside the language selector on desktop and inside the mobile drawer.
+
+### Changed
+- **Unified Global Theme Adoption (`App.tsx`, all sections & pages):** Removed route/section-based `isLightHeaderSurface` / `isLightSurface` colour switching and decorative dark/light page section bands. Updated `SiteHeader`, `SiteFooter`, `BlueRibbonBackdrop` (with `React.useId()`), `Accordion`, `EnquiryForm`, `EnquiryModal`, `ClientFeedbackSection`, `HeroAndWorkSection`, `ServicesSection`, `ProcessSection`, `AboutTeaserSection`, `FaqAndContactSection`, and all 17 page routes + `NotFoundPage` to follow the active global theme cleanly.
+- **Three.js Theme Adaptation (`HeroSculptureCanvas.tsx`):** Added lightweight `theme` effect adjusting `hemiLight`, `rimLight`, glass/filament/orbit/node/particle materials, blending (`AdditiveBlending` in dark mode, `NormalBlending` in light mode), radial CSS aura, and SVG poster fallback without tearing down or recreating the WebGLRenderer or ScrollTrigger state.
+- **Primary CTA Contrast Fix:** Standardised all primary CTA buttons to `--theme-button-background: #006DAA` (`5.57:1` WCAG AA contrast with `#FFFFFF`) and `--theme-button-hover: #00588A` (`7.60:1`).
+- **About Page Optimisation (`AboutPage.tsx`):** Removed old Section `05` (*A project that shows how I think* / `#design-decisions` featured project block), refined Sections `01–04` with a subtle `/process/` link inside `04`, preserved hidden `ClientFeedbackSection` as `05`, and made Contact section numbering dynamic (`05` while testimonial section is hidden, `06` when active).
+- **Legal & Privacy Updates (`LegalNoticePage.tsx`, `PrivacyPolicyPage.tsx`):** Simplified `/legal-notice/` by removing `4. Portfolio references and client websites` and renumbering `1–5`; updated `/privacy-policy/` Section `6. Cookies, fonts, and browser storage` to disclose non-personal `agence25-theme` `localStorage` usage.
+
+---
+
 ## [v1.7] — 2026-12-09 — Phase 3: Full-Width Layout, Visual Cleanup & Legal Pages
 
 ### Added

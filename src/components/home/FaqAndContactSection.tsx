@@ -30,11 +30,10 @@ export function FaqAndContactSection({ onOpenEnquiry }: FaqAndContactSectionProp
     <section
       id="faq"
       aria-labelledby="home-faq-heading"
-      className="section relative bg-[#050B17] text-white overflow-hidden"
+      className="section relative bg-[var(--theme-background)] text-[var(--theme-text)] border-t border-[var(--theme-border)] overflow-hidden transition-colors duration-200"
     >
       <BlueRibbonBackdrop
         variant="right-sweep"
-        theme="dark"
         className="absolute right-0 bottom-0 w-[680px] max-w-[90vw] opacity-75"
       />
 
@@ -44,58 +43,66 @@ export function FaqAndContactSection({ onOpenEnquiry }: FaqAndContactSectionProp
           <div className="lg:col-span-7 space-y-6">
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <p className="font-label uppercase text-[#D1D5DB]">06 / FAQ</p>
-                <span className="w-10 h-[2px] bg-[#0693E3]" aria-hidden="true" />
+                <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                  06 / FAQ
+                </p>
+                <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
               </div>
               <h2
                 id="home-faq-heading"
                 className="font-extrabold tracking-[-0.03em] leading-[1.05]"
                 style={{ fontSize: 'var(--h2-size)' }}
               >
-                <span className="text-white">Frequently asked </span>
-                <span className="text-[#25A4F0]">questions.</span>
+                <span className="text-[var(--theme-text)]">Frequently asked </span>
+                <span className="text-[var(--theme-accent)]">questions.</span>
               </h2>
-              <p className="text-[#D1D5DB] text-base leading-[1.55]">
+              <p className="text-[var(--theme-text-secondary)] text-base leading-[1.55]">
                 Quick answers to the questions we hear most often.
               </p>
             </div>
 
-            <Accordion items={HOME_FAQ} variant="dark" defaultOpenId="cost" />
+            <Accordion items={HOME_FAQ} defaultOpenId="cost" />
           </div>
 
-          {/* Right: Light Contact Panel (5 cols) */}
+          {/* Right: Contact Panel (5 cols) */}
           <div
             id="contact"
-            className="lg:col-span-5 rounded-none bg-[#FAFAF8] text-[#0B1220] p-7 sm:p-10 border border-[#D9E5EF] space-y-6"
+            className="lg:col-span-5 rounded-none bg-[var(--theme-surface)] text-[var(--theme-text)] p-7 sm:p-10 border border-[var(--theme-border)] space-y-6"
           >
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <p className="font-label uppercase text-[#334155]">GET IN TOUCH</p>
-                <span className="w-10 h-[2px] bg-[#0693E3]" aria-hidden="true" />
+                <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                  GET IN TOUCH
+                </p>
+                <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
               </div>
 
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] leading-[1.05]">
-                <span className="block text-[#0B1220]">Let’s build</span>
-                <span className="block text-[#0693E3]">your next project.</span>
+                <span className="block text-[var(--theme-text)]">Let’s build</span>
+                <span className="block text-[var(--theme-accent)]">your next project.</span>
               </h2>
 
-              <p className="text-base text-[#334155] leading-[1.55]">
+              <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55]">
                 Tell us about your idea, your goals and what you need. We’ll get back to you with
                 a clear next step.
               </p>
             </div>
 
-            <div className="space-y-4 pt-2 border-t border-[#D9E5EF]">
+            <div className="space-y-4 pt-2 border-t border-[var(--theme-border)]">
               {CONTACT_STEPS.map((step) => {
                 const Icon = step.icon;
                 return (
                   <div key={step.title} className="flex items-start gap-3.5 pt-2">
-                    <span className="w-10 h-10 rounded-none bg-[#E8F5FD] border border-[#CBE6FA] inline-flex items-center justify-center shrink-0 text-[#0693E3]">
+                    <span className="w-10 h-10 rounded-none bg-[var(--theme-surface-alt)] border border-[var(--theme-border)] inline-flex items-center justify-center shrink-0 text-[var(--theme-accent-text)]">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </span>
                     <div>
-                      <h3 className="text-sm font-extrabold text-[#0B1220]">{step.title}</h3>
-                      <p className="text-sm text-[#334155] leading-snug mt-0.5">{step.detail}</p>
+                      <h3 className="text-sm font-extrabold text-[var(--theme-text)]">
+                        {step.title}
+                      </h3>
+                      <p className="text-sm text-[var(--theme-text-secondary)] leading-snug mt-0.5">
+                        {step.detail}
+                      </p>
                     </div>
                   </div>
                 );
@@ -106,13 +113,13 @@ export function FaqAndContactSection({ onOpenEnquiry }: FaqAndContactSectionProp
               <button
                 type="button"
                 onClick={onOpenEnquiry}
-                className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 rounded-none bg-[#0693E3] hover:bg-[#006DAA] text-white text-base font-semibold px-6 py-3 transition-colors duration-200 cursor-pointer"
+                className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-base font-semibold px-6 py-3 transition-colors duration-200 cursor-pointer"
               >
                 <span>Start a project</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </button>
 
-              <p className="text-xs text-[#334155] text-center leading-relaxed">
+              <p className="text-xs text-[var(--theme-text-secondary)] text-center leading-relaxed">
                 Open a short enquiry form; we’ll review your project and get in touch about the
                 next steps.
               </p>

@@ -1,21 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
 import { BrandWordmark } from './BrandWordmark';
 import { AppRoute, sitePath } from '../utils/navigation';
+import { useTheme } from '../context/ThemeContext';
 
 interface SiteHeaderProps {
   currentRoute: AppRoute;
   activeHomeSection: string;
-  isLightSurface: boolean;
   onNavigate: (path: string) => void;
 }
 
 export function SiteHeader({
   currentRoute,
   activeHomeSection,
-  isLightSurface,
   onNavigate,
 }: SiteHeaderProps) {
+  const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
@@ -94,21 +94,12 @@ export function SiteHeader({
     onNavigate(href);
   };
 
-  const headerBg = isLightSurface
-    ? 'bg-[#FAFAF8] border-[#D9E5EF] text-[#0B1220]'
-    : 'bg-[#050B17] border-[#1E2E4A] text-white';
-
-  const linkText = isLightSurface
-    ? 'text-[#334155] hover:text-[#0B1220]'
-    : 'text-[#D1D5DB] hover:text-white';
-
-  const activeLinkText = isLightSurface ? 'text-[#0B1220]' : 'text-white';
+  const isDark = theme === 'dark';
+  const themeToggleLabel = isDark ? 'Switch to light mode' : 'Switch to dark mode';
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 h-[72px] border-b transition-colors duration-200 ${headerBg}`}
-    >
-      <div className="container-standard h-full flex items-center justify-between gap-6">
+    <header className="fixed top-0 inset-x-0 z-50 h-[72px] border-b border-[var(--theme-border)] bg-[var(--theme-background)] text-[var(--theme-text)] transition-colors duration-200">
+      <div className="container-standard h-full flex items-center justify-between gap-4 sm:gap-6">
         {/* Zone 1: Single-line wordmark */}
         <div className="flex items-center gap-6 shrink-0">
           <a
@@ -117,13 +108,11 @@ export function SiteHeader({
             aria-label="Agence 25 — Home"
             className="inline-flex items-center min-h-[44px] text-[1.45rem] leading-none rounded-none"
           >
-            <BrandWordmark variant={isLightSurface ? 'light' : 'dark'} />
+            <BrandWordmark />
           </a>
           <span
             aria-hidden="true"
-            className={`hidden lg:block h-5 w-px ${
-              isLightSurface ? 'bg-[#D9E5EF]' : 'bg-white/15'
-            }`}
+            className="hidden lg:block h-5 w-px bg-[var(--theme-border)]"
           />
         </div>
 
@@ -136,7 +125,9 @@ export function SiteHeader({
               onClick={(e) => handleLinkClick(e, item.href)}
               aria-current={item.active ? 'page' : undefined}
               className={`relative py-2 text-[0.95rem] font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${
-                item.active ? activeLinkText : linkText
+                item.active
+                  ? 'text-[var(--theme-text)]'
+                  : 'text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)]'
               }`}
             >
               {item.label}
@@ -144,9 +135,7 @@ export function SiteHeader({
                 aria-hidden="true"
                 className={`absolute left-0 right-0 bottom-0 h-[2px] rounded-none transition-all duration-200 ${
                   item.active
-                    ? isLightSurface
-                      ? 'bg-[#0693E3] opacity-100'
-                      : 'bg-[#25A4F0] opacity-100'
+                    ? 'bg-[var(--theme-accent)] opacity-100'
                     : 'bg-transparent opacity-0'
                 }`}
               />
@@ -154,8 +143,8 @@ export function SiteHeader({
           ))}
         </nav>
 
-        {/* Zone 3: Language menu + Primary CTA + Mobile trigger */}
-        <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+        {/* Zone 3: Language menu + Theme switcher + Primary CTA + Mobile trigger */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <div className="relative hidden sm:block" ref={langContainerRef}>
             <button
               type="button"
@@ -163,11 +152,7 @@ export function SiteHeader({
               aria-expanded={langOpen}
               aria-haspopup="menu"
               aria-label="Language selection: English active"
-              className={`inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-none border border-transparent text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                isLightSurface
-                  ? 'text-[#334155] hover:text-[#0B1220] hover:border-[#D9E5EF]'
-                  : 'text-[#D1D5DB] hover:text-white hover:border-[#1E2E4A]'
-              }`}
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-none border border-transparent hover:border-[var(--theme-border)] text-sm font-medium whitespace-nowrap text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)] transition-colors cursor-pointer"
             >
               <span>EN</span>
               <ChevronDown
@@ -181,37 +166,41 @@ export function SiteHeader({
             {langOpen && (
               <div
                 role="menu"
-                className={`absolute right-0 mt-2 w-60 rounded-none border p-2 ${
-                  isLightSurface
-                    ? 'bg-white border-[#D9E5EF] text-[#0B1220]'
-                    : 'bg-[#0A1428] border-[#1E2E4A] text-white'
-                }`}
+                className="absolute right-0 mt-2 w-60 rounded-none border border-[var(--theme-border)] bg-[var(--theme-surface)] text-[var(--theme-text)] p-2"
               >
                 <div
                   role="menuitemradio"
                   aria-checked="true"
-                  className={`flex items-center justify-between px-3 py-2 rounded-none text-sm font-semibold ${
-                    isLightSurface ? 'bg-[#E8F5FD] text-[#006DAA]' : 'bg-[#0693E3]/20 text-[#56C4FF]'
-                  }`}
+                  className="flex items-center justify-between px-3 py-2 rounded-none bg-[var(--theme-surface-alt)] text-[var(--theme-accent-text)] text-sm font-semibold"
                 >
                   <span>English (EN)</span>
                   <span className="font-label uppercase">Active</span>
                 </div>
-                <div
-                  className={`mt-1 px-3 py-2 text-xs leading-snug ${
-                    isLightSurface ? 'text-[#334155]' : 'text-[#D1D5DB]'
-                  }`}
-                >
+                <div className="mt-1 px-3 py-2 text-xs leading-snug text-[var(--theme-text-secondary)]">
                   French and German versions coming soon.
                 </div>
               </div>
             )}
           </div>
 
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={themeToggleLabel}
+            title={themeToggleLabel}
+            className="inline-flex items-center justify-center w-11 h-11 rounded-none border border-[var(--theme-border)] bg-[var(--theme-surface)] hover:border-[var(--theme-accent)] hover:bg-[var(--theme-surface-alt)] text-[var(--theme-text)] transition-colors cursor-pointer"
+          >
+            {isDark ? (
+              <Sun className="w-[18px] h-[18px]" aria-hidden="true" />
+            ) : (
+              <Moon className="w-[18px] h-[18px]" aria-hidden="true" />
+            )}
+          </button>
+
           <a
             href={sitePath('/contact/')}
             onClick={(e) => handleLinkClick(e, '/contact/')}
-            className="hidden sm:inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-none bg-[#0693E3] hover:bg-[#006DAA] text-white text-sm font-semibold whitespace-nowrap shrink-0 transition-colors duration-200"
+            className="hidden sm:inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-sm font-semibold whitespace-nowrap shrink-0 transition-colors duration-200"
           >
             <span>Start a project</span>
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -224,11 +213,7 @@ export function SiteHeader({
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className={`md:hidden inline-flex items-center justify-center w-11 h-11 rounded-none border transition-colors cursor-pointer ${
-              isLightSurface
-                ? 'border-[#D9E5EF] text-[#0B1220] hover:bg-[#E8F5FD]'
-                : 'border-white/20 text-white hover:bg-white/10'
-            }`}
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-none border border-[var(--theme-border)] bg-[var(--theme-surface)] hover:border-[var(--theme-accent)] text-[var(--theme-text)] transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -242,11 +227,7 @@ export function SiteHeader({
           ref={drawerRef}
           role="dialog"
           aria-label="Mobile navigation"
-          className={`md:hidden absolute top-[72px] inset-x-0 border-b px-5 py-6 ${
-            isLightSurface
-              ? 'bg-[#FAFAF8] border-[#D9E5EF] text-[#0B1220]'
-              : 'bg-[#050B17] border-[#1E2E4A] text-white'
-          }`}
+          className="md:hidden absolute top-[72px] inset-x-0 border-b border-[var(--theme-border)] bg-[var(--theme-background)] text-[var(--theme-text)] px-5 py-6"
         >
           <nav aria-label="Mobile links" className="flex flex-col gap-1">
             {navItems.map((item) => (
@@ -256,12 +237,8 @@ export function SiteHeader({
                 onClick={(e) => handleLinkClick(e, item.href)}
                 className={`min-h-[44px] flex items-center justify-between px-3 py-2.5 rounded-none border-l-2 text-base font-medium ${
                   item.active
-                    ? isLightSurface
-                      ? 'bg-[#E8F5FD] border-[#0693E3] text-[#006DAA]'
-                      : 'bg-[#0A1428] border-[#25A4F0] text-[#56C4FF]'
-                    : isLightSurface
-                    ? 'border-transparent text-[#0B1220] hover:bg-[#E8F5FD]/60'
-                    : 'border-transparent text-white hover:bg-[#0A1428]'
+                    ? 'bg-[var(--theme-surface-alt)] border-[var(--theme-accent)] text-[var(--theme-accent-text)]'
+                    : 'border-transparent text-[var(--theme-text)] hover:bg-[var(--theme-surface)]'
                 }`}
               >
                 <span>{item.label}</span>
@@ -269,21 +246,36 @@ export function SiteHeader({
             ))}
           </nav>
 
-          <div
-            className={`mt-4 pt-4 border-t flex flex-col gap-3 ${
-              isLightSurface ? 'border-[#D9E5EF]' : 'border-[#1E2E4A]'
-            }`}
-          >
+          <div className="mt-4 pt-4 border-t border-[var(--theme-border)] flex flex-col gap-3">
             <div className="flex items-center justify-between px-3 font-label">
-              <span className={isLightSurface ? 'text-[#334155]' : 'text-[#D1D5DB]'}>
-                Language
-              </span>
+              <span className="text-[var(--theme-text-secondary)]">Language</span>
               <span>English (EN)</span>
             </div>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={themeToggleLabel}
+              className="w-full min-h-[44px] px-3 flex items-center justify-between rounded-none border border-[var(--theme-border)] bg-[var(--theme-surface)] hover:border-[var(--theme-accent)] text-sm font-medium text-[var(--theme-text)] transition-colors cursor-pointer"
+            >
+              <span>{isDark ? 'Dark mode active' : 'Light mode active'}</span>
+              <span className="inline-flex items-center gap-2 font-label uppercase text-[var(--theme-accent-text)]">
+                {isDark ? (
+                  <>
+                    <Sun className="w-4 h-4" aria-hidden="true" />
+                    <span>Light</span>
+                  </>
+                ) : (
+                  <>
+                    <Moon className="w-4 h-4" aria-hidden="true" />
+                    <span>Dark</span>
+                  </>
+                )}
+              </span>
+            </button>
             <a
               href={sitePath('/contact/')}
               onClick={(e) => handleLinkClick(e, '/contact/')}
-              className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 rounded-none bg-[#0693E3] hover:bg-[#006DAA] text-white text-sm font-semibold transition-colors"
+              className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-sm font-semibold transition-colors"
             >
               <span>Start a project</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

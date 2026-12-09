@@ -1,10 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { ThemeMode, useTheme } from '../context/ThemeContext';
 
 interface HeroSculptureCanvasProps {
   scrollProgressRef: React.MutableRefObject<number>;
   reducedMotion: boolean;
+}
+
+interface SceneThemeHandles {
+  hemiLight: THREE.HemisphereLight;
+  rimLight: THREE.DirectionalLight;
+  primaryGlassMat: THREE.MeshPhysicalMaterial;
+  innerMat: THREE.MeshPhysicalMaterial;
+  orbitMat: THREE.MeshStandardMaterial;
+  nodeMat: THREE.MeshPhysicalMaterial;
+  particleMat: THREE.PointsMaterial;
+  waveMat: THREE.PointsMaterial;
+  renderer: THREE.WebGLRenderer;
+  scene: THREE.Scene;
+  camera: THREE.PerspectiveCamera;
 }
 
 function createParticleTexture(): THREE.CanvasTexture {
@@ -26,12 +41,93 @@ function createParticleTexture(): THREE.CanvasTexture {
   return tex;
 }
 
+function applySceneTheme(handles: SceneThemeHandles, theme: ThemeMode) {
+  const isLight = theme === 'light';
+
+  if (isLight) {
+    handles.hemiLight.color.setHex(0xffffff);
+    handles.hemiLight.groundColor.setHex(0xcbe6fa);
+    handles.hemiLight.intensity = 1.35;
+
+    handles.rimLight.color.setHex(0x006daa);
+    handles.rimLight.intensity = 2.6;
+
+    handles.primaryGlassMat.color.setHex(0x006daa);
+    handles.primaryGlassMat.emissive.setHex(0x0693e3);
+    handles.primaryGlassMat.emissiveIntensity = 0.25;
+    handles.primaryGlassMat.attenuationColor.setHex(0x00588a);
+
+    handles.innerMat.color.setHex(0x0693e3);
+    handles.innerMat.emissive.setHex(0x006daa);
+    handles.innerMat.emissiveIntensity = 0.45;
+
+    handles.orbitMat.color.setHex(0x006daa);
+    handles.orbitMat.emissive.setHex(0x0693e3);
+    handles.orbitMat.emissiveIntensity = 0.35;
+
+    handles.nodeMat.color.setHex(0x0693e3);
+    handles.nodeMat.emissive.setHex(0x006daa);
+    handles.nodeMat.emissiveIntensity = 0.7;
+
+    handles.particleMat.color.setHex(0x006daa);
+    handles.particleMat.blending = THREE.NormalBlending;
+    handles.particleMat.needsUpdate = true;
+
+    handles.waveMat.color.setHex(0x0693e3);
+    handles.waveMat.blending = THREE.NormalBlending;
+    handles.waveMat.needsUpdate = true;
+  } else {
+    handles.hemiLight.color.setHex(0x8cd5ff);
+    handles.hemiLight.groundColor.setHex(0x050b17);
+    handles.hemiLight.intensity = 1.15;
+
+    handles.rimLight.color.setHex(0x0693e3);
+    handles.rimLight.intensity = 3.1;
+
+    handles.primaryGlassMat.color.setHex(0x0c7fd8);
+    handles.primaryGlassMat.emissive.setHex(0x032d5e);
+    handles.primaryGlassMat.emissiveIntensity = 0.45;
+    handles.primaryGlassMat.attenuationColor.setHex(0x006daa);
+
+    handles.innerMat.color.setHex(0x56c4ff);
+    handles.innerMat.emissive.setHex(0x0693e3);
+    handles.innerMat.emissiveIntensity = 0.95;
+
+    handles.orbitMat.color.setHex(0x67cbff);
+    handles.orbitMat.emissive.setHex(0x0693e3);
+    handles.orbitMat.emissiveIntensity = 0.85;
+
+    handles.nodeMat.color.setHex(0x9de0ff);
+    handles.nodeMat.emissive.setHex(0x25a4f0);
+    handles.nodeMat.emissiveIntensity = 1.1;
+
+    handles.particleMat.color.setHex(0x7bd4ff);
+    handles.particleMat.blending = THREE.AdditiveBlending;
+    handles.particleMat.needsUpdate = true;
+
+    handles.waveMat.color.setHex(0x0693e3);
+    handles.waveMat.blending = THREE.AdditiveBlending;
+    handles.waveMat.needsUpdate = true;
+  }
+}
+
 export function HeroSculptureCanvas({
   scrollProgressRef,
   reducedMotion,
 }: HeroSculptureCanvasProps) {
+  const { theme } = useTheme();
   const mountRef = useRef<HTMLDivElement>(null);
+  const themeRef = useRef<ThemeMode>(theme);
+  themeRef.current = theme;
+  const handlesRef = useRef<SceneThemeHandles | null>(null);
   const [webglReady, setWebglReady] = useState(false);
+
+  // Adapt existing Three.js lighting and materials cleanly without rebuilding renderer
+  useEffect(() => {
+    const handles = handlesRef.current;
+    if (!handles) return;
+    applySceneTheme(handles, theme);
+  }, [theme]);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -241,6 +337,22 @@ export function HeroSculptureCanvas({
     const wavePoints = new THREE.Points(waveGeo, waveMat);
     scene.add(wavePoints);
 
+    const handles: SceneThemeHandles = {
+      hemiLight,
+      rimLight,
+      primaryGlassMat,
+      innerMat,
+      orbitMat,
+      nodeMat,
+      particleMat,
+      waveMat,
+      renderer,
+      scene,
+      camera,
+    };
+    handlesRef.current = handles;
+    applySceneTheme(handles, themeRef.current);
+
     // Pointer tracking
     let targetPtrX = 0;
     let targetPtrY = 0;
@@ -322,6 +434,7 @@ export function HeroSculptureCanvas({
       if (isVisible && !isTabHidden) {
         const scrollP = THREE.MathUtils.clamp(scrollProgressRef.current, 0, 1);
         const pointerWeight = 1 - scrollP * 0.85;
+        const isLight = themeRef.current === 'light';
 
         currentPtrX = THREE.MathUtils.damp(currentPtrX, targetPtrX * pointerWeight, 4.5, dt);
         currentPtrY = THREE.MathUtils.damp(currentPtrY, targetPtrY * pointerWeight, 4.5, dt);
@@ -344,10 +457,10 @@ export function HeroSculptureCanvas({
 
         const fadeFactor = 1 - scrollP * 0.55;
         primaryGlassMat.opacity = (isSoftwareGl ? 0.74 : 0.95) * fadeFactor;
-        innerMat.opacity = 0.78 * fadeFactor;
-        orbitMat.opacity = 0.55 * fadeFactor;
-        particleMat.opacity = 0.85 * fadeFactor;
-        waveMat.opacity = 0.6 * (1 - scrollP * 0.45);
+        innerMat.opacity = (isLight ? 0.84 : 0.78) * fadeFactor;
+        orbitMat.opacity = (isLight ? 0.45 : 0.55) * fadeFactor;
+        particleMat.opacity = (isLight ? 0.58 : 0.85) * fadeFactor;
+        waveMat.opacity = (isLight ? 0.45 : 0.6) * (1 - scrollP * 0.45);
 
         renderer.render(scene, camera);
       }
@@ -363,6 +476,7 @@ export function HeroSculptureCanvas({
 
     return () => {
       disposed = true;
+      handlesRef.current = null;
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
       observer.disconnect();
@@ -394,6 +508,11 @@ export function HeroSculptureCanvas({
     };
   }, [reducedMotion, scrollProgressRef]);
 
+  const isLight = theme === 'light';
+  const auraBackground = isLight
+    ? 'radial-gradient(circle at 46% 50%, rgba(6,147,227,0.18) 0%, rgba(203,230,250,0.22) 34%, rgba(250,250,248,0) 70%)'
+    : 'radial-gradient(circle at 46% 50%, rgba(6,147,227,0.32) 0%, rgba(0,109,170,0.12) 32%, rgba(5,11,23,0) 68%)';
+
   return (
     <div
       className="relative w-full aspect-[16/11] sm:aspect-[16/10] lg:aspect-[16/10] max-h-[640px] overflow-hidden pointer-events-none"
@@ -403,10 +522,7 @@ export function HeroSculptureCanvas({
         className={`absolute inset-0 transition-opacity duration-700 ${
           webglReady && !reducedMotion ? 'opacity-45' : 'opacity-95'
         }`}
-        style={{
-          background:
-            'radial-gradient(circle at 46% 50%, rgba(6,147,227,0.32) 0%, rgba(0,109,170,0.12) 32%, rgba(5,11,23,0) 68%)',
-        }}
+        style={{ background: auraBackground }}
       />
       {(!webglReady || reducedMotion) && (
         <svg
@@ -416,9 +532,9 @@ export function HeroSculptureCanvas({
         >
           <defs>
             <linearGradient id="hero-poster-ribbon" x1="20%" y1="20%" x2="80%" y2="80%">
-              <stop offset="0%" stopColor="#56C4FF" stopOpacity="0.6" />
+              <stop offset="0%" stopColor={isLight ? '#006DAA' : '#56C4FF'} stopOpacity="0.6" />
               <stop offset="50%" stopColor="#0693E3" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#006DAA" stopOpacity="0.12" />
+              <stop offset="100%" stopColor="#006DAA" stopOpacity="0.14" />
             </linearGradient>
           </defs>
           <ellipse
@@ -427,7 +543,7 @@ export function HeroSculptureCanvas({
             rx="240"
             ry="135"
             transform="rotate(-22 460 330)"
-            stroke="rgba(103, 203, 255, 0.35)"
+            stroke={isLight ? 'rgba(0, 109, 170, 0.32)' : 'rgba(103, 203, 255, 0.35)'}
             strokeWidth="1.5"
           />
           <path

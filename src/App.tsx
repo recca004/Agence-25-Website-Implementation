@@ -206,24 +206,13 @@ export default function App() {
     setEnquiryOpen(true);
   }, []);
 
-  const isLightHeaderSurface =
-    currentRoute.name === 'about' ||
-    currentRoute.name === 'services' ||
-    currentRoute.name === 'service' ||
-    currentRoute.name === 'process' ||
-    currentRoute.name === 'contact' ||
-    currentRoute.name === 'privacy-policy' ||
-    currentRoute.name === 'legal-notice' ||
-    (currentRoute.name === 'home' &&
-      (activeHomeSection === 'process' || activeHomeSection === 'about'));
-
   const resolvedProject =
     currentRoute.name === 'project' ? getProjectBySlug(currentRoute.slug) : undefined;
   const resolvedService =
     currentRoute.name === 'service' ? getServiceBySlug(currentRoute.slug) : undefined;
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-[var(--theme-background)] text-[var(--theme-text)] transition-colors duration-200">
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
@@ -231,7 +220,6 @@ export default function App() {
       <SiteHeader
         currentRoute={currentRoute}
         activeHomeSection={activeHomeSection}
-        isLightSurface={isLightHeaderSurface}
         onNavigate={navigate}
       />
 

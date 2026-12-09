@@ -26,15 +26,20 @@ const AFTER_SUBMISSION = [
 
 export function ContactPage({ preselectedService, onNavigate }: ContactPageProps) {
   return (
-    <main id="main-content" className="bg-[#FAFAF8] text-[#0B1220] pt-[72px]">
-      <section aria-labelledby="contact-page-heading" className="section bg-[#FAFAF8]">
+    <main
+      id="main-content"
+      className="bg-[var(--theme-background)] text-[var(--theme-text)] pt-[72px] transition-colors duration-200"
+    >
+      <section aria-labelledby="contact-page-heading" className="section bg-[var(--theme-background)]">
         <div className="container-standard grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column: Intro, Zürich & Languages, What Happens Next */}
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <p className="font-label uppercase text-[#334155]">GET IN TOUCH</p>
-                <span className="w-10 h-[2px] bg-[#0693E3]" aria-hidden="true" />
+                <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                  GET IN TOUCH
+                </p>
+                <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
               </div>
 
               <h1
@@ -42,29 +47,29 @@ export function ContactPage({ preselectedService, onNavigate }: ContactPageProps
                 className="font-extrabold tracking-[-0.03em] leading-[1.05]"
                 style={{ fontSize: 'var(--h1-size)' }}
               >
-                <span className="block text-[#0B1220]">Talk about</span>
-                <span className="block text-[#0693E3]">your project.</span>
+                <span className="block text-[var(--theme-text)]">Talk about</span>
+                <span className="block text-[var(--theme-accent)]">your project.</span>
               </h1>
 
-              <p className="text-[#334155] text-base leading-[1.55] max-w-md">
+              <p className="text-[var(--theme-text-secondary)] text-base leading-[1.55] max-w-md">
                 Hi, I’m Mario, founder of Agence 25. Share what you’d like to build or improve, and
                 we’ll review your project and get back to you about the next step.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 font-label uppercase text-[#0B1220]">
-              <span className="inline-flex items-center gap-2 px-3.5 py-2 bg-white border border-[#D9E5EF]">
-                <MapPin className="w-4 h-4 text-[#0693E3]" aria-hidden="true" />
+            <div className="flex flex-wrap items-center gap-3 font-label uppercase text-[var(--theme-text)]">
+              <span className="inline-flex items-center gap-2 px-3.5 py-2 bg-[var(--theme-surface)] border border-[var(--theme-border)]">
+                <MapPin className="w-4 h-4 text-[var(--theme-accent-text)]" aria-hidden="true" />
                 <span>Zürich, Switzerland</span>
               </span>
-              <span className="inline-flex items-center gap-2 px-3.5 py-2 bg-white border border-[#D9E5EF]">
-                <Globe className="w-4 h-4 text-[#0693E3]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 px-3.5 py-2 bg-[var(--theme-surface)] border border-[var(--theme-border)]">
+                <Globe className="w-4 h-4 text-[var(--theme-accent-text)]" aria-hidden="true" />
                 <span>DE / FR / EN</span>
               </span>
             </div>
 
-            <div className="bg-white border border-[#D9E5EF] p-6 space-y-4">
-              <h2 className="text-base font-extrabold text-[#0B1220]">
+            <div className="bg-[var(--theme-surface)] border border-[var(--theme-border)] p-6 space-y-4">
+              <h2 className="text-base font-extrabold text-[var(--theme-text)]">
                 What happens after submission
               </h2>
               <div className="space-y-4">
@@ -72,12 +77,14 @@ export function ContactPage({ preselectedService, onNavigate }: ContactPageProps
                   const Icon = step.icon;
                   return (
                     <div key={step.title} className="flex items-start gap-3.5">
-                      <span className="w-9 h-9 bg-[#E8F5FD] border border-[#CBE6FA] inline-flex items-center justify-center shrink-0 text-[#0693E3]">
+                      <span className="w-9 h-9 bg-[var(--theme-surface-alt)] border border-[var(--theme-border)] inline-flex items-center justify-center shrink-0 text-[var(--theme-accent-text)]">
                         <Icon className="w-4 h-4" aria-hidden="true" />
                       </span>
                       <div>
-                        <h3 className="text-sm font-extrabold text-[#0B1220]">{step.title}</h3>
-                        <p className="text-xs text-[#334155] leading-relaxed mt-0.5">
+                        <h3 className="text-sm font-extrabold text-[var(--theme-text)]">
+                          {step.title}
+                        </h3>
+                        <p className="text-xs text-[var(--theme-text-secondary)] leading-relaxed mt-0.5">
                           {step.detail}
                         </p>
                       </div>
@@ -90,7 +97,7 @@ export function ContactPage({ preselectedService, onNavigate }: ContactPageProps
 
           {/* Right Column: Shared Enquiry Form */}
           <div className="lg:col-span-7">
-            <div className="bg-white border border-[#D9E5EF] p-6 sm:p-10">
+            <div className="bg-[var(--theme-surface)] border border-[var(--theme-border)] p-6 sm:p-10">
               <EnquiryForm
                 mode="home"
                 preselectedService={preselectedService}

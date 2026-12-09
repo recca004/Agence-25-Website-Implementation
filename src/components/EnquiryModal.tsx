@@ -44,19 +44,22 @@ export function EnquiryModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="enquiry-modal-heading"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#050B17]/85 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[var(--theme-overlay)] overflow-y-auto"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl rounded-none bg-[#FAFAF8] border border-[#D9E5EF] p-6 sm:p-8 my-auto"
+        className="w-full max-w-xl rounded-none bg-[var(--theme-surface)] text-[var(--theme-text)] border border-[var(--theme-border)] p-6 sm:p-8 my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 mb-5">
           <div>
-            <p className="font-label uppercase text-[#006DAA]">
+            <p className="font-label uppercase text-[var(--theme-accent-text)]">
               GET IN TOUCH
             </p>
-            <h2 id="enquiry-modal-heading" className="text-2xl sm:text-3xl font-extrabold text-[#0B1220] mt-1">
+            <h2
+              id="enquiry-modal-heading"
+              className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)] mt-1"
+            >
               Start a project.
             </h2>
           </div>
@@ -65,7 +68,7 @@ export function EnquiryModal({
             type="button"
             onClick={onClose}
             aria-label="Close enquiry form"
-            className="w-11 h-11 inline-flex items-center justify-center rounded-none border border-[#D9E5EF] text-[#334155] hover:text-[#0B1220] hover:bg-white transition-colors cursor-pointer"
+            className="w-11 h-11 inline-flex items-center justify-center rounded-none border border-[var(--theme-border)] text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)] hover:border-[var(--theme-accent)] hover:bg-[var(--theme-surface-alt)] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>

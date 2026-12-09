@@ -1,8 +1,8 @@
-# Agence 25 — Implementation Status (Phase 3 · v1.7 Full-Width Layout, Visual Cleanup & Legal Pages)
+# Agence 25 — Implementation Status (Phase 4 · v1.8.1 Mobile Layout Refinement)
 
 Date: 9 December 2026  
 Stack: React 19, TypeScript, Vite, Tailwind CSS v4, `@fontsource-variable/inter`, `@fontsource-variable/geist-mono`, Three.js, GSAP ScrollTrigger  
-Preview State: Static website preview (`"This is a website preview. Enquiries are not sent."`) across 17 public routes + accessible 404 fallback.
+Preview State: Static website preview (`"This is a website preview. Enquiries are not sent."`) across 17 public routes + accessible 404 fallback, with persistent dark/light global theming (`data-theme="dark"` default) and refined `< 1024px` mobile/tablet hero layouts (local preview only, unpushed pending visual approval).
 
 ---
 
@@ -10,27 +10,29 @@ Preview State: Static website preview (`"This is a website preview. Enquiries ar
 
 | Page / Template | Route(s) | Status | Source File(s) |
 |---|---|---|---|
-| Homepage | `/` | Phase 3 refined full-width hero (`container-wide`, balanced H1, enlarged Three.js sculpture zone, unified ScrollTrigger) + `.container-standard` sections | `src/pages/HomePage.tsx`, `src/components/home/*`, `src/components/HeroSculptureCanvas.tsx` |
-| About | `/about/` | Phase 3 simplified text-led hero & editorial layout; real screenshots only; hidden testimonial slot (`ClientFeedbackSection`) until quote approval | `src/pages/AboutPage.tsx`, `src/components/ClientFeedbackSection.tsx` |
-| Work overview | `/work/` | Full-width editorial project grid with real screenshots (`container-wide`) | `src/pages/WorkPage.tsx` |
-| Individual project pages (×4) | `/work/tcm-praxis-weissenberger-lu/`, `/work/samaritains-fribourg/`, `/work/lia-noble/`, `/work/ecrin-du-felin/` | Clean editorial case-study layout without internal development notes | `src/pages/ProjectDetailPage.tsx` |
-| Services overview | `/services/` | Sequential `01–05` service cards/rows with clean UI and FAQ accordion (`container-standard`) | `src/pages/ServicesPage.tsx` |
-| Individual service pages (×5) | `/services/web-design/`, `/services/online-booking/`, `/services/e-commerce/`, `/services/ai-automation/`, `/services/website-care/` | Consistent `01–05` sequential service detail pages linking cleanly to `/contact/` | `src/pages/ServiceDetailPage.tsx` |
-| Process | `/process/` | Clean five-stage `.numbered-row` delivery guide (`container-standard`) | `src/pages/ProcessPage.tsx` |
-| Contact | `/contact/` | Shared `EnquiryForm` with clear preview disclaimer (`"This is a website preview. Enquiries are not sent."`) | `src/pages/ContactPage.tsx` |
-| Privacy policy | `/privacy-policy/` | Dedicated `.container-reading` (`720px`) Swiss FADP privacy policy with TOC, factual preview audit, GDPR note, and `noindex, nofollow` | `src/pages/PrivacyPolicyPage.tsx` |
-| Legal notice | `/legal-notice/` | Dedicated `.container-reading` (`720px`) imprint/legal notice with structured hairline operator rows, unconfirmed legal placeholders, and `noindex, nofollow` | `src/pages/LegalNoticePage.tsx` |
-| 404 Not Found | Any unknown path | Accessible 404 fallback (`dist/404.html` on GitHub Pages) | `src/pages/NotFoundPage.tsx` |
+| Homepage | `/` | v1.8.1 refined: removed compact mobile hero portfolio grid & unmounted empty desktop hero slots below `1024px`; mobile follows Headline → Copy → CTA → Sculpture → Stats → static Selected Work (`grid-cols-1 md:grid-cols-2`, zero duplicate project images); desktop `>= 1024px` hero & ScrollTrigger transition preserved | `src/pages/HomePage.tsx`, `src/components/home/HeroAndWorkSection.tsx`, `src/components/HeroSculptureCanvas.tsx` |
+| About | `/about/` | Phase 4 optimised: removed old Section `05` (*A project that shows how I think*), subtle `/process/` link added in `04`, dynamic Contact numbering (`05` while testimonial section is hidden, `06` when active), full dual-theme tokens | `src/pages/AboutPage.tsx`, `src/components/ClientFeedbackSection.tsx` |
+| Work overview | `/work/` | Global dual-theme tokens, unmodified real project screenshots (`container-wide`) | `src/pages/WorkPage.tsx` |
+| Individual project pages (×4) | `/work/tcm-praxis-weissenberger-lu/`, `/work/samaritains-fribourg/`, `/work/lia-noble/`, `/work/ecrin-du-felin/` | Editorial case-study layout following active dark/light theme tokens | `src/pages/ProjectDetailPage.tsx` |
+| Services overview | `/services/` | v1.8.1 refined: right-side visual stack (`Online booking`, `Online shop`, TCM screenshot + caption) and hero ribbon backdrop unmounted below `1024px`; compact mobile/tablet padding (`pt-10 pb-12 md:pt-12 md:pb-14`); wrapping `md` 5-service shortcut bar (`flex-wrap lg:flex-nowrap`); `>= 1024px` 2-col hero preserved unchanged | `src/pages/ServicesPage.tsx` |
+| Individual service pages (×5) | `/services/web-design/`, `/services/online-booking/`, `/services/e-commerce/`, `/services/ai-automation/`, `/services/website-care/` | Consistent `01–05` sequential service detail pages following active global theme | `src/pages/ServiceDetailPage.tsx` |
+| Process | `/process/` | Five-stage `.numbered-row` delivery guide following active global theme | `src/pages/ProcessPage.tsx` |
+| Contact | `/contact/` | Shared `EnquiryForm` with clear preview disclaimer (`"This is a website preview. Enquiries are not sent."`) following active global theme | `src/pages/ContactPage.tsx` |
+| Privacy policy | `/privacy-policy/` | Updated Section `6` to disclose non-personal `agence25-theme` `localStorage` usage; full dark/light theme support; `noindex, nofollow` | `src/pages/PrivacyPolicyPage.tsx` |
+| Legal notice | `/legal-notice/` | Simplified to sections `1–5` (removed Section `4. Portfolio references and client websites` and its TOC anchor); full dark/light theme support; `noindex, nofollow` | `src/pages/LegalNoticePage.tsx` |
+| 404 Not Found | Any unknown path | Accessible 404 fallback (`dist/404.html` on GitHub Pages) following active global theme | `src/pages/NotFoundPage.tsx` |
 
 ---
 
-## 2. Shared Components, Routing & Layout System
+## 2. Shared Theme Architecture, Components & Layout System
 
-- **Full-Width Breakpoint Container System (`src/index.css`):** `.container-wide` (`1760px`), `.container-standard` (`1600px`), `.container-reading` (`720px`), responsive `--gutter` (`20px` / `32px` / `40px` / `64px`), and `--section-space` (`64px` / `80px` / `96px` / `128px`), plus reusable layout patterns (`.section`, `.split-head`, `.hairline-grid`, `.numbered-row`, `.hero-grid`).
-- **Base-Aware History API Routing (`src/utils/sitePath.ts`, `src/utils/navigation.ts`, `src/App.tsx`):** `getSiteBase()`, `stripSiteBase()`, and idempotent `sitePath()` handle both `'/'` and `'/Agence-25-Website-Implementation/'`, supporting 17 routes + `404`, back/forward navigation, per-route `<title>` / `<meta name="description">`, and runtime `noindex, nofollow` meta management on `/privacy-policy/` and `/legal-notice/`.
-- **Global Chrome (`SiteHeader.tsx`, `SiteFooter.tsx`):** Clean customer-facing language indicator (`English (EN)`), `sitePath`-wrapped routes, and real footer navigation links to `/privacy-policy/` and `/legal-notice/` (legal modals removed).
-- **Consistent Sequential Service Numbering (`src/data/services.ts`):** `01` Web Design, `02` Online Booking, `03` E-commerce, `04` AI Automation, `05` Website Care while keeping all internal IDs (`online-booking`, `e-commerce`, etc.) and `HOME_SERVICES_ORDER` unchanged.
-- **GitHub Pages Build & Preview (`package.json`, `scripts/prepare-pages-preview.mjs`, `.github/workflows/preview-pages.yml`):** Generates all 17 static HTML entry files + `dist/404.html` + `.nojekyll`, injects preview `noindex, nofollow`, verifies all bundled images, and excludes internal docs.
+- **Global Dual-Theme Infrastructure (`index.html`, `src/index.css`, `src/context/ThemeContext.tsx`, `src/main.tsx`):**
+  - Inline pre-paint script inside `index.html` sets `data-theme` (`'dark'` default for first-time visitors) and `color-scheme` from `localStorage.getItem('agence25-theme')` inside `try/catch` before React mounts, eliminating white/dark FOUC.
+  - `ThemeProvider` (`useTheme`) exposes `theme`, `setTheme`, and `toggleTheme` while keeping `agence25-theme` synced cleanly.
+  - Full semantic `--theme-*` token set for `[data-theme="dark"]` and `[data-theme="light"]`, with `#006DAA` (`5.57:1`) and hover `#00588A` (`7.60:1`) standardized across every primary CTA button.
+- **Global Header Switcher (`SiteHeader.tsx`, `App.tsx`):** Removed route-based `isLightHeaderSurface` / section color overrides from `App.tsx`. Added accessible Sun/Moon toggle (`44×44px`, `0px` radius, `aria-label="Switch to light mode"` / `"Switch to dark mode"`) beside the language selector and in the mobile menu drawer.
+- **Reactive WebGL & SVG Illustrations (`HeroSculptureCanvas.tsx`, `BlueRibbonBackdrop.tsx`, `ServicesSection.tsx`, `ProcessSection.tsx`):** Theme changes update lights, material opacities, blending (`AdditiveBlending` vs `NormalBlending`), SVG gradients (`React.useId()`), and strokes in place without recreating WebGL contexts or tearing down ScrollTrigger timelines.
+- **Full-Width Breakpoint Container System & History Routing (`src/utils/sitePath.ts`, `src/utils/navigation.ts`):** Preserved `1760px / 1600px / 720px` containers, base-aware routing across `/` and `/Agence-25-Website-Implementation/`, and `scripts/prepare-pages-preview.mjs`.
 
 ---
 
@@ -41,12 +43,14 @@ Preview State: Static website preview (`"This is a website preview. Enquiries ar
 
 ---
 
-## 4. Verification & Test Results (9 December 2026)
+## 4. Verification & Test Results (9 December 2026 · v1.8.1)
 
 - **`tsc --noEmit` (`lint_applet`):** Passed with exit code `0` (0 errors).
-- **Standard Build (`compile_applet` & `npm run build`):** Passed with exit code `0`; bundled self-hosted `@fontsource-variable/inter` and `@fontsource-variable/geist-mono` `.woff2` files cleanly.
-- **GitHub Pages Subpath Build (`npm run build:gh-pages`):** Passed with exit code `0`; verified `dist/` contains root `index.html`, 16 sub-route `index.html` files (all 17 routes), `404.html`, `.nojekyll`, `4` project `.webp` assets, rewritten `/Agence-25-Website-Implementation/assets/*` references, `<meta name="robots" content="noindex, nofollow" />`, and zero `/docs/` leakage.
-- **Static & Copy Audits (`grep` across `src/` & `index.html`):** Zero `rounded-(sm|md|lg|xl|2xl|3xl|full)`, zero `shadow-`, zero `Rethink`, zero external Google Font CDN links, zero internal placeholder/draft/pending wording in UI TSX files, and zero hardcoded root `href="/` or `src="/` links bypassing `sitePath`.
-- **Route, Data & Contrast Check (`npx tsx`):** Verified `17` canonical routes + `not-found` fallback (`Failures: 0`), `01,02,03,04,05` service ordering, `4/4` `public/images/projects/*.webp` files on disk, and WCAG 2.1 contrast calculation (`17.92:1` ink on light, `19.69:1` white on dark, `10.06:1` `#56C4FF` on dark, `5.33:1` `#006DAA` on `#FAFAF8`, `4.55:1` `#64748B` on `#FAFAF8`, `5.57:1` white on `#006DAA`, and `3.34:1` white on `#0693E3` resting button logged in `docs/LEGAL-REVIEW.md`).
-- **Dev Server HTTP Verification (`http://localhost:3000`):** Verified `GET` requests across `/`, `/about/`, `/work/`, `/services/`, `/process/`, `/contact/`, `/privacy-policy/`, `/legal-notice/` all return `HTTP 200`.
-- **Environment Constraints (Not Executed in Sandbox):** Headless browser rendering/screenshots (`320px`–`1920px`) could not be run because Chromium/Playwright binaries are not installed in this sandbox. Git commit/push and GitHub Actions deployment could not run because this sandbox workspace has no `.git` repository or GitHub credentials.
+- **Production Build (`compile_applet` / Vite):** Passed with exit code `0`; bundled self-hosted `@fontsource-variable/inter` and `@fontsource-variable/geist-mono` cleanly.
+- **Headless Chromium Browser Verification (Chrome Headless Shell v1247 across `http://localhost:3000`):**
+  - **All 8 viewport widths tested (`320px`, `360px`, `390px`, `430px`, `768px`, `1024px`, `1440px`, `1920px`):** Verified zero horizontal overflow (`scrollWidth <= innerWidth`) across both `/` and `/services/` after fixing `SiteFooter` tablet grid wrapping (`md:grid-cols-2 lg:grid-cols-12`) and `ServicesPage` `md` shortcut bar wrapping.
+  - **Homepage `< 1024px` (`320–768px`):** Verified `0` images inside `#hero`, `0` empty slot containers inside `#hero`, `4` unique project images inside `#work`, and natural vertical ordering (`H1 < CTA < Work`).
+  - **Homepage `>= 1024px` (`1024–1920px`):** Verified `4` hero anchor slots + `4` interactive floating project cards, ScrollTrigger forward scale/translation (`228px` → `625px`) and reverse return (`top: 181, width: 228`), live resize transitions (`1440px → 390px → 1440px`) without overflow or duplicate cards, and `prefers-reduced-motion: reduce` fallback (`0` hero slots, static SVG poster, `4` static Work images).
+  - **Services `< 1024px` (`320–768px`) & `>= 1024px` (`1024–1920px`):** Verified `0` right-side preview panels/images and compact hero padding (`40px/48px` mobile, `48px/56px` tablet) below `1024px`, and intact 2-column visual composition (`1` TCM image + booking/shop cards) at `1024px+`.
+  - **Theme Toggle, Persistence & Navigation:** Verified toggling `Switch to light mode`, persistence across reload via `localStorage` (`agence25-theme`), reduced-motion scrolling, and internal navigation (`/work/tcm-praxis-weissenberger-lu/`).
+- **Environment Constraints:** Git commit/push and GitHub Actions deployment intentionally withheld (no `.git` repo in sandbox; per v1.8.1 instructions, awaiting owner visual approval).

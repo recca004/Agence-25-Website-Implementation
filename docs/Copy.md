@@ -1,8 +1,8 @@
 # Agence 25 — Copy.md
 
-Version 1.7 · 9 December 2026 · English master (aligned with Phase 3 visual cleanup & legal pages)
+Version 1.8 · 9 December 2026 · English master (aligned with Phase 4 global theme system & About/Legal refinements)
 
-This is the source for public words. Derived from the v1.3–v1.7 specification and owner-supplied text; all approved English copy remains unchanged. Layout approval is not final copy approval. Notes marked as review or pending are internal; do not render them on the website. Keep 2024 as the founding year. No earlier career dates or discarded tagline. Do not publish invented testimonials, statistics, results or promises. German and French translations follow English approval.
+This is the source for public words. Derived from the v1.3–v1.8 specification and owner-supplied text; all approved English copy remains unchanged. Notes marked as review or pending are internal; do not render them on the website. Keep 2024 as the founding year. No earlier career dates or discarded tagline. Do not publish invented testimonials, statistics, results or promises. German and French translations follow English approval.
 
 ## Global header
 
@@ -11,6 +11,7 @@ This is the source for public words. Derived from the v1.3–v1.7 specification 
 - Services
 - Process
 - About
+- Theme switcher: Sun/Moon icon button (`aria-label="Switch to light mode"` when dark active; `"Switch to dark mode"` when light active)
 - Language: `EN` (`English (EN)` active; `"French and German versions coming soon."`)
 - Main button: **Start a project ↗**
 
@@ -376,31 +377,17 @@ These first-person motives are proposed copy, not verified personal history. Ask
 | 04 | Build & launch | I bring the approved concept to life, test it, and launch the project with you. |
 | 05 | Ongoing support | After launch, I’m available for questions, updates and next steps under the agreed support terms. |
 
-**Closing line:** A clear process, direct communication, and support after launch.
+**Closing action in 04 (subtle link added in v1.8):** See the detailed five-stage process → `/process/`
 
-### 14.5 — A project that shows how I think (`#design-decisions`)
+### 14.5 — A project that shows how I think (`#design-decisions`) — REMOVED IN v1.8
 
-**Label:** 05 / A PROJECT THAT SHOWS HOW I THINK
+> Retired in Phase 4 (v1.8). Project-specific reasoning lives on individual case-study pages under `/work/<slug>/`.
 
-**H2:** The thinking behind the design.
+### 14.6 — A client’s view (`#client-feedback`) — `05 / A CLIENT’S VIEW` when active
 
-**Intro:** A closer look at one decision behind a real project and the problem it was intended to solve.
+**Selected reference:** `a_polished_modern_editorial_portfolio_case_study.png` (variant 6, approved layout; hidden in production until an approved client quote is available).
 
-**Featured project options** (choose one or a manual project switcher; not selected by owner):
-
-- **TCM Praxis Weissenberger-Lu — Zürich.** Website redesign and online booking. Proposed decision copy: I placed treatment information and the booking action at the centre of the website so patients have a clear next step. Show the real homepage and booking screenshots. Intended benefit: clearer treatment information and a direct route to booking. No measured booking or search improvement claim.
-- **Samaritains Fribourg.** First aid and training website. Proposed decision copy: I made course information and registration visible from the homepage so visitors can find the training and know how to sign up. Confirm the actual decision with Mario. The screenshot shows a registration button; it does not establish conversion results.
-- **Lia Noble.** Personal brand and creative content. Possible decision: organise the blog, books and personal content into a visual menu. Confirm the original scope and rationale; do not claim an online shop without evidence.
-- **SNS Hair Beauty — Conroe, TX.** Booking project option. Focus on grouping salon services and making the booking path clearer if Mario confirms this was his design decision. A generated e-commerce concept is not evidence of completed e-commerce work.
-- **Écrin du félin.** Website project option. Confirm the design decision before writing a first-person claim.
-
-**CTA:** View the full project ↗ → approved case-study route (same tab). If no case study is ready, do not use a broken or invented link. Use the actual project site only if the action label is changed accordingly and approved.
-
-### 14.6 — A client’s view (`#client-feedback`)
-
-**Selected reference:** `a_polished_modern_editorial_portfolio_case_study.png` (variant 6, approved layout).
-
-**Label:** 06 / A CLIENT’S VIEW
+**Label:** 05 / A CLIENT’S VIEW
 
 **H2:** A client’s view.
 
@@ -408,13 +395,11 @@ These first-person motives are proposed copy, not verified personal history. Ask
 
 **Quote:** [Approved client quote needed — not public copy.]
 
-**Attribution:** Approved client or organisation name, project name and type. No client portrait. Use an approved logo if available. Keep feedback beside the matching project.
-
 **Link:** View the project ↗ → actual case-study route.
 
-## 14.7 — Talk about your project
+## 14.7 — Talk about your project (`#talk-about-your-project`) — `05` (or `06` when testimonials active)
 
-**Label:** 07 / TALK ABOUT YOUR PROJECT
+**Label:** 05 / TALK ABOUT YOUR PROJECT (shifts to `06` when approved testimonials render)
 
 **H2:** Talk about your project.
 
@@ -569,6 +554,6 @@ Review founding story, service descriptions, project scope, quote consent, caree
 - **Individual service pages (`/services/<slug>/`):** Consistent sequential numbering (`01` Web Design, `02` Online Booking, `03` E-commerce, `04` AI Automation, `05` Website Care) built from approved service titles, overview descriptions, FAQ answers, and five-stage process summaries (`src/data/services.ts`).
 - **Process page (`/process/`):** Five-stage client-focused overview (`Research and strategy`, `Design and experience`, `Development`, `Testing and launch`, `Support and growth`) with clean `.numbered-row` presentation (`src/data/process.ts`).
 - **Contact & Enquiry Forms:** Shared `EnquiryForm` displays `"This is a website preview. Enquiries are not sent."` and links cleanly to `/privacy-policy/` without fake sent states or internal prototype terminology.
-- **Privacy policy (`/privacy-policy/`) & Legal notice (`/legal-notice/`):** Draft legal pages marked `noindex, nofollow` and written against factual audit of the static preview without inventing corporate details (see `docs/LEGAL-REVIEW.md`).
+- **Privacy policy (`/privacy-policy/`) & Legal notice (`/legal-notice/`):** Draft legal pages marked `noindex, nofollow` and written against factual audit of the static preview without inventing corporate details (see `docs/LEGAL-REVIEW.md`). In v1.8, `/legal-notice/` was simplified to sections `1–5` (`1. Website operator details` to `5. Applicable law and privacy`), and `/privacy-policy/` Section `6` explicitly states: `"It uses browser local storage (agence25-theme) solely to remember your selected display mode (dark or light theme). No personal information is stored."`
 - **404 fallback:** Accessible navigation helper listing the main public pages when an unknown URL is requested.
 

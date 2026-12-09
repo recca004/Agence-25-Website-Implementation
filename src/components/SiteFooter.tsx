@@ -19,30 +19,30 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
   ];
 
   return (
-    <footer className="bg-[#050B17] text-white border-t border-white/10">
+    <footer className="bg-[var(--theme-background)] text-[var(--theme-text)] border-t border-[var(--theme-border)] transition-colors duration-200">
       <div className="container-standard py-14 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-          <div className="md:col-span-4 space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 pb-12 border-b border-[var(--theme-border)]">
+          <div className="lg:col-span-4 space-y-3">
             <a
               href={sitePath('/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/');
               }}
-              className="inline-flex items-center min-h-[40px] text-[1.6rem] leading-none"
+              className="inline-flex items-center min-h-[44px] text-[1.6rem] leading-none"
             >
-              <BrandWordmark variant="dark" />
+              <BrandWordmark />
             </a>
-            <p className="text-[#D1D5DB] text-base max-w-sm leading-relaxed">
+            <p className="text-[var(--theme-text-secondary)] text-base max-w-sm leading-relaxed">
               Web design, e-commerce, online booking and AI automation.
             </p>
-            <p className="font-label uppercase text-[#9CA3AF]">
+            <p className="font-label uppercase text-[var(--theme-text-muted)]">
               Zürich, Switzerland
             </p>
           </div>
 
-          <div className="md:col-span-3">
-            <p className="font-label uppercase text-[#9CA3AF] mb-4">
+          <div className="lg:col-span-2">
+            <p className="font-label uppercase text-[var(--theme-text-muted)] mb-4">
               Navigation
             </p>
             <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5">
@@ -54,7 +54,7 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
                       e.preventDefault();
                       onNavigate(link.href);
                     }}
-                    className="inline-flex items-center min-h-[32px] text-sm text-[#D1D5DB] hover:text-white transition-colors"
+                    className="inline-flex items-center min-h-[32px] text-sm text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)] transition-colors"
                   >
                     {link.label}
                   </a>
@@ -63,8 +63,8 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
             </ul>
           </div>
 
-          <div className="md:col-span-3">
-            <p className="font-label uppercase text-[#9CA3AF] mb-4">
+          <div className="lg:col-span-3">
+            <p className="font-label uppercase text-[var(--theme-text-muted)] mb-4">
               Services
             </p>
             <ul className="space-y-2">
@@ -76,7 +76,7 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
                       e.preventDefault();
                       onNavigate(svc.route);
                     }}
-                    className="inline-flex items-center min-h-[28px] text-sm text-[#D1D5DB] hover:text-white transition-colors"
+                    className="inline-flex items-center min-h-[28px] text-sm text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)] transition-colors"
                   >
                     {svc.overviewTitle}
                   </a>
@@ -85,9 +85,9 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
             </ul>
           </div>
 
-          <div className="md:col-span-2 flex flex-col items-start justify-between gap-4">
+          <div className="lg:col-span-3 flex flex-col items-start justify-between gap-4">
             <div>
-              <p className="font-label uppercase text-[#9CA3AF] mb-3">
+              <p className="font-label uppercase text-[var(--theme-text-muted)] mb-3">
                 Enquiries
               </p>
               <a
@@ -96,7 +96,7 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
                   e.preventDefault();
                   onNavigate('/contact/');
                 }}
-                className="inline-flex items-center min-h-[44px] px-5 py-2.5 rounded-none bg-[#0693E3] hover:bg-[#006DAA] text-white text-sm font-semibold whitespace-nowrap transition-colors"
+                className="inline-flex items-center min-h-[44px] px-5 py-2.5 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-sm font-semibold whitespace-nowrap transition-colors"
               >
                 Start a project ↗
               </a>
@@ -104,7 +104,7 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#9CA3AF]">
+        <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[var(--theme-text-muted)]">
           <p className="font-label tabular-nums">© {year} Agence 25.</p>
           <div className="flex items-center gap-6">
             <a
@@ -113,7 +113,7 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
                 e.preventDefault();
                 onNavigate('/privacy-policy/');
               }}
-              className="inline-flex items-center min-h-[32px] text-[#D1D5DB] hover:text-white transition-colors"
+              className="inline-flex items-center min-h-[32px] text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)] transition-colors"
             >
               Privacy policy
             </a>
@@ -123,7 +123,7 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
                 e.preventDefault();
                 onNavigate('/legal-notice/');
               }}
-              className="inline-flex items-center min-h-[32px] text-[#D1D5DB] hover:text-white transition-colors"
+              className="inline-flex items-center min-h-[32px] text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)] transition-colors"
             >
               Legal notice
             </a>

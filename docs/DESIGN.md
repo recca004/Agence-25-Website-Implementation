@@ -1,8 +1,8 @@
 # Agence 25 — DESIGN.md
 
-Version 1.7 · 9 December 2026 (Phase 3 Full-Width Layout, Visual Cleanup & Legal Pages)
+Version 1.8.1 · 9 December 2026 (Mobile Layout Refinement)
 
-Use with [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) (normative tokens), PRD.md (requirements and acceptance), Copy.md (public copy), GITHUB-PREVIEW.md, and LEGAL-REVIEW.md. Based on v1.3–v1.6. Selected references are the main visual direction, not final assets. Do not paste a mockup in as a website section.
+Use with [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) (normative tokens), PRD.md (requirements and acceptance), Copy.md (public copy), GITHUB-PREVIEW.md, and LEGAL-REVIEW.md. Based on v1.3–v1.8. Selected references remain the main visual direction, adapted globally into semantic `[data-theme="dark"]` (default) and `[data-theme="light"]` tokens. Do not paste a mockup in as a website section.
 
 ### Design language across pages
 
@@ -64,50 +64,33 @@ For layout and responsive work, start with the static HTML and CSS, then add ani
 - The hero and Work section are the main visual experience. Services, Process, About and FAQ must be easier to read and use, with lighter motion.
 - Keep the final Contact section focused on a clear next action.
 
-### Page sequence
+### Page sequence (Historical Phase 1–3 Mockup Order vs Global Theme v1.8)
 
-| Order | Section | Background | Motion level | Main purpose |
+> **v1.8 Global Theme Override:** Historical Phase 1–3 mockups below showed fixed dark and warm off-white page-band flips (e.g., light Process/About/Contact bands vs dark Hero/Work/Services/FAQ bands). In **v1.8**, route- and section-based header colour switching (`isLightHeaderSurface`) was replaced by a consistent global theme (`data-theme="dark"` default, switchable to `data-theme="light"` via header Sun/Moon button). Every homepage section, internal page, Three.js sculpture, SVG graphic, modal, form, and footer follows the active `--theme-*` token set seamlessly, with all primary CTA buttons using `--theme-button-background: #006DAA` (`5.57:1` contrast with `#FFFFFF`).
+
+| Order | Section | Background (v1.8 Active Theme) | Motion level | Main purpose |
 |---|---|---|---|---|
-| 01 | Hero | Near-black / navy | High | Explain the offer and demonstrate creativity |
-| 02 | Selected Work | Near-black / navy | High at entry, low after settling | Show real client work |
-| 03 | Services | Dark navy | Low | Explain what the agency delivers |
-| 04 | Process | Warm off-white | Low | Explain how projects are delivered |
-| 05 | About Us | Warm off-white | Low | Build trust and introduce the founder |
-| 06 | FAQ | Dark navy | Low | Address common enquiry concerns |
-| 07 | Contact | Light panel on dark navy | Low | Start an enquiry |
-| 08 | Footer | Near-black / navy | Minimal | Links, legal information and contact access |
+| 01 | Hero | `--theme-background` | High | Explain the offer and demonstrate creativity |
+| 02 | Selected Work | `--theme-background` | High at entry, low after settling | Show real client work |
+| 03 | Services | `--theme-background` | Low | Explain what the agency delivers |
+| 04 | Process | `--theme-background` | Low | Explain how projects are delivered |
+| 05 | About Us | `--theme-background` | Low | Build trust and introduce the founder |
+| 06 | FAQ | `--theme-background` | Low | Address common enquiry concerns |
+| 07 | Contact | `--theme-surface` panel | Low | Start an enquiry |
+| 08 | Footer | `--theme-background` | Minimal | Links, legal information and contact access |
 
-The FAQ and Contact can share one desktop composition, as shown in the last mockup, with separate stacked sections on mobile. The footer was not previously designed; its content below is a proposed addition for a complete handover.
+The FAQ and Contact share one desktop composition (`6 / 6` split), with separate stacked sections on mobile.
 
 ### Visual system
 
-| Token | Value / guidance |
-|---|---|
-| Signature blue | `#0693E3` |
-| Deep blue | `#006DAA` |
-| Dark ink | `#0B1220` |
-| Hero canvas | `#050B17` or near-black |
-| Light canvas | `#FAFAF8` |
-| Pale blue | `#E8F5FD` |
-| White | `#FFFFFF` |
-| Secondary text | `#D1D5DB` on dark; `#334155` on light |
-| Display type | Inter Variable (`800`, `-0.03em` tracking, `1.05` line-height) |
-| Body type | Inter Variable (`16px`, `400` weight, `1.55` line-height) |
-| Small technical labels | Geist Mono Variable (`12px`, `750` weight, `0.08em` tracking) |
-| Layout | Full-width artwork, aligned content grid, wide desktop gutters |
-| Corners | `0px` sharp rectangular UI components (`--radius-ui: 0px`), `1px` hairline dividers |
-| Icon style | Simple, consistent line icons |
-
-Use the blue accent for key words, active states and important actions. Keep standard UI cards, buttons, forms, and containers flat (`0px` radius, `1px` hairline borders, no excessive drop shadows or glass blur), while preserving the organic geometry of the interactive Three.js hero sculpture and SVG artworks. Test actual text and button contrast against the final background. Avoid making every element glow.
-
-Proposed layout values: desktop content width up to 1440px with 48–80px gutters, tablet 32px gutters, mobile 20px gutters. Use fluid headings with `clamp()`, rather than fixed text sizes copied from the image. The hero can fill roughly one viewport on desktop but must grow with its content on small screens.
+See [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) for the complete normative v1.8 semantic dark/light CSS variable set (`--theme-*`), `0px` rectangular UI geometry (`--radius-ui: 0px`), `1px` hairline structural borders, and Three.js / SVG reactive theme rules.
 
 ## Global header
 
 ### Behavior
 
-- Header remains available while scrolling. Use a stable height; dark translucent background over dark sections and a light version over light sections.
-- Active section links receive a blue underline or marker as their section enters view.
+- Header remains available while scrolling, adopting `--theme-background` and `1px` `--theme-border` bottom divider consistently in both dark and light modes (replacing earlier route/section light/dark flipping).
+- Includes Sun/Moon theme switcher (`44×44px`, `0px` radius, `aria-label="Switch to light mode"` / `"Switch to dark mode"`) positioned beside the language selector on desktop and inside the mobile menu drawer.
 - Work → `/work/`; Services → `/services/`; Process → `/process/`; About → `/about/`; Start a project → `/contact/`. Homepage teaser anchors remain available (`/#work`, `/#process`, `/#faq`).
 - The mobile menu must open, close, accept keyboard input, close on selection or Escape, and restore focus to its trigger.
 - Language selector opens a small accessible menu; link only to working translations.
@@ -123,12 +106,13 @@ Proposed layout values: desktop content width up to 1440px with 48–80px gutter
 
 ### Composition
 
-- Left: H1, supporting paragraph, two actions and experience indicators.
+- Left: H1, supporting paragraph, primary CTA (`See our work ↗`), and experience indicators (`100+`, `60+`, `5`).
 - Center: sculpted, flowing blue glass-like artwork with luminous edges and particle detail. A restrained orbit line surrounds the form.
-- Right: four layered project previews, with Écrin du félin in front in the selected visual. Keep the previews distinct from the service labels.
-- Background: dark navy, soft blue depth, a restrained wave near the base.
+- Right (`>= 1024px` desktop interactive only): four layered project previews, with Écrin du félin in front in the selected visual, distinct from the service labels.
+- Mobile and tablet (`< 1024px`, added v1.8.1): omits floating hero previews, omits the compact hero portfolio grid, omits empty preview anchor containers/spacing, and disables desktop shared-card GSAP animation so the flow reads Headline → Supporting copy → Primary CTA → Artwork → Experience statistics → Selected Work (single-column below `768px`, zero duplicate project images).
+- Background: `--theme-background` with subtle lower particle wave.
 - Reserve a clear area behind text. Artwork must never cover the main heading, paragraph or controls.
-- The visual cursor and ripple in the mockup indicate an interaction; do not bake a fake cursor into the final artwork.
+- Do not bake a fake cursor into the final artwork.
 
 ### Entry, idle and pointer motion
 
@@ -370,37 +354,23 @@ Use the global header with About active. Work and Process lead to homepage ancho
 
 **Layout:** large two-line title and ribbon with principle panel, then five pale cards joined by a thin blue line. Use a vertical timeline on narrow screens, no horizontal overflow. These are explanatory cards, not buttons. **Motion:** reveal steps in order (80–120ms stagger, 350–500ms each); optional line draw; all text visible with reduced motion or JavaScript off. Do not repeat the technical delivery timeline from the homepage in detail; focus on what the client experiences.
 
-## 14.5 — A project that shows how I think (`#design-decisions`)
+## 14.5 — A project that shows how I think (`#design-decisions`) — REMOVED IN v1.8
 
-**Reference — Proposed / review:** Light project decision feature with first-aid registration screenshot composition. Confirm rationale and choose featured project.
+> **Removed in Phase 4 (v1.8):** This section was retired from `/about/` to streamline the founder page and focus visitors cleanly on Mario's story, client fit, collaboration process (linking subtly to `/process/`), and direct enquiry. Historical mockups (`05-featured-samaritains.png`, `05-featured-tcm.png`) remain archived in `IMAGE-INDEX.md` for reference only; dedicated project case studies live under `/work/<slug>/`.
 
-![05-featured-samaritains](images/about/05-featured-samaritains.png)
-
-**Reference — Proposed / review:** Light TCM design-decision feature, large laptop and one rationale. Replace redrawn site with original screenshot; benefits are intended, not measured.
-
-![05-featured-tcm](images/about/05-featured-tcm.png)
-
-**Layout:** editorial two-column feature, one main real screenshot or device mockup made from that screenshot, project name, context, one decision, intended benefit and one link. Do not use invented clinic interiors or generic mockups as project evidence. The visitor takeaway is “I can see how he makes decisions”; do not use this as the visible headline. Keep section 05 distinct from section 06: reasoning here, feedback there.
-
-**Motion:** light image and text reveal. If a project switcher is approved, use accessible previous/next controls, update the screenshot and text together, preserve focus and avoid autoplay. On mobile stack screenshot and explanation. No performance claims without measurement.
-
-**References:** `project_showcase_the_thinking_behind_design.png` (Samaritains alternative), `a_clean_modern_high_fidelity_web_marketing_secti.png` (TCM layout only), `a_polished_modern_dark_themed_agency_portfolio_s.png` (SNS visual experiment only). Use original source screenshots from section 11.
-
-## 14.6 — A client’s view (`#client-feedback`)
+## 14.6 — A client’s view (`#client-feedback`) — Section 05 when active
 
 **Reference — Selected:** Selected browser preview left and quote panel right. No client portrait. Replace placeholder feedback with approved quote; remove unsupported stars.
 
 ![06-client-view-selected-v6](images/about/06-client-view-selected-v6.png)
 
-**Layout:** light cream/pale-blue editorial section, broad blue ribbon behind the content, browser-style screenshot on the left, large quote panel on the right, project name below screenshot. The three optional feedback themes beneath the quote must reflect the real quote; omit if they add repetition or are unsupported. Remove the five-star graphic unless a real rating and its source are approved. Do not display invented testimonials or generated placeholder review wording. Hide the section in production until at least one approved quote is available.
+**Layout:** Theme-aware two-column editorial section (`--theme-background` / `--theme-surface`, `BlueRibbonBackdrop` behind content, browser-style real project screenshot left, quote panel right). `ClientFeedbackSection.tsx` stays hidden in production while `APPROVED_TESTIMONIALS` is empty, and renders numbered `05` once an approved quote is supplied.
 
-**Motion:** subtle screenshot reveal and quote fade. Optional manual carousel (not approved functionality): show project screenshot, quote, attribution and link as a single data record; previous/next buttons and a clear item count; no autoplay, swipe optional, keyboard controls and announcements for user-initiated changes. With one testimonial, no carousel controls. On mobile stack screenshot and quote; prevent layout jumps when quotes differ in length.
+**Motion:** subtle screenshot reveal and quote fade. No autoplay or unsupported star ratings. On mobile stack screenshot and quote cleanly.
 
-## 14.7 — Talk about your project (`#talk-about-your-project`)
+## 14.7 — Talk about your project (`#talk-about-your-project`) — Section 05 (or 06 when testimonials active)
 
-**Reference — Selected:** Selected split light CTA and inline four-field form (name, email, business, message). Use exact owner button and supporting line.
-
-![07-contact-selected-v1](images/about/07-contact-selected-v1.png)
+**Reference — Selected:** Selected split CTA and inline four-field form (name, email, business, message). Renders numbered `05 / TALK ABOUT YOUR PROJECT` while `ClientFeedbackSection` is hidden, shifting dynamically to `06` when approved testimonials are enabled.
 
 **Layout:** two columns, left heading and short intro, right rounded white enquiry panel. Pale-blue background and restrained wide ribbons at outer corners. The form is visible within the section, rather than opening a separate modal. On mobile stack text above form, name/email in separate rows, button full width. No second enquiry button in this section.
 
@@ -429,9 +399,11 @@ Use the global header with About active. Work and Process lead to homepage ancho
 
 **Layout:** Global header with Services active; light off-white / pale blue hero; left copy and actions, right restrained glass ribbon and a website, booking and shop preview. The mockup used an altered TCM design and a new logo. Use the real agence25 wordmark and original TCM screenshot. Booking and shop previews can be clearly illustrative; do not claim a fabricated shop is completed work. Keep any stock or generated illustration separate from real portfolio evidence.
 
-Desktop target: about 55% text / 45% artwork, hero shorter than the homepage hero; service choices should appear early. Proposed maximum hero body height around 560–660px on wide desktop, content-driven on smaller displays. Avoid imposing a fixed height that clips translations. Optional compact five-service link strip at bottom: Web design / Online booking / E-commerce / AI & automation / Website care. Each item should go directly to its service detail once published; use a corresponding service-card anchor until the detail route is ready. On mobile avoid a horizontally hidden menu; either stack or omit this duplicate strip when the five cards follow immediately.
+Desktop target (`>= 1024px`): two-column layout (about 55% text / 45% right-side visual composition showing Online booking card, Online shop card, unaltered TCM screenshot + caption, and `BlueRibbonBackdrop`), with `flex-wrap lg:flex-nowrap` on the five-service shortcut bar (`768px+`).
 
-**Interaction:** short heading and artwork reveal; mild image movement only if useful. CTA scrolls to the service selector; no pin, parallax requirement, carousel or hero-to-Work motion on this page. Artwork does not obscure content. Static fallback and real links work without JavaScript.
+Mobile and tablet (`< 1024px`, added v1.8.1): completely removes the right-side visual composition (booking panel, shop panel, TCM screenshot/caption, and hero ribbon backdrop) from DOM layout and keyboard focus so hero copy spans the full `.container-standard` width with trimmed vertical padding (`pt-10 pb-12` mobile / `md:pt-12 md:pb-14` tablet) to reach `Choose a service` cleanly.
+
+**Interaction:** short heading and artwork reveal; mild image movement only if useful. CTA scrolls cleanly to `#choose-a-service` (respecting `prefers-reduced-motion`); no pin, parallax requirement, carousel or hero-to-Work motion on this page. Artwork does not obscure content. Static fallback and real links work without JavaScript.
 
 ## 15.2 — Choose a service (`#choose-a-service`)
 

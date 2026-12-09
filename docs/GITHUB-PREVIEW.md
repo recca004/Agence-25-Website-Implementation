@@ -1,6 +1,6 @@
 # Agence 25 — GitHub Pages Preview Guide
 
-Version 1.7 · 9 December 2026  
+Version 1.8 · 9 December 2026  
 Preview URL target: `https://recca004.github.io/Agence-25-Website-Implementation/`
 
 ---
@@ -16,7 +16,7 @@ Preview URL target: `https://recca004.github.io/Agence-25-Website-Implementation
 
 ## 2. Static Multi-Route Generation (`scripts/prepare-pages-preview.mjs`)
 
-After `vite build`, `scripts/prepare-pages-preview.mjs` generates `index.html` entry points inside `dist/` for all 17 canonical routes, injects `<meta name="robots" content="noindex, nofollow" />`, creates `.nojekyll` and `dist/404.html`, verifies all 4 bundled project `.webp` files, and asserts private files (`docs`, `.env`, `.env.example`, `assets/aistudio`) are excluded:
+After `vite build`, `scripts/prepare-pages-preview.mjs` generates `index.html` entry points inside `dist/` for all 17 canonical routes (preserving the synchronous pre-paint `agence25-theme` FOUC script), injects `<meta name="robots" content="noindex, nofollow" />`, creates `.nojekyll` and `dist/404.html`, verifies all 4 bundled project `.webp` files, and asserts private files (`docs`, `.env`, `.env.example`, `assets/aistudio`) are excluded:
 
 - `/` (`dist/index.html`)
 - `/about/`

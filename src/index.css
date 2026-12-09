@@ -2,21 +2,68 @@
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/geist-mono";
 
-:root {
+:root,
+[data-theme="dark"] {
   --color-brand: #0693E3;
   --color-brand-bright: #25A4F0;
   --color-brand-deep: #006DAA;
-  --color-ink: #0B1220;
-  --color-dark: #050B17;
-  --color-dark-surface: #0A1428;
-  --color-light: #FAFAF8;
-  --color-pale: #E8F5FD;
-  --color-white: #FFFFFF;
-  --color-muted-light: #334155;
-  --color-muted-dark: #D1D5DB;
-  --color-border-light: #D9E5EF;
-  --color-border-dark: #1E2E4A;
 
+  --theme-background: #050B17;
+  --theme-surface: #0A1428;
+  --theme-surface-alt: #0B1526;
+  --theme-text: #FFFFFF;
+  --theme-text-secondary: #D1D5DB;
+  --theme-text-muted: #9CA3AF;
+  --theme-accent: #25A4F0;
+  --theme-accent-text: #56C4FF;
+  --theme-border: #1E2E4A;
+  --theme-border-strong: #2C436B;
+  --theme-button-background: #006DAA;
+  --theme-button-text: #FFFFFF;
+  --theme-button-hover: #00588A;
+  --theme-input-background: #050B17;
+  --theme-input-border: #1E2E4A;
+  --theme-input-text: #FFFFFF;
+  --theme-input-placeholder: #9CA3AF;
+  --theme-focus: #56C4FF;
+  --theme-overlay: rgba(5, 11, 23, 0.85);
+  --theme-badge-bg: #0B1526;
+  --theme-error-bg: rgba(127, 29, 29, 0.35);
+  --theme-error-border: #F87171;
+  --theme-error-text: #FECACA;
+}
+
+[data-theme="light"] {
+  --color-brand: #0693E3;
+  --color-brand-bright: #25A4F0;
+  --color-brand-deep: #006DAA;
+
+  --theme-background: #FAFAF8;
+  --theme-surface: #FFFFFF;
+  --theme-surface-alt: #E8F5FD;
+  --theme-text: #0B1220;
+  --theme-text-secondary: #334155;
+  --theme-text-muted: #64748B;
+  --theme-accent: #0693E3;
+  --theme-accent-text: #006DAA;
+  --theme-border: #D9E5EF;
+  --theme-border-strong: #CBE6FA;
+  --theme-button-background: #006DAA;
+  --theme-button-text: #FFFFFF;
+  --theme-button-hover: #00588A;
+  --theme-input-background: #FFFFFF;
+  --theme-input-border: #D9E5EF;
+  --theme-input-text: #0B1220;
+  --theme-input-placeholder: #64748B;
+  --theme-focus: #006DAA;
+  --theme-overlay: rgba(11, 18, 32, 0.72);
+  --theme-badge-bg: #E8F5FD;
+  --theme-error-bg: #FEF2F2;
+  --theme-error-border: #FCA5A5;
+  --theme-error-text: #991B1B;
+}
+
+:root {
   --font-display: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
   --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
   --font-label: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
@@ -66,8 +113,8 @@
 @layer base {
   html {
     font-family: var(--font-body);
-    color: var(--color-ink);
-    background-color: var(--color-dark);
+    color: var(--theme-text);
+    background-color: var(--theme-background);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -76,10 +123,13 @@
   body {
     margin: 0;
     overflow-x: clip;
+    color: var(--theme-text);
+    background-color: var(--theme-background);
     font-family: var(--font-body);
     font-size: var(--body-size);
     font-weight: 400;
     line-height: 1.55;
+    transition: background-color var(--motion-fast) ease, color var(--motion-fast) ease;
   }
 
   h1, h2, h3, h4 {
@@ -91,7 +141,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brand-bright);
+    outline: 2px solid var(--theme-focus);
     outline-offset: 2px;
   }
 }
@@ -180,7 +230,7 @@
 }
 
 .numbered-row {
-  border-top: 1px solid var(--color-border-light);
+  border-top: 1px solid var(--theme-border);
   padding-block: clamp(1.5rem, 2.5vw, 2.25rem);
 }
 
@@ -207,8 +257,8 @@
   z-index: 100;
   padding: 10px 18px;
   border-radius: var(--radius-ui);
-  background: var(--color-brand-deep);
-  color: #ffffff;
+  background: var(--theme-button-background);
+  color: var(--theme-button-text);
   font-weight: 600;
   font-size: 0.875rem;
 }

@@ -131,33 +131,36 @@ export function EnquiryForm({
       <div
         role="status"
         aria-live="polite"
-        className="rounded-none bg-[#E8F5FD] border border-[#0693E3] p-6 space-y-4 text-[#0B1220]"
+        className="rounded-none bg-[var(--theme-surface-alt)] border border-[var(--theme-accent)] p-6 space-y-4 text-[var(--theme-text)]"
       >
         <div className="flex items-start gap-3">
-          <CheckCircle2 className="w-6 h-6 text-[#006DAA] shrink-0 mt-0.5" aria-hidden="true" />
+          <CheckCircle2
+            className="w-6 h-6 text-[var(--theme-accent-text)] shrink-0 mt-0.5"
+            aria-hidden="true"
+          />
           <div className="space-y-1.5">
-            <h3 className="text-lg font-bold text-[#0B1220]">
+            <h3 className="text-lg font-bold text-[var(--theme-text)]">
               Enquiry details checked
             </h3>
-            <p className="text-sm text-[#334155] leading-relaxed">
+            <p className="text-sm text-[var(--theme-text-secondary)] leading-relaxed">
               This is a website preview. Enquiries are not sent. Review your summary below or edit
               your details.
             </p>
           </div>
         </div>
 
-        <dl className="rounded-none bg-white border border-[#D9E5EF] p-4 text-xs space-y-2 text-[#334155]">
+        <dl className="rounded-none bg-[var(--theme-surface)] border border-[var(--theme-border)] p-4 text-xs space-y-2 text-[var(--theme-text-secondary)]">
           <div className="flex justify-between gap-4">
-            <dt className="font-semibold text-[#0B1220]">Name</dt>
+            <dt className="font-semibold text-[var(--theme-text)]">Name</dt>
             <dd>{submittedPayload.name}</dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="font-semibold text-[#0B1220]">Email</dt>
+            <dt className="font-semibold text-[var(--theme-text)]">Email</dt>
             <dd>{submittedPayload.email}</dd>
           </div>
           {submittedPayload.company && (
             <div className="flex justify-between gap-4">
-              <dt className="font-semibold text-[#0B1220]">
+              <dt className="font-semibold text-[var(--theme-text)]">
                 {mode === 'about' ? 'Business' : 'Company'}
               </dt>
               <dd>{submittedPayload.company}</dd>
@@ -165,18 +168,18 @@ export function EnquiryForm({
           )}
           {submittedPayload.service && (
             <div className="flex justify-between gap-4">
-              <dt className="font-semibold text-[#0B1220]">Service</dt>
+              <dt className="font-semibold text-[var(--theme-text)]">Service</dt>
               <dd>{submittedPayload.service}</dd>
             </div>
           )}
           {submittedPayload.budget && (
             <div className="flex justify-between gap-4">
-              <dt className="font-semibold text-[#0B1220]">Estimated budget</dt>
+              <dt className="font-semibold text-[var(--theme-text)]">Estimated budget</dt>
               <dd>{submittedPayload.budget}</dd>
             </div>
           )}
-          <div className="pt-2 border-t border-[#D9E5EF]">
-            <dt className="font-semibold text-[#0B1220] mb-1">Project details</dt>
+          <div className="pt-2 border-t border-[var(--theme-border)]">
+            <dt className="font-semibold text-[var(--theme-text)] mb-1">Project details</dt>
             <dd className="leading-relaxed">{submittedPayload.message}</dd>
           </div>
         </dl>
@@ -184,7 +187,7 @@ export function EnquiryForm({
         <button
           type="button"
           onClick={handleReset}
-          className="inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-none border border-[#006DAA] text-[#006DAA] text-sm font-semibold hover:bg-white transition-colors cursor-pointer"
+          className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-none border border-[var(--theme-border)] hover:border-[var(--theme-accent)] bg-[var(--theme-surface)] text-[var(--theme-accent-text)] text-sm font-semibold transition-colors cursor-pointer"
         >
           Edit enquiry details
         </button>
@@ -194,23 +197,25 @@ export function EnquiryForm({
 
   const hasErrors = Object.keys(errors).length > 0;
   const inputBase =
-    'w-full min-h-[46px] rounded-none border bg-white px-3.5 py-2.5 text-base text-[#0B1220] placeholder:text-[#64748B] transition-colors focus:outline-none focus:border-[#0693E3]';
+    'w-full min-h-[46px] rounded-none border bg-[var(--theme-input-background)] px-3.5 py-2.5 text-base text-[var(--theme-input-text)] placeholder:text-[var(--theme-input-placeholder)] transition-colors focus:outline-none focus:border-[var(--theme-accent)]';
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
       {mode === 'home' && (
-        <h3 className="text-xl font-bold text-[#0B1220]">Tell us about your project.</h3>
+        <h3 className="text-xl font-bold text-[var(--theme-text)]">
+          Tell us about your project.
+        </h3>
       )}
       {mode === 'services' && (
-        <h3 className="text-xl font-bold text-[#0B1220]">Quick enquiry</h3>
+        <h3 className="text-xl font-bold text-[var(--theme-text)]">Quick enquiry</h3>
       )}
 
       {hasErrors && (
         <div
           role="alert"
-          className="rounded-none bg-red-50 border border-red-300 p-3.5 text-xs text-red-900 flex items-start gap-2.5"
+          className="rounded-none bg-[var(--theme-error-bg)] border border-[var(--theme-error-border)] p-3.5 text-xs text-[var(--theme-error-text)] flex items-start gap-2.5"
         >
-          <AlertCircle className="w-4 h-4 text-red-700 shrink-0 mt-0.5" aria-hidden="true" />
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
           <div>
             <p className="font-semibold">Please check the highlighted fields:</p>
             <ul className="list-disc pl-4 mt-1 space-y-0.5">
@@ -226,10 +231,10 @@ export function EnquiryForm({
         <div>
           <label
             htmlFor={`enquiry-name-${mode}`}
-            className="block text-xs font-semibold text-[#0B1220] mb-1.5"
+            className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
           >
             {mode === 'services' ? 'Your name' : 'Name'}{' '}
-            <span className="text-[#006DAA]" aria-hidden="true">
+            <span className="text-[var(--theme-accent-text)]" aria-hidden="true">
               *
             </span>
           </label>
@@ -247,10 +252,17 @@ export function EnquiryForm({
             placeholder="Your name"
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? `enquiry-name-err-${mode}` : undefined}
-            className={`${inputBase} ${errors.name ? 'border-red-500' : 'border-[#D9E5EF]'}`}
+            className={`${inputBase} ${
+              errors.name
+                ? 'border-[var(--theme-error-border)]'
+                : 'border-[var(--theme-input-border)]'
+            }`}
           />
           {errors.name && (
-            <p id={`enquiry-name-err-${mode}`} className="mt-1 text-xs text-red-700">
+            <p
+              id={`enquiry-name-err-${mode}`}
+              className="mt-1 text-xs text-[var(--theme-error-text)]"
+            >
               {errors.name}
             </p>
           )}
@@ -259,10 +271,10 @@ export function EnquiryForm({
         <div>
           <label
             htmlFor={`enquiry-email-${mode}`}
-            className="block text-xs font-semibold text-[#0B1220] mb-1.5"
+            className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
           >
             {mode === 'services' ? 'Your email' : 'Email'}{' '}
-            <span className="text-[#006DAA]" aria-hidden="true">
+            <span className="text-[var(--theme-accent-text)]" aria-hidden="true">
               *
             </span>
           </label>
@@ -280,10 +292,17 @@ export function EnquiryForm({
             placeholder="name@company.ch"
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? `enquiry-email-err-${mode}` : undefined}
-            className={`${inputBase} ${errors.email ? 'border-red-500' : 'border-[#D9E5EF]'}`}
+            className={`${inputBase} ${
+              errors.email
+                ? 'border-[var(--theme-error-border)]'
+                : 'border-[var(--theme-input-border)]'
+            }`}
           />
           {errors.email && (
-            <p id={`enquiry-email-err-${mode}`} className="mt-1 text-xs text-red-700">
+            <p
+              id={`enquiry-email-err-${mode}`}
+              className="mt-1 text-xs text-[var(--theme-error-text)]"
+            >
               {errors.email}
             </p>
           )}
@@ -294,10 +313,10 @@ export function EnquiryForm({
         <div>
           <label
             htmlFor={`enquiry-company-${mode}`}
-            className="block text-xs font-semibold text-[#0B1220] mb-1.5"
+            className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
           >
             {mode === 'about' ? 'Business' : 'Company'}{' '}
-            <span className="font-normal text-[#64748B]">(optional)</span>
+            <span className="font-normal text-[var(--theme-text-muted)]">(optional)</span>
           </label>
           <input
             id={`enquiry-company-${mode}`}
@@ -307,7 +326,7 @@ export function EnquiryForm({
             value={company}
             onChange={(e) => setCompany(e.target.value)}
             placeholder="Company or practice name"
-            className={`${inputBase} border-[#D9E5EF]`}
+            className={`${inputBase} border-[var(--theme-input-border)]`}
           />
         </div>
       )}
@@ -321,17 +340,17 @@ export function EnquiryForm({
           <div>
             <label
               htmlFor={`enquiry-service-${mode}`}
-              className="block text-xs font-semibold text-[#0B1220] mb-1.5"
+              className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
             >
               {mode === 'services' ? 'What are you looking for?' : 'Service of interest'}{' '}
-              <span className="font-normal text-[#64748B]">(optional)</span>
+              <span className="font-normal text-[var(--theme-text-muted)]">(optional)</span>
             </label>
             <select
               id={`enquiry-service-${mode}`}
               name="service"
               value={service}
               onChange={(e) => setService(e.target.value)}
-              className={`${inputBase} border-[#D9E5EF]`}
+              className={`${inputBase} border-[var(--theme-input-border)]`}
             >
               <option value="">Select a service (optional)</option>
               {SERVICE_OPTIONS.map((opt) => (
@@ -346,16 +365,17 @@ export function EnquiryForm({
             <div>
               <label
                 htmlFor="enquiry-budget-home"
-                className="block text-xs font-semibold text-[#0B1220] mb-1.5"
+                className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
               >
-                Estimated budget <span className="font-normal text-[#64748B]">(optional)</span>
+                Estimated budget{' '}
+                <span className="font-normal text-[var(--theme-text-muted)]">(optional)</span>
               </label>
               <select
                 id="enquiry-budget-home"
                 name="budget"
                 value={budget}
                 onChange={(e) => setBudget(e.target.value)}
-                className={`${inputBase} border-[#D9E5EF]`}
+                className={`${inputBase} border-[var(--theme-input-border)]`}
               >
                 <option value="">Select a range (optional)</option>
                 {BUDGET_OPTIONS.map((opt) => (
@@ -372,14 +392,14 @@ export function EnquiryForm({
       <div>
         <label
           htmlFor={`enquiry-message-${mode}`}
-          className="block text-xs font-semibold text-[#0B1220] mb-1.5"
+          className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
         >
           {mode === 'about'
             ? 'Message'
             : mode === 'services'
             ? 'Tell me about your project'
             : 'Project description'}{' '}
-          <span className="text-[#006DAA]" aria-hidden="true">
+          <span className="text-[var(--theme-accent-text)]" aria-hidden="true">
             *
           </span>
         </label>
@@ -400,12 +420,17 @@ export function EnquiryForm({
           }
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? `enquiry-msg-err-${mode}` : undefined}
-          className={`w-full rounded-none border bg-white px-3.5 py-2.5 text-base text-[#0B1220] placeholder:text-[#64748B] transition-colors focus:outline-none focus:border-[#0693E3] ${
-            errors.message ? 'border-red-500' : 'border-[#D9E5EF]'
+          className={`w-full rounded-none border bg-[var(--theme-input-background)] px-3.5 py-2.5 text-base text-[var(--theme-input-text)] placeholder:text-[var(--theme-input-placeholder)] transition-colors focus:outline-none focus:border-[var(--theme-accent)] ${
+            errors.message
+              ? 'border-[var(--theme-error-border)]'
+              : 'border-[var(--theme-input-border)]'
           }`}
         />
         {errors.message && (
-          <p id={`enquiry-msg-err-${mode}`} className="mt-1 text-xs text-red-700">
+          <p
+            id={`enquiry-msg-err-${mode}`}
+            className="mt-1 text-xs text-[var(--theme-error-text)]"
+          >
             {errors.message}
           </p>
         )}
@@ -414,25 +439,25 @@ export function EnquiryForm({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full min-h-[50px] inline-flex items-center justify-center gap-2 rounded-none bg-[#0693E3] hover:bg-[#006DAA] disabled:opacity-60 text-white text-base font-semibold px-6 py-3 transition-colors duration-200 cursor-pointer"
+        className="w-full min-h-[50px] inline-flex items-center justify-center gap-2 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] disabled:opacity-60 text-[var(--theme-button-text)] text-base font-semibold px-6 py-3 transition-colors duration-200 cursor-pointer"
       >
         <span>{isSubmitting ? 'Validating enquiry...' : submitLabel}</span>
         <ArrowRight className="w-4 h-4" aria-hidden="true" />
       </button>
 
       <div className="space-y-1.5 text-center">
-        <p className="text-xs text-[#334155] leading-relaxed">
+        <p className="text-xs text-[var(--theme-text-secondary)] leading-relaxed">
           {belowButtonCopy}{' '}
           <a
             href={sitePath('/privacy-policy/')}
             onClick={handlePrivacyClick}
-            className="text-[#006DAA] underline underline-offset-2 hover:text-[#0B1220]"
+            className="text-[var(--theme-accent-text)] underline underline-offset-2 hover:text-[var(--theme-text)]"
           >
             Privacy policy
           </a>
           .
         </p>
-        <p className="text-xs text-[#334155] font-medium">
+        <p className="text-xs text-[var(--theme-text-secondary)] font-medium">
           This is a website preview. Enquiries are not sent.
         </p>
       </div>
