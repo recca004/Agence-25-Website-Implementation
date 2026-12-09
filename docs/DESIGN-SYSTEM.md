@@ -11,7 +11,7 @@ The Global Design System combines creative digital craft with structured Swiss e
 
 - **Expressive signature visuals** reserved for the interactive Three.js hero sculpture (`HeroSculptureCanvas.tsx`, dynamically adapted for dark and light themes), Hero-to-Work ScrollTrigger transition, and bespoke SVG illustrations on Homepage (`ServicesSection`, `ProcessSection`) and page accents (`BlueRibbonBackdrop`).
 - **Global dark & light theme system:** First-time visitors default to `data-theme="dark"` unless overridden in `localStorage` (`agence25-theme`), toggleable globally from the header Sun/Moon control (`44×44px`, `0px` radius). Every route, section, card, modal, form, accordion, footer, and SVG obeys the active theme rather than flipping between decorative dark/light page bands.
-- **Full-width responsive container hierarchy** (`1760px` wide showcase, `1600px` standard sections, `720px` legal reading width) paired with generous outer gutters (`20px` to `64px`).
+- **Full-width responsive container hierarchy** (`1760px` shared site grid, `720px` inner legal reading width) paired with generous outer gutters (`20px` to `80px`).
 - **Mobile & Tablet Visual Discipline (`< 1024px`, v1.8.1):** Desktop-only hero preview compositions (floating project previews on Homepage and the right-side booking/shop/screenshot stack on Services) are excluded from the DOM rather than hidden with opacity alone, ensuring zero reserved layout space, zero duplicate portfolio imagery, zero unintended focus targets, and zero unnecessary GSAP ScrollTrigger listeners below `1024px`.
 - **Sharp rectangular UI geometry (`0px`)** across all interface containers, interactive controls, form fields, dropdowns, accordions, modals, and image frames.
 - **`1px` hairline structural grid** separating content blocks cleanly without heavy drop shadows, glass blur (`backdrop-blur`), or decorative CSS gradients.
@@ -26,10 +26,10 @@ The Global Design System combines creative digital craft with structured Swiss e
 | Class / Token | Value | Usage |
 |---|---|---|
 | `.container-wide` / `--container-wide` | `1760px` (`max-width: var(--container-wide)`, `box-sizing: border-box`) | Homepage Hero & Work showcase, Work overview project grid |
-| `.container-standard` / `--container-standard` | `1600px` | Global header, footer (`md:grid-cols-2 lg:grid-cols-12`), Services, Process, About, Contact, Detail templates |
+| `.container-standard` / `--container-standard` | `1760px` (alias of shared site width) | Global header, footer (`md:grid-cols-2 lg:grid-cols-12`), Services, Process, About, Contact, Detail templates |
 | `.container-reading` / `--container-reading` | `720px` | Legal pages (`/privacy-policy/`, `/legal-notice/`) |
-| `--gutter` | `20px` (`0–767px`), `32px` (`768px+`), `40px` (`1024px+`), `64px` (`1440px+`) | Horizontal page gutter across all containers |
-| `--section-space` / `.section` | `64px` (`0–767px`), `80px` (`768px+`), `96px` (`1024px+`), `128px` (`1440px+`) | Vertical section rhythm (`padding-block`; `#services-intro` tightens `< 1024px` to `40px/48px` mobile and `48px/56px` tablet) |
+| `--gutter` | `20px` (base), `24px` (`480px+`), `32px` (`768px+`), `40px` (`1024px+`), `48px` (`1280px+`), `64px` (`1440px+`), `80px` (`2560px+`) | Horizontal page gutter across all containers |
+| `--section-space` / `.section` | `64px` (`0–767px`), `80px` (`768px+`), `96px` (`1024px+`), `112px` (`1280px+`), `128px` (`1440px+`) | Vertical section rhythm (`padding-block`; `#services-intro` tightens `< 1024px` to `40px/48px` mobile and `48px/56px` tablet) |
 | Reusable Grid Classes | `.split-head`, `.editorial-grid`, `.hairline-grid`, `.numbered-row`, `.hero-grid` | Consistent desktop alignment across pages |
 
 ---
@@ -83,3 +83,11 @@ A synchronous inline script in `index.html` reads `localStorage.getItem('agence2
 - **Preserved Artwork Exception:** Three.js WebGL sculpture (`HeroSculptureCanvas.tsx`), custom SVG card illustrations (`ServicesSection.tsx`), five-step curve (`ProcessSection.tsx`), and background ribbons (`BlueRibbonBackdrop.tsx`)—all dynamically reactive to `useTheme()`.
 - **Header Controls:** Desktop/mobile Sun/Moon switcher (`Switch to light mode` / `Switch to dark mode`) sized at `44×44px` (`0px` radius), alongside the language selector and `#006DAA` primary CTA.
 - **Motion & Accessibility:** Reduced motion (`@media (prefers-reduced-motion: reduce)`) disables ScrollTrigger pinning, disables theme color transition duration (`0.001ms`), and idles WebGL motion. Forms run in client-side preview mode displaying `"This is a website preview. Enquiries are not sent."`
+
+## Shared site grid and hero refinement — 9 December 2026
+
+This update supersedes earlier 1760px wide / 1600px standard layout rules. All page sections, header and footer share the border-box 1760px site container; existing wide/standard/agence classes are aliases. Legal text remains a centered 720px reading column inside the common grid. Gutters: 20px below 480px, 24px at 480px, 32px at 768px, 40px at 1024px, 48px at 1280px, 64px at 1440px, 80px at 2560px. Standard section spacing: 64/80/96/112/128px at base/768/1024/1280/1440. Existing compact mobile hero exceptions remain.
+
+Desktop uses a single full-bleed Three.js canvas behind the content grid, with a larger initial sculpture and a measured right-side rotation target. The existing shared project anchors are 22–24% of the right frame (previously 30–33%). Final Work grid sizes remain unchanged. Mobile artwork and static Selected Work behavior are preserved. The fixed right-side section index is removed. Header and footer Process links open /process/; active header states reflect page routes, not homepage scrolling. Intentional in-page CTAs and FAQ links remain.
+
+Verification status: source changes committed for GitHub Pages preview; CI build and visual browser review are separate checks. No new responsive or animation test results are asserted here.

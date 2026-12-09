@@ -28,11 +28,12 @@ The following token values extend the approved visual direction for implementati
   --font-display: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
   --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
   --font-label: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
-  --container-wide: 1760px;
-  --container-standard: 1600px;
+  --container-site: 1760px;
+  --container-wide: var(--container-site);
+  --container-standard: var(--container-site);
   --container-reading: 720px;
-  --gutter: 20px; /* 32px @ 768px, 40px @ 1024px, 64px @ 1440px */
-  --section-space: 64px; /* 80px @ 768px, 96px @ 1024px, 128px @ 1440px */
+  --gutter: 20px; /* 24px @ 480px, 32px @ 768px, 40px @ 1024px, 48px @ 1280px, 64px @ 1440px, 80px @ 2560px */
+  --section-space: 64px; /* 80px @ 768px, 96px @ 1024px, 112px @ 1280px, 128px @ 1440px */
   --radius-ui: 0px;
   --radius-card: 0px;
   --radius-control: 0px;
@@ -49,7 +50,7 @@ Use bold, closely spaced display type, readable body type (about 1.55 line heigh
 
 ### Shared components and routes
 
-Use one global Header, Footer, button/link style, service data source, project data source, accordion and enquiry handler. Header links connect to dedicated routes: Work (`/work/`), Services (`/services/`), Process (`/process/`), and About (`/about/`), with homepage anchor links (`/#work`, `/#process`, `/#faq`) preserved for in-page navigation. All four project entries route to `/work/<slug>/`, all five services route to `/services/<slug>/` (`01–05`), primary Contact CTAs reach `/contact/` (or the shared modal on Homepage), and footer legal links open `/privacy-policy/` and `/legal-notice/`. Mark the active route on internal pages; the home section index is separate. The logo always returns to `/`. Unknown URLs render a dedicated `404` page rather than silently redirecting home. Service selection is optional across all forms, with an explicit `Not decided / Other` option. Avoid forcing a budget or service choice before an enquiry, and never pass personal data in URL query strings.
+Use one global Header, Footer, button/link style, service data source, project data source, accordion and enquiry handler. Header links connect to dedicated routes: Work (`/work/`), Services (`/services/`), Process (`/process/`), and About (`/about/`), with homepage anchor links (`/#work`, `/#process`, `/#faq`) preserved for in-page navigation. All four project entries route to `/work/<slug>/`, all five services route to `/services/<slug>/` (`01–05`), primary Contact CTAs reach `/contact/` (or the shared modal on Homepage), and footer legal links open `/privacy-policy/` and `/legal-notice/`. Mark the active route on internal pages; the fixed home section index has been removed. The logo always returns to `/`. Unknown URLs render a dedicated `404` page rather than silently redirecting home. Service selection is optional across all forms, with an explicit `Not decided / Other` option. Avoid forcing a budget or service choice before an enquiry, and never pass personal data in URL query strings.
 
 For layout and responsive work, start with the static HTML and CSS, then add animation. Use one accessible motion helper with reduced-motion support; do not apply WebGL to every page. Do not hard-code screenshots as full-section backgrounds or use the generated mockups as final webpage images.
 
@@ -670,3 +671,11 @@ All 59 available top-level image files (58 unique by SHA-256) from the design co
 - The available contact exports reuse filenames in the earlier conversation. The selected version 1 file was checked visually against the selected four-field composition. Not all historical variants have a distinct recoverable file.
 - The two pending Services modules have no approved visual mockup.
 - The alternate project screenshots inside AI-generated images are not substitutes for the four original screenshots.
+
+## Shared site grid and hero refinement — 9 December 2026
+
+This update supersedes earlier 1760px wide / 1600px standard layout rules. All page sections, header and footer share the border-box 1760px site container; existing wide/standard/agence classes are aliases. Legal text remains a centered 720px reading column inside the common grid. Gutters: 20px below 480px, 24px at 480px, 32px at 768px, 40px at 1024px, 48px at 1280px, 64px at 1440px, 80px at 2560px. Standard section spacing: 64/80/96/112/128px at base/768/1024/1280/1440. Existing compact mobile hero exceptions remain.
+
+Desktop uses a single full-bleed Three.js canvas behind the content grid, with a larger initial sculpture and a measured right-side rotation target. The existing shared project anchors are 22–24% of the right frame (previously 30–33%). Final Work grid sizes remain unchanged. Mobile artwork and static Selected Work behavior are preserved. The fixed right-side section index is removed. Header and footer Process links open /process/; active header states reflect page routes, not homepage scrolling. Intentional in-page CTAs and FAQ links remain.
+
+Verification status: source changes committed for GitHub Pages preview; CI build and visual browser review are separate checks. No new responsive or animation test results are asserted here.

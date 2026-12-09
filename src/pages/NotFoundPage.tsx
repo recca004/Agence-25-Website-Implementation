@@ -22,7 +22,8 @@ export function NotFoundPage({ requestedPath, onNavigate }: NotFoundPageProps) {
       className="flex-1 bg-[var(--theme-background)] text-[var(--theme-text)] pt-[72px] flex items-center transition-colors duration-200"
     >
       <section aria-labelledby="not-found-heading" className="section">
-        <div className="container-standard max-w-3xl space-y-6">
+        <div className="container-site">
+          <div className="max-w-3xl space-y-6">
           <div className="flex items-center gap-3">
             <p className="font-label uppercase text-[var(--theme-accent-text)] tabular-nums">
               404 / PAGE NOT FOUND
@@ -80,6 +81,7 @@ export function NotFoundPage({ requestedPath, onNavigate }: NotFoundPageProps) {
                 </a>
               ))}
             </div>
+          </div>
           </div>
         </div>
       </section>

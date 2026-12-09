@@ -29,7 +29,8 @@ export function LegalNoticePage({ onNavigate }: LegalNoticePageProps) {
         aria-labelledby="legal-page-heading"
         className="section bg-[var(--theme-background)]"
       >
-        <div className="container-reading">
+        <div className="container-site">
+          <div className="container-reading">
           <div className="mb-8">
             <a
               href={sitePath('/')}
@@ -235,6 +236,7 @@ export function LegalNoticePage({ onNavigate }: LegalNoticePageProps) {
                 </a>
               </div>
             </section>
+          </div>
           </div>
         </div>
       </section>

@@ -2,7 +2,7 @@ name: Deploy design preview to GitHub Pages
 
 # Manual review deployments remain available. A change to this workflow can also
 # trigger a preview deployment; ordinary application pushes do not publish it.
-# Approved review items 1–7: deploy updated content and page navigation.
+# Shared site grid, full-width hero artwork and page-based menu preview.
 on:
   workflow_dispatch:
   push:

@@ -39,7 +39,8 @@ export function PrivacyPolicyPage({ onNavigate }: PrivacyPolicyPageProps) {
         aria-labelledby="privacy-page-heading"
         className="section bg-[var(--theme-background)]"
       >
-        <div className="container-reading">
+        <div className="container-site">
+          <div className="container-reading">
           <div className="mb-8">
             <a
               href={sitePath('/')}
@@ -374,6 +375,7 @@ export function PrivacyPolicyPage({ onNavigate }: PrivacyPolicyPageProps) {
                 </a>
               </div>
             </section>
+          </div>
           </div>
         </div>
       </section>

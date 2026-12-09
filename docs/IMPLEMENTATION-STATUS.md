@@ -32,7 +32,7 @@ Preview State: Static website preview (`"This is a website preview. Enquiries ar
   - Full semantic `--theme-*` token set for `[data-theme="dark"]` and `[data-theme="light"]`, with `#006DAA` (`5.57:1`) and hover `#00588A` (`7.60:1`) standardized across every primary CTA button.
 - **Global Header Switcher (`SiteHeader.tsx`, `App.tsx`):** Removed route-based `isLightHeaderSurface` / section color overrides from `App.tsx`. Added accessible Sun/Moon toggle (`44×44px`, `0px` radius, `aria-label="Switch to light mode"` / `"Switch to dark mode"`) beside the language selector and in the mobile menu drawer.
 - **Reactive WebGL & SVG Illustrations (`HeroSculptureCanvas.tsx`, `BlueRibbonBackdrop.tsx`, `ServicesSection.tsx`, `ProcessSection.tsx`):** Theme changes update lights, material opacities, blending (`AdditiveBlending` vs `NormalBlending`), SVG gradients (`React.useId()`), and strokes in place without recreating WebGL contexts or tearing down ScrollTrigger timelines.
-- **Full-Width Breakpoint Container System & History Routing (`src/utils/sitePath.ts`, `src/utils/navigation.ts`):** Preserved `1760px / 1600px / 720px` containers, base-aware routing across `/` and `/Agence-25-Website-Implementation/`, and `scripts/prepare-pages-preview.mjs`.
+- **Full-Width Breakpoint Container System & History Routing (`src/utils/sitePath.ts`, `src/utils/navigation.ts`):** Uses the shared `1760px` site container and `720px` inner reading column, base-aware routing across `/` and `/Agence-25-Website-Implementation/`, and `scripts/prepare-pages-preview.mjs`.
 
 ---
 
@@ -54,3 +54,11 @@ Preview State: Static website preview (`"This is a website preview. Enquiries ar
   - **Services `< 1024px` (`320–768px`) & `>= 1024px` (`1024–1920px`):** Verified `0` right-side preview panels/images and compact hero padding (`40px/48px` mobile, `48px/56px` tablet) below `1024px`, and intact 2-column visual composition (`1` TCM image + booking/shop cards) at `1024px+`.
   - **Theme Toggle, Persistence & Navigation:** Verified toggling `Switch to light mode`, persistence across reload via `localStorage` (`agence25-theme`), reduced-motion scrolling, and internal navigation (`/work/tcm-praxis-weissenberger-lu/`).
 - **Environment Constraints:** Git commit/push and GitHub Actions deployment intentionally withheld (no `.git` repo in sandbox; per v1.8.1 instructions, awaiting owner visual approval).
+
+## Shared site grid and hero refinement — 9 December 2026
+
+This update supersedes earlier 1760px wide / 1600px standard layout rules. All page sections, header and footer share the border-box 1760px site container; existing wide/standard/agence classes are aliases. Legal text remains a centered 720px reading column inside the common grid. Gutters: 20px below 480px, 24px at 480px, 32px at 768px, 40px at 1024px, 48px at 1280px, 64px at 1440px, 80px at 2560px. Standard section spacing: 64/80/96/112/128px at base/768/1024/1280/1440. Existing compact mobile hero exceptions remain.
+
+Desktop uses a single full-bleed Three.js canvas behind the content grid, with a larger initial sculpture and a measured right-side rotation target. The existing shared project anchors are 22–24% of the right frame (previously 30–33%). Final Work grid sizes remain unchanged. Mobile artwork and static Selected Work behavior are preserved. The fixed right-side section index is removed. Header and footer Process links open /process/; active header states reflect page routes, not homepage scrolling. Intentional in-page CTAs and FAQ links remain.
+
+Verification status: source changes committed for GitHub Pages preview; CI build and visual browser review are separate checks. No new responsive or animation test results are asserted here.

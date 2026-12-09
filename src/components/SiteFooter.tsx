@@ -15,7 +15,7 @@ export function SiteFooter({ currentRoute, onNavigate }: SiteFooterProps) {
   const footerLinks = [
     { label: 'Work', href: '/work/' },
     { label: 'Services', href: '/services/' },
-    { label: 'Process', href: '/#process' },
+    { label: 'Process', href: '/process/' },
     { label: 'About', href: '/about/' },
     { label: 'FAQ', href: '/#faq' },
     { label: 'Contact', href: '/contact/' },
@@ -23,7 +23,7 @@ export function SiteFooter({ currentRoute, onNavigate }: SiteFooterProps) {
 
   return (
     <footer className="bg-[var(--theme-background)] text-[var(--theme-text)] border-t border-[var(--theme-border)] transition-colors duration-200">
-      <div className="container-standard py-14 md:py-16">
+      <div className="container-site py-14 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 pb-12 border-b border-[var(--theme-border)]">
           <div className="lg:col-span-4 space-y-3">
             <a

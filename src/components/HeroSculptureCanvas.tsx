@@ -383,6 +383,9 @@ export function HeroSculptureCanvas({
     };
     document.addEventListener('visibilitychange', handleVisibility);
 
+    let desktopScene = false;
+    let initialSceneX = 0;
+    let rotationSceneX = 0;
     const syncSize = () => {
       if (!container) return;
       const w = container.clientWidth || 720;
@@ -390,7 +393,27 @@ export function HeroSculptureCanvas({
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
+
+      desktopScene = window.matchMedia('(min-width: 1024px)').matches;
+      if (desktopScene) {
+        const canvasRect = container.getBoundingClientRect();
+        const rightFrame = container.closest('#hero')?.querySelector('[data-hero-visual-stage]');
+        const frameRect = rightFrame?.getBoundingClientRect();
+        const targetPixel = frameRect
+          ? frameRect.left + frameRect.width * 0.47 - canvasRect.left
+          : w * 0.72;
+        const frustumWidth = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect;
+        const toWorldX = (px: number) => (px / w - 0.5) * frustumWidth;
+        initialSceneX = toWorldX(targetPixel - Math.min(w * 0.07, 130));
+        rotationSceneX = toWorldX(targetPixel);
+        wavePoints.scale.x = Math.max(1, frustumWidth / 10);
+      } else {
+        initialSceneX = 0;
+        rotationSceneX = 0;
+        wavePoints.scale.x = 1;
+      }
     };
+    syncSize();
 
     const resizeObserver = new ResizeObserver(syncSize);
     resizeObserver.observe(container);
@@ -439,14 +462,14 @@ export function HeroSculptureCanvas({
         currentPtrX = THREE.MathUtils.damp(currentPtrX, targetPtrX * pointerWeight, 4.5, dt);
         currentPtrY = THREE.MathUtils.damp(currentPtrY, targetPtrY * pointerWeight, 4.5, dt);
 
-        // Keep sculpture centered slightly left of the right-hand preview stack inside the 7-col stage
-        const isWideDesktop = (container?.clientWidth ?? 0) >= 600;
-        const restX = isWideDesktop ? -0.45 : 0;
-        const restScale = isWideDesktop ? 1.05 : 0.92;
+        // The desktop canvas spans the viewport; the rotation target is measured
+        // from the same right-side frame that holds the project anchors.
+        const restX = desktopScene ? initialSceneX : 0;
+        const restScale = desktopScene ? 1.28 : 0.92;
 
         sculptureGroup.rotation.y = elapsed * 0.18 + currentPtrX * 0.28 + scrollP * 0.85;
         sculptureGroup.rotation.x = Math.sin(elapsed * 0.25) * 0.1 + currentPtrY * 0.18 - scrollP * 0.28;
-        sculptureGroup.position.x = THREE.MathUtils.lerp(restX, 0.35, scrollP);
+        sculptureGroup.position.x = THREE.MathUtils.lerp(restX, desktopScene ? rotationSceneX : 0.35, scrollP);
         sculptureGroup.position.y = THREE.MathUtils.lerp(0.05, -0.55, scrollP);
         const s = THREE.MathUtils.lerp(restScale, 0.76, scrollP);
         sculptureGroup.scale.setScalar(s);
@@ -515,7 +538,7 @@ export function HeroSculptureCanvas({
 
   return (
     <div
-      className="relative w-full aspect-[16/11] sm:aspect-[16/10] lg:aspect-[16/10] max-h-[640px] overflow-hidden pointer-events-none"
+      className="hero-canvas-frame relative w-full aspect-[16/11] sm:aspect-[16/10] lg:aspect-[16/10] max-h-[640px] overflow-hidden pointer-events-none"
       aria-hidden="true"
     >
       <div
@@ -528,7 +551,7 @@ export function HeroSculptureCanvas({
         <svg
           viewBox="0 0 1000 660"
           fill="none"
-          className="absolute inset-0 w-full h-full opacity-85"
+          className="hero-poster absolute inset-0 w-full h-full opacity-85"
         >
           <defs>
             <linearGradient id="hero-poster-ribbon" x1="20%" y1="20%" x2="80%" y2="80%">

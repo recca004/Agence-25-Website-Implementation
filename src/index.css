@@ -68,8 +68,9 @@
   --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
   --font-label: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
 
-  --container-wide: 1760px;
-  --container-standard: 1600px;
+  --container-site: 1760px;
+  --container-wide: var(--container-site);
+  --container-standard: var(--container-site);
   --container-reading: 720px;
 
   --gutter: 20px;
@@ -89,6 +90,10 @@
   --motion-reveal: 450ms;
 }
 
+@media (min-width: 480px) {
+  :root { --gutter: 24px; }
+}
+
 @media (min-width: 768px) {
   :root {
     --gutter: 32px;
@@ -103,11 +108,22 @@
   }
 }
 
+@media (min-width: 1280px) {
+  :root {
+    --gutter: 48px;
+    --section-space: 112px;
+  }
+}
+
 @media (min-width: 1440px) {
   :root {
     --gutter: 64px;
     --section-space: 128px;
   }
+}
+
+@media (min-width: 2560px) {
+  :root { --gutter: 80px; }
 }
 
 @layer base {
@@ -157,6 +173,7 @@
   font-variant-numeric: tabular-nums;
 }
 
+.container-site,
 .container-wide,
 .container-standard,
 .container-reading,
@@ -167,13 +184,16 @@
   padding-inline: var(--gutter);
 }
 
-.container-wide {
-  max-width: var(--container-wide);
-}
-
+.container-site,
+.container-wide,
 .container-standard,
 .container-agence {
-  max-width: var(--container-standard);
+  max-width: var(--container-site);
+}
+
+/* Reading width is an inner column, not a competing page grid. */
+.container-site > .container-reading {
+  padding-inline: 0;
 }
 
 .container-reading {
@@ -235,6 +255,7 @@
 }
 
 .hero-grid {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 2.5rem;
@@ -246,7 +267,30 @@
   .hero-grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 2rem;
-    padding-bottom: clamp(2.5rem, 3.5vw, 3.5rem);
+    --hero-grid-bottom: clamp(2.5rem, 3.5vw, 3.5rem);
+    padding-bottom: var(--hero-grid-bottom);
+  }
+
+  .hero-artwork-layer {
+    position: absolute;
+    top: 0;
+    bottom: var(--hero-grid-bottom);
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-artwork-layer .hero-canvas-frame {
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+
+  .hero-artwork-layer .hero-poster {
+    left: auto;
+    width: 62%;
   }
 }
 

@@ -7,14 +7,12 @@ import { AboutTeaserSection } from '../components/home/AboutTeaserSection';
 import { FaqAndContactSection } from '../components/home/FaqAndContactSection';
 
 interface HomePageProps {
-  activeHomeSection: string;
   onNavigate: (path: string, preselectedService?: string) => void;
   onSelectProject: (project: ProjectItem) => void;
   onOpenEnquiry: (preselectedService?: string) => void;
 }
 
 export function HomePage({
-  activeHomeSection,
   onNavigate,
   onSelectProject,
   onOpenEnquiry,
@@ -35,7 +33,6 @@ export function HomePage({
   return (
     <main id="main-content">
       <HeroAndWorkSection
-        activeHomeSection={activeHomeSection}
         onNavigate={onNavigate}
         onSelectProject={onSelectProject}
         onNavigateService={handleOrbitServiceClick}

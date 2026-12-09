@@ -10,23 +10,22 @@ import { BlueRibbonBackdrop } from '../BlueRibbonBackdrop';
 gsap.registerPlugin(ScrollTrigger);
 
 interface HeroAndWorkSectionProps {
-  activeHomeSection: string;
   onNavigate: (path: string) => void;
   onSelectProject: (project: ProjectItem) => void;
   onNavigateService: (serviceAnchor: string) => void;
   onJumpToSection: (sectionId: string) => void;
 }
 
-// Reduced preview widths (~30% smaller) positioned on the right flank of the 7-col artwork zone
+// Smaller preview anchors on the right flank; the full-width artwork remains the focal point.
 // Back-to-front stack order: TCM -> Lia Noble -> Samaritains -> Écrin du félin
 const HERO_STACK_CONFIG: Record<
   ProjectItem['id'],
   { top: string; left: string; width: string; rotate: number; zIndex: number }
 > = {
-  tcm: { top: '2%', left: '68%', width: '30%', rotate: -2, zIndex: 10 },
-  'lia-noble': { top: '23%', left: '61%', width: '31%', rotate: 1, zIndex: 20 },
-  samaritains: { top: '44%', left: '67%', width: '32%', rotate: -1, zIndex: 30 },
-  'ecrin-du-felin': { top: '64%', left: '59%', width: '33%', rotate: -2, zIndex: 40 },
+  tcm: { top: '2%', left: '76%', width: '22%', rotate: -2, zIndex: 10 },
+  'lia-noble': { top: '23%', left: '70%', width: '23%', rotate: 1, zIndex: 20 },
+  samaritains: { top: '44%', left: '74%', width: '23%', rotate: -1, zIndex: 30 },
+  'ecrin-du-felin': { top: '64%', left: '68%', width: '24%', rotate: -2, zIndex: 40 },
 };
 
 const ORBIT_LABELS = [
@@ -56,16 +55,7 @@ const ORBIT_LABELS = [
   },
 ];
 
-const DESKTOP_INDEX = [
-  { id: 'hero', num: '01', label: 'Home' },
-  { id: 'work', num: '02', label: 'Work' },
-  { id: 'services', num: '03', label: 'Services' },
-  { id: 'process', num: '04', label: 'Process' },
-  { id: 'contact', num: '05', label: 'Contact' },
-];
-
 export function HeroAndWorkSection({
-  activeHomeSection,
   onNavigate,
   onSelectProject,
   onNavigateService,
@@ -280,7 +270,7 @@ export function HeroAndWorkSection({
         <div className="container-wide relative z-20 flex-1 flex flex-col justify-center">
           <div className="hero-grid">
             {/* Left Copy Column (5 of 12 columns) */}
-            <div className="lg:col-span-5 space-y-6">
+            <div className="relative z-20 min-w-0 lg:col-span-5 space-y-6">
               <div className="flex items-center gap-3">
                 <p className="font-label uppercase text-[var(--theme-text-secondary)]">
                   Zürich, Switzerland
@@ -331,13 +321,18 @@ export function HeroAndWorkSection({
             </div>
 
             {/* Right Visual Stage (7 of 12 columns): Dedicated Artwork Frame + Right-Side Previews */}
-            <div className="lg:col-span-7 relative flex flex-col justify-center">
-              <div className="relative w-full">
-                {/* Interactive Three.js Sculpture Frame */}
+            <div className="relative lg:static lg:col-span-7 min-w-0 flex flex-col justify-center">
+              {/* One canvas: in-flow on mobile, full-bleed behind the desktop content. */}
+              <div className="hero-artwork-layer">
                 <HeroSculptureCanvas
                   scrollProgressRef={scrollProgressRef}
                   reducedMotion={reducedMotion}
                 />
+              </div>
+              <div
+                data-hero-visual-stage
+                className="absolute inset-0 lg:relative lg:inset-auto lg:w-full lg:aspect-[16/10] lg:max-h-[640px] z-10 pointer-events-none"
+              >
 
                 {/* Restrained Orbiting Service Labels (Desktop / Tablet, positioned clear of sculpture core & previews) */}
                 <div
@@ -436,40 +431,6 @@ export function HeroAndWorkSection({
           </p>
         </div>
 
-        {/* Right-side Section Index (Ultra-wide Desktop only) */}
-        <aside
-          aria-label="Section index"
-          className="hidden 2xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-30 flex-col gap-3"
-        >
-          {DESKTOP_INDEX.map((item) => {
-            const isActive = activeHomeSection === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onJumpToSection(item.id)}
-                className="group flex items-center gap-2.5 text-left cursor-pointer"
-              >
-                <span
-                  className={`w-2.5 h-2.5 rounded-none border transition-colors ${
-                    isActive
-                      ? 'bg-[var(--theme-accent)] border-[var(--theme-accent)]'
-                      : 'border-[var(--theme-border)] group-hover:border-[var(--theme-text)]'
-                  }`}
-                />
-                <span
-                  className={`font-label uppercase transition-colors ${
-                    isActive
-                      ? 'text-[var(--theme-text)]'
-                      : 'text-[var(--theme-text-muted)] group-hover:text-[var(--theme-text)]'
-                  }`}
-                >
-                  {item.num} {item.label}
-                </span>
-              </button>
-            );
-          })}
-        </aside>
       </section>
 
       {/* ============================================================

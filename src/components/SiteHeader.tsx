@@ -6,13 +6,11 @@ import { useTheme } from '../context/ThemeContext';
 
 interface SiteHeaderProps {
   currentRoute: AppRoute;
-  activeHomeSection: string;
   onNavigate: (path: string) => void;
 }
 
 export function SiteHeader({
   currentRoute,
-  activeHomeSection,
   onNavigate,
 }: SiteHeaderProps) {
   const { theme, toggleTheme } = useTheme();
@@ -28,30 +26,26 @@ export function SiteHeader({
       href: '/work/',
       active:
         currentRoute.name === 'work' ||
-        currentRoute.name === 'project' ||
-        (currentRoute.name === 'home' && activeHomeSection === 'work'),
+        currentRoute.name === 'project',
     },
     {
       label: 'Services',
       href: '/services/',
       active:
         currentRoute.name === 'services' ||
-        currentRoute.name === 'service' ||
-        (currentRoute.name === 'home' && activeHomeSection === 'services'),
+        currentRoute.name === 'service',
     },
     {
       label: 'Process',
-      href: '/#process',
+      href: '/process/',
       active:
-        currentRoute.name === 'process' ||
-        (currentRoute.name === 'home' && activeHomeSection === 'process'),
+        currentRoute.name === 'process',
     },
     {
       label: 'About',
       href: '/about/',
       active:
-        currentRoute.name === 'about' ||
-        (currentRoute.name === 'home' && activeHomeSection === 'about'),
+        currentRoute.name === 'about',
     },
   ];
 
@@ -99,7 +93,7 @@ export function SiteHeader({
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 h-[72px] border-b border-[var(--theme-border)] bg-[var(--theme-background)] text-[var(--theme-text)] transition-colors duration-200">
-      <div className="container-standard h-full flex items-center justify-between gap-4 sm:gap-6">
+      <div className="container-site h-full flex items-center justify-between gap-4 sm:gap-6">
         {/* Zone 1: Single-line wordmark */}
         <div className="flex items-center gap-6 shrink-0">
           <a

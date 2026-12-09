@@ -97,7 +97,6 @@ export default function App() {
   const [currentRoute, setCurrentRoute] = useState<AppRoute>(() =>
     parseRoute(window.location.pathname),
   );
-  const [activeHomeSection, setActiveHomeSection] = useState<string>('hero');
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [enquiryService, setEnquiryService] = useState<string | undefined>(undefined);
   const [contactPreselectedService, setContactPreselectedService] = useState<string | undefined>(
@@ -162,36 +161,6 @@ export default function App() {
     }
   }, [currentRoute]);
 
-  // Observe active section on Homepage to adapt header contrast & active underline
-  useEffect(() => {
-    if (currentRoute.name !== 'home') return;
-
-    const sectionIds = ['hero', 'work', 'services', 'process', 'about', 'faq', 'contact'];
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el));
-
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) {
-          setActiveHomeSection(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-35% 0px -45% 0px',
-        threshold: [0, 0.25, 0.5, 0.75],
-      },
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [currentRoute]);
-
   const navigate = useCallback((href: string, preselectedService?: string) => {
     const [rawPath, hash] = href.split('#');
     const logicalPath = rawPath || '/';
@@ -239,13 +208,11 @@ export default function App() {
 
       <SiteHeader
         currentRoute={currentRoute}
-        activeHomeSection={activeHomeSection}
         onNavigate={navigate}
       />
 
       {currentRoute.name === 'home' && (
         <HomePage
-          activeHomeSection={activeHomeSection}
           onNavigate={navigate}
           onSelectProject={handleSelectProject}
           onOpenEnquiry={handleOpenEnquiry}
