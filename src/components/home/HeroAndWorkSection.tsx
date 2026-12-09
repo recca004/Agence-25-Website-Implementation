@@ -1,3 +1,4 @@
+import { sitePath } from '../../utils/sitePath';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -503,7 +504,7 @@ export function HeroAndWorkSection({
                 Explore our selected projects.
               </p>
               <a
-                href="/work/"
+                href={sitePath('/work/')}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('/work/');
@@ -566,7 +567,7 @@ export function HeroAndWorkSection({
                     </p>
                   </div>
                   <a
-                    href={project.route}
+                    href={sitePath(project.route)}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(project.route);

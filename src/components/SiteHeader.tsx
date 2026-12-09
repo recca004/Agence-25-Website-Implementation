@@ -1,3 +1,4 @@
+import { sitePath } from '../utils/sitePath';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { BrandWordmark } from './BrandWordmark';
@@ -111,7 +112,7 @@ export function SiteHeader({
         {/* Zone 1: Single-line wordmark */}
         <div className="flex items-center gap-6 shrink-0">
           <a
-            href="/"
+            href={sitePath('/')}
             onClick={(e) => handleLinkClick(e, '/')}
             aria-label="Agence 25 — Home"
             className="inline-flex items-center min-h-[44px] text-[1.45rem] leading-none rounded-none"
@@ -131,7 +132,7 @@ export function SiteHeader({
           {navItems.map((item) => (
             <a
               key={item.label}
-              href={item.href}
+              href={sitePath(item.href)}
               onClick={(e) => handleLinkClick(e, item.href)}
               aria-current={item.active ? 'page' : undefined}
               className={`relative py-2 text-[0.95rem] font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${
@@ -208,7 +209,7 @@ export function SiteHeader({
           </div>
 
           <a
-            href="/contact/"
+            href={sitePath('/contact/')}
             onClick={(e) => handleLinkClick(e, '/contact/')}
             className="hidden sm:inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-none bg-[#0693E3] hover:bg-[#006DAA] text-white text-sm font-semibold whitespace-nowrap shrink-0 transition-colors duration-200"
           >
@@ -251,7 +252,7 @@ export function SiteHeader({
             {navItems.map((item) => (
               <a
                 key={item.label}
-                href={item.href}
+                href={sitePath(item.href)}
                 onClick={(e) => handleLinkClick(e, item.href)}
                 className={`min-h-[44px] flex items-center justify-between px-3 py-2.5 rounded-none border-l-2 text-base font-medium ${
                   item.active
@@ -280,7 +281,7 @@ export function SiteHeader({
               <span>EN (FR / DE pending)</span>
             </div>
             <a
-              href="/contact/"
+              href={sitePath('/contact/')}
               onClick={(e) => handleLinkClick(e, '/contact/')}
               className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 rounded-none bg-[#0693E3] hover:bg-[#006DAA] text-white text-sm font-semibold transition-colors"
             >

@@ -1,3 +1,4 @@
+import { sitePath } from '../../utils/sitePath';
 import { ArrowRight, ArrowUpRight, Check, Layers, Target, User, Zap } from 'lucide-react';
 import { BlueRibbonBackdrop } from '../BlueRibbonBackdrop';
 
@@ -103,7 +104,7 @@ export function AboutTeaserSection({
               </button>
 
               <a
-                href="/about/"
+                href={sitePath('/about/')}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('/about/');

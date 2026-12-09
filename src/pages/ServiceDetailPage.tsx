@@ -1,3 +1,4 @@
+import { sitePath } from '../utils/sitePath';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Info } from 'lucide-react';
 import { getProjectBySlug } from '../data/projects';
 import { ServiceItem, getServiceById } from '../data/services';
@@ -41,7 +42,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
 
         <div className="container-agence relative z-10 space-y-6 max-w-4xl">
           <a
-            href="/services/"
+            href={sitePath('/services/')}
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/services/');
@@ -73,7 +74,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <a
-              href="/contact/"
+              href={sitePath('/contact/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/contact/', service.formOptionLabel);
@@ -85,7 +86,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
             </a>
 
             <a
-              href="/process/"
+              href={sitePath('/process/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/process/');
@@ -189,7 +190,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
               </h2>
             </div>
             <a
-              href="/work/"
+              href={sitePath('/work/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/work/');
@@ -206,7 +207,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
               {relevantProjects.map((proj) => (
                 <a
                   key={proj.id}
-                  href={proj.route}
+                  href={sitePath(proj.route)}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate(proj.route);
@@ -238,7 +239,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
                 overview.
               </p>
               <a
-                href="/work/"
+                href={sitePath('/work/')}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('/work/');
@@ -264,7 +265,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
               <h2 className="text-2xl sm:text-3xl font-extrabold">Five-stage project process</h2>
             </div>
             <a
-              href="/process/"
+              href={sitePath('/process/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/process/');
@@ -322,7 +323,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
               {relatedServices.map((rel) => (
                 <a
                   key={rel.id}
-                  href={rel.route}
+                  href={sitePath(rel.route)}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate(rel.route);
@@ -363,7 +364,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
           </div>
 
           <a
-            href="/contact/"
+            href={sitePath('/contact/')}
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/contact/', service.formOptionLabel);

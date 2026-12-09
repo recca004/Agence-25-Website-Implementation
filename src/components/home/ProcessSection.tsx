@@ -1,3 +1,4 @@
+import { sitePath } from '../../utils/sitePath';
 import { ArrowUpRight } from 'lucide-react';
 import { HOME_PROCESS_STEPS } from '../../data/process';
 import { BlueRibbonBackdrop } from '../BlueRibbonBackdrop';
@@ -173,7 +174,7 @@ export function ProcessSection({ onNavigate }: ProcessSectionProps) {
               digital solution.
             </p>
             <a
-              href="/process/"
+              href={sitePath('/process/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/process/');

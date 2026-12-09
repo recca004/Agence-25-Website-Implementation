@@ -1,3 +1,4 @@
+import { sitePath, stripSiteBase } from './utils/sitePath';
 import { useCallback, useEffect, useState } from 'react';
 import { getProjectBySlug, ProjectItem } from './data/projects';
 import { getServiceBySlug } from './data/services';
@@ -81,7 +82,7 @@ function getRouteMeta(route: AppRoute): { title: string; description: string } {
 
 export default function App() {
   const [currentRoute, setCurrentRoute] = useState<AppRoute>(() =>
-    parseRoute(window.location.pathname),
+    parseRoute(stripSiteBase(window.location.pathname)),
   );
   const [activeHomeSection, setActiveHomeSection] = useState<string>('hero');
   const [enquiryOpen, setEnquiryOpen] = useState(false);
@@ -93,7 +94,7 @@ export default function App() {
   // Sync browser back/forward history
   useEffect(() => {
     const handlePopState = () => {
-      setCurrentRoute(parseRoute(window.location.pathname));
+      setCurrentRoute(parseRoute(stripSiteBase(window.location.pathname)));
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -147,8 +148,9 @@ export default function App() {
     setContactPreselectedService(preselectedService);
 
     const currentFull = `${window.location.pathname}${window.location.hash}`;
-    if (currentFull !== href) {
-      window.history.pushState({}, '', href);
+    const targetHref = sitePath(href);
+    if (currentFull !== targetHref) {
+      window.history.pushState({}, '', targetHref);
       setCurrentRoute(targetRoute);
     }
 

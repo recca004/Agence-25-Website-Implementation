@@ -1,3 +1,4 @@
+import { sitePath } from '../utils/sitePath';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 interface NotFoundPageProps {
@@ -46,7 +47,7 @@ export function NotFoundPage({ requestedPath, onNavigate }: NotFoundPageProps) {
 
         <div className="pt-2 flex flex-wrap gap-3">
           <a
-            href="/"
+            href={sitePath('/')}
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/');
@@ -66,7 +67,7 @@ export function NotFoundPage({ requestedPath, onNavigate }: NotFoundPageProps) {
             {quickLinks.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={sitePath(link.href)}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate(link.href);

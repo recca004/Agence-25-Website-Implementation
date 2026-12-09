@@ -1,3 +1,4 @@
+import { sitePath } from '../utils/sitePath';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PROJECTS } from '../data/projects';
 import { BlueRibbonBackdrop } from '../components/BlueRibbonBackdrop';
@@ -53,7 +54,7 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
               className="group rounded-none bg-[#0A1428] border border-[#1E2E4A] hover:border-[#25A4F0] overflow-hidden flex flex-col transition-colors duration-200"
             >
               <a
-                href={project.route}
+                href={sitePath(project.route)}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate(project.route);
@@ -86,7 +87,7 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
 
                 <div className="pt-4 border-t border-[#1E2E4A] flex items-center justify-between gap-4">
                   <a
-                    href={project.route}
+                    href={sitePath(project.route)}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(project.route);
@@ -120,7 +121,7 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
           </div>
 
           <a
-            href="/contact/"
+            href={sitePath('/contact/')}
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/contact/');

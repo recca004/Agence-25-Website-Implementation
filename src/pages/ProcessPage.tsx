@@ -1,3 +1,4 @@
+import { sitePath } from '../utils/sitePath';
 import { ArrowRight, ArrowUpRight, CheckCircle2, Info, ShieldCheck } from 'lucide-react';
 import { DETAILED_PROCESS_STAGES } from '../data/process';
 import { BlueRibbonBackdrop } from '../components/BlueRibbonBackdrop';
@@ -117,7 +118,7 @@ export function ProcessPage({ onNavigate }: ProcessPageProps) {
             </p>
             <div className="pt-2 flex flex-wrap gap-4">
               <a
-                href="/about/#working-together"
+                href={sitePath('/about/#working-together')}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('/about/#working-together');
@@ -136,7 +137,7 @@ export function ProcessPage({ onNavigate }: ProcessPageProps) {
               Share a few details about your goals and what you’d like to build or improve.
             </p>
             <a
-              href="/contact/"
+              href={sitePath('/contact/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/contact/');

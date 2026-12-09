@@ -1,3 +1,4 @@
+import { sitePath } from '../utils/sitePath';
 import { useState } from 'react';
 import {
   ArrowRight,
@@ -549,7 +550,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
                 <div>
                   <a
-                    href={featuredProject.route}
+                    href={sitePath(featuredProject.route)}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(featuredProject.route);
@@ -640,7 +641,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   </div>
                 </div>
                 <a
-                  href={tcmProject.route}
+                  href={sitePath(tcmProject.route)}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate(tcmProject.route);

@@ -1,3 +1,4 @@
+import { sitePath } from '../utils/sitePath';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Info } from 'lucide-react';
 import { PROJECTS, ProjectItem } from '../data/projects';
 import { getServiceBySlug } from '../data/services';
@@ -31,7 +32,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
         <div className="container-agence relative z-10 space-y-8">
           <div>
             <a
-              href="/work/"
+              href={sitePath('/work/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/work/');
@@ -174,7 +175,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
                 {confirmedServices.map((svc) => (
                   <a
                     key={svc.id}
-                    href={svc.route}
+                    href={sitePath(svc.route)}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(svc.route);
@@ -206,7 +207,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
                 Tell us about your goals and we’ll discuss the right structure and next step.
               </p>
               <a
-                href="/contact/"
+                href={sitePath('/contact/')}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('/contact/', confirmedServices[0]?.formOptionLabel);
@@ -232,7 +233,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
               Explore other projects
             </h2>
             <a
-              href="/work/"
+              href={sitePath('/work/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/work/');
@@ -248,7 +249,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
             {relatedProjects.map((rel) => (
               <a
                 key={rel.id}
-                href={rel.route}
+                href={sitePath(rel.route)}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate(rel.route);

@@ -1,3 +1,4 @@
+import { sitePath } from '../utils/sitePath';
 import { useState } from 'react';
 import { X } from 'lucide-react';
 import { BrandWordmark } from './BrandWordmark';
@@ -26,7 +27,7 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           <div className="md:col-span-4 space-y-3">
             <a
-              href="/"
+              href={sitePath('/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/');
@@ -51,7 +52,7 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
               {footerLinks.map((link) => (
                 <li key={link.label}>
                   <a
-                    href={link.href}
+                    href={sitePath(link.href)}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(link.href);
@@ -73,7 +74,7 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
               {SERVICES.map((svc) => (
                 <li key={svc.id}>
                   <a
-                    href={svc.route}
+                    href={sitePath(svc.route)}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(svc.route);
@@ -93,7 +94,7 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
                 Enquiries
               </p>
               <a
-                href="/contact/"
+                href={sitePath('/contact/')}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('/contact/');

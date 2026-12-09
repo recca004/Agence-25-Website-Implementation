@@ -1,3 +1,4 @@
+import { sitePath } from '../utils/sitePath';
 import {
   ArrowDown,
   ArrowRight,
@@ -112,7 +113,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               </a>
 
               <a
-                href="/#work"
+                href={sitePath('/#work')}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('/#work');
@@ -258,7 +259,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
 
                 <div className="pt-2">
                   <a
-                    href={svc.route}
+                    href={sitePath(svc.route)}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(svc.route);
@@ -304,7 +305,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 </div>
 
                 <a
-                  href={svc.route}
+                  href={sitePath(svc.route)}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate(svc.route);

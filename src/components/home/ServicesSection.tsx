@@ -1,3 +1,4 @@
+import { sitePath } from '../../utils/sitePath';
 import { ArrowRight, ArrowUpRight, Calendar, Code2, ShieldCheck, ShoppingCart, Sparkles } from 'lucide-react';
 import { HOME_SERVICES_ORDER, SERVICES, ServiceId } from '../../data/services';
 
@@ -185,7 +186,7 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
               We design, build and grow digital solutions that create real business impact.
             </p>
             <a
-              href="/services/"
+              href={sitePath('/services/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/services/');
@@ -218,7 +219,7 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
               </p>
 
               <a
-                href={svc.route}
+                href={sitePath(svc.route)}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate(svc.route);
@@ -256,7 +257,7 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
           </div>
 
           <a
-            href={maintenance.route}
+            href={sitePath(maintenance.route)}
             onClick={(e) => {
               e.preventDefault();
               onNavigate(maintenance.route);
