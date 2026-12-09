@@ -1,0 +1,51 @@
+{
+  "method": "Viewport dimensions divided from a 1440x900 baseline to approximate browser zoom layout widths.",
+  "checks": {
+    "1.25x": {
+      "width": 1152,
+      "height": 720,
+      "home": {
+        "overflow": false,
+        "scrollWidth": 1152,
+        "innerWidth": 1152,
+        "processCards": 5
+      },
+      "services": {
+        "overflow": false,
+        "scrollWidth": 1152,
+        "innerWidth": 1152
+      }
+    },
+    "1.5x": {
+      "width": 960,
+      "height": 600,
+      "home": {
+        "overflow": false,
+        "scrollWidth": 960,
+        "innerWidth": 960,
+        "processCards": 5
+      },
+      "services": {
+        "overflow": false,
+        "scrollWidth": 960,
+        "innerWidth": 960
+      }
+    },
+    "2x": {
+      "width": 720,
+      "height": 450,
+      "home": {
+        "overflow": false,
+        "scrollWidth": 720,
+        "innerWidth": 720,
+        "processCards": 5
+      },
+      "services": {
+        "overflow": false,
+        "scrollWidth": 720,
+        "innerWidth": 720
+      }
+    }
+  },
+  "pass": true
+}

@@ -1,0 +1,26 @@
+{
+  "initial": [
+    {
+      "cls": "pointer-events-none select-none particle-field-animated particle-field-paused hidden xl:block absolute right-0 top-16 w-[520px] h-[240px]",
+      "state": "paused",
+      "rect": 2551.78125
+    },
+    {
+      "cls": "pointer-events-none select-none particle-field-animated particle-field-paused hidden lg:block absolute right-0 bottom-0 w-[420px] h-[260px]",
+      "state": "paused",
+      "rect": 4544.234375
+    }
+  ],
+  "scrolled": [
+    {
+      "cls": "pointer-events-none select-none particle-field-animated  hidden xl:block absolute right-0 top-16 w-[520px] h-[240px]",
+      "state": "running",
+      "rect": -146.21875
+    },
+    {
+      "cls": "pointer-events-none select-none particle-field-animated particle-field-paused hidden lg:block absolute right-0 bottom-0 w-[420px] h-[260px]",
+      "state": "paused",
+      "rect": 1846.234375
+    }
+  ]
+}

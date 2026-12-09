@@ -1,0 +1,240 @@
+{
+  "generatedAt": "2026-12-09T15:10:15.211Z",
+  "summary": {
+    "overflowFailures": [],
+    "ribbonFailures": [],
+    "routeFailures": [],
+    "desktopAlignment": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "desktopAlignmentPass": true,
+    "mobileTimelinePresent": true,
+    "tabletConnectorAbsent": true,
+    "errors": 0,
+    "consoleErrors": 0
+  },
+  "hero": {
+    "desktopMovingCards": 4,
+    "desktopCanvasCount": 1,
+    "mobileWorkImages": 4,
+    "mobileMovingLayerVisible": false
+  },
+  "processResize": {
+    "beforeX": [
+      123.1953125,
+      389.59375,
+      655.9921875,
+      922.390625,
+      1188.7890625
+    ],
+    "afterX": [
+      110.3984375,
+      351.1953125,
+      591.9921875,
+      832.7890625,
+      1073.59375
+    ],
+    "changed": true
+  },
+  "heroTransition": {
+    "initialCount": 4,
+    "forwardCount": 4,
+    "forwardCenterDeltas": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "reverseCenterDeltas": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "forwardTransform": [
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "matrix(1, 0, 0, 1, 0, 0)"
+    ],
+    "scrollPositions": {
+      "initial": 0,
+      "forward": 804,
+      "reverse": 0
+    }
+  },
+  "mobileLandscape": {
+    "overflow": false,
+    "h1": 1
+  },
+  "keyboard": {
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to content",
+      "aria": null,
+      "visible": true
+    }
+  },
+  "internalNavigation": {
+    "url": "http://localhost:3000/services/",
+    "h1": "Web design, online booking and e-commerce for Swiss businesses."
+  },
+  "contact": {
+    "forms": 1,
+    "inputs": 8,
+    "previewNotice": true,
+    "overflow": false
+  },
+  "webglDisabled": {
+    "pageErrors": 0,
+    "domCanvases": 0,
+    "h1": 1,
+    "bodyReadable": true
+  },
+  "zoomCssApproximation": {
+    "125%": {
+      "overflow": false,
+      "processCards": 5,
+      "firstFocusable": true
+    },
+    "150%": {
+      "overflow": false,
+      "processCards": 5,
+      "firstFocusable": true
+    },
+    "200%": {
+      "overflow": false,
+      "processCards": 5,
+      "firstFocusable": true
+    }
+  },
+  "boundaryChecks": {
+    "767": {
+      "overflow": false,
+      "cards": 5,
+      "connector": true,
+      "circles": 5,
+      "scrollWidth": 767
+    },
+    "768": {
+      "overflow": false,
+      "cards": 5,
+      "connector": false,
+      "circles": 0,
+      "scrollWidth": 768
+    },
+    "769": {
+      "overflow": false,
+      "cards": 5,
+      "connector": false,
+      "circles": 0,
+      "scrollWidth": 769
+    },
+    "1023": {
+      "overflow": false,
+      "cards": 5,
+      "connector": false,
+      "circles": 0,
+      "scrollWidth": 1023
+    },
+    "1024": {
+      "overflow": false,
+      "cards": 5,
+      "connector": false,
+      "circles": 0,
+      "scrollWidth": 1024
+    },
+    "1025": {
+      "overflow": false,
+      "cards": 5,
+      "connector": false,
+      "circles": 0,
+      "scrollWidth": 1025
+    },
+    "1279": {
+      "overflow": false,
+      "cards": 5,
+      "connector": false,
+      "circles": 0,
+      "scrollWidth": 1279
+    },
+    "1280": {
+      "overflow": false,
+      "cards": 5,
+      "connector": true,
+      "circles": 5,
+      "scrollWidth": 1280
+    },
+    "1281": {
+      "overflow": false,
+      "cards": 5,
+      "connector": true,
+      "circles": 5,
+      "scrollWidth": 1281
+    }
+  },
+  "linkRegression": {
+    "uniqueInternalHrefs": 20,
+    "failures": []
+  },
+  "formRegression": {
+    "errors": [],
+    "confirmationVisible": true,
+    "overflow": false
+  },
+  "zoomLayoutApproximation": {
+    "method": "Viewport dimensions divided from a 1440x900 baseline to approximate browser zoom layout widths.",
+    "checks": {
+      "1.25x": {
+        "width": 1152,
+        "height": 720,
+        "home": {
+          "overflow": false,
+          "scrollWidth": 1152,
+          "innerWidth": 1152,
+          "processCards": 5
+        },
+        "services": {
+          "overflow": false,
+          "scrollWidth": 1152,
+          "innerWidth": 1152
+        }
+      },
+      "1.5x": {
+        "width": 960,
+        "height": 600,
+        "home": {
+          "overflow": false,
+          "scrollWidth": 960,
+          "innerWidth": 960,
+          "processCards": 5
+        },
+        "services": {
+          "overflow": false,
+          "scrollWidth": 960,
+          "innerWidth": 960
+        }
+      },
+      "2x": {
+        "width": 720,
+        "height": 450,
+        "home": {
+          "overflow": false,
+          "scrollWidth": 720,
+          "innerWidth": 720,
+          "processCards": 5
+        },
+        "services": {
+          "overflow": false,
+          "scrollWidth": 720,
+          "innerWidth": 720
+        }
+      }
+    },
+    "pass": true
+  }
+}

@@ -321,3 +321,46 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+/* v1.9 artwork motion */
+.particle-field-motion { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .particle-field-animated .particle-field-motion { animation: particle-drift 18s ease-in-out infinite alternate; }
+}
+@keyframes particle-drift {
+  from { transform: translate3d(-1.5%, -0.8%, 0); opacity: .82; }
+  to { transform: translate3d(1.5%, 0.8%, 0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce), (max-width: 479px) {
+  .particle-field-animated .particle-field-motion { animation: none !important; }
+}
+
+/* v1.9 dedicated process timeline */
+.process-page-timeline { position: relative; }
+.process-page-row { position: relative; padding-left: 2rem; }
+.process-page-row::before {
+  content: '';
+  position: absolute;
+  left: 0.45rem;
+  top: 1.9rem;
+  width: 9px;
+  height: 9px;
+  background: var(--theme-accent);
+  border: 2px solid var(--theme-background);
+  z-index: 1;
+}
+.process-page-row:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: calc(0.45rem + 4px);
+  top: 2.4rem;
+  bottom: -1px;
+  width: 1px;
+  background: var(--theme-border);
+}
+@media (min-width: 1024px) {
+  .process-page-row { padding-left: 2.5rem; }
+  .process-page-row::before { left: 0.65rem; }
+  .process-page-row:not(:last-child)::after { left: calc(0.65rem + 4px); }
+}
+.particle-field-paused .particle-field-motion { animation-play-state: paused; }

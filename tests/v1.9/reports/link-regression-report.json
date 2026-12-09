@@ -1,0 +1,127 @@
+{
+  "pagesScanned": 17,
+  "uniqueInternalHrefs": 20,
+  "failures": [],
+  "checks": [
+    {
+      "href": "/",
+      "routeExists": true,
+      "status": 200,
+      "hashExists": true
+    },
+    {
+      "href": "/work/",
+      "routeExists": true,
+      "status": 200,
+      "hashExists": true
+    },
+    {
+      "href": "/services/",
+      "routeExists": true,
+      "status": 200,
+      "hashExists": true
+    },
+    {
+      "href": "/process/",
+      "routeExists": true,
+      "status": 200,
+      "hashExists": true
+    },
+    {
+      "href": "/about/",
+      "routeExists": true,
+      "status": 200,
+      "hashExists": true
+    },
+    {
+      "href": "/contact/",
+      "routeExists": true,
+      "status": 200,
+      "hashExists": true
+    },
+    {
+      "href": "/work/tcm-praxis-weissenberger-lu/",
+      "routeExists": true,
+      "status": 200,
+      "hashExists": true
+    },
+    {
+      "href": "/work/samaritains-fribourg/",
+      "routeExists": true,
+      "status": 200,
+      "hashExists": true
+    },
+    {
+      "href": "/work/lia-noble/",
+      "routeExists": true,
+      "status": 200,
+      "hashExists": true
+    },
+    {
+      "href": "/work/ecrin-du-felin/",
+      "routeExists": true,
+      "status": 200,
+      "hashExists": true
+    },
+    {
+      "href": "/services/web-design/",
+      "routeExists": true,
+      "status": 200,
+      "hashExists": true
+    },
+    {
+      "href": "/services/online-booking/",
+      "routeExists": true,
+      "status": 200,
+      "hashExists": true
+    },
+    {
+      "href": "/services/e-commerce/",
+      "routeExists": true,
+      "status": 200,
+      "hashExists": true
+    },
+    {
+      "href": "/services/ai-automation/",
+      "routeExists": true,
+      "status": 200,
+      "hashExists": true
+    },
+    {
+      "href": "/services/website-care/",
+      "routeExists": true,
+      "status": 200,
+      "hashExists": true
+    },
+    {
+      "href": "/#faq",
+      "routeExists": true,
+      "status": 200,
+      "hashExists": true
+    },
+    {
+      "href": "/privacy-policy/",
+      "routeExists": true,
+      "status": 200,
+      "hashExists": true
+    },
+    {
+      "href": "/legal-notice/",
+      "routeExists": true,
+      "status": 200,
+      "hashExists": true
+    },
+    {
+      "href": "/#work",
+      "routeExists": true,
+      "status": 200,
+      "hashExists": true
+    },
+    {
+      "href": "/about/#working-together",
+      "routeExists": true,
+      "status": 200,
+      "hashExists": true
+    }
+  ]
+}

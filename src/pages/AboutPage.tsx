@@ -2,7 +2,6 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PROJECTS } from '../data/projects';
 import { ABOUT_COLLABORATION_STEPS } from '../data/process';
 import { sitePath } from '../utils/navigation';
-import { BlueRibbonBackdrop } from '../components/BlueRibbonBackdrop';
 import { EnquiryForm } from '../components/EnquiryForm';
 import {
   ApprovedTestimonial,
@@ -69,11 +68,6 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         aria-labelledby="about-hero-heading"
         className="section relative overflow-hidden bg-[var(--theme-background)]"
       >
-        <BlueRibbonBackdrop
-          variant="right-sweep"
-          className="absolute right-0 top-0 w-[640px] opacity-60"
-        />
-
         <div className="container-standard relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end">
           <div className="lg:col-span-7 space-y-6">
             <div className="flex items-center gap-3">
@@ -417,11 +411,6 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         aria-labelledby="about-contact-heading"
         className="section relative bg-[var(--theme-background)] border-t border-[var(--theme-border)] overflow-hidden"
       >
-        <BlueRibbonBackdrop
-          variant="right-sweep"
-          className="absolute right-0 top-0 w-[560px] opacity-50"
-        />
-
         <div className="container-standard relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-5 space-y-5">
             <div className="flex items-center gap-3">

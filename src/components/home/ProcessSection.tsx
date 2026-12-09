@@ -1,7 +1,8 @@
 import { ArrowUpRight } from 'lucide-react';
 import { HOME_PROCESS_STEPS } from '../../data/process';
 import { sitePath } from '../../utils/navigation';
-import { BlueRibbonBackdrop } from '../BlueRibbonBackdrop';
+import { ProcessConnector } from '../artwork/ProcessConnector';
+import { ParticleFieldBackdrop } from '../artwork/ParticleFieldBackdrop';
 import { useTheme } from '../../context/ThemeContext';
 
 interface ProcessSectionProps {
@@ -134,10 +135,10 @@ function ProcessIllustration({ index }: { index: number }) {
 }
 
 const STEP_OFFSETS = [
-  'lg:mt-20',
-  'lg:mt-15',
-  'lg:mt-10',
-  'lg:mt-5',
+  'xl:mt-20',
+  'xl:mt-15',
+  'xl:mt-10',
+  'xl:mt-5',
   'lg:mt-0',
 ];
 
@@ -148,9 +149,12 @@ export function ProcessSection({ onNavigate }: ProcessSectionProps) {
       aria-labelledby="home-process-heading"
       className="section scroll-mt-[72px] relative bg-[var(--theme-background)] text-[var(--theme-text)] border-t border-[var(--theme-border)] overflow-hidden transition-colors duration-200"
     >
-      <BlueRibbonBackdrop
-        variant="right-sweep"
-        className="absolute -right-24 -bottom-24 w-[620px] opacity-55"
+      <ParticleFieldBackdrop
+        variant="orbital"
+        density={0.45}
+        intensity={0.42}
+        seed={41}
+        className="hidden lg:block absolute right-0 bottom-0 w-[420px] h-[260px]"
       />
 
       <div className="container-standard relative z-10">
@@ -191,34 +195,13 @@ export function ProcessSection({ onNavigate }: ProcessSectionProps) {
           </div>
         </div>
 
-        {/* Rising Dashed Curved Connector (Desktop) */}
-        <div className="hidden lg:block relative h-12 -mb-4" aria-hidden="true">
-          <svg viewBox="0 0 1200 70" fill="none" className="w-full h-full">
-            <path
-              d="M95,58 C240,28 320,38 420,42 C560,46 660,12 820,26 C960,36 1050,14 1110,10"
-              stroke="var(--theme-accent)"
-              strokeOpacity="0.45"
-              strokeWidth="1.5"
-              strokeDasharray="4 4"
-            />
-            {[
-              { cx: 95, cy: 58 },
-              { cx: 345, cy: 36 },
-              { cx: 600, cy: 28 },
-              { cx: 855, cy: 24 },
-              { cx: 1110, cy: 10 },
-            ].map((dot, idx) => (
-              <circle key={idx} cx={dot.cx} cy={dot.cy} r="5.5" fill="var(--theme-accent)" />
-            ))}
-          </svg>
-        </div>
-
-        {/* 5 Staggered Step Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-5 items-stretch">
+        {/* Responsive measured process connector */}
+        <ProcessConnector className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4 lg:gap-5 items-stretch pt-8 xl:pt-10">
           {HOME_PROCESS_STEPS.map((item, idx) => (
             <article
               key={item.step}
-              className={`rounded-none bg-[var(--theme-surface-alt)] border border-[var(--theme-border)] p-6 flex flex-col min-h-[290px] ${
+              data-process-step
+              className={`rounded-none bg-[var(--theme-surface-alt)] border border-[var(--theme-border)] p-6 pl-12 md:pl-6 flex flex-col min-h-[290px] ${
                 STEP_OFFSETS[idx] || ''
               }`}
             >
@@ -244,7 +227,7 @@ export function ProcessSection({ onNavigate }: ProcessSectionProps) {
               <ProcessIllustration index={idx} />
             </article>
           ))}
-        </div>
+        </ProcessConnector>
       </div>
     </section>
   );

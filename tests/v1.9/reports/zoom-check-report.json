@@ -1,0 +1,17 @@
+{
+  "125%": {
+    "overflow": false,
+    "processCards": 5,
+    "firstFocusable": true
+  },
+  "150%": {
+    "overflow": false,
+    "processCards": 5,
+    "firstFocusable": true
+  },
+  "200%": {
+    "overflow": false,
+    "processCards": 5,
+    "firstFocusable": true
+  }
+}

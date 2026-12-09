@@ -679,3 +679,8 @@ This update supersedes earlier 1760px wide / 1600px standard layout rules. All p
 Desktop uses a single full-bleed Three.js canvas behind the content grid, with a larger initial sculpture and a measured right-side rotation target. The existing shared project anchors are 22–24% of the right frame (previously 30–33%). Final Work grid sizes remain unchanged. Mobile artwork and static Selected Work behavior are preserved. The fixed right-side section index is removed. Header and footer Process links open /process/; active header states reflect page routes, not homepage scrolling. Intentional in-page CTAs and FAQ links remain.
 
 Verification status: source changes committed for GitHub Pages preview; CI build and visual browser review are separate checks. No new responsive or animation test results are asserted here.
+
+
+## v1.9 - Artwork System and Responsive Process Refinement
+
+The repeated decorative blue ribbon background is retired. Secondary artwork now uses the documented particle-field and service illustration system in `docs/ARTWORK-SYSTEM.md`. Homepage process artwork is measured from real card positions; detailed process content uses a responsive numbered timeline. All approved typography, colour, spacing, rectangular geometry, dark/light themes, real project imagery, Three.js hero and Hero-to-Work animation remain locked.

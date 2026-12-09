@@ -1,0 +1,65 @@
+{
+  "767": {
+    "overflow": false,
+    "cards": 5,
+    "connector": true,
+    "circles": 5,
+    "scrollWidth": 767
+  },
+  "768": {
+    "overflow": false,
+    "cards": 5,
+    "connector": false,
+    "circles": 0,
+    "scrollWidth": 768
+  },
+  "769": {
+    "overflow": false,
+    "cards": 5,
+    "connector": false,
+    "circles": 0,
+    "scrollWidth": 769
+  },
+  "1023": {
+    "overflow": false,
+    "cards": 5,
+    "connector": false,
+    "circles": 0,
+    "scrollWidth": 1023
+  },
+  "1024": {
+    "overflow": false,
+    "cards": 5,
+    "connector": false,
+    "circles": 0,
+    "scrollWidth": 1024
+  },
+  "1025": {
+    "overflow": false,
+    "cards": 5,
+    "connector": false,
+    "circles": 0,
+    "scrollWidth": 1025
+  },
+  "1279": {
+    "overflow": false,
+    "cards": 5,
+    "connector": false,
+    "circles": 0,
+    "scrollWidth": 1279
+  },
+  "1280": {
+    "overflow": false,
+    "cards": 5,
+    "connector": true,
+    "circles": 5,
+    "scrollWidth": 1280
+  },
+  "1281": {
+    "overflow": false,
+    "cards": 5,
+    "connector": true,
+    "circles": 5,
+    "scrollWidth": 1281
+  }
+}

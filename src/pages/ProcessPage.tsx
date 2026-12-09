@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { DETAILED_PROCESS_STAGES } from '../data/process';
 import { sitePath } from '../utils/navigation';
+import { ParticleFieldBackdrop } from '../components/artwork/ParticleFieldBackdrop';
 
 interface ProcessPageProps {
   onNavigate: (path: string) => void;
@@ -47,13 +48,21 @@ export function ProcessPage({ onNavigate }: ProcessPageProps) {
       </section>
 
       {/* Five Stages — Numbered editorial rows */}
-      <section aria-label="Five project stages" className="section">
-        <div className="container-standard">
-          <div className="border-b border-[var(--theme-border)]">
+      <section aria-label="Five project stages" className="section relative overflow-hidden">
+        <ParticleFieldBackdrop
+          variant="orbital"
+          density={0.35}
+          intensity={0.28}
+          seed={64}
+          className="hidden xl:block absolute right-0 top-0 w-[420px] h-[280px]"
+        />
+        <div className="container-standard relative z-10">
+          <div className="process-page-timeline border-b border-[var(--theme-border)]">
             {DETAILED_PROCESS_STAGES.map((stage) => (
               <article
                 key={stage.step}
-                className="numbered-row grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+                data-process-step
+                className="numbered-row process-page-row grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
               >
                 <div className="lg:col-span-5 space-y-3">
                   <span className="font-label uppercase text-[var(--theme-accent-text)] tabular-nums block">

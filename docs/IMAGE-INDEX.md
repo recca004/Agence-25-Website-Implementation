@@ -102,3 +102,8 @@ All 59 available top-level image files (58 unique by SHA-256) from the design co
 
 - Real Mario portrait (text-led founder panels are rendered cleanly in `AboutTeaserSection.tsx` and `AboutPage.tsx` without empty placeholder frames), official vector/SVG wordmark exports (`BrandWordmark` renders typographically), approved client testimonial (`ClientFeedbackSection.tsx` stays hidden until supplied), original 3D sculpture exports/poster, real booking-flow screenshots, actual reel/introduction video, and verified E-commerce / AI automation / Website care screenshots (UI avoids misattributing unrelated screenshots or showing empty mockup boxes).
 - The four real owner-supplied project screenshots are served from `public/images/projects/` and resolved through `sitePath(...)` across `/` and GitHub Pages `/Agence-25-Website-Implementation/`.
+
+
+## v1.9 generated SVG artwork
+
+v1.9 adds code-generated inline SVG artwork rather than raster image assets: `ParticleFieldBackdrop` (horizontal, diagonal, cluster, orbital variants), `ServiceIllustration` for `web-design`, `online-booking`, `e-commerce`, `ai-automation` and `maintenance`, and `ProcessConnector`. These assets have no external image requests and are documented in `docs/ARTWORK-SYSTEM.md`. The decorative BlueRibbonBackdrop system is retired; the homepage Three.js sculpture remains the signature artwork. Real owner-supplied project screenshots remain the only client project imagery.

@@ -15,8 +15,9 @@ import { PROJECTS } from '../data/projects';
 import { getServiceById, SERVICES, ServiceId } from '../data/services';
 import { GUIDE_PRICES, SERVICES_HELP_FAQ } from '../data/faq';
 import { sitePath } from '../utils/navigation';
-import { BlueRibbonBackdrop } from '../components/BlueRibbonBackdrop';
 import { Accordion } from '../components/Accordion';
+import { ParticleFieldBackdrop } from '../components/artwork/ParticleFieldBackdrop';
+import { ServiceIllustration } from '../components/artwork/ServiceIllustration';
 import { EnquiryForm } from '../components/EnquiryForm';
 
 interface ServicesPageProps {
@@ -77,9 +78,12 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
         className="pt-10 pb-12 md:pt-12 md:pb-14 lg:py-[var(--section-space)] relative overflow-hidden bg-[var(--theme-background)]"
       >
         {isDesktop && (
-          <BlueRibbonBackdrop
-            variant="right-sweep"
-            className="hidden lg:block absolute right-0 top-0 w-[640px] opacity-65"
+          <ParticleFieldBackdrop
+            variant="diagonal"
+            density={0.55}
+            intensity={0.42}
+            seed={52}
+            className="hidden lg:block absolute right-0 top-0 w-[520px] h-[360px]"
           />
         )}
 
@@ -270,6 +274,9 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                   {svc.overviewDescription}
                 </p>
 
+                <div className="mb-4 border border-[var(--theme-border)] bg-[var(--theme-surface-alt)] p-3">
+                  <ServiceIllustration service={svc.id} size="standard" />
+                </div>
                 <div className="pt-2">
                   <a
                     href={sitePath(svc.route)}
@@ -317,6 +324,9 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                   </div>
                 </div>
 
+                <div className="hidden lg:block w-44 shrink-0">
+                  <ServiceIllustration service={svc.id} size="compact" />
+                </div>
                 <a
                   href={sitePath(svc.route)}
                   onClick={(e) => {

@@ -1,0 +1,790 @@
+{
+  "widths": {
+    "320-dark": {
+      "overflow": false,
+      "scrollWidth": 320,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "320-light": {
+      "overflow": false,
+      "scrollWidth": 320,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "360-dark": {
+      "overflow": false,
+      "scrollWidth": 360,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "360-light": {
+      "overflow": false,
+      "scrollWidth": 360,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "390-dark": {
+      "overflow": false,
+      "scrollWidth": 390,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "390-light": {
+      "overflow": false,
+      "scrollWidth": 390,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "430-dark": {
+      "overflow": false,
+      "scrollWidth": 430,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "430-light": {
+      "overflow": false,
+      "scrollWidth": 430,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "480-dark": {
+      "overflow": false,
+      "scrollWidth": 480,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "480-light": {
+      "overflow": false,
+      "scrollWidth": 480,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "600-dark": {
+      "overflow": false,
+      "scrollWidth": 600,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "600-light": {
+      "overflow": false,
+      "scrollWidth": 600,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "768-dark": {
+      "overflow": false,
+      "scrollWidth": 768,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "768-light": {
+      "overflow": false,
+      "scrollWidth": 768,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "820-dark": {
+      "overflow": false,
+      "scrollWidth": 820,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "820-light": {
+      "overflow": false,
+      "scrollWidth": 820,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "1024-dark": {
+      "overflow": false,
+      "scrollWidth": 1024,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "1024-light": {
+      "overflow": false,
+      "scrollWidth": 1024,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "1100-dark": {
+      "overflow": false,
+      "scrollWidth": 1100,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "1100-light": {
+      "overflow": false,
+      "scrollWidth": 1100,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "1280-dark": {
+      "overflow": false,
+      "scrollWidth": 1280,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "1280-light": {
+      "overflow": false,
+      "scrollWidth": 1280,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "1366-dark": {
+      "overflow": false,
+      "scrollWidth": 1366,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "1366-light": {
+      "overflow": false,
+      "scrollWidth": 1366,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "1440-dark": {
+      "overflow": false,
+      "scrollWidth": 1440,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "1440-light": {
+      "overflow": false,
+      "scrollWidth": 1440,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "1600-dark": {
+      "overflow": false,
+      "scrollWidth": 1600,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "1600-light": {
+      "overflow": false,
+      "scrollWidth": 1600,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "1920-dark": {
+      "overflow": false,
+      "scrollWidth": 1920,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "1920-light": {
+      "overflow": false,
+      "scrollWidth": 1920,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "2560-dark": {
+      "overflow": false,
+      "scrollWidth": 2560,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "2560-light": {
+      "overflow": false,
+      "scrollWidth": 2560,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "3440-dark": {
+      "overflow": false,
+      "scrollWidth": 3440,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    },
+    "3440-light": {
+      "overflow": false,
+      "scrollWidth": 3440,
+      "h1": 1,
+      "canvases": 1,
+      "particleSvgs": 2,
+      "ribbonText": false
+    }
+  },
+  "themes": {
+    "persisted": "light",
+    "afterReload": "light"
+  },
+  "routes": [
+    {
+      "route": "/",
+      "status": 200,
+      "h1": 1,
+      "overflow": false
+    },
+    {
+      "route": "/about/",
+      "status": 200,
+      "h1": 1,
+      "overflow": false
+    },
+    {
+      "route": "/work/",
+      "status": 200,
+      "h1": 1,
+      "overflow": false
+    },
+    {
+      "route": "/work/tcm-praxis-weissenberger-lu/",
+      "status": 200,
+      "h1": 1,
+      "overflow": false
+    },
+    {
+      "route": "/work/samaritains-fribourg/",
+      "status": 200,
+      "h1": 1,
+      "overflow": false
+    },
+    {
+      "route": "/work/lia-noble/",
+      "status": 200,
+      "h1": 1,
+      "overflow": false
+    },
+    {
+      "route": "/work/ecrin-du-felin/",
+      "status": 200,
+      "h1": 1,
+      "overflow": false
+    },
+    {
+      "route": "/services/",
+      "status": 200,
+      "h1": 1,
+      "overflow": false
+    },
+    {
+      "route": "/services/web-design/",
+      "status": 200,
+      "h1": 1,
+      "overflow": false
+    },
+    {
+      "route": "/services/online-booking/",
+      "status": 200,
+      "h1": 1,
+      "overflow": false
+    },
+    {
+      "route": "/services/e-commerce/",
+      "status": 200,
+      "h1": 1,
+      "overflow": false
+    },
+    {
+      "route": "/services/ai-automation/",
+      "status": 200,
+      "h1": 1,
+      "overflow": false
+    },
+    {
+      "route": "/services/website-care/",
+      "status": 200,
+      "h1": 1,
+      "overflow": false
+    },
+    {
+      "route": "/process/",
+      "status": 200,
+      "h1": 1,
+      "overflow": false
+    },
+    {
+      "route": "/contact/",
+      "status": 200,
+      "h1": 1,
+      "overflow": false
+    },
+    {
+      "route": "/privacy-policy/",
+      "status": 200,
+      "h1": 1,
+      "overflow": false
+    },
+    {
+      "route": "/legal-notice/",
+      "status": 200,
+      "h1": 1,
+      "overflow": false
+    }
+  ],
+  "process": {
+    "390": {
+      "boxW": 350,
+      "boxH": 1952.5,
+      "cards": [
+        {
+          "x": 175,
+          "left": 0,
+          "top": 32,
+          "bottom": 424.25
+        },
+        {
+          "x": 175,
+          "left": 0,
+          "top": 440.25,
+          "bottom": 810.8125
+        },
+        {
+          "x": 175,
+          "left": 0,
+          "top": 826.8125,
+          "bottom": 1197.375
+        },
+        {
+          "x": 175,
+          "left": 0,
+          "top": 1213.375,
+          "bottom": 1565.9375
+        },
+        {
+          "x": 175,
+          "left": 0,
+          "top": 1581.9375,
+          "bottom": 1952.5
+        }
+      ],
+      "circles": [
+        {
+          "x": 20,
+          "y": 44
+        },
+        {
+          "x": 20,
+          "y": 452.25
+        },
+        {
+          "x": 20,
+          "y": 838.8125
+        },
+        {
+          "x": 20,
+          "y": 1225.375
+        },
+        {
+          "x": 20,
+          "y": 1593.9375
+        }
+      ],
+      "xDeltas": [
+        155,
+        155,
+        155,
+        155,
+        155
+      ],
+      "hasSvg": true
+    },
+    "768": {
+      "boxW": 704,
+      "boxH": 1197.375,
+      "cards": [
+        {
+          "x": 172,
+          "left": 0,
+          "top": 32,
+          "bottom": 424.25
+        },
+        {
+          "x": 532,
+          "left": 360,
+          "top": 32,
+          "bottom": 424.25
+        },
+        {
+          "x": 172,
+          "left": 0,
+          "top": 440.25,
+          "bottom": 810.8125
+        },
+        {
+          "x": 532,
+          "left": 360,
+          "top": 440.25,
+          "bottom": 810.8125
+        },
+        {
+          "x": 172,
+          "left": 0,
+          "top": 826.8125,
+          "bottom": 1197.375
+        }
+      ],
+      "circles": [],
+      "xDeltas": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "hasSvg": false
+    },
+    "1024": {
+      "boxW": 944,
+      "boxH": 1129.6875,
+      "cards": [
+        {
+          "x": 231,
+          "left": 0,
+          "top": 32,
+          "bottom": 384.5625
+        },
+        {
+          "x": 713,
+          "left": 482,
+          "top": 32,
+          "bottom": 384.5625
+        },
+        {
+          "x": 231,
+          "left": 0,
+          "top": 404.5625,
+          "bottom": 757.125
+        },
+        {
+          "x": 713,
+          "left": 482,
+          "top": 404.5625,
+          "bottom": 757.125
+        },
+        {
+          "x": 231,
+          "left": 0,
+          "top": 777.125,
+          "bottom": 1129.6875
+        }
+      ],
+      "circles": [],
+      "xDeltas": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "hasSvg": false
+    },
+    "1280": {
+      "boxW": 1184,
+      "boxH": 573.625,
+      "cards": [
+        {
+          "x": 110.3984375,
+          "left": 0,
+          "top": 120,
+          "bottom": 573.625
+        },
+        {
+          "x": 351.1953125,
+          "left": 240.796875,
+          "top": 100,
+          "bottom": 573.625
+        },
+        {
+          "x": 591.9921875,
+          "left": 481.59375,
+          "top": 80,
+          "bottom": 573.625
+        },
+        {
+          "x": 832.7890625,
+          "left": 722.390625,
+          "top": 60,
+          "bottom": 573.625
+        },
+        {
+          "x": 1073.59375,
+          "left": 963.1875,
+          "top": 40,
+          "bottom": 573.625
+        }
+      ],
+      "circles": [
+        {
+          "x": 110.3984375,
+          "y": 102
+        },
+        {
+          "x": 351.1953125,
+          "y": 82
+        },
+        {
+          "x": 591.9921875,
+          "y": 62
+        },
+        {
+          "x": 832.7890625,
+          "y": 42
+        },
+        {
+          "x": 1073.59375,
+          "y": 22
+        }
+      ],
+      "xDeltas": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hasSvg": true
+    },
+    "1440": {
+      "boxW": 1312,
+      "boxH": 555.625,
+      "cards": [
+        {
+          "x": 123.1953125,
+          "left": 0,
+          "top": 120,
+          "bottom": 555.625
+        },
+        {
+          "x": 389.59375,
+          "left": 266.390625,
+          "top": 100,
+          "bottom": 555.625
+        },
+        {
+          "x": 655.9921875,
+          "left": 532.796875,
+          "top": 80,
+          "bottom": 555.625
+        },
+        {
+          "x": 922.390625,
+          "left": 799.1875,
+          "top": 60,
+          "bottom": 555.625
+        },
+        {
+          "x": 1188.7890625,
+          "left": 1065.59375,
+          "top": 40,
+          "bottom": 555.625
+        }
+      ],
+      "circles": [
+        {
+          "x": 123.1953125,
+          "y": 102
+        },
+        {
+          "x": 389.59375,
+          "y": 82
+        },
+        {
+          "x": 655.9921875,
+          "y": 62
+        },
+        {
+          "x": 922.390625,
+          "y": 42
+        },
+        {
+          "x": 1188.7890625,
+          "y": 22
+        }
+      ],
+      "xDeltas": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hasSvg": true
+    },
+    "1920": {
+      "boxW": 1632,
+      "boxH": 512.25,
+      "cards": [
+        {
+          "x": 155.1953125,
+          "left": 0,
+          "top": 120,
+          "bottom": 512.25
+        },
+        {
+          "x": 485.59375,
+          "left": 330.390625,
+          "top": 100,
+          "bottom": 512.25
+        },
+        {
+          "x": 815.9921875,
+          "left": 660.796875,
+          "top": 80,
+          "bottom": 512.25
+        },
+        {
+          "x": 1146.390625,
+          "left": 991.1875,
+          "top": 60,
+          "bottom": 512.25
+        },
+        {
+          "x": 1476.7890625,
+          "left": 1321.59375,
+          "top": 40,
+          "bottom": 512.25
+        }
+      ],
+      "circles": [
+        {
+          "x": 155.1953125,
+          "y": 102
+        },
+        {
+          "x": 485.59375,
+          "y": 82
+        },
+        {
+          "x": 815.9921875,
+          "y": 62
+        },
+        {
+          "x": 1146.390625,
+          "y": 42
+        },
+        {
+          "x": 1476.7890625,
+          "y": 22
+        }
+      ],
+      "xDeltas": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hasSvg": true
+    },
+    "resizeUpdate": {
+      "beforeX": [
+        123.1953125,
+        389.59375,
+        655.9921875,
+        922.390625,
+        1188.7890625
+      ],
+      "afterX": [
+        110.3984375,
+        351.1953125,
+        591.9921875,
+        832.7890625,
+        1073.59375
+      ],
+      "changed": true
+    }
+  },
+  "hero": {
+    "desktopMovingCards": 4,
+    "desktopCanvasCount": 1,
+    "mobileWorkImages": 4,
+    "mobileMovingLayerVisible": false
+  },
+  "accessibility": {
+    "reducedMotionAnimation": "none",
+    "decorativeFocusable": false
+  },
+  "errors": [],
+  "consoleErrors": [],
+  "notFound": {
+    "status": 200,
+    "body": true
+  },
+  "summary": {
+    "overflowFailures": [],
+    "ribbonFailures": [],
+    "routeFailures": [],
+    "desktopAlignment": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "desktopAlignmentPass": true,
+    "mobileTimelinePresent": true,
+    "tabletConnectorAbsent": true,
+    "errors": 0,
+    "consoleErrors": 0
+  }
+}

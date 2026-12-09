@@ -1,7 +1,8 @@
 import { ArrowRight, ArrowUpRight, Calendar, Code2, ShieldCheck, ShoppingCart, Sparkles } from 'lucide-react';
 import { HOME_SERVICES_ORDER, SERVICES, ServiceId } from '../../data/services';
 import { sitePath } from '../../utils/navigation';
-import { useTheme } from '../../context/ThemeContext';
+import { ServiceIllustration } from '../artwork/ServiceIllustration';
+import { ParticleFieldBackdrop } from '../artwork/ParticleFieldBackdrop';
 
 interface ServicesSectionProps {
   onNavigate: (path: string) => void;
@@ -23,138 +24,6 @@ function ServiceIcon({ id }: { id: ServiceId }) {
   }
 }
 
-function ServiceCardArtwork({ id }: { id: ServiceId }) {
-  const { theme } = useTheme();
-  const isLight = theme === 'light';
-  const strokeAccent = isLight ? '#006DAA' : '#7AD4FF';
-  const strokeMid = isLight ? '#0693E3' : '#56C4FF';
-
-  if (id === 'web-design') {
-    return (
-      <svg viewBox="0 0 280 140" fill="none" className="w-full h-32 mt-auto" aria-hidden="true">
-        <defs>
-          <linearGradient id={`svc-web-${theme}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor={strokeMid} stopOpacity={isLight ? '0.45' : '0.8'} />
-            <stop offset="100%" stopColor="#006DAA" stopOpacity="0.2" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M-10,145 C15,45 120,15 215,65 C255,88 275,115 290,145"
-          stroke={`url(#svc-web-${theme})`}
-          strokeWidth="28"
-          strokeLinecap="round"
-        />
-        <path
-          d="M5,145 C30,58 125,28 212,72"
-          stroke={strokeAccent}
-          strokeOpacity="0.7"
-          strokeWidth="1.5"
-        />
-      </svg>
-    );
-  }
-  if (id === 'e-commerce') {
-    return (
-      <svg viewBox="0 0 280 140" fill="none" className="w-full h-32 mt-auto" aria-hidden="true">
-        <rect
-          x="18"
-          y="78"
-          width="90"
-          height="70"
-          rx="10"
-          fill="#0693E3"
-          fillOpacity={isLight ? '0.1' : '0.18'}
-          stroke={strokeMid}
-          strokeOpacity="0.45"
-        />
-        <rect
-          x="65"
-          y="54"
-          width="102"
-          height="92"
-          rx="12"
-          fill="#0693E3"
-          fillOpacity={isLight ? '0.14' : '0.22'}
-          stroke={strokeMid}
-          strokeOpacity="0.6"
-        />
-        <rect
-          x="118"
-          y="28"
-          width="132"
-          height="118"
-          rx="14"
-          fill="#0693E3"
-          fillOpacity={isLight ? '0.18' : '0.28'}
-          stroke={strokeAccent}
-          strokeOpacity="0.75"
-        />
-      </svg>
-    );
-  }
-  if (id === 'online-booking') {
-    return (
-      <svg viewBox="0 0 280 140" fill="none" className="w-full h-32 mt-auto" aria-hidden="true">
-        <rect
-          x="32"
-          y="26"
-          width="216"
-          height="120"
-          rx="16"
-          transform="rotate(-4 140 86)"
-          fill="#0693E3"
-          fillOpacity={isLight ? '0.12' : '0.22'}
-          stroke={strokeMid}
-          strokeOpacity="0.6"
-        />
-        <rect
-          x="148"
-          y="62"
-          width="54"
-          height="50"
-          rx="10"
-          fill="#006DAA"
-          fillOpacity={isLight ? '0.88' : '0.78'}
-          stroke={strokeAccent}
-        />
-        <path
-          d="M164 87 L172 95 L188 78"
-          stroke="#FFFFFF"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 280 140" fill="none" className="w-full h-32 mt-auto" aria-hidden="true">
-      <ellipse
-        cx="138"
-        cy="102"
-        rx="88"
-        ry="24"
-        transform="rotate(-10 138 102)"
-        fill="#0693E3"
-        fillOpacity={isLight ? '0.12' : '0.22'}
-        stroke={strokeMid}
-        strokeOpacity="0.65"
-      />
-      <ellipse
-        cx="144"
-        cy="66"
-        rx="88"
-        ry="24"
-        transform="rotate(-10 144 66)"
-        fill="#0693E3"
-        fillOpacity={isLight ? '0.2' : '0.34'}
-        stroke={strokeAccent}
-        strokeOpacity="0.85"
-      />
-    </svg>
-  );
-}
-
 export function ServicesSection({ onNavigate }: ServicesSectionProps) {
   const mainServices = HOME_SERVICES_ORDER.map(
     (id) => SERVICES.find((s) => s.id === id)!,
@@ -167,6 +36,13 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
       aria-labelledby="home-services-heading"
       className="section relative bg-[var(--theme-background)] text-[var(--theme-text)] border-t border-[var(--theme-border)] overflow-hidden transition-colors duration-200"
     >
+      <ParticleFieldBackdrop
+        variant="horizontal"
+        density={0.35}
+        intensity={0.32}
+        seed={32}
+        className="hidden xl:block absolute right-0 top-16 w-[520px] h-[240px]"
+      />
       <div className="container-standard relative z-10">
         {/* Top split header */}
         <div className="split-head">
@@ -239,7 +115,7 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
               </a>
 
               <div className="mt-auto transition-transform duration-300 group-hover:-translate-y-1">
-                <ServiceCardArtwork id={svc.id} />
+                <ServiceIllustration service={svc.id} size="compact" />
               </div>
             </article>
           ))}
@@ -264,6 +140,9 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
             </div>
           </div>
 
+          <div className="hidden md:block w-40 shrink-0">
+            <ServiceIllustration service="maintenance" size="compact" />
+          </div>
           <a
             href={sitePath(maintenance.route)}
             onClick={(e) => {

@@ -1,0 +1,63 @@
+{
+  "heroTransition": {
+    "initialCount": 4,
+    "forwardCount": 4,
+    "forwardCenterDeltas": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "reverseCenterDeltas": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "forwardTransform": [
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "matrix(1, 0, 0, 1, 0, 0)"
+    ],
+    "scrollPositions": {
+      "initial": 0,
+      "forward": 804,
+      "reverse": 0
+    }
+  },
+  "mobileLandscape": {
+    "overflow": false,
+    "h1": 1
+  },
+  "keyboard": {
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to content",
+      "aria": null,
+      "visible": true
+    }
+  },
+  "internalNavigation": {
+    "url": "http://localhost:3000/services/",
+    "h1": "Web design, online booking and e-commerce for Swiss businesses."
+  },
+  "contact": {
+    "forms": 1,
+    "inputs": 8,
+    "previewNotice": true,
+    "overflow": false
+  },
+  "webglDisabled": {
+    "pageErrors": 0,
+    "domCanvases": 0,
+    "h1": 1,
+    "bodyReadable": true
+  },
+  "zoomApproximation": {
+    "zoom": "150% CSS zoom approximation",
+    "overflow": false,
+    "connectorCircles": 20
+  },
+  "errors": []
+}

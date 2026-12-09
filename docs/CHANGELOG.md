@@ -4,6 +4,29 @@ All notable implementation milestones across the Agence 25 website build are rec
 
 ---
 
+## [v1.9] - 2026-12-09 - Artwork System and Responsive Process Refinement
+
+### Added
+- `ParticleFieldBackdrop` with deterministic horizontal, diagonal, cluster and orbital SVG particle variants.
+- `ServiceIllustration` with five theme-aware service illustrations across compact, standard and hero sizes.
+- `ProcessConnector` using measured element positions, ResizeObserver and responsive SVG geometry.
+- Dedicated Process page timeline styling and restrained orbital artwork.
+- v1.9 Playwright validation scripts in `tests/v1.9/`; generated screenshots and reports remain in excluded local `test-results/v1.9/` artifacts.
+- `docs/ARTWORK-SYSTEM.md`.
+
+### Changed
+- Homepage service cards, Services overview and service detail heroes now use the shared service illustration family.
+- Homepage process connector is measured from rendered cards instead of fixed SVG coordinates.
+- Mobile process uses a visible left-side vertical timeline; wrapped tablet layouts avoid misleading cross-card connectors.
+
+### Removed
+- Retired and deleted `src/components/BlueRibbonBackdrop.tsx` and all customer-facing usages.
+
+### Preserved
+- Existing copy, all routes, dark/light themes, shared containers, real project screenshots, Three.js homepage sculpture, Hero-to-Work animation and approved mobile layout decisions.
+
+---
+
 ## [v1.8.1] — 2026-12-09 — Mobile Layout Refinement
 
 ### Changed

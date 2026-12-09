@@ -4,6 +4,7 @@ import { ServiceItem, getServiceById } from '../data/services';
 import { DETAILED_PROCESS_STAGES } from '../data/process';
 import { sitePath } from '../utils/navigation';
 import { Accordion } from '../components/Accordion';
+import { ServiceIllustration } from '../components/artwork/ServiceIllustration';
 
 interface ServiceDetailPageProps {
   service: ServiceItem;
@@ -49,7 +50,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
             <span>Back to all services</span>
           </a>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-7 space-y-4">
               <div className="flex items-center gap-3">
                 <p className="font-label uppercase text-[var(--theme-accent-text)] tabular-nums">
@@ -68,6 +69,9 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
             </div>
 
             <div className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-[var(--theme-border)] space-y-5">
+              <div className="hidden lg:block border border-[var(--theme-border)] bg-[var(--theme-surface)] p-4">
+                <ServiceIllustration service={service.id} size="hero" />
+              </div>
               <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55]">
                 {service.heroSubtitle}
               </p>

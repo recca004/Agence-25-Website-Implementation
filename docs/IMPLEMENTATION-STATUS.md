@@ -62,3 +62,60 @@ This update supersedes earlier 1760px wide / 1600px standard layout rules. All p
 Desktop uses a single full-bleed Three.js canvas behind the content grid, with a larger initial sculpture and a measured right-side rotation target. The existing shared project anchors are 22–24% of the right frame (previously 30–33%). Final Work grid sizes remain unchanged. Mobile artwork and static Selected Work behavior are preserved. The fixed right-side section index is removed. Header and footer Process links open /process/; active header states reflect page routes, not homepage scrolling. Intentional in-page CTAs and FAQ links remain.
 
 Verification status: source changes committed for GitHub Pages preview; CI build and visual browser review are separate checks. No new responsive or animation test results are asserted here.
+
+
+---
+
+## 5. v1.9 Verification & Test Results (9 December 2026)
+
+### Implemented
+
+- Retired and deleted `src/components/BlueRibbonBackdrop.tsx`; no rendered BlueRibbonBackdrop markup remains.
+- Added `src/components/artwork/ParticleFieldBackdrop.tsx` with deterministic seeded horizontal, diagonal, cluster and orbital SVG variants.
+- Added `src/components/artwork/ServiceIllustration.tsx` for `web-design`, `online-booking`, `e-commerce`, `ai-automation` and `maintenance`.
+- Added `src/components/artwork/ProcessConnector.tsx` using measured element positions, `ResizeObserver`, window resize and font-load recalculation.
+- Integrated the service illustration family into homepage service cards, Services overview cards/rows and individual service heroes.
+- Replaced fixed homepage process connector coordinates with measured desktop nodes and vertical ticks; mobile uses a visible left vertical timeline; wrapped tablet layouts omit misleading cross-card connectors.
+- Added a responsive editorial timeline and restrained orbital field to `/process/`.
+- Added `docs/ARTWORK-SYSTEM.md` and local v1.9 browser evidence in `test-results/v1.9/`.
+
+### Executed checks
+
+- `bun install --frozen-lockfile`: passed; no dependency changes.
+- `bun run lint` / `tsc --noEmit`: passed with exit code 0.
+- `bun run build:gh-pages`: passed with exit code 0; script prepared 17 preview routes and `404.html`.
+- Playwright final acceptance (`tests/v1.9/reports/final-acceptance-report.json`; generated local output in `test-results/v1.9/`):
+  - 17 required widths from 320px through 3440px checked in both dark and light themes.
+  - No horizontal overflow failures.
+  - No BlueRibbon markup failures.
+  - All 17 canonical routes returned HTTP 200 with one `h1` and no overflow.
+  - Missing-route fallback rendered HTTP 200 with 404 content in local SPA development mode.
+  - Desktop process node x-position deltas at 1440px: `[0, 0, 0, 0, 0]` pixels, within the required 2px tolerance. Boundary checks at 767/768/769, 1023/1024/1025 and 1279/1280/1281 showed the expected vertical/wrapped/horizontal connector modes with zero overflow (`boundary-check-report.json`).
+  - Connector positions changed correctly after live resize from 1440px to 1280px.
+  - Mobile vertical timeline present at 390px; wrapped tablet connectors absent at 768px and 1024px as designed.
+  - Four desktop moving hero portfolio cards present; one homepage canvas only; four static mobile Work images; mobile moving layer hidden.
+  - Theme toggle persisted as `light` through reload.
+  - Reduced-motion particle animation computed as `none`; decorative artwork was not keyboard-focusable. Viewport motion check confirmed offscreen particle fields paused and in-view fields ran (`viewport-motion-check.json`).
+  - Zero page errors and zero console errors in the acceptance run.
+- Supplemental Playwright acceptance (`tests/v1.9/reports/supplemental-acceptance-report.json`):
+  - Hero-to-Work forward center deltas: `[0, 0, 0, 0]` pixels; reverse deltas: `[0, 0, 0, 0]` pixels.
+  - Mobile landscape 844×390: no overflow, one `h1`.
+  - Keyboard first focus: visible “Skip to content” link.
+  - Header navigation to `/services/` succeeded. Route-return check after `/process/` → home found exactly one homepage connector SVG and five connector nodes (`route-return-check.json`).
+  - Contact preview form present with 8 fields/controls and prototype-only notice; no overflow. A local form-fill regression reached the “Enquiry details checked” preview confirmation with zero page errors (`form-regression-report.json`).
+  - WebGL-disabled Chromium: no page errors, no DOM canvas, homepage content remained readable.
+  - Internal link regression scanned all 17 routes and validated 20 unique internal hrefs, including hash targets: zero failures (`link-regression-report.json`).
+  - 125%, 150% and 200% CSS zoom approximations: no overflow, five process cards remained present.
+
+### Visual review evidence
+
+Final screenshots and contact sheets are stored in `test-results/v1.9/final/`. Earlier baseline comparison captures are in `test-results/v1.9/baseline/`. Review sheets are in `test-results/v1.9/`.
+
+### Known limitations and remaining issues
+
+- Browser zoom at 125%, 150% and 200% could not be controlled as real Chrome browser zoom with the available Playwright API. CSS-zoom approximations at all three levels passed without overflow; this is not identical to native browser zoom.
+- The large existing JavaScript bundle warning remains: about 1.15 MB minified / 305 kB gzip. This predates v1.9 and is not a build failure.
+- Vite reports the existing `__dirname` use in `vite.config.ts` as a future native-config compatibility warning.
+- `THREE.Clock` deprecation and headless screenshot WebGL `ReadPixels` performance warnings may still appear; no runtime page errors were observed.
+- The local dev server serves unknown routes as the React SPA fallback with HTTP 200; the static GitHub Pages build generates a physical `404.html` through `prepare-pages-preview.mjs`.
+- No production backend, paid service or external artwork dependency was added. Generated screenshots remain local validation artifacts rather than website assets.

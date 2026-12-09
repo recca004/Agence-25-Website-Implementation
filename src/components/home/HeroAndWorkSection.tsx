@@ -5,7 +5,6 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Calendar, Code2, ShoppingCart, Spa
 import { PROJECTS, ProjectItem } from '../../data/projects';
 import { sitePath } from '../../utils/navigation';
 import { HeroSculptureCanvas } from '../HeroSculptureCanvas';
-import { BlueRibbonBackdrop } from '../BlueRibbonBackdrop';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -441,11 +440,6 @@ export function HeroAndWorkSection({
         aria-labelledby="selected-work-heading"
         className="section relative"
       >
-        <BlueRibbonBackdrop
-          variant="right-sweep"
-          className="absolute right-0 top-0 w-[680px] max-w-[90vw] opacity-65"
-        />
-
         <div className="container-wide relative z-20">
           <div className="split-head">
             <div className="lg:col-span-7 space-y-3">

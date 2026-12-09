@@ -1,7 +1,6 @@
 import { ArrowUpRight, Calendar, FileCheck2, MessageSquare } from 'lucide-react';
 import { HOME_FAQ } from '../../data/faq';
 import { Accordion } from '../Accordion';
-import { BlueRibbonBackdrop } from '../BlueRibbonBackdrop';
 
 interface FaqAndContactSectionProps {
   onOpenEnquiry: () => void;
@@ -32,11 +31,6 @@ export function FaqAndContactSection({ onOpenEnquiry }: FaqAndContactSectionProp
       aria-labelledby="home-faq-heading"
       className="section relative bg-[var(--theme-background)] text-[var(--theme-text)] border-t border-[var(--theme-border)] overflow-hidden transition-colors duration-200"
     >
-      <BlueRibbonBackdrop
-        variant="right-sweep"
-        className="absolute right-0 bottom-0 w-[680px] max-w-[90vw] opacity-75"
-      />
-
       <div className="container-standard relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-start">
           {/* Left: FAQ (7 cols) */}
