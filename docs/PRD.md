@@ -1,7 +1,7 @@
 # Agence 25 — PRD.md
 
-Version 1.4 · 8 December 2026
-Status: design handover, not implemented or tested
+Version 1.6 · 8 December 2026
+Status: Phase 2 multi-page structure implemented with Global Design System (`Inter Variable`, `Geist Mono Variable`, `0px` UI geometry, `1px` hairline borders) as design-review prototype (pending page visual passes, case study copy, missing real assets, and backend configuration)
 
 ## 1. Product goal
 
@@ -11,20 +11,23 @@ The primary outcome is qualified project enquiries. The site should let visitors
 
 ## 2. Scope and audiences
 
-| Page | Route (proposed) | Design state |
+| Page | Route | Design & implementation state |
 |---|---|---|
-| Home | `/` | Main visual direction selected; signature transition specified |
-| About | `/about/` | Seven sections explored; featured project and evidence pending |
-| Services | `/services/` | Hero and Help choosing liked; service selector option 3 selected; contact explored and page design pass closed |
-| Website design & redesign | `/services/web-design/` | Future design pass |
-| Online booking | `/services/online-booking/` | Future design pass |
-| E-commerce | `/services/e-commerce/` | Future design pass |
-| AI & automation | `/services/ai-automation/` | Future design pass |
-| Website care & maintenance | `/services/website-care/` | Future design pass |
+| Home | `/` | Phase 1 approved direction implemented (Three.js sculpture + Hero-to-Work ScrollTrigger) |
+| About | `/about/` | Phase 1 seven sections implemented (featured project & client quote pending owner approval) |
+| Work overview | `/work/` | Phase 2 draft structure implemented using real project screenshots |
+| Project detail (×4) | `/work/tcm-praxis-weissenberger-lu/`, `/work/samaritains-fribourg/`, `/work/lia-noble/`, `/work/ecrin-du-felin/` | Phase 2 reusable draft case study template implemented |
+| Services overview | `/services/` | Phase 1 selected four-section layout implemented; linked to all 5 service pages |
+| Website design & redesign | `/services/web-design/` | Phase 2 draft service template implemented (awaiting dedicated design pass) |
+| Online booking | `/services/online-booking/` | Phase 2 draft service template implemented (awaiting dedicated design pass) |
+| E-commerce | `/services/e-commerce/` | Phase 2 draft service template implemented (awaiting dedicated design pass) |
+| AI & automation | `/services/ai-automation/` | Phase 2 draft service template implemented (awaiting dedicated design pass) |
+| Website care & maintenance | `/services/website-care/` | Phase 2 draft service template implemented (awaiting dedicated design pass) |
+| Process | `/process/` | Phase 2 draft five-stage overview implemented (awaiting dedicated design pass) |
+| Contact | `/contact/` | Phase 2 dedicated enquiry page implemented using shared `EnquiryForm` (prototype mode) |
+| Not Found | Unknown URLs | Phase 2 accessible 404 fallback (`NotFoundPage`) implemented |
 
-Routes are proposed, not verified existing URLs. Confirm them before coding. For translated routes, use the same locale scheme as the existing project. Do not publish unfinished service detail pages or dead links.
-
-Initial build: homepage, dedicated About, Services overview. Visitors include practice owners, beauty and wellness businesses, shops and local service businesses. Individual service detail pages, final case studies, legal pages and translations need their own approved scope and content. Do not ship broken destinations.
+All 15 public routes plus the 404 fallback are wired via client-side History API routing with direct URL access, refresh, and back/forward support. Individual service detail pages, detailed case studies, legal pages, backend submission, and DE/FR translations remain pending owner content and visual approval before production launch.
 
 ## 3. Source of truth and design states
 
@@ -207,3 +210,5 @@ Read PRD.md, DESIGN.md, Copy.md and IMAGE-INDEX.md. Review the selected images a
 | 1.2 | 2026-12-08 | Added complete About page copy and build notes; recorded selected five-card collaboration layout, testimonial variant 6 and contact variant 1. Updated founder hero to selected visual, removed earlier career-date references from public homepage/About copy for consistency, retained homepage signature animation. |
 | 1.3 | 2026-12-08 | Renamed working handover to design.md; added shared tokens and route proposal, four explored Services overview sections, selected option 3, form rules, two pending modules from the original brief, asset register and full-site build gates. Preserved prior Home and About specifications. |
 | 1.4 | 2026-12-08 | Split v1.3 into PRD, design and copy files; attached described image catalogue and original image files. No new page design or approval. |
+| 1.5 | 2026-12-08 | Phase 2 structure update: added Work, 4 Project detail pages, 5 Service detail pages, Process, Contact, and 404 routes as draft templates; preserved Phase 1 Home, About, and Services overview layouts. |
+| 1.6 | 2026-12-08 | Global Design System update: switched typography to `Inter Variable` (display `800` / body `400`) and `Geist Mono Variable` (`750` labels), enforced `0px` rectangular UI geometry and `1px` hairline dividers while preserving the 3D Hero sculpture, SVG illustrations, and Hero-to-Work transition. |

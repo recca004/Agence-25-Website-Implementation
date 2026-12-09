@@ -63,21 +63,21 @@ export function Accordion({ items, variant, defaultOpenId }: AccordionProps) {
         const cardClasses =
           variant === 'dark'
             ? isOpen
-              ? 'bg-[#0A1934]/95 border-[#0693E3]/70 shadow-[0_0_28px_rgba(6,147,227,0.14)]'
-              : 'bg-[#0A1428]/85 border-white/12 hover:border-white/25'
+              ? 'bg-[#0A1428] border-[#0693E3]'
+              : 'bg-[#0A1428] border-[#1E2E4A] hover:border-white/30'
             : isOpen
-            ? 'bg-white border-[#0693E3]/55 shadow-sm'
-            : 'bg-white border-[#D9E5EF] hover:border-[#93C5FD]';
+            ? 'bg-white border-[#0693E3]'
+            : 'bg-white border-[#D9E5EF] hover:border-[#0693E3]/60';
 
         const iconBoxClasses =
           variant === 'dark'
-            ? 'bg-[#0693E3]/15 border border-[#0693E3]/30'
+            ? 'bg-[#050B17] border border-[#1E2E4A]'
             : 'bg-[#E8F5FD] border border-[#CBE6FA]';
 
         return (
           <div
             key={item.id}
-            className={`rounded-2xl border transition-colors duration-200 ${cardClasses}`}
+            className={`rounded-none border transition-colors duration-200 ${cardClasses}`}
           >
             <h3 className="m-0">
               <button
@@ -90,7 +90,7 @@ export function Accordion({ items, variant, defaultOpenId }: AccordionProps) {
               >
                 <span className="flex items-center gap-3.5 sm:gap-4 min-w-0">
                   <span
-                    className={`w-10 h-10 rounded-xl shrink-0 inline-flex items-center justify-center ${iconBoxClasses}`}
+                    className={`w-10 h-10 rounded-none shrink-0 inline-flex items-center justify-center ${iconBoxClasses}`}
                   >
                     <FaqIcon icon={item.icon} variant={variant} />
                   </span>
@@ -120,7 +120,7 @@ export function Accordion({ items, variant, defaultOpenId }: AccordionProps) {
             >
               <div className="pl-0 sm:pl-14 space-y-4">
                 <p
-                  className={`text-[0.95rem] leading-relaxed ${
+                  className={`text-base leading-relaxed ${
                     variant === 'dark' ? 'text-[#D1D5DB]' : 'text-[#334155]'
                   }`}
                 >
@@ -132,12 +132,12 @@ export function Accordion({ items, variant, defaultOpenId }: AccordionProps) {
                     {item.priceGuide.map((row) => (
                       <div
                         key={row.type}
-                        className="rounded-xl bg-[#050B17]/80 border border-white/12 px-3 py-2.5"
+                        className="rounded-none bg-[#050B17] border border-[#1E2E4A] px-3 py-2.5"
                       >
-                        <div className="text-xs font-semibold text-white tabular-nums">
+                        <div className="font-label text-white tabular-nums">
                           {row.range}
                         </div>
-                        <div className="text-[11px] text-[#9CA3AF] mt-0.5 leading-snug">
+                        <div className="text-xs text-[#D1D5DB] mt-1 leading-snug">
                           {row.type}
                         </div>
                       </div>

@@ -1,30 +1,30 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
 import { BrandWordmark } from './BrandWordmark';
+import { SERVICES } from '../data/services';
 
 interface SiteFooterProps {
   onNavigate: (path: string) => void;
-  onOpenEnquiry: () => void;
 }
 
-export function SiteFooter({ onNavigate, onOpenEnquiry }: SiteFooterProps) {
+export function SiteFooter({ onNavigate }: SiteFooterProps) {
   const [legalDialog, setLegalDialog] = useState<'privacy' | 'legal' | null>(null);
   const year = new Date().getFullYear();
 
   const footerLinks = [
-    { label: 'Work', href: '/#work' },
+    { label: 'Work', href: '/work/' },
     { label: 'Services', href: '/services/' },
-    { label: 'Process', href: '/#process' },
+    { label: 'Process', href: '/process/' },
     { label: 'About', href: '/about/' },
     { label: 'FAQ', href: '/#faq' },
-    { label: 'Contact', href: '/#contact' },
+    { label: 'Contact', href: '/contact/' },
   ];
 
   return (
     <footer className="bg-[#050B17] text-white border-t border-white/10">
       <div className="container-agence py-14 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-          <div className="md:col-span-5 space-y-3">
+          <div className="md:col-span-4 space-y-3">
             <a
               href="/"
               onClick={(e) => {
@@ -38,13 +38,13 @@ export function SiteFooter({ onNavigate, onOpenEnquiry }: SiteFooterProps) {
             <p className="text-[#D1D5DB] text-base max-w-sm leading-relaxed">
               Web design, e-commerce, online booking and AI automation.
             </p>
-            <p className="font-label text-xs uppercase tracking-wider text-[#9CA3AF]">
+            <p className="font-label uppercase text-[#9CA3AF]">
               Zürich, Switzerland
             </p>
           </div>
 
-          <div className="md:col-span-4">
-            <p className="font-label text-xs uppercase tracking-wider text-[#9CA3AF] mb-4">
+          <div className="md:col-span-3">
+            <p className="font-label uppercase text-[#9CA3AF] mb-4">
               Navigation
             </p>
             <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5">
@@ -65,24 +65,49 @@ export function SiteFooter({ onNavigate, onOpenEnquiry }: SiteFooterProps) {
             </ul>
           </div>
 
-          <div className="md:col-span-3 flex flex-col items-start justify-between gap-4">
+          <div className="md:col-span-3">
+            <p className="font-label uppercase text-[#9CA3AF] mb-4">
+              Services
+            </p>
+            <ul className="space-y-2">
+              {SERVICES.map((svc) => (
+                <li key={svc.id}>
+                  <a
+                    href={svc.route}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(svc.route);
+                    }}
+                    className="inline-flex items-center min-h-[28px] text-sm text-[#D1D5DB] hover:text-white transition-colors"
+                  >
+                    {svc.overviewTitle}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-2 flex flex-col items-start justify-between gap-4">
             <div>
-              <p className="font-label text-xs uppercase tracking-wider text-[#9CA3AF] mb-3">
+              <p className="font-label uppercase text-[#9CA3AF] mb-3">
                 Enquiries
               </p>
-              <button
-                type="button"
-                onClick={onOpenEnquiry}
-                className="inline-flex items-center min-h-[44px] px-5 py-2.5 rounded-full bg-[#0693E3] hover:bg-[#006DAA] text-white text-sm font-semibold transition-colors cursor-pointer"
+              <a
+                href="/contact/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/contact/');
+                }}
+                className="inline-flex items-center min-h-[44px] px-5 py-2.5 rounded-none bg-[#0693E3] hover:bg-[#006DAA] text-white text-sm font-semibold whitespace-nowrap transition-colors"
               >
                 Start a project ↗
-              </button>
+              </a>
             </div>
           </div>
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#9CA3AF]">
-          <p className="tabular-nums">© {year} Agence 25.</p>
+          <p className="font-label tabular-nums">© {year} Agence 25.</p>
           <div className="flex items-center gap-6">
             <button
               type="button"
@@ -107,11 +132,11 @@ export function SiteFooter({ onNavigate, onOpenEnquiry }: SiteFooterProps) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="legal-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-5 bg-[#050B17]/80 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-5 bg-[#050B17]/85"
           onClick={() => setLegalDialog(null)}
         >
           <div
-            className="w-full max-w-lg rounded-[20px] bg-[#0A1428] border border-white/15 p-6 sm:p-8 text-white shadow-2xl"
+            className="w-full max-w-lg rounded-none bg-[#0A1428] border border-[#1E2E4A] p-6 sm:p-8 text-white"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 mb-4">
@@ -122,7 +147,7 @@ export function SiteFooter({ onNavigate, onOpenEnquiry }: SiteFooterProps) {
                 type="button"
                 onClick={() => setLegalDialog(null)}
                 aria-label="Close dialog"
-                className="w-10 h-10 inline-flex items-center justify-center rounded-xl border border-white/15 text-[#D1D5DB] hover:text-white hover:bg-white/10"
+                className="w-10 h-10 inline-flex items-center justify-center rounded-none border border-[#1E2E4A] text-[#D1D5DB] hover:text-white hover:border-white/40 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>

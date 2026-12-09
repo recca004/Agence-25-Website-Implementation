@@ -1,4 +1,5 @@
 import { ProjectItem } from '../data/projects';
+import { getServiceById, ServiceId } from '../data/services';
 import { HeroAndWorkSection } from '../components/home/HeroAndWorkSection';
 import { ServicesSection } from '../components/home/ServicesSection';
 import { ProcessSection } from '../components/home/ProcessSection';
@@ -7,7 +8,7 @@ import { FaqAndContactSection } from '../components/home/FaqAndContactSection';
 
 interface HomePageProps {
   activeHomeSection: string;
-  onNavigate: (path: string) => void;
+  onNavigate: (path: string, preselectedService?: string) => void;
   onSelectProject: (project: ProjectItem) => void;
   onOpenEnquiry: (preselectedService?: string) => void;
 }
@@ -26,16 +27,15 @@ export function HomePage({
   };
 
   const handleOrbitServiceClick = (serviceId: string) => {
-    // Navigate smoothly to Services section on Home or /services/
-    if (serviceId) {
-      scrollToSection('services');
-    }
+    const svc = getServiceById(serviceId as ServiceId);
+    onNavigate(svc ? svc.route : '/services/');
   };
 
   return (
     <main id="main-content">
       <HeroAndWorkSection
         activeHomeSection={activeHomeSection}
+        onNavigate={onNavigate}
         onSelectProject={onSelectProject}
         onNavigateService={handleOrbitServiceClick}
         onJumpToSection={scrollToSection}

@@ -118,7 +118,7 @@ export function EnquiryForm({ mode, preselectedService = '', onSuccess }: Enquir
       <div
         role="status"
         aria-live="polite"
-        className="rounded-2xl bg-[#E8F5FD] border border-[#0693E3]/35 p-6 space-y-4 text-[#0B1220]"
+        className="rounded-none bg-[#E8F5FD] border border-[#0693E3] p-6 space-y-4 text-[#0B1220]"
       >
         <div className="flex items-start gap-3">
           <CheckCircle2 className="w-6 h-6 text-[#006DAA] shrink-0 mt-0.5" aria-hidden="true" />
@@ -134,7 +134,7 @@ export function EnquiryForm({ mode, preselectedService = '', onSuccess }: Enquir
           </div>
         </div>
 
-        <dl className="rounded-xl bg-white border border-[#D9E5EF] p-4 text-xs space-y-2 text-[#334155]">
+        <dl className="rounded-none bg-white border border-[#D9E5EF] p-4 text-xs space-y-2 text-[#334155]">
           <div className="flex justify-between gap-4">
             <dt className="font-semibold text-[#0B1220]">Name</dt>
             <dd>{submittedPayload.name}</dd>
@@ -172,7 +172,7 @@ export function EnquiryForm({ mode, preselectedService = '', onSuccess }: Enquir
         <button
           type="button"
           onClick={handleReset}
-          className="inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-xl border border-[#006DAA] text-[#006DAA] text-sm font-semibold hover:bg-white transition-colors cursor-pointer"
+          className="inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-none border border-[#006DAA] text-[#006DAA] text-sm font-semibold hover:bg-white transition-colors cursor-pointer"
         >
           Edit enquiry details
         </button>
@@ -182,7 +182,7 @@ export function EnquiryForm({ mode, preselectedService = '', onSuccess }: Enquir
 
   const hasErrors = Object.keys(errors).length > 0;
   const inputBase =
-    'w-full min-h-[46px] rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#0B1220] placeholder:text-[#64748B] transition-colors focus:outline-none focus:border-[#0693E3] focus:ring-2 focus:ring-[#0693E3]/25';
+    'w-full min-h-[46px] rounded-none border bg-white px-3.5 py-2.5 text-base text-[#0B1220] placeholder:text-[#64748B] transition-colors focus:outline-none focus:border-[#0693E3]';
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
@@ -196,7 +196,7 @@ export function EnquiryForm({ mode, preselectedService = '', onSuccess }: Enquir
       {hasErrors && (
         <div
           role="alert"
-          className="rounded-xl bg-red-50 border border-red-200 p-3.5 text-xs text-red-900 flex items-start gap-2.5"
+          className="rounded-none bg-red-50 border border-red-300 p-3.5 text-xs text-red-900 flex items-start gap-2.5"
         >
           <AlertCircle className="w-4 h-4 text-red-700 shrink-0 mt-0.5" aria-hidden="true" />
           <div>
@@ -388,7 +388,7 @@ export function EnquiryForm({ mode, preselectedService = '', onSuccess }: Enquir
           }
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? `enquiry-msg-err-${mode}` : undefined}
-          className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#0B1220] placeholder:text-[#64748B] transition-colors focus:outline-none focus:border-[#0693E3] focus:ring-2 focus:ring-[#0693E3]/25 ${
+          className={`w-full rounded-none border bg-white px-3.5 py-2.5 text-base text-[#0B1220] placeholder:text-[#64748B] transition-colors focus:outline-none focus:border-[#0693E3] ${
             errors.message ? 'border-red-500' : 'border-[#D9E5EF]'
           }`}
         />
@@ -402,7 +402,7 @@ export function EnquiryForm({ mode, preselectedService = '', onSuccess }: Enquir
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full min-h-[50px] inline-flex items-center justify-center gap-2 rounded-full bg-[#0693E3] hover:bg-[#006DAA] disabled:opacity-60 text-white text-base font-semibold px-6 py-3 transition-colors duration-200 cursor-pointer"
+        className="w-full min-h-[50px] inline-flex items-center justify-center gap-2 rounded-none bg-[#0693E3] hover:bg-[#006DAA] disabled:opacity-60 text-white text-base font-semibold px-6 py-3 transition-colors duration-200 cursor-pointer"
       >
         <span>{isSubmitting ? 'Validating enquiry...' : submitLabel}</span>
         <ArrowRight className="w-4 h-4" aria-hidden="true" />

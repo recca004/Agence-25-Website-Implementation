@@ -1,41 +1,44 @@
 # Agence 25 — DESIGN.md
 
-Version 1.4 · 8 December 2026
+Version 1.6 · 8 December 2026 (Global Design System Update)
 
-Use with PRD.md (requirements and acceptance) and Copy.md (public copy). Based on v1.3. The image links below resolve when the image ZIP is extracted next to these documents. Selected references are the main visual direction, not final assets. Do not paste a mockup in as a website section.
+Use with [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) (normative tokens), PRD.md (requirements and acceptance), and Copy.md (public copy). Based on v1.3–v1.5. The image links below resolve when the image ZIP is extracted next to these documents. Selected references are the main visual direction, not final assets. Do not paste a mockup in as a website section.
 
 ### Design language across pages
 
 **Creative digital agency, not architecture studio or generic SaaS.** The home hero is the expressive showpiece; internal pages keep the same brand but prioritise decisions, real work and readable content. Use one real wordmark, not the alternative logo or extra tagline drawn in the Services hero mockup. Do not reintroduce the removed Swiss Digital Craft tagline. Keep 2024 as the founding year and omit earlier career dates from public copy.
 
-The following token values extend the existing visual system as proposed build defaults. They are not measurements extracted from the mockups. Reuse existing project tokens where they match; confirm before changing an existing design system.
+The following token values extend the approved visual direction for implementation (Global Design System update takes priority over earlier `Rethink Sans` and rounded corner defaults):
 
 ```css
 :root {
   --color-brand: #0693E3;
+  --color-brand-bright: #25A4F0;
   --color-brand-deep: #006DAA;
   --color-ink: #0B1220;
   --color-dark: #050B17;
+  --color-dark-surface: #0A1428;
   --color-light: #FAFAF8;
   --color-pale: #E8F5FD;
   --color-white: #FFFFFF;
   --color-muted-light: #334155;
   --color-muted-dark: #D1D5DB;
   --color-border-light: #D9E5EF;
-  --color-border-dark: #334155;
-  --font-display: 'Rethink Sans', system-ui, sans-serif;
-  --font-body: 'Rethink Sans', system-ui, sans-serif;
-  --font-label: 'Geist Mono', monospace;
+  --color-border-dark: #1E2E4A;
+  --font-display: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-label: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
   --content-max: 1440px;
   --gutter: clamp(20px, 4vw, 80px);
-  --section-space: clamp(56px, 7vw, 120px);
+  --section-space: clamp(56px, 7vw, 112px);
   --grid-gap: clamp(16px, 2vw, 32px);
-  --radius-card: 20px;
-  --radius-control: 12px;
-  --radius-pill: 999px;
-  --h1-size: clamp(2.25rem, 5vw, 5.5rem);
-  --h2-size: clamp(1.9rem, 3.6vw, 3.75rem);
-  --body-size: clamp(1rem, 1.2vw, 1.125rem);
+  --radius-ui: 0px;
+  --radius-card: 0px;
+  --radius-control: 0px;
+  --radius-pill: 0px;
+  --h1-size: clamp(2.25rem, 4.5vw, 4.75rem);
+  --h2-size: clamp(1.9rem, 3.5vw, 3.5rem);
+  --body-size: 16px;
   --motion-fast: 200ms;
   --motion-reveal: 450ms;
 }
@@ -45,7 +48,7 @@ Use bold, closely spaced display type, readable body type (about 1.5 line height
 
 ### Shared components and routes
 
-Use one global Header, Footer, button/link style, service data source, project data source, accordion and enquiry handler. The Home Work and Process links go to `/#work` and `/#process`; Services goes to `/services/`; About goes to `/about/`. Homepage anchor links remain available for in-page actions and direct access. This route plan supersedes the earlier single-page header-only anchor proposal. Mark the active route on internal pages; the home section index is separate. The logo always returns to `/`. Maintain real locale links only for published translations. Header contact CTA goes to the agreed shared enquiry flow; page-specific buttons may lead to their inline form. Keep all forms connected to the same validated backend. Service selection is optional across all forms, or provide an explicit Not decided option if an existing form requires a choice. Avoid forcing a budget or service choice before an enquiry.
+Use one global Header, Footer, button/link style, service data source, project data source, accordion and enquiry handler. In Phase 2, header links connect to dedicated routes: Work (`/work/`), Services (`/services/`), Process (`/process/`), and About (`/about/`), with homepage anchor links (`/#work`, `/#process`, `/#faq`) preserved for in-page navigation. All four project entries route to `/work/<slug>/`, all five services route to `/services/<slug>/`, and primary Contact CTAs reach `/contact/` (or the shared modal on Homepage). Mark the active route on internal pages; the home section index is separate. The logo always returns to `/`. Maintain real locale links only for published translations. Unknown URLs render a dedicated `404` page rather than silently redirecting home. Service selection is optional across all forms, with an explicit `Not decided / Other` option. Avoid forcing a budget or service choice before an enquiry, and never pass personal data in URL query strings.
 
 For layout and responsive work, start with the static HTML and CSS, then add animation. Use one accessible motion helper with reduced-motion support; do not apply WebGL to every page. Do not hard-code screenshots as full-section backgrounds or use the generated mockups as final webpage images.
 
@@ -87,13 +90,14 @@ The FAQ and Contact can share one desktop composition, as shown in the last mock
 | Pale blue | `#E8F5FD` |
 | White | `#FFFFFF` |
 | Secondary text | `#D1D5DB` on dark; `#334155` on light |
-| Main type | Rethink Sans; confirm against approved brand assets |
-| Small technical labels | Geist Mono or another approved mono font |
+| Display type | Inter Variable (`800`, `-0.03em` tracking, `1.05` line-height) |
+| Body type | Inter Variable (`16px`, `400` weight, `1.55` line-height) |
+| Small technical labels | Geist Mono Variable (`12px`, `750` weight, `0.08em` tracking) |
 | Layout | Full-width artwork, aligned content grid, wide desktop gutters |
-| Corners | Moderate radius on cards; pill buttons where shown |
+| Corners | `0px` sharp rectangular UI components (`--radius-ui: 0px`), `1px` hairline dividers |
 | Icon style | Simple, consistent line icons |
 
-Use the blue accent for key words, active states and important actions. Test actual text and button contrast against the final background. A darker accessible blue or dark button text may be needed. Avoid making every element glow.
+Use the blue accent for key words, active states and important actions. Keep standard UI cards, buttons, forms, and containers flat (`0px` radius, `1px` hairline borders, no excessive drop shadows or glass blur), while preserving the organic geometry of the interactive Three.js hero sculpture and SVG artworks. Test actual text and button contrast against the final background. Avoid making every element glow.
 
 Proposed layout values: desktop content width up to 1440px with 48–80px gutters, tablet 32px gutters, mobile 20px gutters. Use fluid headings with `clamp()`, rather than fixed text sizes copied from the image. The hero can fill roughly one viewport on desktop but must grow with its content on small screens.
 
@@ -103,7 +107,7 @@ Proposed layout values: desktop content width up to 1440px with 48–80px gutter
 
 - Header remains available while scrolling. Use a stable height; dark translucent background over dark sections and a light version over light sections.
 - Active section links receive a blue underline or marker as their section enters view.
-- Work → `/#work`; Services → `/services/`; Process → `/#process`; About → `/about/`; Start a project → the approved enquiry form route or local form anchor. Homepage teaser anchors remain available.
+- Work → `/work/`; Services → `/services/`; Process → `/process/`; About → `/about/`; Start a project → `/contact/`. Homepage teaser anchors remain available (`/#work`, `/#process`, `/#faq`).
 - The mobile menu must open, close, accept keyboard input, close on selection or Escape, and restore focus to its trigger.
 - Language selector opens a small accessible menu; link only to working translations.
 - Use normal anchor links as the fallback. Smooth scrolling must respect the user's reduced-motion setting.
@@ -323,7 +327,7 @@ The website must never require a visitor to finish watching an animation to cont
 
 Introduce Mario as the person clients will speak to. Explain the reason for founding the agency, the business problems he understands, his working relationship with clients, his design decisions and the next step. Use first-person language. State the founding year, 2024, without earlier career dates. Keep the discarded brand tagline out of the design.
 
-Light off-white and pale blue backgrounds, navy text, signature blue `#0693E3`, bold Rethink Sans headings, fine lines, simple line icons and restrained translucent blue ribbons tie this page to the homepage. Use dark sections only where they serve the composition. No heavy 3D scene, scroll hijacking or forced horizontal scrolling. Use genuine photographs and original project screenshots; generated portraits, offices, website redraws, logos and quotes are references only. Do not imply a large team.
+Light off-white and pale blue backgrounds, navy text, signature blue `#0693E3`, bold Inter headings (`800`), Geist Mono metadata rails, `0px` rectangular frames, and `1px` hairline lines tie this page to the homepage. Use dark sections only where they serve the composition. No heavy 3D scene, scroll hijacking or forced horizontal scrolling. Use genuine photographs and original project screenshots; generated portraits, offices, website redraws, logos and quotes are references only. Do not imply a large team.
 
 ## 14.1 — Meet Mario, founder of Agence 25
 
@@ -436,11 +440,11 @@ Desktop target: about 55% text / 45% artwork, hero shorter than the homepage her
 
 **Layout and anatomy:**
 
-- Three equally sized primary cards: web design, booking, e-commerce, in that order. Simple blue line icon in a pale-blue square, navy title, thin divider, short description, blue button. Equal button baseline on desktop. Optional small pale-blue curve at top-right of each card; no device mockups here.
-- Two full-width secondary rows, automation then care. Icon left, service title, sentence and outlined action right. These services are not less accessible; each has its own direct link and visible text.
-- Section background light and calm; a single partial blue ribbon at the top edge is enough. Keep actual buttons distinguishable from static icons or decoration.
+- Three equally sized primary cards: web design, booking, e-commerce, in that order. Simple blue line icon in a pale-blue square, navy title, thin divider, short description, sharp rectangular blue button (`0px` radius). Equal button baseline on desktop; no device mockups or decorative orbs here.
+- Two full-width secondary rows, automation then care. Icon left, service title, sentence and outlined rectangular action right. These services are not less accessible; each has its own direct link and visible text.
+- Section background light and calm; keep actual buttons distinguishable from static icons or decoration.
 - Tablet: wrap main cards into two columns or a single column when text requires. Mobile: all five in one column, same order, direct actions visible; no tabs, horizontal carousel or service filter. Use normal anchors with descriptive labels.
-- Proposed layout values: 24–32px gaps desktop, 16–20px mobile; 24–32px card padding; 16–24px radius. Card heights derive from copy; no clipping for DE/FR.
+- Proposed layout values: 24–32px gaps desktop, 16–20px mobile; 24–32px card padding; `0px` radius with `1px` hairline borders. Card heights derive from copy; no clipping for DE/FR.
 
 **Interaction:** reveal top cards with a short stagger (60–100ms); two secondary rows fade in as they enter view. On hover or focus, accent border and slight arrow translation. No 3D spin, cursor tracking or glow-heavy hover. Do not wrap a button in a second link. The explicit CTA is the single accessible service link per card. Do not link to missing pages; during staged development mark the routes as pending, and resolve all five before launching the full Services page. Do not turn the five service choices into a compulsory enquiry step.
 
@@ -458,7 +462,7 @@ Desktop target: about 55% text / 45% artwork, hero shorter than the homepage her
 
 ![05-help-choosing](images/services/05-help-choosing.png)
 
-**Layout:** light rounded section; left 35–40% heading, intro and pale-blue help card; right 60–65% accordion with four items, blue line icons, thin borders and chevrons. Keep the callout static except for the real CTA. On mobile put intro, questions, then callout; preserve logical DOM and keyboard reading order.
+**Layout:** light `1px`-bordered rectangular section (`0px` radius); left 35–40% heading, intro and pale-blue help card; right 60–65% accordion with four items, blue line icons, thin hairline borders and chevrons. Keep the callout static except for the real CTA. On mobile put intro, questions, then callout; preserve logical DOM and keyboard reading order.
 
 **Interaction:** native details/summary or accessible accordion buttons; proposed first item open, one item open at a time, optional closing all. Unlike the mockup (all answers visible with downward chevrons), the actual state and chevron must agree. Use 200–300ms height/opacity transition, no focus loss or auto-scroll. Allow keyboard activation and reduced-motion static behavior. No accordion content clipping. The Ask a question button brings the visitor to the enquiry form without selecting a service for them.
 
@@ -468,7 +472,7 @@ Desktop target: about 55% text / 45% artwork, hero shorter than the homepage her
 
 ![06-contact](images/services/06-contact.png)
 
-**Layout:** pale blue rounded outer composition; left editorial heading and intro; right white enquiry panel; one large blue submit button. Subtle ribbon at outer edge. Mobile stacks intro above form, fields in one column, CTA full width. Use same form styles and shared backend as Home and About, with page-specific copy. Include approved privacy notice link beside form.
+**Layout:** pale blue rectangular outer composition (`0px` radius, `1px` border); left editorial heading and intro; right white enquiry panel; one rectangular blue submit button. Mobile stacks intro above form, fields in one column, CTA full width. Use same form styles and shared backend as Home and About, with page-specific copy. Include approved privacy notice link beside form.
 
 **Behavior:** submit only on explicit action; validate both client and server, preserve values on errors, prevent repeated submissions while sending, show accessible inline errors and a summary when needed. Success only after server receipt: “Thank you for your message. I’ll review your project and get back to you about the next step.” Failure: “Your message could not be sent. Please try again.” No simulated success in production. Use the agreed contact channel and spam protection. If the user arrives from a service card or detail page, a service can be preselected but must remain editable and optional. No personal data passed in URL query strings. Light entrance, button hover only; no heavy scene.
 

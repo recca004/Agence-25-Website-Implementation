@@ -44,20 +44,20 @@ export function FaqAndContactSection({ onOpenEnquiry }: FaqAndContactSectionProp
           <div className="lg:col-span-7 space-y-6">
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <p className="font-label text-xs uppercase tracking-[0.14em] text-[#D1D5DB]">
+                <p className="font-label uppercase text-[#D1D5DB]">
                   06 / FAQ
                 </p>
-                <span className="w-10 h-[2px] bg-[#0693E3] rounded-full" aria-hidden="true" />
+                <span className="w-10 h-[2px] bg-[#0693E3]" aria-hidden="true" />
               </div>
               <h2
                 id="home-faq-heading"
-                className="font-extrabold tracking-[-0.03em] leading-[1.08]"
+                className="font-extrabold tracking-[-0.03em] leading-[1.05]"
                 style={{ fontSize: 'var(--h2-size)' }}
               >
                 <span className="text-white">Frequently asked </span>
                 <span className="text-[#25A4F0]">questions.</span>
               </h2>
-              <p className="text-[#D1D5DB] text-base sm:text-lg">
+              <p className="text-[#D1D5DB] text-base leading-[1.55]">
                 Quick answers to the questions we hear most often.
               </p>
             </div>
@@ -68,22 +68,22 @@ export function FaqAndContactSection({ onOpenEnquiry }: FaqAndContactSectionProp
           {/* Right: Light Contact Panel (~42% = 5 cols) */}
           <div
             id="contact"
-            className="lg:col-span-5 rounded-[24px] bg-[#FAFAF8] text-[#0B1220] p-7 sm:p-9 shadow-2xl border border-white/20 space-y-6"
+            className="lg:col-span-5 rounded-none bg-[#FAFAF8] text-[#0B1220] p-7 sm:p-9 border border-[#D9E5EF] space-y-6"
           >
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <p className="font-label text-xs uppercase tracking-[0.14em] text-[#334155]">
+                <p className="font-label uppercase text-[#334155]">
                   GET IN TOUCH
                 </p>
-                <span className="w-10 h-[2px] bg-[#0693E3] rounded-full" aria-hidden="true" />
+                <span className="w-10 h-[2px] bg-[#0693E3]" aria-hidden="true" />
               </div>
 
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] leading-[1.08]">
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] leading-[1.05]">
                 <span className="block text-[#0B1220]">Let’s build</span>
                 <span className="block text-[#0693E3]">your next project.</span>
               </h2>
 
-              <p className="text-sm sm:text-base text-[#334155] leading-relaxed">
+              <p className="text-base text-[#334155] leading-[1.55]">
                 Tell us about your idea, your goals and what you need. We’ll get back to you with
                 a clear next step.
               </p>
@@ -94,11 +94,11 @@ export function FaqAndContactSection({ onOpenEnquiry }: FaqAndContactSectionProp
                 const Icon = step.icon;
                 return (
                   <div key={step.title} className="flex items-start gap-3.5">
-                    <span className="w-10 h-10 rounded-xl bg-[#E8F5FD] border border-[#CBE6FA] inline-flex items-center justify-center shrink-0 text-[#0693E3]">
+                    <span className="w-10 h-10 rounded-none bg-[#E8F5FD] border border-[#CBE6FA] inline-flex items-center justify-center shrink-0 text-[#0693E3]">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </span>
                     <div>
-                      <h3 className="text-sm font-bold text-[#0B1220]">{step.title}</h3>
+                      <h3 className="text-sm font-extrabold text-[#0B1220]">{step.title}</h3>
                       <p className="text-xs sm:text-sm text-[#334155] leading-snug mt-0.5">
                         {step.detail}
                       </p>
@@ -112,7 +112,7 @@ export function FaqAndContactSection({ onOpenEnquiry }: FaqAndContactSectionProp
               <button
                 type="button"
                 onClick={onOpenEnquiry}
-                className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full bg-[#0693E3] hover:bg-[#006DAA] text-white text-base font-semibold px-6 py-3 transition-colors duration-200 cursor-pointer shadow-[0_10px_28px_rgba(6,147,227,0.25)]"
+                className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 rounded-none bg-[#0693E3] hover:bg-[#006DAA] text-white text-base font-semibold px-6 py-3 transition-colors duration-200 cursor-pointer"
               >
                 <span>Start a project</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

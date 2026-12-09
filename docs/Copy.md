@@ -1,8 +1,8 @@
 # Agence 25 — Copy.md
 
-Version 1.4 · 8 December 2026 · English master
+Version 1.6 · 8 December 2026 · English master (aligned with Global Design System update)
 
-This is the source for public words. Derived from the v1.3 master design specification and owner-supplied text. Layout approval is not final copy approval. Notes marked as review or pending are internal; do not render them on the website. Keep 2024 as the founding year. No earlier career dates or discarded tagline. Do not publish invented testimonials, statistics, results or promises. German and French translations follow English approval.
+This is the source for public words. Derived from the v1.3–v1.6 specification and owner-supplied text; all approved English copy remains unchanged. Layout approval is not final copy approval. Notes marked as review or pending are internal; do not render them on the website. Keep 2024 as the founding year. No earlier career dates or discarded tagline. Do not publish invented testimonials, statistics, results or promises. German and French translations follow English approval.
 
 ## Global header
 
@@ -560,4 +560,16 @@ Failure: Your message could not be sent. Please try again.
 
 ## Copy approval
 
-Review founding story, service descriptions, project scope, quote consent, career figures, price ranges, tax and ongoing fees, timelines, support terms, video labels, legal wording and translations. Do not use placeholder quotes or fictional portraits. Service detail pages remain future copy work.
+Review founding story, service descriptions, project scope, quote consent, career figures, price ranges, tax and ongoing fees, timelines, support terms, video labels, legal wording and translations. Do not use placeholder quotes or fictional portraits.
+
+---
+
+# Phase 2 draft page copy notes (awaiting owner approval)
+
+- **Work overview (`/work/`):** Uses approved Selected Work heading (`Different businesses. Real digital impact.`) and existing project records (`src/data/projects.ts`).
+- **Project detail pages (`/work/<slug>/`):** Reusable draft template using confirmed client/industry metadata, scope summaries, documented design decisions (`TCM Praxis Weissenberger-Lu`, `Samaritains Fribourg`), and honest pending notices for undocumented challenges, rationales, and outcomes.
+- **Individual service pages (`/services/<slug>/`):** Reusable draft template built from approved service titles, overview descriptions, FAQ answers, and five-stage process summaries (`src/data/services.ts`). Excludes fixed prices, service packages, delivery timelines, guarantees, and unconfirmed portfolio links.
+- **Process page (`/process/`):** Five-stage client-focused draft overview (`Research and strategy`, `Design and experience`, `Development`, `Testing and launch`, `Support and growth`) with explicit expectations and review/approval checkpoints (`src/data/process.ts`).
+- **Contact page (`/contact/`):** Dedicated enquiry page reusing the approved `EnquiryForm` wording, Zürich / DE–FR–EN indicators, and the three-step post-submission overview without unapproved reply-time promises.
+- **404 fallback:** Accessible navigation helper listing the main public pages when an unknown URL is requested.
+

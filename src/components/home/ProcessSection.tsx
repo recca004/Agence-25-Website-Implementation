@@ -152,14 +152,14 @@ export function ProcessSection({ onNavigate }: ProcessSectionProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 lg:mb-16">
           <div className="lg:col-span-7 space-y-3">
             <div className="flex items-center gap-3">
-              <p className="font-label text-xs uppercase tracking-[0.14em] text-[#334155]">
+              <p className="font-label uppercase text-[#334155]">
                 04 / PROCESS
               </p>
-              <span className="w-10 h-[2px] bg-[#0693E3] rounded-full" aria-hidden="true" />
+              <span className="w-10 h-[2px] bg-[#0693E3]" aria-hidden="true" />
             </div>
             <h2
               id="home-process-heading"
-              className="font-extrabold tracking-[-0.03em] leading-[1.08]"
+              className="font-extrabold tracking-[-0.03em] leading-[1.05]"
               style={{ fontSize: 'var(--h2-size)' }}
             >
               <span className="block text-[#0B1220]">A clear process</span>
@@ -168,17 +168,17 @@ export function ProcessSection({ onNavigate }: ProcessSectionProps) {
           </div>
 
           <div className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-[#D9E5EF] space-y-5">
-            <p className="text-[#334155] text-base sm:text-lg leading-relaxed max-w-md">
+            <p className="text-[#334155] text-base leading-[1.55] max-w-md">
               A structured and collaborative approach that turns your goals into a high-performing
               digital solution.
             </p>
             <a
-              href="/about/#working-together"
+              href="/process/"
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate('/about/#working-together');
+                onNavigate('/process/');
               }}
-              className="inline-flex items-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full bg-[#0B1220] hover:bg-[#0693E3] text-white text-sm font-semibold transition-colors"
+              className="inline-flex items-center gap-2 min-h-[46px] px-6 py-2.5 rounded-none bg-[#0B1220] hover:bg-[#0693E3] text-white text-sm font-semibold transition-colors"
             >
               <span>Our process</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -213,15 +213,15 @@ export function ProcessSection({ onNavigate }: ProcessSectionProps) {
           {HOME_PROCESS_STEPS.map((item, idx) => (
             <article
               key={item.step}
-              className={`rounded-[20px] bg-gradient-to-b from-[#EDF6FD] to-[#F7FBFF] border border-[#D9E5EF] p-6 flex flex-col min-h-[290px] ${
+              className={`rounded-none bg-[#E8F5FD] border border-[#CBE6FA] p-6 flex flex-col min-h-[290px] ${
                 STEP_OFFSETS[idx] || ''
               }`}
             >
-              <span className="font-label text-xs text-[#334155] tabular-nums mb-2">
+              <span className="font-label text-[#006DAA] tabular-nums pb-2 mb-3 border-b border-[#CBE6FA]">
                 {item.step}
               </span>
-              <h3 className="text-xl font-bold text-[#0B1220] mb-2.5">{item.title}</h3>
-              <p className="text-sm text-[#334155] leading-relaxed mb-4">
+              <h3 className="text-xl font-extrabold text-[#0B1220] mb-2.5">{item.title}</h3>
+              <p className="text-sm text-[#334155] leading-[1.55] mb-4">
                 {item.description}
               </p>
               <ProcessIllustration index={idx} />

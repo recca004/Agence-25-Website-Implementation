@@ -10,6 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface HeroAndWorkSectionProps {
   activeHomeSection: string;
+  onNavigate: (path: string) => void;
   onSelectProject: (project: ProjectItem) => void;
   onNavigateService: (serviceAnchor: string) => void;
   onJumpToSection: (sectionId: string) => void;
@@ -64,6 +65,7 @@ const DESKTOP_INDEX = [
 
 export function HeroAndWorkSection({
   activeHomeSection,
+  onNavigate,
   onSelectProject,
   onNavigateService,
   onJumpToSection,
@@ -107,9 +109,14 @@ export function HeroAndWorkSection({
     }
 
     const stage = stageRef.current;
+    let active = true;
+    let timelineCtx: gsap.Context | null = null;
 
-    const ctx = gsap.context(() => {
-      const computeAndSetTimeline = () => {
+    const buildTimeline = () => {
+      if (!active || !stageRef.current || !heroTriggerRef.current) return;
+      timelineCtx?.revert();
+
+      timelineCtx = gsap.context(() => {
         const stageRect = stage.getBoundingClientRect();
 
         PROJECTS.forEach((project, idx) => {
@@ -227,22 +234,34 @@ export function HeroAndWorkSection({
             },
           });
         }
-      };
+      }, stageRef);
 
-      computeAndSetTimeline();
+      ScrollTrigger.refresh();
+    };
 
-      const ro = new ResizeObserver(() => {
-        ScrollTrigger.refresh();
+    buildTimeline();
+
+    // Recalculate animation geometry after variable fonts finish loading
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (active) buildTimeline();
       });
-      ro.observe(stage);
+    }
 
-      return () => {
-        ro.disconnect();
-      };
-    }, stageRef);
+    let resizeTimer: number | undefined;
+    const ro = new ResizeObserver(() => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        if (active) buildTimeline();
+      }, 120);
+    });
+    ro.observe(stage);
 
     return () => {
-      ctx.revert();
+      active = false;
+      window.clearTimeout(resizeTimer);
+      ro.disconnect();
+      timelineCtx?.revert();
     };
   }, [isDesktopInteractive]);
 
@@ -255,26 +274,20 @@ export function HeroAndWorkSection({
         id="hero"
         ref={heroTriggerRef}
         aria-label="Hero introduction"
-        className="relative min-h-[min(100vh,920px)] pt-[96px] pb-14 lg:pb-16 flex flex-col justify-between"
+        className="relative min-h-[min(100vh,920px)] pt-[96px] pb-14 lg:pb-16 flex flex-col justify-between border-b border-[#1E2E4A]"
       >
         <HeroSculptureCanvas
           scrollProgressRef={scrollProgressRef}
           reducedMotion={reducedMotion}
         />
 
-        {/* Subtle blue radial glow behind left text area without clutter */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_30%,rgba(6,147,227,0.12),transparent_55%)]"
-        />
-
         <div className="container-agence relative z-20 my-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
           {/* Left Copy Column */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="w-10 h-[2px] bg-[#0693E3] rounded-full" aria-hidden="true" />
+            <div className="w-10 h-[2px] bg-[#0693E3]" aria-hidden="true" />
 
             <h1
-              className="font-extrabold tracking-[-0.03em] leading-[1.04]"
+              className="font-extrabold tracking-[-0.03em] leading-[1.05]"
               style={{ fontSize: 'var(--h1-size)' }}
             >
               <span className="block text-white">We build</span>
@@ -284,7 +297,7 @@ export function HeroAndWorkSection({
               <span className="block text-[#25A4F0]">and AI automation.</span>
             </h1>
 
-            <p className="text-[#D1D5DB] text-base sm:text-lg leading-relaxed max-w-md">
+            <p className="text-[#D1D5DB] text-base leading-[1.55] max-w-md">
               Digital solutions that attract, convert and automate your business, from stunning
               websites to smart, AI-powered workflows.
             </p>
@@ -296,7 +309,7 @@ export function HeroAndWorkSection({
                   e.preventDefault();
                   onJumpToSection('work');
                 }}
-                className="inline-flex items-center gap-2 min-h-[48px] px-7 py-3 rounded-full bg-[#0693E3] hover:bg-[#006DAA] text-white text-sm sm:text-base font-semibold transition-colors duration-200 shadow-[0_0_28px_rgba(6,147,227,0.35)]"
+                className="inline-flex items-center gap-2 min-h-[48px] px-7 py-3 rounded-none bg-[#0693E3] hover:bg-[#006DAA] border border-[#25A4F0] text-white text-sm sm:text-base font-semibold transition-colors duration-200"
               >
                 <span>See our work</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -318,7 +331,7 @@ export function HeroAndWorkSection({
                     key={item.serviceId}
                     type="button"
                     onClick={() => onNavigateService(item.serviceId)}
-                    className={`pointer-events-auto absolute ${item.pos} inline-flex items-center gap-2.5 min-h-[44px] px-4 py-2.5 rounded-2xl bg-[#0A1830]/82 border border-[#25A4F0]/35 text-white text-sm font-semibold shadow-[0_8px_28px_rgba(5,11,23,0.6)] hover:border-[#25A4F0] hover:bg-[#0E2447] transition-all duration-200 cursor-pointer`}
+                    className={`pointer-events-auto absolute ${item.pos} inline-flex items-center gap-2.5 min-h-[44px] px-4 py-2.5 rounded-none bg-[#0A1830] border border-[#25A4F0]/50 text-white font-label uppercase hover:border-[#25A4F0] hover:bg-[#0E2447] transition-colors duration-200 cursor-pointer`}
                   >
                     <Icon className="w-4 h-4 text-[#56C4FF]" aria-hidden="true" />
                     <span className="whitespace-nowrap">{item.label}</span>
@@ -329,7 +342,7 @@ export function HeroAndWorkSection({
               <button
                 type="button"
                 onClick={() => onJumpToSection('work')}
-                className="pointer-events-auto absolute top-1/2 left-[34%] -translate-y-1/2 hidden xl:inline-flex items-center gap-2 min-h-[38px] px-4 py-1.5 rounded-full bg-[#0A1830]/90 border border-[#56C4FF]/50 text-xs font-medium text-white shadow-[0_0_24px_rgba(6,147,227,0.4)] hover:bg-[#0693E3] transition-colors cursor-pointer"
+                className="pointer-events-auto absolute top-1/2 left-[34%] -translate-y-1/2 hidden xl:inline-flex items-center gap-2 min-h-[38px] px-4 py-1.5 rounded-none bg-[#0A1830] border border-[#56C4FF]/60 font-label uppercase text-white hover:bg-[#0693E3] transition-colors cursor-pointer"
               >
                 <span>Explore projects</span>
               </button>
@@ -367,15 +380,15 @@ export function HeroAndWorkSection({
                     type="button"
                     onClick={() => onSelectProject(project)}
                     aria-label={`View ${project.title}`}
-                    className="group relative aspect-[16/10] rounded-xl overflow-hidden border border-white/20 bg-[#0A1428] text-left shadow-lg cursor-pointer"
+                    className="group relative aspect-[16/10] rounded-none overflow-hidden border border-[#1E2E4A] hover:border-[#25A4F0] bg-[#0A1428] text-left cursor-pointer"
                   >
                     <img
                       src={project.image}
                       alt={project.imageAlt}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
-                    <div className="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-[#050B17]/90 via-[#050B17]/60 to-transparent">
-                      <p className="text-[11px] font-semibold text-white truncate">
+                    <div className="absolute inset-x-0 bottom-0 p-2 bg-[#050B17]/95 border-t border-[#1E2E4A]">
+                      <p className="text-xs font-semibold text-white truncate">
                         {project.title}
                       </p>
                     </div>
@@ -387,34 +400,34 @@ export function HeroAndWorkSection({
         </div>
 
         {/* Bottom Hero Strip: Experience indicators + Scroll cue + Strategy metadata */}
-        <div className="container-agence relative z-20 pt-8 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
+        <div className="container-agence relative z-20 pt-8 border-t border-[#1E2E4A] flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
           <div className="flex flex-wrap items-center gap-6 sm:gap-9">
-            <div className="pr-6 border-r border-white/15">
-              <div className="text-2xl sm:text-3xl font-bold tabular-nums text-white">100+</div>
-              <div className="text-xs text-[#D1D5DB] mt-0.5">Websites delivered</div>
+            <div className="pr-6 border-r border-[#1E2E4A]">
+              <div className="text-2xl sm:text-3xl font-extrabold tabular-nums text-white">100+</div>
+              <div className="font-label uppercase text-[#D1D5DB] mt-1">Websites delivered</div>
             </div>
-            <div className="pr-6 border-r border-white/15">
-              <div className="text-2xl sm:text-3xl font-bold tabular-nums text-white">60+</div>
-              <div className="text-xs text-[#D1D5DB] mt-0.5">Clients</div>
+            <div className="pr-6 border-r border-[#1E2E4A]">
+              <div className="text-2xl sm:text-3xl font-extrabold tabular-nums text-white">60+</div>
+              <div className="font-label uppercase text-[#D1D5DB] mt-1">Clients</div>
             </div>
             <div>
-              <div className="text-2xl sm:text-3xl font-bold tabular-nums text-white">5</div>
-              <div className="text-xs text-[#D1D5DB] mt-0.5">Countries</div>
+              <div className="text-2xl sm:text-3xl font-extrabold tabular-nums text-white">5</div>
+              <div className="font-label uppercase text-[#D1D5DB] mt-1">Countries</div>
             </div>
           </div>
 
           <button
             type="button"
             onClick={() => onJumpToSection('work')}
-            className="inline-flex items-center gap-3 min-h-[44px] text-xs font-label text-[#D1D5DB] hover:text-white transition-colors cursor-pointer"
+            className="inline-flex items-center gap-3 min-h-[44px] font-label uppercase text-[#D1D5DB] hover:text-white transition-colors cursor-pointer"
           >
-            <span className="w-8 h-8 rounded-full border border-white/30 inline-flex items-center justify-center">
+            <span className="w-8 h-8 rounded-none border border-[#1E2E4A] inline-flex items-center justify-center">
               <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
             </span>
             <span>Scroll to explore</span>
           </button>
 
-          <p className="hidden lg:block font-label text-[11px] tracking-wider uppercase text-[#9CA3AF] text-right leading-relaxed">
+          <p className="hidden lg:block font-label uppercase text-[#9CA3AF] text-right leading-relaxed">
             Strategy / Design / Development / Automation
           </p>
         </div>
@@ -434,15 +447,15 @@ export function HeroAndWorkSection({
                 className="group flex items-center gap-2.5 text-left cursor-pointer"
               >
                 <span
-                  className={`w-2.5 h-2.5 rounded-full border transition-colors ${
+                  className={`w-2.5 h-2.5 rounded-none border transition-colors ${
                     isActive
-                      ? 'bg-[#25A4F0] border-[#25A4F0] shadow-[0_0_10px_rgba(37,164,240,0.8)]'
-                      : 'border-white/35 group-hover:border-white'
+                      ? 'bg-[#25A4F0] border-[#25A4F0]'
+                      : 'border-[#1E2E4A] group-hover:border-white'
                   }`}
                 />
                 <span
-                  className={`font-label text-[11px] transition-colors ${
-                    isActive ? 'text-white font-semibold' : 'text-[#9CA3AF] group-hover:text-white'
+                  className={`font-label uppercase transition-colors ${
+                    isActive ? 'text-white' : 'text-[#9CA3AF] group-hover:text-white'
                   }`}
                 >
                   {item.num} {item.label}
@@ -468,31 +481,44 @@ export function HeroAndWorkSection({
         />
 
         <div className="container-agence relative z-20">
-          <div className="max-w-2xl mb-12 sm:mb-16 space-y-3">
+          <div className="mb-12 sm:mb-16 space-y-3">
             <div className="flex items-center gap-3">
-              <p className="font-label text-xs uppercase tracking-[0.14em] text-[#D1D5DB]">
+              <p className="font-label uppercase text-[#D1D5DB]">
                 02 / SELECTED WORK
               </p>
-              <span className="w-10 h-[2px] bg-[#0693E3] rounded-full" aria-hidden="true" />
+              <span className="w-10 h-[2px] bg-[#0693E3]" aria-hidden="true" />
             </div>
 
             <h2
               id="selected-work-heading"
-              className="font-extrabold tracking-[-0.03em] leading-[1.08]"
+              className="font-extrabold tracking-[-0.03em] leading-[1.05] max-w-2xl"
               style={{ fontSize: 'var(--h2-size)' }}
             >
               <span className="block text-white">Different businesses.</span>
               <span className="block text-[#25A4F0]">Real digital impact.</span>
             </h2>
 
-            <p className="text-[#D1D5DB] text-base sm:text-lg pt-1">
-              Explore our selected projects.
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <p className="text-[#D1D5DB] text-base leading-[1.55]">
+                Explore our selected projects.
+              </p>
+              <a
+                href="/work/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/work/');
+                }}
+                className="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-none border border-[#1E2E4A] hover:border-[#25A4F0] font-label uppercase text-[#56C4FF] hover:text-white transition-colors"
+              >
+                <span>View all projects</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
           {/* Reserved 2-Column Work Grid Slots */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-            {PROJECTS.map((project) => (
+            {PROJECTS.map((project, idx) => (
               <div key={project.id} className="space-y-4">
                 {isDesktopInteractive ? (
                   /* Reserved destination geometry box on desktop while movingCardRefs animates into place */
@@ -500,7 +526,7 @@ export function HeroAndWorkSection({
                     ref={(el) => {
                       workSlotRefs.current[project.id] = el;
                     }}
-                    className="w-full aspect-[16/10] rounded-[20px]"
+                    className="w-full aspect-[16/10] rounded-none"
                     aria-hidden="true"
                   />
                 ) : (
@@ -509,7 +535,7 @@ export function HeroAndWorkSection({
                     type="button"
                     onClick={() => onSelectProject(project)}
                     aria-label={`View ${project.title}`}
-                    className="group block w-full aspect-[16/10] rounded-[20px] overflow-hidden border border-white/15 bg-[#0A1428] shadow-xl text-left cursor-pointer"
+                    className="group block w-full aspect-[16/10] rounded-none overflow-hidden border border-[#1E2E4A] hover:border-[#25A4F0] bg-[#0A1428] text-left cursor-pointer transition-colors"
                   >
                     <img
                       src={project.image}
@@ -524,20 +550,32 @@ export function HeroAndWorkSection({
                   ref={(el) => {
                     captionRefs.current[project.id] = el;
                   }}
-                  className="flex items-center justify-between gap-4 px-1"
+                  className="flex items-center justify-between gap-4 pt-2 border-t border-[#1E2E4A]"
                 >
                   <div>
-                    <h3 className="text-lg sm:text-xl font-bold text-white">{project.title}</h3>
-                    <p className="text-sm text-[#9CA3AF] mt-0.5">{project.subtitle}</p>
+                    <div className="flex items-center gap-2.5">
+                      <span className="font-label text-[#56C4FF] tabular-nums">
+                        0{idx + 1}
+                      </span>
+                      <h3 className="text-lg sm:text-xl font-extrabold text-white">
+                        {project.title}
+                      </h3>
+                    </div>
+                    <p className="font-label uppercase text-[#9CA3AF] mt-1">
+                      {project.subtitle}
+                    </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => onSelectProject(project)}
+                  <a
+                    href={project.route}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(project.route);
+                    }}
                     aria-label={`View ${project.title}`}
-                    className="w-11 h-11 rounded-full border border-white/25 hover:border-[#25A4F0] hover:bg-[#0693E3]/15 text-white hover:text-[#25A4F0] inline-flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                    className="w-11 h-11 rounded-none border border-[#1E2E4A] hover:border-[#25A4F0] hover:bg-[#0693E3]/15 text-white hover:text-[#25A4F0] inline-flex items-center justify-center shrink-0 transition-colors"
                   >
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
+                  </a>
                 </div>
               </div>
             ))}
@@ -559,7 +597,7 @@ export function HeroAndWorkSection({
               type="button"
               onClick={() => onSelectProject(project)}
               aria-label={`View ${project.title}`}
-              className="pointer-events-auto group rounded-[20px] overflow-hidden border border-white/25 hover:border-[#25A4F0] bg-[#0A1428] shadow-[0_18px_50px_rgba(5,11,23,0.75)] transition-colors duration-200 cursor-pointer text-left"
+              className="pointer-events-auto group rounded-none overflow-hidden border border-[#1E2E4A] hover:border-[#25A4F0] bg-[#0A1428] transition-colors duration-200 cursor-pointer text-left"
             >
               <img
                 src={project.image}
@@ -572,15 +610,17 @@ export function HeroAndWorkSection({
                 ref={(el) => {
                   heroBadgeRefs.current[project.id] = el;
                 }}
-                className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#050B17]/95 via-[#050B17]/70 to-transparent flex items-end justify-between gap-3"
+                className="absolute inset-x-0 bottom-0 p-4 bg-[#050B17]/95 border-t border-[#1E2E4A] flex items-end justify-between gap-3"
               >
                 <div>
-                  <div className="text-base font-bold text-white leading-tight">
+                  <div className="text-base font-extrabold text-white leading-tight">
                     {project.title}
                   </div>
-                  <div className="text-xs text-[#D1D5DB] mt-0.5">{project.subtitle}</div>
+                  <div className="font-label uppercase text-[#D1D5DB] mt-1">
+                    {project.subtitle}
+                  </div>
                 </div>
-                <span className="w-9 h-9 rounded-full border border-white/35 inline-flex items-center justify-center text-white shrink-0">
+                <span className="w-9 h-9 rounded-none border border-[#1E2E4A] inline-flex items-center justify-center text-white shrink-0">
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </span>
               </div>

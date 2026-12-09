@@ -46,28 +46,28 @@ export function AboutTeaserSection({
           {/* Left Copy Column */}
           <div className="lg:col-span-6 space-y-6">
             <div className="flex items-center gap-3">
-              <p className="font-label text-xs uppercase tracking-[0.14em] text-[#334155]">
+              <p className="font-label uppercase text-[#334155]">
                 05 / ABOUT US
               </p>
-              <span className="w-10 h-[2px] bg-[#0693E3] rounded-full" aria-hidden="true" />
+              <span className="w-10 h-[2px] bg-[#0693E3]" aria-hidden="true" />
             </div>
 
             <h2
               id="home-about-heading"
-              className="font-extrabold tracking-[-0.03em] leading-[1.08]"
+              className="font-extrabold tracking-[-0.03em] leading-[1.05]"
               style={{ fontSize: 'var(--h2-size)' }}
             >
               <span className="block text-[#0B1220]">Your digital partner</span>
               <span className="block text-[#0693E3]">for ambitious projects.</span>
             </h2>
 
-            <div className="space-y-3 text-[#334155] text-base sm:text-lg leading-relaxed max-w-xl">
+            <div className="space-y-3 text-[#334155] text-base leading-[1.55] max-w-xl">
               <p>
                 Agence 25 is an independent digital agency based in Zürich. We help businesses
                 design, build and grow modern websites, online booking systems, e-commerce stores
                 and AI automations that deliver real results.
               </p>
-              <p className="text-[0.95rem]">
+              <p>
                 Founded in 2024, Agence 25 brings together design, technology and business
                 understanding. We work closely with our clients, from the first conversation to
                 long-term support.
@@ -84,7 +84,7 @@ export function AboutTeaserSection({
                     className="sm:pr-4 sm:border-r sm:last:border-r-0 border-[#D9E5EF] space-y-2"
                   >
                     <Icon className="w-6 h-6 text-[#0693E3]" aria-hidden="true" />
-                    <h3 className="text-sm font-bold text-[#0B1220]">{val.title}</h3>
+                    <h3 className="text-sm font-extrabold text-[#0B1220]">{val.title}</h3>
                     <p className="text-xs text-[#334155] leading-relaxed">{val.description}</p>
                   </div>
                 );
@@ -96,7 +96,7 @@ export function AboutTeaserSection({
               <button
                 type="button"
                 onClick={onOpenEnquiry}
-                className="inline-flex items-center gap-2 min-h-[48px] px-7 py-3 rounded-full bg-[#0693E3] hover:bg-[#006DAA] text-white text-sm font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 min-h-[48px] px-7 py-3 rounded-none bg-[#0693E3] hover:bg-[#006DAA] text-white text-sm font-semibold transition-colors cursor-pointer"
               >
                 <span>Work with us</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -124,25 +124,25 @@ export function AboutTeaserSection({
               className="absolute -inset-10 w-[115%] h-[115%] opacity-80"
             />
 
-            <div className="relative rounded-[24px] overflow-hidden border border-[#D9E5EF] bg-gradient-to-br from-[#EDF6FD] via-[#E2F0FB] to-[#D6E9FA] aspect-[4/3] sm:aspect-[5/4] flex flex-col justify-between p-6 sm:p-8 shadow-sm">
+            <div className="relative rounded-none overflow-hidden border border-[#CBE6FA] bg-[#E8F5FD] aspect-[4/3] sm:aspect-[5/4] flex flex-col justify-between p-6 sm:p-8">
               {/* Clearly labeled neutral placeholder for Mario's real photograph */}
               <div className="my-auto max-w-xs space-y-3">
-                <div className="w-16 h-16 rounded-2xl bg-white/85 border border-[#CBE6FA] inline-flex items-center justify-center text-[#006DAA]">
+                <div className="w-16 h-16 rounded-none bg-white border border-[#CBE6FA] inline-flex items-center justify-center text-[#006DAA]">
                   <User className="w-8 h-8" aria-hidden="true" />
                 </div>
-                <p className="font-label text-xs uppercase tracking-wider text-[#006DAA]">
+                <p className="font-label uppercase text-[#006DAA]">
                   Missing asset — Founder portrait
                 </p>
-                <p className="text-sm text-[#334155] leading-relaxed">
+                <p className="text-sm text-[#334155] leading-[1.55]">
                   Genuine photograph of Mario (Founder &amp; Director) will replace this neutral
                   placeholder prior to launch.
                 </p>
               </div>
 
               {/* Dark Founder Panel overlay matching 05-about-teaser.png */}
-              <div className="sm:absolute sm:top-6 sm:right-6 w-full sm:w-64 rounded-2xl bg-[#0B1526]/95 border border-white/12 p-5 text-white shadow-xl mt-4 sm:mt-0">
-                <div className="text-lg font-bold">Mario</div>
-                <div className="text-xs text-[#D1D5DB] mt-0.5 pb-3 border-b border-white/12">
+              <div className="sm:absolute sm:top-6 sm:right-6 w-full sm:w-64 rounded-none bg-[#0B1526] border border-[#1E2E4A] p-5 text-white mt-4 sm:mt-0">
+                <div className="text-lg font-extrabold">Mario</div>
+                <div className="font-label uppercase text-[#D1D5DB] mt-1 pb-3 border-b border-[#1E2E4A]">
                   Founder &amp; Director
                 </div>
                 <ul className="mt-3 space-y-2 text-xs text-[#E5E7EB]">
@@ -171,7 +171,7 @@ export function AboutTeaserSection({
               <div className="text-3xl sm:text-4xl font-extrabold text-[#0B1220] tabular-nums">
                 {m.value}
               </div>
-              <div className="text-sm text-[#334155] mt-1">{m.label}</div>
+              <div className="font-label uppercase text-[#334155] mt-1">{m.label}</div>
             </div>
           ))}
         </div>

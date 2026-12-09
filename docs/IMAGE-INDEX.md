@@ -1,6 +1,8 @@
 # Image reference index
 
-All 59 available top-level image files (58 unique by SHA-256) from the design conversation are included, with original bytes. The four project screenshots are owner-supplied evidence; all other images are layout references, not production artwork. Some images are copies or closely related versions. Selected images and current working references take precedence over alternatives. The generated mockups can contain invented text, logos, client photos, star ratings, UI and claims; use Copy.md and actual assets for the build.
+Version 1.6 · 8 December 2026
+
+All 59 available top-level image files (58 unique by SHA-256) from the design conversation are included, with original bytes. The four project screenshots are owner-supplied evidence served unmodified under the Global Design System (`0px` container framing); all other images are layout references, not production artwork. Some images are copies or closely related versions. Selected images and current working references take precedence over alternatives. The generated mockups can contain invented text, logos, client photos, star ratings, UI and claims; use Copy.md and actual assets for the build.
 
 ## home
 
@@ -98,7 +100,9 @@ All 59 available top-level image files (58 unique by SHA-256) from the design co
 
 ## Missing or unresolved assets
 
-- Real Mario portrait, official wordmark exports, approved testimonial and any rating evidence, original 3D sculpture and optimized poster, real booking-flow screenshot, actual reel and video, and case-study destinations.
-- The available contact exports reuse filenames in the earlier conversation. The selected version 1 file was checked visually against the selected four-field composition. Not all historical variants have a distinct recoverable file.
-- The two pending Services modules have no approved visual mockup.
+- Real Mario portrait, official vector/SVG wordmark exports (currently rendered via `BrandWordmark`), approved client testimonial and any rating evidence, original Blender/3D sculpture assets and optimized poster, real booking-flow screenshots, actual reel/introduction video, and dedicated visual designs for Phase 2 draft pages (`/work/`, `/work/<slug>/`, `/services/<slug>/`, `/process/`, `/contact/`).
+- The four real owner-supplied project screenshots are served from `public/images/projects/` and reused across Homepage, About, Services, Work overview, and individual Project/Service pages.
+- No verified portfolio screenshots currently exist for E-commerce, AI & automation, or Website care & maintenance; those service pages show an honest pending-examples notice rather than substituting unrelated or invented visuals.
+- The two pending Services modules (`15.3` and `15.4`) have no approved visual mockup.
 - The alternate project screenshots inside AI-generated images are not substitutes for the four original screenshots.
+

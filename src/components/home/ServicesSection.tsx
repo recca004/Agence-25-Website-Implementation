@@ -1,4 +1,4 @@
-import { ArrowUpRight, Calendar, Code2, ShieldCheck, ShoppingCart, Sparkles } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Calendar, Code2, ShieldCheck, ShoppingCart, Sparkles } from 'lucide-react';
 import { HOME_SERVICES_ORDER, SERVICES, ServiceId } from '../../data/services';
 
 interface ServicesSectionProps {
@@ -158,21 +158,21 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
     <section
       id="services"
       aria-labelledby="home-services-heading"
-      className="relative bg-[#050B17] text-white py-20 sm:py-28 border-t border-white/8 overflow-hidden"
+      className="relative bg-[#050B17] text-white py-20 sm:py-28 border-t border-[#1E2E4A] overflow-hidden"
     >
       <div className="container-agence relative z-10">
         {/* Top split header matching 03-services.png */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 sm:mb-14">
           <div className="lg:col-span-7 space-y-3">
             <div className="flex items-center gap-3">
-              <p className="font-label text-xs uppercase tracking-[0.14em] text-[#D1D5DB]">
+              <p className="font-label uppercase text-[#D1D5DB]">
                 03 / SERVICES
               </p>
-              <span className="w-10 h-[2px] bg-[#0693E3] rounded-full" aria-hidden="true" />
+              <span className="w-10 h-[2px] bg-[#0693E3]" aria-hidden="true" />
             </div>
             <h2
               id="home-services-heading"
-              className="font-extrabold tracking-[-0.03em] leading-[1.08]"
+              className="font-extrabold tracking-[-0.03em] leading-[1.05]"
               style={{ fontSize: 'var(--h2-size)' }}
             >
               <span className="block text-white">From strategy to</span>
@@ -180,8 +180,8 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
             </h2>
           </div>
 
-          <div className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-white/15 space-y-5">
-            <p className="text-[#D1D5DB] text-base sm:text-lg leading-relaxed max-w-md">
+          <div className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-[#1E2E4A] space-y-5">
+            <p className="text-[#D1D5DB] text-base leading-[1.55] max-w-md">
               We design, build and grow digital solutions that create real business impact.
             </p>
             <a
@@ -190,7 +190,7 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
                 e.preventDefault();
                 onNavigate('/services/');
               }}
-              className="inline-flex items-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full bg-white hover:bg-[#E8F5FD] text-[#0B1220] text-sm font-semibold transition-colors"
+              className="inline-flex items-center gap-2 min-h-[46px] px-6 py-2.5 rounded-none bg-white hover:bg-[#E8F5FD] text-[#0B1220] text-sm font-semibold transition-colors"
             >
               <span>Our services</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -203,19 +203,31 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
           {mainServices.map((svc) => (
             <article
               key={svc.id}
-              className="group rounded-[20px] bg-[#0A1428]/90 border border-white/12 hover:border-[#0693E3]/55 pt-6 px-6 pb-0 flex flex-col min-h-[340px] overflow-hidden transition-colors duration-200"
+              className="group rounded-none bg-[#0A1428] border border-[#1E2E4A] hover:border-[#25A4F0] pt-6 px-6 pb-0 flex flex-col min-h-[340px] overflow-hidden transition-colors duration-200"
             >
-              <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#1E2E4A]">
                 <ServiceIcon id={svc.id} />
-                <span className="font-label text-xs text-[#9CA3AF] tabular-nums">
+                <span className="font-label text-[#9CA3AF] tabular-nums">
                   {svc.number}
                 </span>
               </div>
 
-              <h3 className="text-xl font-bold text-white mb-3">{svc.homeTitle}</h3>
-              <p className="text-sm text-[#D1D5DB] leading-relaxed mb-4">
+              <h3 className="text-xl font-extrabold text-white mb-3">{svc.homeTitle}</h3>
+              <p className="text-sm text-[#D1D5DB] leading-[1.55] mb-4">
                 {svc.homeDescription}
               </p>
+
+              <a
+                href={svc.route}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(svc.route);
+                }}
+                className="inline-flex items-center gap-1.5 min-h-[36px] font-label uppercase text-[#56C4FF] hover:text-white mb-3 transition-colors self-start"
+              >
+                <span>{svc.overviewCta}</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
 
               <div className="mt-auto transition-transform duration-300 group-hover:-translate-y-1">
                 <ServiceCardArtwork id={svc.id} />
@@ -225,29 +237,31 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
         </div>
 
         {/* Proposed full-width 05 Website Maintenance row beneath */}
-        <div className="mt-5 lg:mt-6 rounded-[20px] bg-[#0A1428]/75 border border-white/12 px-6 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="mt-5 lg:mt-6 rounded-none bg-[#0A1428] border border-[#1E2E4A] px-6 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start sm:items-center gap-4">
-            <span className="w-11 h-11 rounded-xl bg-[#0693E3]/15 border border-[#0693E3]/30 inline-flex items-center justify-center shrink-0">
+            <span className="w-11 h-11 rounded-none bg-[#0693E3]/15 border border-[#0693E3]/40 inline-flex items-center justify-center shrink-0">
               <ShieldCheck className="w-5 h-5 text-[#25A4F0]" aria-hidden="true" />
             </span>
             <div>
               <div className="flex items-center gap-3">
-                <span className="font-label text-xs text-[#9CA3AF] tabular-nums">
+                <span className="font-label text-[#9CA3AF] tabular-nums">
                   {maintenance.number}
                 </span>
-                <h3 className="text-lg font-bold text-white">{maintenance.homeTitle}</h3>
+                <h3 className="text-lg font-extrabold text-white">{maintenance.homeTitle}</h3>
               </div>
-              <p className="text-sm text-[#D1D5DB] mt-0.5">{maintenance.homeDescription}</p>
+              <p className="text-sm text-[#D1D5DB] mt-0.5 leading-[1.55]">
+                {maintenance.homeDescription}
+              </p>
             </div>
           </div>
 
           <a
-            href="/services/#choose-a-service"
+            href={maintenance.route}
             onClick={(e) => {
               e.preventDefault();
-              onNavigate('/services/#choose-a-service');
+              onNavigate(maintenance.route);
             }}
-            className="inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2 rounded-full border border-white/25 hover:border-[#25A4F0] text-sm font-semibold text-white hover:text-[#25A4F0] whitespace-nowrap self-start md:self-center transition-colors"
+            className="inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2 rounded-none border border-[#1E2E4A] hover:border-[#25A4F0] text-sm font-semibold text-white hover:text-[#25A4F0] whitespace-nowrap self-start md:self-center transition-colors"
           >
             <span>Explore website care</span>
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
