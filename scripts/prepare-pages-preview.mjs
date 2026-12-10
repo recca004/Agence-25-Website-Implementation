@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir, access, rm } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, access, rm, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build as viteBuild } from 'vite';
@@ -57,8 +57,23 @@ function escapeHtmlAttribute(value) {
   return escapeHtmlText(value).replace(/"/g, '&quot;');
 }
 
-function injectRoute(html, routeMeta, renderedApp) {
+async function resolveFontPreloads() {
+  const assetsDir = join(dist, 'assets');
+  const files = await readdir(assetsDir);
+  const wanted = ['inter-latin-wght-normal', 'geist-mono-latin-wght-normal'];
+  const links = [];
+  for (const prefix of wanted) {
+    const file = files.find((f) => f.startsWith(prefix) && f.endsWith('.woff2'));
+    if (!file) throw new Error('Primary font subset missing from build assets: ' + prefix);
+    links.push(`<link rel="preload" as="font" type="font/woff2" href="${base}assets/${file}" crossorigin />`);
+  }
+  return links.join('\n    ');
+}
+
+function injectRoute(html, routeMeta, renderedApp, fontPreloads) {
   let out = html;
+  out = out.replace('</head>', `    ${fontPreloads}
+  </head>`);
 
   const titlePattern = /<title>[^<]*<\/title>/;
   if (!titlePattern.test(out)) throw new Error('Build HTML is missing its title element');
@@ -167,11 +182,13 @@ async function renderRouteHtml(logicalPath) {
   return rendered;
 }
 
+const fontPreloads = await resolveFontPreloads();
+
 let totalBytes = 0;
 for (const route of routes) {
   const routeMeta = getRouteMeta(parseRoute(route));
   const renderedApp = await renderRouteHtml(route);
-  const html = injectRoute(shell, routeMeta, renderedApp);
+  const html = injectRoute(shell, routeMeta, renderedApp, fontPreloads);
   const dir = join(dist, route.slice(1));
   await mkdir(dir, { recursive: true });
   await writeFile(join(dir, 'index.html'), html);
@@ -181,7 +198,7 @@ for (const route of routes) {
 // 404 fallback: static not-found content for unknown paths on static hosting.
 const notFoundMeta = getRouteMeta(parseRoute('/404'));
 const notFoundApp = await renderRouteHtml('/404');
-await writeFile(join(dist, '404.html'), injectRoute(shell, notFoundMeta, notFoundApp));
+await writeFile(join(dist, '404.html'), injectRoute(shell, notFoundMeta, notFoundApp, fontPreloads));
 await writeFile(join(dist, '.nojekyll'), '');
 
 for (const route of routes) {
