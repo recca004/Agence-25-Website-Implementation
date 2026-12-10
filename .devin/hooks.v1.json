@@ -1,0 +1,17 @@
+{
+  "SessionStart": [
+    { "matcher": "", "hooks": [{ "type": "command", "command": "node scripts/devin-hooks/session-start.cjs", "timeout": 5 }] }
+  ],
+  "UserPromptSubmit": [
+    { "matcher": "", "hooks": [{ "type": "command", "command": "node scripts/devin-hooks/user-prompt-submit.cjs", "timeout": 3 }] }
+  ],
+  "PreToolUse": [
+    { "matcher": "^(edit|write|notebook_edit)$", "hooks": [{ "type": "command", "command": "node scripts/devin-hooks/pre-tool-use.cjs", "timeout": 4 }] }
+  ],
+  "PostToolUse": [
+    { "matcher": "^(edit|write|notebook_edit)$", "hooks": [{ "type": "command", "command": "node scripts/devin-hooks/post-tool-use.cjs", "timeout": 4 }] }
+  ],
+  "Stop": [
+    { "matcher": "", "hooks": [{ "type": "command", "command": "node scripts/devin-hooks/stop.cjs", "timeout": 5 }] }
+  ]
+}

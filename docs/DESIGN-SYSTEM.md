@@ -1,6 +1,6 @@
 # Agence 25 — Global Design System Specification
 
-Version 1.9.2 · 10 December 2026  
+Version 1.9.3 · 10 December 2026
 Status: Normative layout, typography, global dual-theme (`data-theme="dark"` / `data-theme="light"`), and component token reference across all 17 public routes and 404 fallback.
 
 ---

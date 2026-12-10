@@ -1,6 +1,6 @@
 # Agence 25 — Development, Testing and GitHub Preview Workflow
 
-This document is the practical workflow for future development sessions. It reflects the v1.9.2 implementation and repository protections.
+This document is the practical workflow for future development sessions. It reflects the v1.9.3 implementation, Code Guardian maintenance process and repository protections.
 
 ## 1. Project locations and branch rules
 
@@ -11,6 +11,35 @@ This document is the practical workflow for future development sessions. It refl
 - Public GitHub Pages preview: https://recca004.github.io/Agence-25-Website-Implementation/
 
 Do not merge the development branch into `main`, force-push, change deployment protections, or publish to `agence25.com` unless the owner explicitly approves that exact action.
+
+## 1A. Code Guardian maintenance workflow
+
+Read `AGENTS.md` before substantive work. Use the reusable `.devin/skills/code-guardian` skill for audit, clean, refactor, consistency, visual, fix, verify and report tasks. The project hook configuration is `.devin/hooks.v1.json`; portable scripts live in `scripts/devin-hooks/`. Git hook scripts live in `.githooks/` and `scripts/code-guardian/`.
+
+Install the version-controlled Git hooks for this clone only:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+Disable them temporarily:
+
+```bash
+git config --unset core.hooksPath
+```
+
+Remove them permanently by unsetting `core.hooksPath`; the files remain inert in the repository. Do not edit another project's global hooks. The hooks are lightweight warnings/gates, not permission grants.
+
+Useful local commands:
+
+```bash
+node scripts/devin-hooks/test-hooks.cjs
+node scripts/code-guardian/audit.cjs
+node scripts/code-guardian/measure.cjs
+node scripts/code-guardian/visual-audit.cjs
+```
+
+Do not rename historical `tests/v1.9.2/` or `test-results/v1.9.2/` paths merely because the current release number advances; they are accurate versioned artifacts. New v1.9.3 evidence belongs in ignored `test-results/v1.9.3/`.
 
 ## 2. Environment setup
 

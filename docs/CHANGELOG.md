@@ -6,6 +6,22 @@ All notable implementation milestones across the Agence 25 website build are rec
 
 ---
 
+## [v1.9.3] — 2026-12-10 — Code Guardian, Consistency Audit & Maintenance Guardrails
+
+### Added
+- Root `AGENTS.md` with concise existing-code-first, smallest-useful-change, cleanup and verification rules.
+- Reusable `.devin/skills/code-guardian` skill with audit, clean, refactor, consistency, visual, fix, verify and report modes.
+- Project Devin lifecycle hooks in `.devin/hooks.v1.json` plus portable hook scripts.
+- Version-controlled Git hook scripts in `.githooks/` and `scripts/code-guardian/`.
+- Code measurement, static audit and visual-audit tooling; v1.9.3 evidence under ignored `test-results/v1.9.3/`.
+
+### Changed
+- Documentation version/status alignment for v1.9.3. Historical v1.9/v1.9.1/v1.9.2 references and `tests/v1.9.2/` paths remain intentional because they are accurate versioned artifacts.
+- Development workflow now documents hook installation, removal and lightweight maintenance rules.
+
+### Removed
+- Verified unused ServiceIllustration variable/expression cleanup only; no public behavior change.
+
 ## [v1.9.2] — 2026-12-10 — Impeccable Refinement, Reliability Gate & Performance Splitting
 
 ### Added

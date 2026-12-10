@@ -22,7 +22,6 @@ export function ServiceIllustration({ service, size = 'standard', className = ''
   const blue = light ? '#0693E3' : '#25A4F0';
   const fill = light ? 'rgba(6,147,227,.10)' : 'rgba(6,147,227,.16)';
   const soft = light ? 'rgba(0,109,170,.07)' : 'rgba(86,196,255,.08)';
-  const faint = light ? 'rgba(0,109,170,.16)' : 'rgba(86,196,255,.18)';
 
   const line = {
     stroke: accent,
@@ -64,7 +63,7 @@ export function ServiceIllustration({ service, size = 'standard', className = ''
   const particleIndexes = compact ? [0, 3, 7, 10] : hero ? PARTICLES.map((_, i) => i) : [0, 1, 3, 5, 7, 9, 11];
   const particles = (
     <g data-illustration-particles>
-      {particleIndexes.map((particleIndex, i) => [PARTICLES[particleIndex][0], PARTICLES[particleIndex][1]] as [number, number]).map(([x, y], i) => (
+      {particleIndexes.map((particleIndex) => PARTICLES[particleIndex]).map(([x, y], i) => (
         <circle
           key={`${x}-${y}`}
           className={hero && i % 3 === 0 ? 'service-signal' : undefined}

@@ -1,4 +1,4 @@
-# Agence 25 — Implementation Status (v1.9.2 Impeccable Refinement)
+# Agence 25 — Implementation Status (v1.9.3 Code Guardian Maintenance)
 
 Date: 10 December 2026  
 Stack: React 19, TypeScript, Vite, Tailwind CSS v4, `@fontsource-variable/inter`, `@fontsource-variable/geist-mono`, Three.js, GSAP ScrollTrigger  
@@ -6,9 +6,11 @@ Preview State: deployed static GitHub Pages preview across 17 public routes + ac
 
 ---
 
-## Current v1.9.2 implementation summary
+## Current v1.9.3 implementation summary
 
-v1.9.2 is a refinement and reliability phase, not a redesign. It preserves the Technical Editorial identity, Signal/Circuit palette, Inter Variable + Geist Mono Variable typography, 1760px shared container, rectangular hairline construction, dark/light themes, homepage Three.js sculpture, forward/reverse Hero-to-Work transition, service illustration families, particle fields, all 17 routes and the 404 fallback.
+v1.9.2 is a refinement and reliability phase, not a redesign.
+v1.9.3 is a maintenance/guardrail release. The public website implementation remains v1.9.2-compatible; the only production source cleanup is verified removal of two unused ServiceIllustration values/expressions. The main additions are root `AGENTS.md`, the reusable `.devin/skills/code-guardian` skill, project lifecycle hooks, version-controlled Git hook scripts, baseline measurement/audit tooling and visual regression coverage. Historical `tests/v1.9.2/` names are intentionally retained because they are working versioned test assets, not incorrect references.
+ It preserves the Technical Editorial identity, Signal/Circuit palette, Inter Variable + Geist Mono Variable typography, 1760px shared container, rectangular hairline construction, dark/light themes, homepage Three.js sculpture, forward/reverse Hero-to-Work transition, service illustration families, particle fields, all 17 routes and the 404 fallback.
 
 Implemented and verified highlights:
 
