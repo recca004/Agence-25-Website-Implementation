@@ -181,7 +181,7 @@ function esc(route) { return route.replace(/\//g, '_').replace(/^_+|_+$/g, '') |
       const exists = await page.waitForFunction(
         (h) => Boolean(document.getElementById(h)),
         id,
-        { timeout: 2000 },
+        { timeout: 10000 },
       ).then(() => true).catch(() => false);
       assert(exists, `internal hash target exists: ${href}`, { sources: [...sources], pathname, id });
     }

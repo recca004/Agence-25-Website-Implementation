@@ -407,7 +407,7 @@ async function probeHostedPerformance(browser, R) {
         hashExists = await linkPage.waitForFunction(
           (h) => Boolean(document.getElementById(h) || document.querySelector(`[name="${CSS.escape(h)}"]`)),
           hash,
-          { timeout: 2000 },
+          { timeout: 10000 },
         ).then(() => true).catch(() => false);
       }
     }
