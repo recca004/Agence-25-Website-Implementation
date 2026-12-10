@@ -1,5 +1,6 @@
 const fs=require('fs'),path=require('path');
 const {chromium}=require('@playwright/test');
+const {measureHomepageViewport,validateHomepageViewport,measureServicesOverview,validateServicesOverview}=require('./viewport-probes.cjs');
 
 const DEFAULT_ROUTES=[
  '/','/about/','/work/','/work/tcm-praxis-weissenberger-lu/','/work/samaritains-fribourg/','/work/lia-noble/','/work/ecrin-du-felin/',
@@ -245,9 +246,53 @@ function compareAcrossPages(measurements,advisory){
   }
   await context.close();
  }
+
+ const targeted={home:[],services:[]};
+ if(process.env.VISUAL_TARGETED!=='0'){
+  const desktopViewportCases=[
+   [1024,768],[1280,720],[1366,768],[1440,900],[1536,864],[1600,900],[1920,900],[1920,1080],[2560,1440],[3440,1440]
+  ];
+  for(const theme of themes)for(const [width,height] of desktopViewportCases){
+   const key=`/|targeted-home|${width}x${height}|${theme}`;
+   const context=await browser.newContext({viewport:{width,height}});
+   const page=await context.newPage();
+   await page.addInitScript(t=>localStorage.setItem('agence25-theme',t),theme);
+   try{
+    await page.goto(url('/'),{waitUntil:'networkidle',timeout:20000});
+    await page.waitForTimeout(650);
+    const probe=await measureHomepageViewport(page);
+    const issues=validateHomepageViewport(probe,{desktop:true,expectInteractive:true,expectSculpture:true,label:key});
+    for(const issue of issues)add(mandatory,`targeted-${issue.key}`,key,issue.message,issue.details);
+    targeted.home.push({width,height,theme,probe,issues});
+    if(theme==='dark'&&((width===1280&&height===720)||(width===1440&&height===900)))await page.screenshot({path:path.join(OUT,'screenshots',`targeted-home-${width}x${height}-${theme}.jpg`),type:'jpeg',quality:84,fullPage:false});
+   }catch(e){
+    add(mandatory,'targeted-navigation-error',key,'targeted homepage viewport measurement failed',e.message.slice(0,240));
+   }
+   await context.close();
+  }
+
+  for(const theme of themes)for(const width of [1024,1440]){
+   const key=`/services/|targeted-services|${width}|${theme}`;
+   const context=await browser.newContext({viewport:{width,height:900}});
+   const page=await context.newPage();
+   await page.addInitScript(t=>localStorage.setItem('agence25-theme',t),theme);
+   try{
+    await page.goto(url('/services/'),{waitUntil:'networkidle',timeout:20000});
+    await page.waitForTimeout(250);
+    const probe=await measureServicesOverview(page);
+    const issues=validateServicesOverview(probe,{desktop:true,label:key});
+    for(const issue of issues)add(mandatory,`targeted-${issue.key}`,key,issue.message,issue.details);
+    targeted.services.push({width,theme,probe,issues});
+   }catch(e){
+    add(mandatory,'targeted-services-navigation-error',key,'targeted Services overview measurement failed',e.message.slice(0,240));
+   }
+   await context.close();
+  }
+ }
+
  compareAcrossPages(measurements,advisory);
  for(const item of missing)add(mandatory,'missing-test-data',item.key,item.message,{originalType:item.type});
- const report={generatedAt:new Date().toISOString(),base:BASE,routeCount:routes.length,widths,themes,combinations:Object.keys(measurements).length,inventory,routes:measurements,mandatoryFailures:mandatory,advisoryFindings:advisory,issueCount:mandatory.length+advisory.length,pass:mandatory.length===0};
+ const report={generatedAt:new Date().toISOString(),base:BASE,routeCount:routes.length,widths,themes,combinations:Object.keys(measurements).length,inventory,routes:measurements,targeted,mandatoryFailures:mandatory,advisoryFindings:advisory,issueCount:mandatory.length+advisory.length,pass:mandatory.length===0};
  fs.writeFileSync(path.join(OUT,'visual-audit.json'),JSON.stringify(report,null,2));
  console.log(JSON.stringify({pass:report.pass,combinations:report.combinations,mandatoryFailures:mandatory.length,advisoryFindings:advisory.length,firstMandatory:mandatory.slice(0,8),firstAdvisory:advisory.slice(0,5)},null,2));
  await browser.close();

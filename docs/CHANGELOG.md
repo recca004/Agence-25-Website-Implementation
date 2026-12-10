@@ -6,6 +6,26 @@ All notable implementation milestones across the Agence 25 website build are rec
 
 ---
 
+## [1.9.5] — 2026-12-10 — Hero Composition & Artwork Refinement
+
+### Added
+- Connected-services Services overview illustration using the existing `ServiceIllustration` architecture, with website design as the central focal point connected to booking, e-commerce, AI automation and monitoring/protection elements.
+- Targeted acceptance/visual-audit measurements for desktop viewport heights, hero strip visibility, header offsets, portfolio-preview boundaries, projected sculpture bounds, live resizing, reduced motion, WebGL fallback and Services overview artwork preservation.
+
+### Changed
+- Homepage desktop hero now fits the initial viewport with the information strip visible, uses the shared `--header-height` source, and uses a 6/6 copy/visual composition so the approved H1 forms approximately four balanced lines.
+- Three.js sculpture scale is calculated from measured geometry across the permitted rotation range and current canvas dimensions, preserving a large right-side composition without renderer clipping; canvas edges use restrained opacity falloff.
+- Hero-to-Work preview anchors and scroll evidence were recalibrated for the corrected hero geometry while preserving the shared-element animation.
+- Homepage service illustrations use more of their existing compact artwork area without increasing card height.
+- Fixed-header offsets across pages, header and mobile drawer now use `--header-height` consistently.
+
+### Removed
+- Obsolete Services introduction booking/shop information panels, TCM screenshot preview, caption and wrappers. The real TCM connected-services example lower on the page is preserved.
+
+### Preserved
+- All 17 public routes, approved copy, real project screenshots, dark/light themes, preview-only enquiry behavior, route-level splitting, Process connector, Hero-to-Work animation, reduced-motion/static fallbacks and the single-WebGL-renderer architecture.
+- No new runtime dependencies and no additional artwork renderer.
+
 ## [1.9.4] — 2026-12-10 — v1.9.3.1 Code Guardian Verification Hardening
 
 ### Changed

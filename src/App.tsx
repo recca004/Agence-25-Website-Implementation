@@ -20,7 +20,7 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ de
 
 function RouteLoadingFallback() {
   return (
-    <main id="main-content" className="min-h-[50vh] bg-[var(--theme-background)] text-[var(--theme-text)] pt-[72px]" aria-label="Loading page">
+    <main id="main-content" className="min-h-[50vh] bg-[var(--theme-background)] text-[var(--theme-text)] pt-[var(--header-height)]" aria-label="Loading page">
       <div className="container-site py-16"><p className="font-label uppercase text-[var(--theme-text-secondary)]">Loading page</p></div>
     </main>
   );

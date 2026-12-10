@@ -249,7 +249,9 @@ Vertical rhythm uses reusable spacing categories rather than one universal secti
 | CTA | 48px | 64–80px | closing calls to action |
 | Strip | 24px | 32–40px | compact strips and reserved utility bands |
 
-The fixed header is 72px high with a bottom hairline; routed pages offset content by that height. Sections commonly separate with a top 1px border rather than background bands. The homepage hero may use a full-bleed desktop canvas behind the content grid, but main copy and actions never depend on canvas or sit underneath artwork.
+The fixed header is 72px high with a bottom hairline. `--header-height` is the single source for that measurement; routed page offsets, the mobile drawer position and the homepage hero reserve use it rather than repeating a hard-coded pixel value. Sections commonly separate with a top 1px border rather than background bands. The homepage hero may use a full-bleed desktop canvas behind the content grid, but main copy and actions never depend on canvas or sit underneath artwork.
+
+On capable desktop viewports the homepage hero is a viewport-fit composition: the section starts at document origin, uses `100dvh` with a `100vh` fallback and reserves the shared header height internally. The Zurich / 2024 / languages strip and scroll cue belong to the first viewport at normal desktop zoom, while natural content height remains available for mobile, zoom, text enlargement and short non-desktop layouts. The desktop copy/visual split is 6/6 so the approved H1 can compose to approximately four balanced lines without the retired narrow `14ch` measure.
 
 Responsive behavior is reductive, not merely scaled down. Below 1024px, desktop-only hero preview compositions are removed from the DOM, the Hero-to-Work animation is replaced by static usable project cards, tablet process rows do not draw misleading horizontal connectors, and mobile process cards use a measured timeline in a dedicated left gutter.
 
@@ -334,10 +336,14 @@ The retired repeated ribbon background must not be reintroduced. The organic rib
 ### Hero Sculpture and Hero-to-Work
 The homepage signature is a single Three.js canvas containing an organic flowing blue glass ribbon, luminous inner filament, tilted orbital ring, octahedral nodes, particles, and a lower particle wave. Materials, lights, and blending adapt to the active theme without rebuilding the renderer. Pointer response is damped; scroll progress coordinates the sculpture with the shared-element transition.
 
-Four real project previews begin as a measured desktop hero stack and travel into reserved Work grid slots through one GSAP ScrollTrigger-controlled timeline. The same project identities, screenshots, and DOM links persist; the system must not fade out one set of cards and fade in duplicates. Reduced motion, mobile/tablet widths, missing WebGL, or software-GL fallback produce usable static content.
+Desktop sculpture scale is calculated from measured geometry across the permitted rotation range, the live canvas aspect ratio and the measured right-side visual target. The result is stable during animation and recalculated after layout or viewport resize; it must remain large and expressive without projected bounds leaving the renderer. The transparent renderer, theme aura and restrained edge-opacity falloff prevent a visible rectangular canvas boundary without masking the main sculpture.
+
+Four real project previews begin as a measured desktop hero stack in the right-side visual area and travel into reserved Work grid slots through one GSAP ScrollTrigger-controlled timeline. The same project identities, screenshots, and DOM links persist; the system must not fade out one set of cards and fade in duplicates. Reduced motion, mobile/tablet widths, missing WebGL, or software-GL fallback produce usable static content.
 
 ### Service Illustration Family
-Five service IDs share a geometric SVG illustration architecture: responsive web frames, booking slot confirmation, catalogue-to-checkout flow, AI input-to-review-to-output flow, and monitoring/backup/protection. Sizes are compact, standard, and hero. All use 320×200 viewBox geometry, rectangular frames and blocks, square linecaps, theme-aware blue/cyan strokes, transparent backgrounds, small particles, and restrained signal motion only in hero size.
+Five service IDs share a geometric SVG illustration architecture: responsive web frames, booking slot confirmation, catalogue-to-checkout flow, AI input-to-review-to-output flow, and monitoring/backup/protection. Sizes are compact, standard, and hero. All use the same 320×200 coordinate geometry, rectangular frames and blocks, square linecaps, theme-aware blue/cyan strokes, transparent backgrounds, small particles, and restrained signal motion only in hero size. Compact artwork may crop that shared coordinate space to use card width efficiently without changing the underlying drawing language.
+
+The Services overview additionally uses one `connected-services` overview composition: website design remains the central focal point, connected by thin technical lines to booking, e-commerce, AI automation and monitoring/protection elements. This is a compositional variant of the existing five-service system, not a sixth business service, not a fake client interface, and not a replacement for the real TCM example lower on the page.
 
 The illustrations explain service concepts. They are not fake client interfaces, screenshots, metrics, provider logos, or evidence of results.
 

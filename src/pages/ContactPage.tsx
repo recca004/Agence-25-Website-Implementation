@@ -30,7 +30,7 @@ export function ContactPage({ preselectedService, onNavigate }: ContactPageProps
   return (
     <main
       id="main-content"
-      className="bg-[var(--theme-background)] text-[var(--theme-text)] pt-[72px] transition-colors duration-200"
+      className="bg-[var(--theme-background)] text-[var(--theme-text)] pt-[var(--header-height)] transition-colors duration-200"
     >
       <section
         aria-labelledby="contact-page-heading"

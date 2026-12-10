@@ -11,7 +11,7 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
   return (
     <main
       id="main-content"
-      className="bg-[var(--theme-background)] text-[var(--theme-text)] pt-[72px] transition-colors duration-200"
+      className="bg-[var(--theme-background)] text-[var(--theme-text)] pt-[var(--header-height)] transition-colors duration-200"
     >
       {/* Intro Header */}
       <section

@@ -99,7 +99,7 @@ function visualHtml(mode){
  </style></head><body><header><div class="container-site">header</div></header><main><div class="container-site"><section class="section-standard"><h1>Fixture heading</h1><a class="btn" href="#">Primary action</a><a class="btn compact" href="#">Compact action</a><div class="card"><input aria-label="Name"><div data-artwork><svg width="300" height="100" aria-hidden="true"><path d="M0 50 L300 50" stroke="#25A4F0"/></svg></div></div></section></div></main><footer><div class="container-site">footer</div></footer></body></html>`;
 }
 function runVisual(dir,port,routes,outDir){
- const env={...process.env,VISUAL_BASE_URL:`http://127.0.0.1:${port}`,VISUAL_ROUTES:JSON.stringify(routes),VISUAL_WIDTHS:'2000',VISUAL_THEMES:'dark',VISUAL_OUT:outDir};
+ const env={...process.env,VISUAL_BASE_URL:`http://127.0.0.1:${port}`,VISUAL_ROUTES:JSON.stringify(routes),VISUAL_WIDTHS:'2000',VISUAL_THEMES:'dark',VISUAL_OUT:outDir,VISUAL_TARGETED:'0'};
  return spawnSync(process.execPath,[path.join(root,'scripts/code-guardian/visual-audit.cjs')],{cwd:root,env,encoding:'utf8'});
 }
 // Static audit duplicate and unused-import fixture.
@@ -149,6 +149,39 @@ async function visualFixtureTests(){
  }catch(e){record('Visual fixture tests executed without harness error',false,e.message)}
  finally{if(server&&server.proc)server.proc.kill();rmrf(fx)}
 }
+// Targeted viewport-probe validators are pure enough to test without another browser matrix.
+const viewportProbes=require('../code-guardian/viewport-probes.cjs');
+function validHomeProbe(){
+ const card=(x,y)=>({x,y,width:170,height:110,right:x+170,bottom:y+110});
+ return {
+  viewport:{width:1440,height:900},overflow:0,
+  header:{height:72},hero:{height:900,top:0},heroStyle:{paddingTop:72,maxHeight:'none',overflowY:'visible'},grid:{bottom:792},strip:{top:792,bottom:899,height:107},work:{top:900},layer:{bottom:792},
+  h1:{height:266,width:640,lineHeight:66.5,lines:4},buttons:[{rect:{width:120,height:44,top:500,bottom:544}},{rect:{width:120,height:44,top:500,bottom:544}}],
+  stage:{x:736,width:640,right:1376},cards:[card(1198,234),card(1185,405),card(1158,324),card(1146,481)],
+  isDesktopInteractive:true,movingCardCount:4,
+  sculpture:{framing:{framingScale:0.878,centerNdcX:0.3,radiusX:0.515},rotationBounds:{maxAbsY:1.024},rendered:{withinCanvas:true}}
+ };
+}
+{
+ const validIssues=viewportProbes.validateHomepageViewport(validHomeProbe(),{desktop:true,expectInteractive:true,expectSculpture:true,label:'fixture-valid'});
+ record('Viewport probe accepts a valid desktop hero measurement',validIssues.length===0,validIssues);
+ const badFit=validHomeProbe();badFit.hero.height=1000;badFit.strip.bottom=999;
+ const fitTypes=new Set(viewportProbes.validateHomepageViewport(badFit,{desktop:true,expectInteractive:true,expectSculpture:true,label:'fixture-bad-fit'}).map(x=>x.key));
+ record('Viewport probe detects incorrect hero viewport fit and strip visibility',fitTypes.has('hero-viewport-fit')&&fitTypes.has('strip-initially-visible'),[...fitTypes]);
+ const badOffset=validHomeProbe();badOffset.heroStyle.paddingTop=0;
+ const offsetTypes=new Set(viewportProbes.validateHomepageViewport(badOffset,{desktop:true,expectInteractive:true,expectSculpture:true,label:'fixture-bad-offset'}).map(x=>x.key));
+ record('Viewport probe detects incorrect fixed-header offset',offsetTypes.has('header-offset'),[...offsetTypes]);
+ const badSculpture=validHomeProbe();badSculpture.sculpture.rotationBounds.maxAbsY=1.3;badSculpture.sculpture.rendered.withinCanvas=false;
+ const sculptureTypes=new Set(viewportProbes.validateHomepageViewport(badSculpture,{desktop:true,expectInteractive:true,expectSculpture:true,label:'fixture-bad-sculpture'}).map(x=>x.key));
+ record('Viewport probe detects sculpture rotation and renderer clipping',sculptureTypes.has('sculpture-rotation-clipping')&&sculptureTypes.has('sculpture-current-clipping'),[...sculptureTypes]);
+ const validServices={overflow:0,artworkVisible:true,artwork:{width:514,height:321},oldPanels:false,oldImages:0,togetherPresent:true,togetherTcmImages:1,connectedServiceCount:1};
+ const serviceIssues=viewportProbes.validateServicesOverview(validServices,{desktop:true,label:'fixture-services-valid'});
+ record('Services probe accepts the connected-services overview composition',serviceIssues.length===0,serviceIssues);
+ const oldServices={...validServices,oldPanels:true,oldImages:1,togetherTcmImages:0};
+ const serviceTypes=new Set(viewportProbes.validateServicesOverview(oldServices,{desktop:true,label:'fixture-services-old'}).map(x=>x.key));
+ record('Services probe detects obsolete intro artwork and missing connected case example',serviceTypes.has('old-info-panels-present')&&serviceTypes.has('old-project-preview-present')&&serviceTypes.has('connected-case-missing'),[...serviceTypes]);
+}
+
 (async()=>{
  await visualFixtureTests();
  const failed=results.filter(r=>!r.pass);

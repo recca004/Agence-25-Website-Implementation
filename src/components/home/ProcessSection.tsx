@@ -147,7 +147,7 @@ export function ProcessSection({ onNavigate }: ProcessSectionProps) {
     <section
       id="process"
       aria-labelledby="home-process-heading"
-      className="section section-showcase scroll-mt-[72px] relative bg-[var(--theme-background)] text-[var(--theme-text)] border-t border-[var(--theme-border)] overflow-hidden transition-colors duration-200"
+      className="section section-showcase scroll-mt-[var(--header-height)] relative bg-[var(--theme-background)] text-[var(--theme-text)] border-t border-[var(--theme-border)] overflow-hidden transition-colors duration-200"
     >
       <ParticleFieldBackdrop
         variant="orbital"

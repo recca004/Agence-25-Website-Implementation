@@ -79,7 +79,7 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
               </div>
 
               <div className="pb-5 mb-5 border-b border-[var(--theme-border)] transition-transform duration-300 group-hover:-translate-y-1">
-                <ServiceIllustration service={svc.id} size="compact" className="max-w-[240px] mx-auto" />
+                <ServiceIllustration service={svc.id} size="compact" className="max-w-none" />
               </div>
 
               <h3 className="text-xl font-extrabold text-[var(--theme-text)] mb-3">
@@ -120,7 +120,7 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
             </div>
           </div>
 
-          <div className="hidden md:block w-40 shrink-0">
+          <div className="hidden md:block w-44 shrink-0">
             <ServiceIllustration service="maintenance" size="compact" />
           </div>
           <a

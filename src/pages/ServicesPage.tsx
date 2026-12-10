@@ -67,7 +67,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
   return (
     <main
       id="main-content"
-      className="bg-[var(--theme-background)] text-[var(--theme-text)] pt-[72px] transition-colors duration-200"
+      className="bg-[var(--theme-background)] text-[var(--theme-text)] pt-[var(--header-height)] transition-colors duration-200"
     >
       {/* ============================================================
           01 — SERVICES INTRODUCTION
@@ -150,45 +150,12 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           </div>
 
           {isDesktop && (
-            <div className="hidden lg:block lg:col-span-5 relative space-y-4">
-              <div className="grid grid-cols-2 gap-3">
-                <div className="bg-[var(--theme-surface)] border border-[var(--theme-border)] p-4 space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-extrabold text-[var(--theme-text)]">
-                    <Calendar className="w-4 h-4 text-[var(--theme-accent-text)]" aria-hidden="true" />
-                    <span>Online booking</span>
-                  </div>
-                  <p className="text-xs text-[var(--theme-text-secondary)]">
-                    Self-service appointments
-                  </p>
-                </div>
-
-                <div className="bg-[var(--theme-surface)] border border-[var(--theme-border)] p-4 space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-extrabold text-[var(--theme-text)]">
-                    <ShoppingCart
-                      className="w-4 h-4 text-[var(--theme-accent-text)]"
-                      aria-hidden="true"
-                    />
-                    <span>Online shop</span>
-                  </div>
-                  <p className="text-xs text-[var(--theme-text-secondary)]">
-                    Product discovery &amp; checkout
-                  </p>
-                </div>
-              </div>
-
-              <div className="overflow-hidden border border-[var(--theme-border)] bg-[var(--theme-surface)]">
-                <img
-                  src={sitePath(tcmProject.image)}
-                  alt={tcmProject.imageAlt}
-                  decoding="async"
-                  className="w-full h-auto block object-cover"
-                />
-                <div className="px-4 py-2.5 bg-[var(--theme-surface)] border-t border-[var(--theme-border)] flex items-center justify-between gap-2">
-                  <span className="font-label uppercase text-[var(--theme-text-secondary)] truncate">
-                    {tcmProject.title}
-                  </span>
-                </div>
-              </div>
+            <div className="hidden lg:block lg:col-span-5 relative" data-services-overview-artwork>
+              <ServiceIllustration
+                service="connected-services"
+                size="hero"
+                className="w-full max-w-[560px] ml-auto"
+              />
             </div>
           )}
         </div>

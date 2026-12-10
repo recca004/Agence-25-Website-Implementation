@@ -1,6 +1,6 @@
 # Agence 25 — Development, Testing and GitHub Preview Workflow
 
-This document is the practical workflow for future development sessions. It reflects the v1.9.3 implementation, Code Guardian maintenance process and repository protections.
+This document is the practical workflow for future development sessions. It reflects the v1.9.5 implementation, Code Guardian maintenance process and repository protections.
 
 ## 1. Project locations and branch rules
 
@@ -39,7 +39,7 @@ node scripts/code-guardian/measure.cjs       # production/test/tooling measureme
 node scripts/code-guardian/visual-audit.cjs  # browser design/consistency audit; nonzero on mandatory failure
 ```
 
-The visual audit validates exactly 17 valid routes plus one 404 test by default. It waits for fonts/content, measures actual containers, section-spacing categories and computed styles, separates mandatory failures from advisory findings, and writes `visual-audit.json` plus representative/defect screenshots. `VISUAL_BASE_URL`, `VISUAL_ROUTES`, `VISUAL_WIDTHS`, `VISUAL_THEMES` and `VISUAL_OUT` may be overridden for isolated fixtures.
+The visual audit validates exactly 17 valid routes plus one 404 test by default. It waits for fonts/content, measures actual containers, section-spacing categories and computed styles, separates mandatory failures from advisory findings, and writes `visual-audit.json` plus representative/defect screenshots. v1.9.5 adds targeted homepage viewport-height coverage (1024×768 through 3440×1440 in both themes), projected sculpture bounds, initial hero-strip visibility, portfolio-preview boundaries, live-resize/fallback acceptance coverage, and Services overview artwork checks. `VISUAL_BASE_URL`, `VISUAL_ROUTES`, `VISUAL_WIDTHS`, `VISUAL_THEMES`, `VISUAL_OUT` and `VISUAL_TARGETED` may be overridden for isolated fixtures.
 
 Git hook behavior:
 
@@ -50,7 +50,7 @@ Git hook behavior:
 
 Lifecycle session baselines use lightweight file fingerprints so pre-existing local modifications can be distinguished from files edited during the session. Verification evidence is written locally to ignored `test-results/code-guardian/hook-invocations.jsonl`. To verify actual loading manually in a fresh session, start Devin in the project, run `/hooks` to inspect loaded events, then make a trivial edit and confirm new `PreToolUse`/`PostToolUse` entries appear in that JSONL file. A fresh non-interactive smoke session can verify `SessionStart`, `UserPromptSubmit` and `Stop` without editing source.
 
-Do not rename historical `tests/v1.9.2/` or `test-results/v1.9.2/` paths merely because the current release number advances; they are accurate versioned artifacts. New v1.9.3 evidence belongs in ignored `test-results/v1.9.3/`.
+Do not rename historical `tests/v1.9.2/` or `test-results/v1.9.2/` paths merely because the current release number advances; they are accurate versioned artifacts. New release evidence belongs in ignored versioned `test-results/` directories such as `test-results/v1.9.3/` or `test-results/v1.9.5/`; the acceptance gate continues to write its working report to the historical `test-results/v1.9.2/` path.
 
 ## 2. Environment setup
 

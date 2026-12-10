@@ -1,6 +1,6 @@
 # Agence 25 — Global Design System Specification
 
-Version 1.9.3 · 10 December 2026
+Version 1.9.5 · 10 December 2026
 Status: Normative layout, typography, global dual-theme (`data-theme="dark"` / `data-theme="light"`), and component token reference across all 17 public routes and 404 fallback.
 
 ---
@@ -106,10 +106,15 @@ A synchronous inline script in `index.html` reads `localStorage.getItem('agence2
 
 This update supersedes earlier 1760px wide / 1600px standard layout rules. All page sections, header and footer share the border-box 1760px site container; existing wide/standard/agence classes are aliases. Legal text remains a centered 720px reading column inside the common grid. Gutters: 20px below 480px, 24px at 480px, 32px at 768px, 40px at 1024px, 48px at 1280px, 64px at 1440px, 80px at 2560px. The universal 64/80/96/112/128px section rhythm in the original update is superseded by the v1.9.1 spacing categories recorded above. Existing compact mobile hero exceptions remain.
 
-Desktop uses a single full-bleed Three.js canvas behind the content grid, with a larger initial sculpture and a measured right-side rotation target. The existing shared project anchors are 22–24% of the right frame (previously 30–33%). Final Work grid sizes remain unchanged. Mobile artwork and static Selected Work behavior are preserved. The fixed right-side section index is removed. Header and footer Process links open /process/; active header states reflect page routes, not homepage scrolling. Intentional in-page CTAs and FAQ links remain.
+Desktop uses a single full-bleed Three.js canvas behind the content grid, with a rotation-range-fitted sculpture and a measured right-side rotation target. The existing shared project anchors are approximately 25.7–28% of the right frame in the current 6/6 hero composition. Final Work grid sizes remain unchanged. Mobile artwork and static Selected Work behavior are preserved. The fixed right-side section index is removed. Header and footer Process links open /process/; active header states reflect page routes, not homepage scrolling. Intentional in-page CTAs and FAQ links remain.
 
 Verification status: source changes committed for GitHub Pages preview; CI build and visual browser review are separate checks. No new responsive or animation test results are asserted here.
 
+## v1.9.5 hero and artwork refinements
+
+`--header-height` is the single 72px fixed-header measurement used by the header, routed page offsets, mobile drawer and homepage hero. The desktop homepage hero fits the initial viewport (`100dvh` with a `100vh` fallback) while preserving natural height on mobile, zoom and constrained accessibility scenarios. Desktop hero copy/visual columns use the approved 6/6 exception; the H1 retains Inter Variable 800, `-0.03em` tracking and `1.05` line-height, but no artificial `14ch` maximum.
+
+The sculpture scale is derived from measured geometry across the permitted rotation range plus live canvas dimensions, and remains stable between resize/layout recalculation. Acceptance and visual audits measure projected renderer bounds, not only the DOM canvas rectangle. The Services overview uses the connected-services illustration variant as an overview composition only; it is not a sixth service.
 
 ## v1.9 Artwork additions
 

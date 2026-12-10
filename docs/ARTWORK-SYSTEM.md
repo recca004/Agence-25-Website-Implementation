@@ -1,8 +1,8 @@
 # Agence 25 — Artwork System
 
-Version: v1.9 — Artwork System & Responsive Process Refinement
+Version: v1.9.5 — Hero Composition & Artwork Refinement
 Status: accepted for development-preview publication
-Date: 9 December 2026
+Date: 10 December 2026
 
 ## 1. Creative direction
 
@@ -69,11 +69,13 @@ One shared SVG architecture supports the five stable service IDs:
 - `ai-automation` — input, processing node, branches, review checkpoint and outputs.
 - `maintenance` — website status, health line, monitoring/protection symbol and maintenance cycle.
 
+A separate `connected-services` overview composition is approved only for the Services introduction. Website design remains the central focal point; booking, e-commerce, AI automation and monitoring/protection elements connect to it through thin dashed technical lines, nodes and restrained particles. It reuses the same primitives and does not create a fictional sixth business service, a fake client interface or an additional outer wrapper panel around the artwork.
+
 Sizes:
 
-- `compact`: homepage cards and compact service rows.
+- `compact`: homepage cards and compact service rows; the shared coordinate space is cropped tighter so the drawing uses more card width without increasing card height.
 - `standard`: Services overview cards.
-- `hero`: individual service heroes.
+- `hero`: individual service heroes and the connected-services overview composition.
 
 All variants share stroke thickness, rectangular geometry, theme-aware blue/cyan colours, transparent backgrounds, abstract blocks and small particle details. They are not real client screenshots and do not invent metrics, providers, brands or results.
 
@@ -111,7 +113,7 @@ Decorative SVG is `aria-hidden`, and DOM order remains the source of meaning.
 - About/home about teaser: content-led and personal; no decorative backgrounds behind introduction.
 - FAQ/contact: no large decorative artwork.
 - Work/case studies: real documented visuals dominate.
-- Services overview: service illustration family plus confirmed project/pricing content.
+- Services overview: connected-services hero illustration at desktop, service illustration family below, plus confirmed project/pricing content.
 - Service detail pages: matching service hero illustration.
 - Process page: editorial numbered timeline with restrained orbital field.
 - Contact/legal/404: little or no decorative artwork.
@@ -153,3 +155,15 @@ Particle fields now use curved directional distribution, cluster density variati
 The mobile homepage process timeline is outside card surfaces in a measured left gutter. The line starts at the first node and ends at the final node. Tablet keeps wrapped rows connector-free, with the fifth card spanning the row.
 
 Contact sheets and verification evidence are listed in `docs/V1.9.1-VISUAL-REVIEW.md`.
+
+## 11. v1.9.5 refinement record
+
+v1.9.5 keeps the same single-renderer artwork architecture and corrects composition rather than adding a parallel system:
+
+- the desktop homepage sculpture scale is calculated from measured sculpture vertices across the permitted rotation range, the live canvas aspect ratio and the measured right-side visual target;
+- the calculated scale remains stable during animation and is recalculated on resize/layout changes rather than every frame;
+- transparent WebGL clear color, the existing theme aura and narrow edge-opacity falloff remove the visible rectangular canvas boundary without hiding the sculpture;
+- the Services introduction replaces the obsolete booking/shop/screenshot collage with the connected-services overview composition while preserving the real TCM connected-services example further down the page;
+- compact service illustrations crop the shared SVG coordinate space more tightly so homepage cards use more of their existing artwork area without increasing card height.
+
+No additional WebGL renderer, raster artwork, runtime dependency or duplicate artwork component is introduced.

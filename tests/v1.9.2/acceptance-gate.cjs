@@ -1,10 +1,18 @@
 const { chromium } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
+const {
+  measureHomepageViewport,
+  validateHomepageViewport,
+  measureServicesOverview,
+  validateServicesOverview,
+} = require('../../scripts/code-guardian/viewport-probes.cjs');
 
 const BASE = process.env.GATE_BASE_URL || 'http://localhost:3000/';
 const OUT = path.join('test-results', 'v1.9.2');
 fs.mkdirSync(OUT, { recursive: true });
+const shotDir = path.join(OUT, 'screenshots');
+fs.mkdirSync(shotDir, { recursive: true });
 
 const ROUTES = [
   '/', '/about/', '/work/', '/work/tcm-praxis-weissenberger-lu/', '/work/samaritains-fribourg/',
@@ -206,8 +214,9 @@ function esc(route) { return route.replace(/\//g, '_').replace(/^_+|_+$/g, '') |
   assert(/\/work\/$/.test(hp.url()), 'browser forward returns to work route', hp.url());
   await historyContext.close();
 
-  // Forward and reverse Hero-to-Work shared-card animation.
-  const animContext = await browser.newContext({ viewport: { width: 1440, height: 950 } });
+  // Forward and reverse Hero-to-Work shared-card animation, including controlled
+  // sculpture rotation samples and renderer-bound measurements during the scrub.
+  const animContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const ap = await animContext.newPage();
   await ap.goto(url('/'), { waitUntil: 'networkidle' });
   await ap.waitForTimeout(1000);
@@ -215,28 +224,185 @@ function esc(route) { return route.replace(/\//g, '_').replace(/^_+|_+$/g, '') |
     const r = el.getBoundingClientRect();
     return { x: r.x, y: r.y, w: r.width, h: r.height };
   }));
+  const measureSculpture = () => ap.evaluate(() => window.__AGENCE25_HERO_SCULPTURE_PROBE__?.measureRenderedBounds() || null);
+
+  const rotationEvidence = [];
+  const rotationCases = [
+    { name: '01-neutral-start', point: null, wait: 100 },
+    { name: '02-left-top', point: [150, 120], wait: 1600 },
+    { name: '03-right-bottom', point: [1330, 820], wait: 1600 },
+    { name: '04-right-mid', point: [1390, 450], wait: 1600 },
+    { name: '05-left-mid', point: [80, 450], wait: 2200 },
+  ];
+  for (const testCase of rotationCases) {
+    if (testCase.point) await ap.mouse.move(testCase.point[0], testCase.point[1]);
+    await ap.waitForTimeout(testCase.wait);
+    const probe = await measureSculpture();
+    assert(Boolean(probe), `sculpture rotation probe exists at ${testCase.name}`, testCase);
+    if (probe) {
+      assert(probe.withinCanvas, `sculpture remains inside renderer bounds at rotation sample ${testCase.name}`, probe);
+      assert(Math.max(Math.abs(probe.ndc.minY), Math.abs(probe.ndc.maxY)) <= 0.88, `sculpture rotation sample ${testCase.name} keeps a conservative vertical margin`, probe.ndc);
+      rotationEvidence.push({ name: testCase.name, probe });
+    }
+    await ap.screenshot({ path: path.join(shotDir, `sculpture-rotation-${testCase.name}.jpg`), type: 'jpeg', quality: 84, fullPage: false });
+  }
+
+  const rotationYs = rotationEvidence.map((sample) => sample.probe.rotation.y);
+  assert(rotationEvidence.length === 5 && Math.max(...rotationYs) - Math.min(...rotationYs) > 0.8, 'sculpture evidence covers five meaningfully different rotation positions', rotationEvidence.map((sample) => ({ name: sample.name, rotation: sample.probe.rotation })));
+
   const initialCards = await measureCards();
-  await ap.evaluate(() => {
-    const grid = document.querySelector('#work .grid');
-    window.scrollTo({ top: grid.getBoundingClientRect().top + scrollY - innerHeight * 0.44, behavior: 'instant' });
+  const scrollPlan = await ap.evaluate(() => {
+    const workGrid = document.querySelector('#work .grid');
+    const stage = document.querySelector('#hero')?.parentElement;
+    if (!workGrid || !stage) return null;
+    const stageRect = stage.getBoundingClientRect();
+    const workGridTop = workGrid.getBoundingClientRect().top - stageRect.top;
+    return { workGridTop, scrollDistance: Math.max(360, workGridTop - innerHeight * 0.48) };
   });
-  await ap.waitForTimeout(1200);
+  assert(Boolean(scrollPlan), 'Hero-to-Work scroll distance can be measured', scrollPlan);
+
+  const scrollEvidence = [];
+  if (scrollPlan) {
+    for (const sample of [
+      { name: 'start', ratio: 0 },
+      { name: 'mid', ratio: 0.5 },
+      // 95% is the last reliably visible scroll state. At 100% the canvas is intentionally
+      // outside the viewport and its intersection observer pauses the renderer loop.
+      { name: 'end', ratio: 0.95 },
+      { name: 'final-grid', ratio: 1, visualOnly: true },
+    ]) {
+      const top = scrollPlan.scrollDistance * sample.ratio;
+      await ap.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), top);
+      await ap.waitForTimeout(800);
+      const probe = await measureSculpture();
+      assert(Boolean(probe), `sculpture scroll probe exists at ${sample.name}`, sample);
+      if (probe && !sample.visualOnly) {
+        assert(probe.withinCanvas, `sculpture remains inside renderer bounds at scroll ${sample.name}`, probe);
+        scrollEvidence.push({ ...sample, scrollY: top, probe });
+      }
+      await ap.screenshot({ path: path.join(shotDir, `hero-work-scroll-${sample.name}.jpg`), type: 'jpeg', quality: 84, fullPage: false });
+    }
+  }
+
   const forwardCards = await measureCards();
+  const endCaptionOpacities = await ap.evaluate(() => [...document.querySelectorAll('#work .grid > div')].map((card) => {
+    const caption = card.children[1];
+    return caption ? Number.parseFloat(getComputedStyle(caption).opacity) : 0;
+  }));
   await ap.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await ap.waitForTimeout(1200);
   const reverseCards = await measureCards();
+  const reverseSculpture = await measureSculpture();
   const centerDistance = (a, b) => Math.hypot((a.x + a.w / 2) - (b.x + b.w / 2), (a.y + a.h / 2) - (b.y + b.h / 2));
   const meanDistance = (a, b) => a.reduce((sum, card, i) => sum + centerDistance(card, b[i]), 0) / Math.max(1, a.length);
   const animationProbe = {
     count: initialCards.length,
     forwardMeanDistance: meanDistance(forwardCards, initialCards),
-    reverseMeanDistance: meanDistance(reverseCards, initialCards)
+    reverseMeanDistance: meanDistance(reverseCards, initialCards),
+    scrollPlan,
+    endCaptionOpacities,
   };
   assert(animationProbe.count === 4, 'desktop interactive homepage exposes exactly four moving project previews', animationProbe);
   assert(animationProbe.forwardMeanDistance > 300, 'Hero-to-Work forward animation measurably moves project cards', animationProbe);
   assert(animationProbe.reverseMeanDistance < 10, 'Hero-to-Work reverse animation restores project cards', animationProbe);
+  assert(endCaptionOpacities.length === 4 && Math.min(...endCaptionOpacities) > 0.85, 'settled project captions are visible at the end of Hero-to-Work', endCaptionOpacities);
+  assert(Boolean(reverseSculpture && reverseSculpture.withinCanvas), 'sculpture returns inside renderer bounds after reverse scrolling', reverseSculpture);
   summary.checks.heroAnimation = animationProbe;
+  summary.checks.heroRotationEvidence = rotationEvidence;
+  summary.checks.heroScrollEvidence = scrollEvidence;
   await animContext.close();
+
+  // Targeted homepage viewport-height matrix in both themes.
+  const desktopViewportCases = [
+    [1024, 768], [1280, 720], [1366, 768], [1440, 900], [1536, 864],
+    [1600, 900], [1920, 900], [1920, 1080], [2560, 1440], [3440, 1440],
+  ];
+  summary.checks.homeViewportMatrix = [];
+  for (const theme of ['dark', 'light']) {
+    for (const [width, height] of desktopViewportCases) {
+      const c = await browser.newContext({ viewport: { width, height } });
+      const p = await c.newPage();
+      await p.addInitScript((t) => localStorage.setItem('agence25-theme', t), theme);
+      await p.goto(url('/'), { waitUntil: 'networkidle' });
+      await p.waitForTimeout(700);
+      const probe = await measureHomepageViewport(p);
+      const issues = validateHomepageViewport(probe, {
+        desktop: true,
+        expectInteractive: true,
+        expectSculpture: true,
+        label: `${width}x${height} ${theme}`,
+      });
+      for (const issue of issues) assert(false, issue.message, issue.details);
+      summary.checks.homeViewportMatrix.push({ width, height, theme, probe, issues });
+      if (theme === 'dark' && ((width === 1280 && height === 720) || (width === 1440 && height === 900))) {
+        await p.screenshot({ path: path.join(shotDir, `targeted-home-${width}x${height}-${theme}.jpg`), type: 'jpeg', quality: 84, fullPage: false });
+      }
+      await c.close();
+    }
+  }
+
+  // Services overview artwork and removal of the obsolete introduction composition.
+  summary.checks.servicesOverview = [];
+  for (const theme of ['dark', 'light']) {
+    for (const width of [1024, 1440]) {
+      const c = await browser.newContext({ viewport: { width, height: 900 } });
+      const p = await c.newPage();
+      await p.addInitScript((t) => localStorage.setItem('agence25-theme', t), theme);
+      await p.goto(url('/services/'), { waitUntil: 'networkidle' });
+      await p.waitForTimeout(250);
+      const probe = await measureServicesOverview(p);
+      const issues = validateServicesOverview(probe, { desktop: true, label: `services ${width} ${theme}` });
+      for (const issue of issues) assert(false, issue.message, issue.details);
+      summary.checks.servicesOverview.push({ width, theme, probe, issues });
+      await c.close();
+    }
+  }
+
+  // Mobile, tablet, landscape and a documented 200%-zoom equivalent (1440x900 at 2x => 720x450 CSS pixels).
+  summary.checks.homeResponsiveHeight = [];
+  const responsiveCases = [
+    { name: 'mobile-portrait', viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 },
+    { name: 'tablet-portrait', viewport: { width: 768, height: 1024 }, deviceScaleFactor: 1 },
+    { name: 'mobile-landscape', viewport: { width: 844, height: 390 }, deviceScaleFactor: 1 },
+    { name: 'zoom-200-equivalent', viewport: { width: 720, height: 450 }, deviceScaleFactor: 2 },
+  ];
+  for (const testCase of responsiveCases) {
+    const c = await browser.newContext({ viewport: testCase.viewport, deviceScaleFactor: testCase.deviceScaleFactor });
+    const p = await c.newPage();
+    await p.goto(url('/'), { waitUntil: 'networkidle' });
+    await p.waitForTimeout(350);
+    const probe = await measureHomepageViewport(p);
+    const issues = validateHomepageViewport(probe, {
+      desktop: false,
+      expectInteractive: false,
+      expectSculpture: false,
+      label: testCase.name,
+    });
+    for (const issue of issues) assert(false, issue.message, issue.details);
+    summary.checks.homeResponsiveHeight.push({ ...testCase, probe, issues });
+    await c.close();
+  }
+
+  // Live desktop resizing recalculates hero layout, preview anchors and sculpture framing.
+  const resizeContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const resizePage = await resizeContext.newPage();
+  await resizePage.goto(url('/'), { waitUntil: 'networkidle' });
+  await resizePage.waitForTimeout(700);
+  summary.checks.homeLiveResize = [];
+  for (const size of [{ width: 1280, height: 720 }, { width: 1920, height: 1080 }, { width: 1440, height: 900 }]) {
+    await resizePage.setViewportSize(size);
+    await resizePage.waitForTimeout(550);
+    const probe = await measureHomepageViewport(resizePage);
+    const issues = validateHomepageViewport(probe, {
+      desktop: true,
+      expectInteractive: true,
+      expectSculpture: true,
+      label: `live-resize-${size.width}x${size.height}`,
+    });
+    for (const issue of issues) assert(false, issue.message, issue.details);
+    summary.checks.homeLiveResize.push({ ...size, probe, issues });
+  }
+  await resizeContext.close();
 
   // Process connector node inventory.
   const proc = await browser.newContext({ viewport: { width: 1440, height: 950 } });
@@ -248,21 +414,57 @@ function esc(route) { return route.replace(/\//g, '_').replace(/^_+|_+$/g, '') |
   await proc.close();
 
   // Reduced motion and no-WebGL fallbacks.
-  const reduced = await browser.newContext({ viewport: { width: 1440, height: 950 }, reducedMotion: 'reduce' });
+  const reduced = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const rp = await reduced.newPage();
   await rp.goto(url('/'), { waitUntil: 'networkidle' });
+  await rp.waitForTimeout(300);
   const reducedProbe = await rp.evaluate(() => ({
     canvases: document.querySelectorAll('canvas').length,
+    posters: document.querySelectorAll('.hero-poster').length,
     workImages: document.querySelectorAll('#work img').length,
     h1: document.querySelectorAll('h1').length,
   }));
   assert(reducedProbe.canvases === 0, 'reduced motion does not mount WebGL canvas', reducedProbe);
+  assert(reducedProbe.posters === 1, 'reduced motion exposes the static artwork poster fallback', reducedProbe);
   assert(reducedProbe.workImages === 4, 'reduced motion exposes exactly four static project previews', reducedProbe);
+  const reducedLayout = await measureHomepageViewport(rp);
+  const reducedIssues = validateHomepageViewport(reducedLayout, {
+    desktop: true,
+    expectInteractive: false,
+    expectSculpture: false,
+    label: 'reduced-motion-home',
+  });
+  for (const issue of reducedIssues) assert(false, issue.message, issue.details);
+  summary.checks.reducedMotionHome = { reducedProbe, layout: reducedLayout, issues: reducedIssues };
   await reduced.close();
 
+  const noWebglBrowser = await chromium.launch({ headless: true, args: ['--disable-webgl', '--disable-webgl2'] });
+  const noWebgl = await noWebglBrowser.newContext({ viewport: { width: 1440, height: 900 } });
+  const nwp = await noWebgl.newPage();
+  await nwp.goto(url('/'), { waitUntil: 'networkidle' });
+  await nwp.waitForTimeout(300);
+  const noWebglProbe = await nwp.evaluate(() => ({
+    canvases: document.querySelectorAll('canvas').length,
+    posters: document.querySelectorAll('.hero-poster').length,
+    workImages: document.querySelectorAll('#work img').length,
+    movingImages: document.querySelectorAll('div.pointer-events-none.absolute.inset-0 img').length,
+  }));
+  assert(noWebglProbe.canvases === 0, 'WebGL-disabled browser does not mount a broken canvas', noWebglProbe);
+  assert(noWebglProbe.posters === 1, 'WebGL-disabled browser exposes the static artwork poster fallback', noWebglProbe);
+  assert(noWebglProbe.movingImages === 4, 'WebGL-disabled desktop browser preserves the four Hero-to-Work project previews', noWebglProbe);
+  const noWebglLayout = await measureHomepageViewport(nwp);
+  const noWebglIssues = validateHomepageViewport(noWebglLayout, {
+    desktop: true,
+    expectInteractive: true,
+    expectSculpture: false,
+    label: 'webgl-disabled-home',
+  });
+  for (const issue of noWebglIssues) assert(false, issue.message, issue.details);
+  summary.checks.noWebglHome = { noWebglProbe, layout: noWebglLayout, issues: noWebglIssues };
+  await noWebgl.close();
+  await noWebglBrowser.close();
+
   // Responsive evidence matrix for the homepage in both themes.
-  const shotDir = path.join(OUT, 'screenshots');
-  fs.mkdirSync(shotDir, { recursive: true });
   for (const theme of ['dark', 'light']) {
     for (const width of WIDTHS) {
       const c = await browser.newContext({ viewport: { width, height: 950 } });

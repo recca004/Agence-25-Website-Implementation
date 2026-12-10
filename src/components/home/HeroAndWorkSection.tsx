@@ -21,10 +21,10 @@ const HERO_STACK_CONFIG: Record<
   ProjectItem['id'],
   { top: string; left: string; width: string; rotate: number; zIndex: number }
 > = {
-  tcm: { top: '2%', left: '76%', width: '22%', rotate: -2, zIndex: 10 },
-  'lia-noble': { top: '23%', left: '70%', width: '23%', rotate: 1, zIndex: 20 },
-  samaritains: { top: '44%', left: '74%', width: '23%', rotate: -1, zIndex: 30 },
-  'ecrin-du-felin': { top: '64%', left: '68%', width: '24%', rotate: -2, zIndex: 40 },
+  tcm: { top: '2%', left: '72.3%', width: '25.7%', rotate: -2, zIndex: 10 },
+  'lia-noble': { top: '23%', left: '66.2%', width: '26.8%', rotate: 1, zIndex: 20 },
+  samaritains: { top: '44%', left: '70.2%', width: '26.8%', rotate: -1, zIndex: 30 },
+  'ecrin-du-felin': { top: '64%', left: '64%', width: '28%', rotate: -2, zIndex: 40 },
 };
 
 const ORBIT_LABELS = [
@@ -264,12 +264,12 @@ export function HeroAndWorkSection({
         id="hero"
         ref={heroTriggerRef}
         aria-label="Hero introduction"
-        className="relative pt-[96px] lg:pt-[112px] pb-0 flex flex-col justify-between border-b border-[var(--theme-border)]"
+        className="relative pt-[var(--header-height)] pb-0 flex flex-col justify-between border-b border-[var(--theme-border)]"
       >
         <div className="container-wide relative z-20 flex-1 flex flex-col justify-center">
           <div className="hero-grid">
-            {/* Left Copy Column (5 of 12 columns) */}
-            <div className="relative z-20 min-w-0 lg:col-span-5 space-y-6">
+            {/* Left Copy Column (6 of 12 columns) */}
+            <div className="relative z-20 min-w-0 lg:col-span-6 space-y-6 pt-6 lg:pt-0">
               <div className="flex items-center gap-3">
                 <p className="font-label uppercase text-[var(--theme-text-secondary)]">
                   Zürich, Switzerland
@@ -278,7 +278,7 @@ export function HeroAndWorkSection({
               </div>
 
               <h1
-                className="font-extrabold tracking-[-0.03em] leading-[1.05] max-w-[14ch]"
+                className="font-extrabold tracking-[-0.03em] leading-[1.05]"
                 style={{ fontSize: 'var(--h1-size)' }}
               >
                 <span className="text-[var(--theme-text)]">
@@ -319,8 +319,8 @@ export function HeroAndWorkSection({
               </div>
             </div>
 
-            {/* Right Visual Stage (7 of 12 columns): Dedicated Artwork Frame + Right-Side Previews */}
-            <div className="relative lg:static lg:col-span-7 min-w-0 flex flex-col justify-center">
+            {/* Right Visual Stage (6 of 12 columns): Dedicated Artwork Frame + Right-Side Previews */}
+            <div className="relative lg:static lg:col-span-6 min-w-0 flex flex-col justify-center">
               {/* One canvas: in-flow on mobile, full-bleed behind the desktop content. */}
               <div className="hero-artwork-layer">
                 <HeroSculptureCanvas
@@ -386,7 +386,7 @@ export function HeroAndWorkSection({
         </div>
 
         {/* Bottom Hero Strip: Experience indicators + Scroll cue + Strategy metadata */}
-        <div className="container-wide relative z-20 py-6 lg:py-8 border-t border-[var(--theme-border)] flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
+        <div className="container-wide relative z-20 py-6 border-t border-[var(--theme-border)] flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
           <div className="flex flex-wrap items-center gap-6 sm:gap-9">
             <div className="pr-6 border-r border-[var(--theme-border)]">
               <div className="text-2xl sm:text-3xl font-extrabold tabular-nums text-[var(--theme-text)]">
@@ -425,7 +425,7 @@ export function HeroAndWorkSection({
             <span>Scroll to explore</span>
           </button>
 
-          <p className="hidden lg:block font-label uppercase text-[var(--theme-text-muted)] text-right leading-relaxed">
+          <p className="hidden xl:block font-label uppercase text-[var(--theme-text-muted)] text-right leading-relaxed">
             Strategy / Design / Development / Automation
           </p>
         </div>

@@ -1,4 +1,4 @@
-# Agence 25 — Implementation Status (v1.9.3.1 Code Guardian Verification)
+# Agence 25 — Implementation Status (v1.9.5 Hero Composition & Artwork Refinement)
 
 Date: 10 December 2026  
 Stack: React 19, TypeScript, Vite, Tailwind CSS v4, `@fontsource-variable/inter`, `@fontsource-variable/geist-mono`, Three.js, GSAP ScrollTrigger  
@@ -6,16 +6,18 @@ Preview State: deployed static GitHub Pages preview across 17 public routes + ac
 
 ---
 
-## Current v1.9.3.1 implementation summary
+## Current v1.9.5 implementation summary
 
-v1.9.2 is a refinement and reliability phase, not a redesign.
-v1.9.3 is a maintenance/guardrail release. v1.9.3.1 is the owner-facing verification milestone; because npm package versions use three-part semver, `package.json` records the corresponding implementation version as `1.9.4`. v1.9.3.1 hardens the guardrail implementation itself: visual audits now fail nonzero for mandatory defects, static audit coverage is broader, Git hooks validate staged/outgoing revisions in isolation, lifecycle Stop classification uses a session baseline, and isolated fixture tests verify detector behavior. The public website implementation remains v1.9.2-compatible; the only production source cleanup is verified removal of two unused ServiceIllustration values/expressions. The main additions are root `AGENTS.md`, the reusable `.devin/skills/code-guardian` skill, project lifecycle hooks, version-controlled Git hook scripts, baseline measurement/audit tooling and visual regression coverage. Historical `tests/v1.9.2/` names are intentionally retained because they are working versioned test assets, not incorrect references.
- It preserves the Technical Editorial identity, Signal/Circuit palette, Inter Variable + Geist Mono Variable typography, 1760px shared container, rectangular hairline construction, dark/light themes, homepage Three.js sculpture, forward/reverse Hero-to-Work transition, service illustration families, particle fields, all 17 routes and the 404 fallback.
+v1.9.5 is a targeted visual correction release, not a redesign. It corrects owner-reviewed homepage hero composition, Three.js sculpture framing and Services overview artwork while preserving the Technical Editorial identity, Signal/Circuit palette, Inter Variable + Geist Mono Variable typography, 1760px shared container, rectangular hairline construction, dark/light themes, forward/reverse Hero-to-Work transition, service illustration families, particle fields, all 17 routes and the 404 fallback.
+
+The desktop homepage hero now fits the initial viewport with the information strip visible at supported desktop heights, uses the shared `--header-height` measurement, uses a 6/6 copy/visual grid for a balanced four-line H1, and removes the obsolete bottom artwork-layer gap. The sculpture scale is calculated from measured geometry across the permitted rotation range and current canvas dimensions rather than the previous fixed desktop scale. The Services introduction replaces the obsolete booking/shop/screenshot collage with a connected-services illustration built from the existing `ServiceIllustration` architecture; the real TCM connected-services example lower on the page remains unchanged. The detailed measurements and validation evidence are recorded in `docs/IMPLEMENTATION-REPORT-V1.9.5.md`.
+
+v1.9.3/v1.9.3.1 remain the accepted maintenance/guardrail foundation: visual audits fail nonzero for mandatory defects, static audit coverage is broader, Git hooks validate staged/outgoing revisions in isolation, lifecycle Stop classification uses a session baseline, and isolated fixture tests verify detector behavior. Historical `tests/v1.9.2/` names are intentionally retained because they are working versioned test assets, not incorrect references.
 
 Implemented and verified highlights:
 
 - Route-based React lazy loading separates the homepage renderer/artwork bundle from internal routes. Internal first visits no longer download the homepage chunk.
-- The v1.9.2 acceptance gate (`npm run test:acceptance` / `bun run test:acceptance`) is the authoritative browser gate and returns nonzero on failed criteria; it is wired into the GitHub Pages workflow before artifact upload.
+- The v1.9.2 acceptance gate (`npm run test:acceptance` / `bun run test:acceptance`) is the authoritative browser gate and returns nonzero on failed criteria; it is wired into the GitHub Pages workflow before artifact upload. v1.9.5 extends it with targeted viewport-height, sculpture-bounds, Services artwork, resize, reduced-motion and WebGL-fallback checks.
 - The enquiry dialog implements dialog semantics, initial focus, focus trapping, Escape/backdrop behavior, focus restoration and in-memory form-state preservation. No personal enquiry data is written to browser storage.
 - Homepage project previews use real anchor semantics while preserving the Hero-to-Work animation and keyboard access.
 - Unconfirmed owner-reported career figures are hidden from rendered public pages and retained only in internal documentation as pending confirmation.
@@ -23,6 +25,9 @@ Implemented and verified highlights:
 - Services, Work, Process and project/service detail compositions received controlled editorial spacing, split-heading and typography refinements without removing approved connected-services or budget content.
 - Metadata now includes a brand SVG favicon, theme color and code-generated social sharing artwork with deployment-aware base paths.
 - Verified unused dependencies were removed; dead legacy CSS tokens/classes were removed; below-fold imagery uses selective lazy/async decoding; the WebGL render loop suspends scheduling while hidden or offscreen.
+- v1.9.5 header, page-offset, mobile-drawer and hero padding measurements use one `--header-height` token instead of repeated hard-coded values.
+- v1.9.5 homepage compact service illustrations crop the shared SVG coordinate space more tightly, using more card width without increasing card height.
+- v1.9.5 does not add a runtime dependency, second WebGL renderer, duplicate artwork system or new public route.
 
 Pre-launch dependencies remain unchanged: real enquiry delivery/backend/spam protection/receipt behavior, production legal entity/contact/privacy details, approved direct contact fallback, approved proof assets/testimonials/founder photography, and final translation launch strategy.
 
@@ -36,7 +41,7 @@ All 17 public routes remain implemented and included in the static GitHub Pages 
 
 ## Historical implementation record
 
-The sections below are the earlier v1.8.x/v1.9.x implementation record. Where they conflict with the v1.9.2 summary, root `DESIGN.md`, `docs/DESIGN-SYSTEM.md`, or the v1.9.2 implementation report, the current v1.9.2 documents take precedence.
+The sections below are the earlier v1.8.x/v1.9.x implementation record. Where they conflict with the v1.9.5 summary, root `DESIGN.md`, `docs/DESIGN-SYSTEM.md`, or the v1.9.5 implementation report, the current v1.9.5 documents take precedence.
 
 
 ## 1. Completed Pages & Routes (17 Public Routes + 404 Fallback)
@@ -47,7 +52,7 @@ The sections below are the earlier v1.8.x/v1.9.x implementation record. Where th
 | About | `/about/` | Phase 4 optimised: removed old Section `05` (*A project that shows how I think*), subtle `/process/` link added in `04`, dynamic Contact numbering (`05` while testimonial section is hidden, `06` when active), full dual-theme tokens | `src/pages/AboutPage.tsx`, `src/components/ClientFeedbackSection.tsx` |
 | Work overview | `/work/` | Global dual-theme tokens, unmodified real project screenshots (`container-wide`) | `src/pages/WorkPage.tsx` |
 | Individual project pages (×4) | `/work/tcm-praxis-weissenberger-lu/`, `/work/samaritains-fribourg/`, `/work/lia-noble/`, `/work/ecrin-du-felin/` | Editorial case-study layout following active dark/light theme tokens | `src/pages/ProjectDetailPage.tsx` |
-| Services overview | `/services/` | v1.8.1 refined: right-side visual stack (`Online booking`, `Online shop`, TCM screenshot + caption) and hero ribbon backdrop unmounted below `1024px`; compact mobile/tablet padding (`pt-10 pb-12 md:pt-12 md:pb-14`); wrapping `md` 5-service shortcut bar (`flex-wrap lg:flex-nowrap`); `>= 1024px` 2-col hero preserved unchanged | `src/pages/ServicesPage.tsx` |
+| Services overview | `/services/` | v1.9.5: desktop right-side connected-services illustration built from the shared service-artwork system; obsolete booking/shop/TCM-preview collage removed; compact mobile/tablet hero remains free of large right-side artwork; wrapping 5-service shortcut bar and real TCM connected-services example lower on the page preserved | `src/pages/ServicesPage.tsx`, `src/components/artwork/ServiceIllustration.tsx` |
 | Individual service pages (×5) | `/services/web-design/`, `/services/online-booking/`, `/services/e-commerce/`, `/services/ai-automation/`, `/services/website-care/` | Consistent `01–05` sequential service detail pages following active global theme | `src/pages/ServiceDetailPage.tsx` |
 | Process | `/process/` | Five-stage `.numbered-row` delivery guide following active global theme | `src/pages/ProcessPage.tsx` |
 | Contact | `/contact/` | Shared `EnquiryForm` with clear preview disclaimer (`"This is a website preview. Enquiries are not sent."`) following active global theme | `src/pages/ContactPage.tsx` |

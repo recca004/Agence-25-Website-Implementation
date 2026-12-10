@@ -1,8 +1,10 @@
 import { useTheme } from '../../context/ThemeContext';
 import { ServiceId } from '../../data/services';
 
+type ServiceIllustrationSubject = ServiceId | 'connected-services';
+
 interface Props {
-  service: ServiceId;
+  service: ServiceIllustrationSubject;
   size?: 'compact' | 'standard' | 'hero';
   className?: string;
 }
@@ -87,7 +89,7 @@ export function ServiceIllustration({ service, size = 'standard', className = ''
 
   return (
     <svg
-      viewBox="0 0 320 200"
+      viewBox={compact ? '10 18 300 164' : '0 0 320 200'}
       className={`service-illustration service-illustration-${size} w-full h-auto block ${className}`}
       aria-hidden="true"
       focusable="false"
@@ -321,6 +323,76 @@ export function ServiceIllustration({ service, size = 'standard', className = ''
               <circle cx="204" cy="92" r="4" fill={blue} className="service-signal" />
             </>
           )}
+        </>
+      )}
+
+      {service === 'connected-services' && (
+        <>
+          <g opacity="0.78">
+            <path d="M92 62C100 62 104 69 112 76" {...line} strokeDasharray="4 4" />
+            <path d="M228 62C220 62 216 69 208 76" {...line} strokeDasharray="4 4" />
+            <path d="M92 140C100 140 104 133 112 126" {...line} strokeDasharray="4 4" />
+            <path d="M228 140C220 140 216 133 208 126" {...line} strokeDasharray="4 4" />
+            <circle cx="101" cy="65" r="3.2" fill={blue} className="service-signal" />
+            <circle cx="219" cy="65" r="3.2" fill={blue} className="service-signal" />
+            <circle cx="101" cy="137" r="3.2" fill={blue} className="service-signal" />
+            <circle cx="219" cy="137" r="3.2" fill={blue} className="service-signal" />
+          </g>
+
+          {frame(112, 56, 96, 86, true)}
+          <path d="M112 76H208" {...line} />
+          {block(126, 88, 38, 8, true, 0.64)}
+          {block(126, 106, 54, 6, false, 0.28)}
+          {block(126, 120, 34, 8, true, 0.5)}
+          {frame(178, 90, 18, 36)}
+          <path d="M178 98H196" {...hairline} />
+          {block(182, 104, 10, 4, true, 0.52)}
+          {block(182, 114, 8, 3, false, 0.3)}
+          <path d="M112 56V142M208 56V142" {...hairline} strokeDasharray="2 5" />
+
+          {frame(28, 34, 64, 56)}
+          <path d="M28 50H92" {...line} />
+          {[0, 1].map((row) =>
+            [0, 1, 2].map((col) => (
+              <rect
+                key={`overview-booking-${row}-${col}`}
+                x={38 + col * 16}
+                y={59 + row * 12}
+                width="9"
+                height="6"
+                fill={row === 0 && col === 1 ? blue : accent}
+                opacity={row === 0 && col === 1 ? 0.78 : 0.22}
+              />
+            )),
+          )}
+          <path d="M69 80l5 5 11-13" stroke={blue} strokeWidth="2.6" fill="none" />
+
+          {frame(228, 34, 64, 56)}
+          <path d="M228 50H292" {...line} />
+          {block(238, 59, 15, 15, true, 0.58)}
+          {block(259, 59, 15, 15, false, 0.24)}
+          <path d="M239 82h20M263 82h18" {...line} />
+          <circle cx="280" cy="80" r="3" fill={blue} />
+          <circle cx="286" cy="80" r="3" fill={blue} />
+
+          {frame(28, 114, 64, 54)}
+          {block(37, 130, 16, 6, true, 0.48)}
+          <path d="M53 133H65" {...line} />
+          <circle cx="72" cy="133" r="8" fill={soft} stroke={blue} strokeWidth="1.3" />
+          <path d="M67 133h10M72 128v10" {...hairline} />
+          <path d="M80 133H88" {...line} />
+          {block(82, 148, 6, 5, false, 0.3)}
+          {block(82, 157, 6, 5, true, 0.48)}
+
+          {frame(228, 114, 64, 54)}
+          <path d="M238 148l8-11 8 7 10-15 8 9 9-6" {...line} strokeWidth="1.8" />
+          <path
+            d="M263 119l15 5.5V137c0 11.5-7 19-15 23-8-4-15-11.5-15-23v-12.5z"
+            fill={soft}
+            stroke={accent}
+            strokeWidth="1.3"
+          />
+          <path d="M256 137l5 5 11-13" stroke={blue} strokeWidth="2.8" fill="none" />
         </>
       )}
 

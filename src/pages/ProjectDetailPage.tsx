@@ -20,7 +20,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
   return (
     <main
       id="main-content"
-      className="bg-[var(--theme-background)] text-[var(--theme-text)] pt-[72px] transition-colors duration-200"
+      className="bg-[var(--theme-background)] text-[var(--theme-text)] pt-[var(--header-height)] transition-colors duration-200"
     >
       {/* Hero / Project Introduction (Wide 1760px container) */}
       <section

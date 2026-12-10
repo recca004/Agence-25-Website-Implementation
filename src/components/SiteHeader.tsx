@@ -92,7 +92,7 @@ export function SiteHeader({
   const themeToggleLabel = isDark ? 'Switch to light mode' : 'Switch to dark mode';
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 h-[72px] border-b border-[var(--theme-border)] bg-[var(--theme-background)] text-[var(--theme-text)] transition-colors duration-200">
+    <header className="fixed top-0 inset-x-0 z-50 h-[var(--header-height)] border-b border-[var(--theme-border)] bg-[var(--theme-background)] text-[var(--theme-text)] transition-colors duration-200">
       <div className="container-site h-full flex items-center justify-between gap-4 sm:gap-6">
         {/* Zone 1: Single-line wordmark */}
         <div className="flex items-center gap-6 shrink-0">
@@ -215,7 +215,7 @@ export function SiteHeader({
         <div
           id="mobile-nav-drawer"
           ref={drawerRef}
-          className="lg:hidden absolute top-[72px] inset-x-0 border-b border-[var(--theme-border)] bg-[var(--theme-background)] text-[var(--theme-text)] px-5 py-6"
+          className="lg:hidden absolute top-[var(--header-height)] inset-x-0 border-b border-[var(--theme-border)] bg-[var(--theme-background)] text-[var(--theme-text)] px-5 py-6"
         >
           <nav aria-label="Mobile links" className="flex flex-col gap-1">
             {navItems.map((item) => (

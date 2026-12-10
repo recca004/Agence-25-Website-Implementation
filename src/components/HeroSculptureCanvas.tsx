@@ -172,6 +172,7 @@ export function HeroSculptureCanvas({
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
     camera.position.set(0, 0.05, 7.1);
+    camera.updateMatrixWorld();
 
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     const envRT = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
@@ -286,6 +287,105 @@ export function HeroSculptureCanvas({
       return m;
     });
 
+    // Measure the solid sculpture (not the ambient particle field) in sculpture-local space.
+    // The fitted scale is calculated once from the complete idle/pointer/scroll rotation range,
+    // then reused every frame so the artwork does not pump or resize while animating.
+    const framingMeshes = [primaryMesh, innerMesh, orbitRing, orbitRing2, ...orbitNodes];
+    sculptureGroup.updateMatrixWorld(true);
+    const groupInverse = sculptureGroup.matrixWorld.clone().invert();
+    const meshLocalMatrix = new THREE.Matrix4();
+    const vertex = new THREE.Vector3();
+    const sculptureVertices: number[] = [];
+    framingMeshes.forEach((mesh) => {
+      meshLocalMatrix.multiplyMatrices(groupInverse, mesh.matrixWorld);
+      const positions = mesh.geometry.attributes.position;
+      const step = positions.count > 3000 ? 2 : 1;
+      for (let i = 0; i < positions.count; i += step) {
+        vertex.fromBufferAttribute(positions, i).applyMatrix4(meshLocalMatrix);
+        sculptureVertices.push(vertex.x, vertex.y, vertex.z);
+      }
+    });
+
+    let rotationBoundsCache: { maxAbsY: number; radiusXUnit: number } | null = null;
+    const rotationMatrix = new THREE.Matrix4();
+    const rotationEuler = new THREE.Euler();
+    const projectedVertex = new THREE.Vector3();
+    const measureRotationBounds = () => {
+      if (rotationBoundsCache) return rotationBoundsCache;
+
+      let maxAbsY = 0;
+      let radiusXUnit = 0;
+      const rotationXSamples = [-0.56, -0.42, -0.28, -0.14, 0, 0.14, 0.28];
+      for (let yIndex = 0; yIndex < 32; yIndex += 1) {
+        const rotationY = (yIndex / 32) * Math.PI * 2;
+        for (const rotationX of rotationXSamples) {
+          rotationEuler.set(rotationX, rotationY, 0, 'XYZ');
+          rotationMatrix.makeRotationFromEuler(rotationEuler);
+          let minX = Infinity;
+          let maxX = -Infinity;
+          for (let i = 0; i < sculptureVertices.length; i += 3) {
+            projectedVertex
+              .set(sculptureVertices[i], sculptureVertices[i + 1], sculptureVertices[i + 2])
+              .applyMatrix4(rotationMatrix)
+              .project(camera);
+            minX = Math.min(minX, projectedVertex.x);
+            maxX = Math.max(maxX, projectedVertex.x);
+            maxAbsY = Math.max(maxAbsY, Math.abs(projectedVertex.y));
+          }
+          radiusXUnit = Math.max(radiusXUnit, ((maxX - minX) / 2) * camera.aspect);
+        }
+      }
+
+      rotationBoundsCache = { maxAbsY, radiusXUnit };
+      return rotationBoundsCache;
+    };
+
+    const measureRenderedBounds = () => {
+      sculptureGroup.updateMatrixWorld(true);
+      camera.updateMatrixWorld();
+      let minX = Infinity;
+      let maxX = -Infinity;
+      let minY = Infinity;
+      let maxY = -Infinity;
+      framingMeshes.forEach((mesh) => {
+        const positions = mesh.geometry.attributes.position;
+        const step = positions.count > 3000 ? 2 : 1;
+        for (let i = 0; i < positions.count; i += step) {
+          vertex.fromBufferAttribute(positions, i).applyMatrix4(mesh.matrixWorld).project(camera);
+          minX = Math.min(minX, vertex.x);
+          maxX = Math.max(maxX, vertex.x);
+          minY = Math.min(minY, vertex.y);
+          maxY = Math.max(maxY, vertex.y);
+        }
+      });
+      const rect = container.getBoundingClientRect();
+      return {
+        ndc: { minX, maxX, minY, maxY },
+        pixels: {
+          left: ((minX + 1) / 2) * rect.width,
+          right: ((maxX + 1) / 2) * rect.width,
+          top: ((1 - maxY) / 2) * rect.height,
+          bottom: ((1 - minY) / 2) * rect.height,
+        },
+        canvas: { width: rect.width, height: rect.height },
+        rotation: { x: sculptureGroup.rotation.x, y: sculptureGroup.rotation.y },
+        scale: sculptureGroup.scale.x,
+        withinCanvas: minX >= -1 && maxX <= 1 && minY >= -1 && maxY <= 1,
+      };
+    };
+
+    (window as unknown as Record<string, unknown>).__AGENCE25_HERO_SCULPTURE_PROBE__ = {
+      measureRenderedBounds,
+      measureRotationBounds,
+      getFraming: () => ({
+        framingScale,
+        initialSceneX,
+        rotationSceneX,
+        aspect: camera.aspect,
+        ...framingDiagnostics,
+      }),
+    };
+
     // Part 8: Luminous particles around sculpture
     const particleTexture = createParticleTexture();
     const particleCount = isSoftwareGl ? 240 : 600;
@@ -389,6 +489,13 @@ export function HeroSculptureCanvas({
     let desktopScene = false;
     let initialSceneX = 0;
     let rotationSceneX = 0;
+    let framingScale = 0.9;
+    let framingDiagnostics = {
+      centerNdcX: 0,
+      radiusX: 0,
+      verticalScale: 0,
+      horizontalScale: 0,
+    };
     const syncSize = () => {
       if (!container) return;
       const w = container.clientWidth || 720;
@@ -405,14 +512,28 @@ export function HeroSculptureCanvas({
         const targetPixel = frameRect
           ? frameRect.left + frameRect.width * 0.47 - canvasRect.left
           : w * 0.72;
-        const frustumWidth = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect;
+        const frustumWidth =
+          2 *
+          camera.position.z *
+          Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) *
+          camera.aspect;
         const toWorldX = (px: number) => (px / w - 0.5) * frustumWidth;
         initialSceneX = toWorldX(targetPixel - Math.min(w * 0.07, 130));
         rotationSceneX = toWorldX(targetPixel);
         wavePoints.scale.x = Math.max(1, frustumWidth / 10);
+
+        const bounds = measureRotationBounds();
+        const radiusX = bounds.radiusXUnit / camera.aspect;
+        const centerNdcX = initialSceneX / (frustumWidth / 2);
+        const verticalScale = 0.9 / bounds.maxAbsY;
+        const horizontalScale = (0.94 - Math.abs(centerNdcX)) / Math.max(radiusX, 0.001);
+        framingScale = THREE.MathUtils.clamp(Math.min(verticalScale, horizontalScale), 0.72, 1.02);
+        framingDiagnostics = { centerNdcX, radiusX, verticalScale, horizontalScale };
       } else {
         initialSceneX = 0;
         rotationSceneX = 0;
+        framingScale = 0.92;
+        framingDiagnostics = { centerNdcX: 0, radiusX: 0, verticalScale: 0, horizontalScale: 0 };
         wavePoints.scale.x = 1;
       }
     };
@@ -481,13 +602,13 @@ export function HeroSculptureCanvas({
         // The desktop canvas spans the viewport; the rotation target is measured
         // from the same right-side frame that holds the project anchors.
         const restX = desktopScene ? initialSceneX : 0;
-        const restScale = desktopScene ? 1.28 : 0.92;
+        const restScale = desktopScene ? framingScale : 0.92;
 
         sculptureGroup.rotation.y = elapsed * 0.18 + currentPtrX * 0.28 + scrollP * 0.85;
         sculptureGroup.rotation.x = Math.sin(elapsed * 0.25) * 0.1 + currentPtrY * 0.18 - scrollP * 0.28;
         sculptureGroup.position.x = THREE.MathUtils.lerp(restX, desktopScene ? rotationSceneX : 0.35, scrollP);
         sculptureGroup.position.y = THREE.MathUtils.lerp(0.05, -0.55, scrollP);
-        const s = THREE.MathUtils.lerp(restScale, 0.76, scrollP);
+        const s = THREE.MathUtils.lerp(restScale, restScale * 0.62, scrollP);
         sculptureGroup.scale.setScalar(s);
 
         orbitRing.rotation.z += dt * 0.12;
@@ -526,6 +647,7 @@ export function HeroSculptureCanvas({
       document.removeEventListener('visibilitychange', handleVisibility);
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('resize', syncSize);
+      delete (window as unknown as Record<string, unknown>).__AGENCE25_HERO_SCULPTURE_PROBE__;
 
       primaryGeo.dispose();
       primaryGlassMat.dispose();
@@ -596,7 +718,7 @@ export function HeroSculptureCanvas({
           />
         </svg>
       )}
-      <div ref={mountRef} className="w-full h-full" />
+      <div ref={mountRef} className="hero-canvas-mount w-full h-full" />
     </div>
   );
 }
