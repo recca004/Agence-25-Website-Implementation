@@ -131,4 +131,10 @@ Completed before commit:
 - `node scripts/devin-hooks/test-hooks.cjs`: 7/7 hook contract tests passed.
 - `node scripts/code-guardian/visual-audit.cjs`: 252 route/width/theme combinations, 0 verified issues.
 
-Commit SHA, Actions run and hosted verification are recorded below after deployment.
+Deployment verification:
+
+- Source commit deployed: `659150c333af230fc8a335dc4d29338e158a232e`.
+- GitHub Actions run: https://github.com/recca004/Agence-25-Website-Implementation/actions/runs/48491711731 — build and deploy jobs succeeded.
+- The Pages deployment payload used `pages_build_version` `659150c333af230fc8a335dc4d29338e158a232e`, matching the source commit exactly.
+- Hosted acceptance gate: passed with `pass: true`, `failureCount: 0`.
+- Hosted browser spot check: correct title, one H1, zero horizontal overflow, WebGL canvas present, no unconfirmed `100+`/`60+` career figures, no exposed live-mode tooling and 0 console errors. The only console warning remains the non-blocking upstream Three.js `Clock` deprecation warning.
