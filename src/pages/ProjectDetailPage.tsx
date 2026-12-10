@@ -53,7 +53,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
                 className="font-extrabold tracking-[-0.03em] leading-[1.05]"
                 style={{ fontSize: 'var(--h1-size)' }}
               >
-                {project.title}
+                {project.title.replace(/-/g, '‑')}
               </h1>
 
               <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55] max-w-xl">
@@ -269,6 +269,8 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
                   <img
                     src={sitePath(rel.image)}
                     alt={rel.imageAlt}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                   />
                 </div>

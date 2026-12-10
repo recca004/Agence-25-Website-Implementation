@@ -100,7 +100,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               style={{ fontSize: 'var(--h1-size)' }}
             >
               <span className="text-[var(--theme-text)]">
-                Web design, online booking and e-commerce for{' '}
+                Web design, online booking and e‑commerce for{' '}
               </span>
               <span className="text-[var(--theme-accent)]">Swiss businesses.</span>
             </h1>
@@ -180,6 +180,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 <img
                   src={sitePath(tcmProject.image)}
                   alt={tcmProject.imageAlt}
+                  decoding="async"
                   className="w-full h-auto block object-cover"
                 />
                 <div className="px-4 py-2.5 bg-[var(--theme-surface)] border-t border-[var(--theme-border)] flex items-center justify-between gap-2">
@@ -301,7 +302,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               <article
                 id={`service-${svc.id}`}
                 key={svc.id}
-                className="bg-[var(--theme-surface)] border border-[var(--theme-border)] p-6 sm:px-7 flex flex-col md:flex-row md:items-center justify-between gap-5 hover:border-[var(--theme-accent)] transition-colors"
+                className="border-t border-[var(--theme-border)] py-6 sm:py-7 flex flex-col md:flex-row md:items-center justify-between gap-5 transition-colors"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 flex-1">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-6 items-center flex-1">
@@ -384,6 +385,8 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 <img
                   src={sitePath(tcmProject.image)}
                   alt={tcmProject.imageAlt}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-auto block object-cover"
                 />
               </div>

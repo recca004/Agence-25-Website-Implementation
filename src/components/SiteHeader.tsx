@@ -111,7 +111,7 @@ export function SiteHeader({
         </div>
 
         {/* Zone 2: Clean single-line navigation links */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7 lg:gap-9">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7 xl:gap-9">
           {navItems.map((item) => (
             <a
               key={item.label}
@@ -144,8 +144,7 @@ export function SiteHeader({
               type="button"
               onClick={() => setLangOpen((prev) => !prev)}
               aria-expanded={langOpen}
-              aria-haspopup="menu"
-              aria-label="Language selection: English active"
+              aria-label="Language information: English active"
               className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-none border border-transparent hover:border-[var(--theme-border)] text-sm font-medium whitespace-nowrap text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)] transition-colors cursor-pointer"
             >
               <span>EN</span>
@@ -159,12 +158,9 @@ export function SiteHeader({
 
             {langOpen && (
               <div
-                role="menu"
                 className="absolute right-0 mt-2 w-60 rounded-none border border-[var(--theme-border)] bg-[var(--theme-surface)] text-[var(--theme-text)] p-2"
               >
                 <div
-                  role="menuitemradio"
-                  aria-checked="true"
                   className="flex items-center justify-between px-3 py-2 rounded-none bg-[var(--theme-surface-alt)] text-[var(--theme-accent-text)] text-sm font-semibold"
                 >
                   <span>English (EN)</span>
@@ -207,7 +203,7 @@ export function SiteHeader({
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-none border border-[var(--theme-border)] bg-[var(--theme-surface)] hover:border-[var(--theme-accent)] text-[var(--theme-text)] transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-none border border-[var(--theme-border)] bg-[var(--theme-surface)] hover:border-[var(--theme-accent)] text-[var(--theme-text)] transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -219,9 +215,7 @@ export function SiteHeader({
         <div
           id="mobile-nav-drawer"
           ref={drawerRef}
-          role="dialog"
-          aria-label="Mobile navigation"
-          className="md:hidden absolute top-[72px] inset-x-0 border-b border-[var(--theme-border)] bg-[var(--theme-background)] text-[var(--theme-text)] px-5 py-6"
+          className="lg:hidden absolute top-[72px] inset-x-0 border-b border-[var(--theme-border)] bg-[var(--theme-background)] text-[var(--theme-text)] px-5 py-6"
         >
           <nav aria-label="Mobile links" className="flex flex-col gap-1">
             {navItems.map((item) => (
@@ -229,6 +223,7 @@ export function SiteHeader({
                 key={item.label}
                 href={sitePath(item.href)}
                 onClick={(e) => handleLinkClick(e, item.href)}
+                aria-current={item.active ? 'page' : undefined}
                 className={`min-h-[44px] flex items-center justify-between px-3 py-2.5 rounded-none border-l-2 text-base font-medium ${
                   item.active
                     ? 'bg-[var(--theme-surface-alt)] border-[var(--theme-accent)] text-[var(--theme-accent-text)]'

@@ -16,7 +16,7 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
       {/* Intro Header */}
       <section
         aria-labelledby="work-page-heading"
-        className="section section-showcase border-b border-[var(--theme-border)]"
+        className="section section-page-intro border-b border-[var(--theme-border)]"
       >
         <div className="container-wide split-head mb-0">
           <div className="lg:col-span-7 space-y-4">

@@ -440,7 +440,7 @@ Use dark navy for the first part and blue for “Swiss businesses.” The line b
 
 ### 15.2 — Choose a service (`#choose-a-service`)
 
-**Selected visual:** option 3, `choose_a_service_for_your_business.png`. Checked against the actual reference: icon-only three-card top row and two separate full-width rows underneath. The earlier versions with device previews are not the selected layout.
+**Selected visual:** option 3, `choose_a_service_for_your_business.png` (historical structural reference). Checked against the actual reference: three-card top row and two separate full-width rows underneath. The icon-only artwork is superseded by the v1.9.1 service-illustration family; the earlier versions with device previews are not the selected layout.
 
 **Label:** OUR SERVICES
 
@@ -458,9 +458,9 @@ The selected image says “Three core services,” but it presents five services
 | `ai-automation` | AI & automation | Cut repeat admin work by connecting your website, forms, and business tools. | Explore automation | `/services/ai-automation/` |
 | `maintenance` | Website care & maintenance | Get help with updates, backups, fixes, and ongoing support after launch. | Explore website care | `/services/website-care/` |
 
-### 15.3 — See how services work together (`#services-together`) — PENDING
+### 15.3 — See how services work together (`#services-together`) — APPROVED
 
-Original owner brief: show one real project that connects the services rather than another list. Use TCM Praxis Weissenberger-Lu and show the bilingual website and the route from treatment information to online booking. This section has not been visually designed or selected.
+Original owner brief: show one real project that connects the services rather than another list. Use TCM Praxis Weissenberger-Lu and show the bilingual website and the route from treatment information to online booking. This section was originally recorded as pending because no separate mockup had been selected; the owner has since confirmed it was previously approved and should remain in the Services overview.
 
 **Proposed H2:** One website. Several connected services.
 
@@ -470,9 +470,9 @@ Original owner brief: show one real project that connects the services rather th
 
 **Suggested storyboard (requires real screenshots and flow check):** treatment page → booking action → service and available appointment selection → booking confirmation. The last step may be illustrated without personal data; use a test booking only with approval. Verify the actual interface and steps before displaying them. Tags: Website design & redesign / Online booking; bilingual website as a feature, not a sixth service. CTA: View the full project → approved case study route. No invented case study or booking data.
 
-### 15.4 — Budget and ongoing costs (`#service-budget`) — PENDING
+### 15.4 — Budget and ongoing costs (`#service-budget`) — APPROVED
 
-Original owner brief: a short CHF guide, scope beside the ranges, separate one-off and monthly fees, links to detail pages. No mockup was made for this section. Use the same approved pricing source as Home FAQ, not a second set of figures. The following planned bands are retained from v1.2 and need public approval.
+Original owner brief: a short CHF guide, scope beside the ranges, separate one-off and monthly fees, links to detail pages. No separate mockup was made for this section, but the owner has confirmed it was previously approved and should remain in the Services overview. Use the same approved pricing source as Home FAQ, not a second set of figures. The following bands remain non-binding public guide pricing.
 
 **Proposed H2:** A clear guide to your project budget.
 

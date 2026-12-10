@@ -74,7 +74,6 @@
   --container-reading: 720px;
 
   --gutter: 20px;
-  --section-space: 64px;
   --space-showcase: 64px;
   --space-standard: 56px;
   --space-compact: 40px;
@@ -90,6 +89,7 @@
   --h1-size: clamp(2.25rem, 4.4vw, 4.75rem);
   --h2-size: clamp(1.9rem, 3.4vw, 3.5rem);
   --body-size: 16px;
+  --font-size-accordion-question: 1.0625rem;
 
   --motion-fast: 200ms;
   --motion-reveal: 450ms;
@@ -102,7 +102,6 @@
 @media (min-width: 768px) {
   :root {
     --gutter: 32px;
-    --section-space: 80px;
     --space-showcase: 88px;
     --space-standard: 72px;
     --space-compact: 48px;
@@ -114,7 +113,6 @@
 @media (min-width: 1024px) {
   :root {
     --gutter: 40px;
-    --section-space: 96px;
     --space-showcase: 104px;
     --space-standard: 88px;
     --space-compact: 56px;
@@ -126,7 +124,6 @@
 @media (min-width: 1280px) {
   :root {
     --gutter: 48px;
-    --section-space: 112px;
     --space-showcase: 112px;
     --space-standard: 96px;
     --space-compact: 64px;
@@ -138,7 +135,6 @@
 @media (min-width: 1440px) {
   :root {
     --gutter: 64px;
-    --section-space: 128px;
     --space-showcase: 128px;
     --space-standard: 96px;
     --space-compact: 64px;
@@ -210,8 +206,7 @@
 .container-site,
 .container-wide,
 .container-standard,
-.container-reading,
-.container-agence {
+.container-reading {
   box-sizing: border-box;
   width: 100%;
   margin-inline: auto;
@@ -220,8 +215,7 @@
 
 .container-site,
 .container-wide,
-.container-standard,
-.container-agence {
+.container-standard {
   max-width: var(--container-site);
 }
 
@@ -240,16 +234,12 @@
 }
 
 .section-showcase { padding-block: var(--space-showcase); }
+.section-page-intro { padding-block: calc(var(--space-showcase) * 0.72); }
 .section-standard { padding-block: var(--space-standard); }
 .section-compact { padding-block: var(--space-compact); }
 .section-cta { padding-block: var(--space-cta); }
 .section-strip { padding-block: var(--space-strip); }
 
-.section-header {
-  display: grid;
-  gap: 0.875rem;
-  margin-bottom: clamp(2rem, 3.5vw, 3.5rem);
-}
 
 .split-head {
   display: grid;
@@ -266,23 +256,6 @@
   }
 }
 
-.editorial-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--grid-gap);
-}
-
-@media (min-width: 768px) {
-  .editorial-grid {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1024px) {
-  .editorial-grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-}
 
 .hairline-grid {
   display: grid;

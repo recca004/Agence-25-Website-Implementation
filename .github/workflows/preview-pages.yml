@@ -6,7 +6,7 @@ name: Deploy design preview to GitHub Pages
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, feature/v1.9-artwork-system]
     paths:
       - '.github/workflows/preview-pages.yml'
 
@@ -29,6 +29,8 @@ jobs:
         run: bun install --frozen-lockfile
       - name: TypeScript check
         run: bun run lint
+      - name: Install Playwright Chromium
+        run: bunx playwright install --with-deps chromium
       - name: Build preview
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
@@ -36,6 +38,15 @@ jobs:
           base="${PAGES_BASE_PATH%/}/"
           bun run build --base "$base"
           bun scripts/prepare-pages-preview.mjs
+      - name: Run mandatory acceptance gate against built preview
+        run: |
+          node tests/v1.9.2/static-server.cjs > /tmp/agence25-static.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:3000/Agence-25-Website-Implementation/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://localhost:3000/Agence-25-Website-Implementation/ >/dev/null
+          GATE_BASE_URL=http://localhost:3000/Agence-25-Website-Implementation/ bun run test:acceptance
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

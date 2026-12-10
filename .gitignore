@@ -7,3 +7,8 @@ coverage/
 .env*
 !.env.example
 test-results/
+# Impeccable local/generated review state (design.json is intentionally committed)
+.impeccable/audit/
+.impeccable/critique/
+.impeccable/detect/
+.impeccable/live/

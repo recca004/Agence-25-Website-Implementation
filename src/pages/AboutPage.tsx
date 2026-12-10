@@ -239,6 +239,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                         <img
                           src={sitePath(proj.image)}
                           alt={proj.imageAlt}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover"
                         />
                       </div>

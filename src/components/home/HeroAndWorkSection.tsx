@@ -66,7 +66,7 @@ export function HeroAndWorkSection({
   const orbitRef = useRef<HTMLDivElement>(null);
   const heroSlotRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const workSlotRefs = useRef<Record<string, HTMLDivElement | null>>({});
-  const movingCardRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const movingCardRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const captionRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const scrollProgressRef = useRef(0);
   const rebuildFnRef = useRef<(() => void) | null>(null);
@@ -282,7 +282,7 @@ export function HeroAndWorkSection({
                 style={{ fontSize: 'var(--h1-size)' }}
               >
                 <span className="text-[var(--theme-text)]">
-                  We build websites, e-commerce, online booking{' '}
+                  We build websites, e‑commerce, online booking{' '}
                 </span>
                 <span className="text-[var(--theme-accent)]">and AI automation.</span>
               </h1>
@@ -390,26 +390,26 @@ export function HeroAndWorkSection({
           <div className="flex flex-wrap items-center gap-6 sm:gap-9">
             <div className="pr-6 border-r border-[var(--theme-border)]">
               <div className="text-2xl sm:text-3xl font-extrabold tabular-nums text-[var(--theme-text)]">
-                100+
+                Zürich
               </div>
               <div className="font-label uppercase text-[var(--theme-text-secondary)] mt-1">
-                Websites delivered
+                Based in Switzerland
               </div>
             </div>
             <div className="pr-6 border-r border-[var(--theme-border)]">
               <div className="text-2xl sm:text-3xl font-extrabold tabular-nums text-[var(--theme-text)]">
-                60+
+                2024
               </div>
               <div className="font-label uppercase text-[var(--theme-text-secondary)] mt-1">
-                Clients
+                Founded
               </div>
             </div>
             <div>
               <div className="text-2xl sm:text-3xl font-extrabold tabular-nums text-[var(--theme-text)]">
-                5
+                DE · FR · EN
               </div>
               <div className="font-label uppercase text-[var(--theme-text-secondary)] mt-1">
-                Countries
+                Working languages
               </div>
             </div>
           </div>
@@ -492,9 +492,12 @@ export function HeroAndWorkSection({
                     aria-hidden="true"
                   />
                 ) : (
-                  <button
-                    type="button"
-                    onClick={() => onSelectProject(project)}
+                  <a
+                    href={sitePath(project.route)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectProject(project);
+                    }}
                     aria-label={`View ${project.title}`}
                     className="group block w-full aspect-[16/10] rounded-none overflow-hidden border border-[var(--theme-border)] hover:border-[var(--theme-accent)] bg-[var(--theme-surface)] text-left cursor-pointer transition-colors"
                   >
@@ -504,7 +507,7 @@ export function HeroAndWorkSection({
                       onLoad={handleImageLoaded}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                     />
-                  </button>
+                  </a>
                 )}
 
                 {/* Settled Caption Row */}
@@ -530,17 +533,12 @@ export function HeroAndWorkSection({
                       {project.scopeSummary}
                     </p>
                   </div>
-                  <a
-                    href={sitePath(project.route)}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate(project.route);
-                    }}
-                    aria-label={`View ${project.title}`}
-                    className="w-11 h-11 rounded-none border border-[var(--theme-border)] hover:border-[var(--theme-accent)] hover:bg-[var(--theme-surface-alt)] text-[var(--theme-text)] hover:text-[var(--theme-accent-text)] inline-flex items-center justify-center shrink-0 transition-colors"
+                  <span
+                    aria-hidden="true"
+                    className="w-11 h-11 rounded-none border border-[var(--theme-border)] text-[var(--theme-text-secondary)] inline-flex items-center justify-center shrink-0"
                   >
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </a>
+                  </span>
                 </div>
               </div>
             ))}
@@ -554,13 +552,16 @@ export function HeroAndWorkSection({
       {isDesktopInteractive && (
         <div className="hidden lg:block pointer-events-none absolute inset-0 z-[25]">
           {PROJECTS.map((project) => (
-            <button
+            <a
               key={project.id}
               ref={(el) => {
                 movingCardRefs.current[project.id] = el;
               }}
-              type="button"
-              onClick={() => onSelectProject(project)}
+              href={sitePath(project.route)}
+              onClick={(e) => {
+                e.preventDefault();
+                onSelectProject(project);
+              }}
               aria-label={`View ${project.title}`}
               className="pointer-events-auto group rounded-none overflow-hidden border border-[var(--theme-border)] hover:border-[var(--theme-accent)] bg-[var(--theme-surface)] transition-colors duration-200 cursor-pointer text-left"
             >
@@ -570,7 +571,7 @@ export function HeroAndWorkSection({
                 onLoad={handleImageLoaded}
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
               />
-            </button>
+            </a>
           ))}
         </div>
       )}

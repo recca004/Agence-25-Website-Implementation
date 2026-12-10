@@ -1,21 +1,30 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { getProjectBySlug, ProjectItem } from './data/projects';
 import { getServiceBySlug } from './data/services';
 import { AppRoute, parseRoute, sitePath } from './utils/navigation';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
-import { HomePage } from './pages/HomePage';
-import { AboutPage } from './pages/AboutPage';
-import { WorkPage } from './pages/WorkPage';
-import { ProjectDetailPage } from './pages/ProjectDetailPage';
-import { ServicesPage } from './pages/ServicesPage';
-import { ServiceDetailPage } from './pages/ServiceDetailPage';
-import { ProcessPage } from './pages/ProcessPage';
-import { ContactPage } from './pages/ContactPage';
-import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
-import { LegalNoticePage } from './pages/LegalNoticePage';
-import { NotFoundPage } from './pages/NotFoundPage';
 import { EnquiryModal } from './components/EnquiryModal';
+
+const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const WorkPage = lazy(() => import('./pages/WorkPage').then((m) => ({ default: m.WorkPage })));
+const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage').then((m) => ({ default: m.ProjectDetailPage })));
+const ServicesPage = lazy(() => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })));
+const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage })));
+const ProcessPage = lazy(() => import('./pages/ProcessPage').then((m) => ({ default: m.ProcessPage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage })));
+const LegalNoticePage = lazy(() => import('./pages/LegalNoticePage').then((m) => ({ default: m.LegalNoticePage })));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
+
+function RouteLoadingFallback() {
+  return (
+    <main id="main-content" className="min-h-[50vh] bg-[var(--theme-background)] text-[var(--theme-text)] pt-[72px]" aria-label="Loading page">
+      <div className="container-site py-16"><p className="font-label uppercase text-[var(--theme-text-secondary)]">Loading page</p></div>
+    </main>
+  );
+}
 
 function getRouteMeta(route: AppRoute): { title: string; description: string } {
   switch (route.name) {
@@ -211,6 +220,7 @@ export default function App() {
         onNavigate={navigate}
       />
 
+      <Suspense fallback={<RouteLoadingFallback />}>
       {currentRoute.name === 'home' && (
         <HomePage
           onNavigate={navigate}
@@ -252,6 +262,8 @@ export default function App() {
       {currentRoute.name === 'not-found' && (
         <NotFoundPage requestedPath={currentRoute.path} onNavigate={navigate} />
       )}
+
+      </Suspense>
 
       <SiteFooter currentRoute={currentRoute} onNavigate={navigate} />
 

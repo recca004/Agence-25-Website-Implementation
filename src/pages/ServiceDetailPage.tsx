@@ -258,6 +258,8 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
                     <img
                       src={sitePath(proj.image)}
                       alt={proj.imageAlt}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                     />
                   </div>
@@ -300,7 +302,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
             </p>
           </div>
 
-          <div className="lg:col-span-7 bg-[var(--theme-surface)] border border-[var(--theme-border)] p-6 sm:p-8">
+          <div className="lg:col-span-7 border-t border-[var(--theme-border)] pt-6 sm:pt-8">
             <ul className="space-y-3.5">
               {service.whatsIncluded.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-base text-[var(--theme-text)]">
@@ -336,7 +338,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
               </p>
             </div>
 
-            <div className="lg:col-span-7 bg-[var(--theme-surface)] border border-[var(--theme-border)] divide-y divide-[var(--theme-border)]">
+            <div className="lg:col-span-7 border-t border-[var(--theme-border)] divide-y divide-[var(--theme-border)]">
               {service.priceAndTiming.rows.map((row) => (
                 <div
                   key={row.label}

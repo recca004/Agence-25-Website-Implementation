@@ -2,7 +2,7 @@
 
 Version 1.8 · 9 December 2026
 
-All 59 available top-level image files (58 unique by SHA-256) from the design conversation are indexed below. The four real project screenshots are owner-supplied evidence served unmodified from `public/images/projects/*.webp` via `sitePath(...)` under the Global Design System (`0px` container framing); all other images are historical layout references adapted in v1.8 into the global dark/light theme system (`data-theme="dark"` default). Use `Copy.md` and real project assets for the build.
+All 59 available top-level image files (58 unique by SHA-256) from the design conversation are indexed below. The four real project screenshots are owner-supplied evidence served unmodified from `public/images/projects/*.webp` via `sitePath(...)` under the Global Design System (`0px` container framing); all other images are historical layout references adapted in v1.8 into the global dark/light theme system (`data-theme="dark"` default). Use `Copy.md` and real project assets for the build. Mockup descriptions are historical layout references only: fixed light/dark bands, ribbon backdrops, old icon-only service artwork and old spacing/type values are superseded by the root `DESIGN.md`, `docs/DESIGN-SYSTEM.md`, `docs/ARTWORK-SYSTEM.md` and v1.9.1 implementation notes.
 
 ## home
 
@@ -19,7 +19,7 @@ All 59 available top-level image files (58 unique by SHA-256) from the design co
 
 | Image | Status | Description | Original filename | Dimensions |
 |---|---|---|---|---|
-| [01-founder-hero.png](images/about/01-founder-hero.png) | Liked / working reference | Large personal introduction on left, portrait on right framed by a blue ribbon. Use a genuine founder photo, not this AI portrait. | `meet_mario_founder_of_agence_25.png` | 1672 × 941 |
+| [01-founder-hero.png](images/about/01-founder-hero.png) | Liked / working reference | Large personal introduction on left, portrait on right (blue-ribbon frame superseded). Use a genuine founder photo, not this AI portrait. | `meet_mario_founder_of_agence_25.png` | 1672 × 941 |
 | [02-founder-story.png](images/about/02-founder-story.png) | Liked / working reference | Light editorial story layout, workspace visual and motivation callout. Workspace is illustrative; confirm first-person story. | `a_clean_modern_about_section_layout_for_a_web_p.png` | 1671 × 941 |
 | [03-who-i-work-with.png](images/about/03-who-i-work-with.png) | Liked / working reference | Three audience cards with project-inspired laptop images and an industry strip. Use actual project screenshots and verify category claims. | `a_polished_modern_clean_about_page_section_in.png` | 1671 × 941 |
 | [04-working-together-selected.webp](images/about/04-working-together-selected.webp) | Selected | Chosen five-card light collaboration sequence with blue connector, headline and working-principle callout. No fake client quote. | `image(20261208-131037).webp` | 1672 × 941 |
@@ -33,7 +33,7 @@ All 59 available top-level image files (58 unique by SHA-256) from the design co
 | Image | Status | Description | Original filename | Dimensions |
 |---|---|---|---|---|
 | [01-hero.png](images/services/01-hero.png) | Liked / working reference | Light service introduction, split copy and website/booking/shop composition. Use actual wordmark and original screenshots; illustrative shop is not a client project. | `a_polished_modern_website_hero_header_section_for.png` | 1672 × 941 |
-| [02-choose-service-selected-v3.png](images/services/02-choose-service-selected-v3.png) | Selected | Selected simple icon-only three main cards and two separate full-width rows. No device mockups. Correct three-service intro to five services. | `choose_a_service_for_your_business.png` | 1672 × 941 |
+| [02-choose-service-selected-v3.png](images/services/02-choose-service-selected-v3.png) | Selected | Historical selected structure: three main cards and two separate full-width rows; icon-only artwork superseded by v1.9.1 service illustrations. No device mockups. Correct three-service intro to five services. | `choose_a_service_for_your_business.png` | 1672 × 941 |
 | [05-help-choosing.png](images/services/05-help-choosing.png) | Liked / working reference | Light two-column help area, left question CTA and right accordion. Use real open/closed states and conditional feasibility answers. | `a_clean_modern_website_help_choosing_section_in.png` | 1671 × 941 |
 | [06-contact.png](images/services/06-contact.png) | Proposed / review | Light split contact section and quick enquiry form. Remove duplicate buttons, fixed reply promise and unapproved call booking; service choice optional. | `a_clean_modern_minimal_portfolio_agency_website.png` | 1754 × 897 |
 

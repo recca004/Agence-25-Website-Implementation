@@ -16,7 +16,7 @@ export function ProcessPage({ onNavigate }: ProcessPageProps) {
       {/* Intro Hero */}
       <section
         aria-labelledby="process-page-heading"
-        className="section section-showcase bg-[var(--theme-background)] border-b border-[var(--theme-border)]"
+        className="section section-page-intro bg-[var(--theme-background)] border-b border-[var(--theme-border)]"
       >
         <div className="container-standard split-head mb-0">
           <div className="lg:col-span-7 space-y-4">

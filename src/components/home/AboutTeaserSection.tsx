@@ -24,13 +24,6 @@ const VALUES = [
   },
 ];
 
-const METRICS = [
-  { value: '100+', label: 'Websites delivered' },
-  { value: '60+', label: 'Clients' },
-  { value: '20+', label: 'Websites maintained' },
-  { value: '5', label: 'Countries' },
-];
-
 export function AboutTeaserSection({
   onNavigate,
   onOpenEnquiry,
@@ -158,19 +151,6 @@ export function AboutTeaserSection({
           </div>
         </div>
 
-        {/* Experience Indicators Row */}
-        <div className="mt-14 pt-8 border-t border-[var(--theme-border)] grid grid-cols-2 md:grid-cols-4 gap-6">
-          {METRICS.map((m) => (
-            <div key={m.label}>
-              <div className="text-3xl sm:text-4xl font-extrabold text-[var(--theme-text)] tabular-nums">
-                {m.value}
-              </div>
-              <div className="font-label uppercase text-[var(--theme-text-secondary)] mt-1">
-                {m.label}
-              </div>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );

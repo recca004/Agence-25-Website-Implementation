@@ -76,20 +76,20 @@ Introduce Mario directly; use first-person copy, Zürich, German/French/English 
 
 Someone who knows they need a shop or booking system should reach the relevant service page in one click. Someone who needs several services should understand that they can be combined. A visitor who has not decided should be able to enquire without choosing a service.
 
-The owner supplied a six-section content plan, then completed the visual design pass after four mockups were explored. The four-section sequence below is the current visual handover. The project example and budget guide from the original plan are retained as optional pending sections, not approved parts of the current layout. Confirm whether to insert them before Help choosing; do not silently omit them from the planning record or build them as approved sections. Pricing remains available in the Home FAQ if approved.
+The owner supplied a six-section content plan, then completed the visual design pass after four mockups were explored. The project example and budget guide were originally recorded as pending because no separate mockup had been selected. The owner has since confirmed that both sections were previously approved and should remain in the Services overview. The current visual handover is therefore the implemented six-part sequence below: introduction, choose a service, connected services, budget guide, help choosing and contact. Pricing remains guide pricing, not a binding quote.
 
 | Original order | Section | State | Reference |
 |---|---|---|---|
 | 01 | Services introduction | LIKED | `a_polished_modern_website_hero_header_section_for.png` |
 | 02 | Choose a service | SELECTED — option 3 | `choose_a_service_for_your_business.png` |
-| 03 | See how services work together | PENDING — brief only | Real TCM homepage and booking assets |
-| 04 | Budget and ongoing costs | PENDING — brief only | Home FAQ guide prices |
+| 03 | See how services work together | APPROVED — retained in current Services overview | Real TCM homepage and booking assets |
+| 04 | Budget and ongoing costs | APPROVED — retained in current Services overview | Home FAQ guide prices |
 | 05 | Help choosing | LIKED | `a_clean_modern_website_help_choosing_section_in.png` |
 | 06 | Talk about your project | PROPOSED — last visual; owner closed page design pass | `a_clean_modern_minimal_portfolio_agency_website.png` |
 
-**Current visual sequence:** introduction → choose a service → help choosing → contact → shared footer. Section labels in the interface need not show the original numbers. No separate design was made for the pending sections. All five service detail designs will follow later.
+**Current visual sequence:** introduction → choose a service → connected services → budget and ongoing costs → help choosing → contact → shared footer. Section labels in the interface need not show the original numbers. No separate mockup was originally made for the connected-services or budget sections. All five service detail designs will follow later.
 
-Five direct choices in priority order: web design, booking, e-commerce, automation, maintenance. The first three use primary cards; the other two have full-width rows. All five must be visible before any optional project module on mobile. The two pending sections are excluded from the initial public layout unless approved.
+Five direct choices in priority order: web design, booking, e-commerce, automation, maintenance. The first three use primary cards; the other two have full-width rows. All five must be visible before any optional project module on mobile. The connected-services and budget sections are approved parts of the public layout.
 
 ## 5. Functional requirements
 
@@ -183,7 +183,7 @@ Page-specific forms: Home shared form (company/service/budget optional); About s
 ### 14.8 — About page implementation and acceptance checks
 
 - Build responsive static layouts from the selected mockups, then add small CSS or GSAP animations. No WebGL required for this page. All text is real HTML, not baked into generated artwork.
-- Use semantic headings (one H1, then H2), visible focus, accessible controls, optimized images with fixed dimensions, decorative ribbons hidden from assistive technology, and genuine image descriptions.
+- Use semantic headings (one H1, then H2), visible focus, accessible controls, optimized images with fixed dimensions, decorative artwork hidden from assistive technology, and genuine image descriptions.
 - Test desktop, tablet, mobile, keyboard, direct section links, no-JavaScript layout, reduced motion, validation, server errors and real enquiry delivery.
 - Supply real founder photo, confirm the founding story and the featured design decision, approve public copy and case-study URLs, obtain the client quote and screenshot permissions, and configure contact delivery before launch. Confirm the public title, translations and support promises. Never publish generated quotes, ratings, invented project details or unsupported results.
 - Shared assets: original project screenshots in section 11, official logo, approved founder photo, optimized ribbon artwork. The reference images are separate files; they are not embedded here.
@@ -220,7 +220,7 @@ Read PRD.md, DESIGN.md, Copy.md and IMAGE-INDEX.md. Review the selected images a
 
 ## Shared site grid and hero refinement — 9 December 2026
 
-This update supersedes earlier 1760px wide / 1600px standard layout rules. All page sections, header and footer share the border-box 1760px site container; existing wide/standard/agence classes are aliases. Legal text remains a centered 720px reading column inside the common grid. Gutters: 20px below 480px, 24px at 480px, 32px at 768px, 40px at 1024px, 48px at 1280px, 64px at 1440px, 80px at 2560px. Standard section spacing: 64/80/96/112/128px at base/768/1024/1280/1440. Existing compact mobile hero exceptions remain.
+This update supersedes earlier 1760px wide / 1600px standard layout rules. All page sections, header and footer share the border-box 1760px site container; existing wide/standard/agence classes are aliases. Legal text remains a centered 720px reading column inside the common grid. Gutters: 20px below 480px, 24px at 480px, 32px at 768px, 40px at 1024px, 48px at 1280px, 64px at 1440px, 80px at 2560px. The universal 64/80/96/112/128px section rhythm in the original update is superseded by v1.9.1 spacing categories; exact responsive values are recorded in `docs/DESIGN-SYSTEM.md`. Existing compact mobile hero exceptions remain.
 
 Desktop uses a single full-bleed Three.js canvas behind the content grid, with a larger initial sculpture and a measured right-side rotation target. The existing shared project anchors are 22–24% of the right frame (previously 30–33%). Final Work grid sizes remain unchanged. Mobile artwork and static Selected Work behavior are preserved. The fixed right-side section index is removed. Header and footer Process links open /process/; active header states reflect page routes, not homepage scrolling. Intentional in-page CTAs and FAQ links remain.
 

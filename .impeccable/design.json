@@ -1,0 +1,658 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T19:08:59.832893Z",
+  "title": "Design System: Agence 25",
+  "extensions": {
+    "colorMeta": {
+      "signal-blue": {
+        "role": "primary",
+        "displayName": "Signal Blue",
+        "canonical": "#0693E3",
+        "tonalRamp": [
+          "#162B37",
+          "#1C4A63",
+          "#1C6A97",
+          "#158DD1",
+          "#1FAAF9",
+          "#6EBFED",
+          "#B6D9EC",
+          "#EDF4F8"
+        ]
+      },
+      "signal-blue-bright": {
+        "role": "primary",
+        "displayName": "Bright Signal",
+        "canonical": "#25A4F0",
+        "tonalRamp": [
+          "#172A35",
+          "#1F4860",
+          "#216792",
+          "#1D88C9",
+          "#28A5F0",
+          "#73BCE8",
+          "#B8D7EA",
+          "#EDF4F7"
+        ]
+      },
+      "signal-blue-deep": {
+        "role": "primary",
+        "displayName": "Deep Signal",
+        "canonical": "#006DAA",
+        "tonalRamp": [
+          "#152B37",
+          "#1A4A65",
+          "#196C9A",
+          "#108FD6",
+          "#1AADFF",
+          "#6AC0F0",
+          "#B4D9EE",
+          "#EDF4F8"
+        ]
+      },
+      "signal-depth": {
+        "role": "primary",
+        "displayName": "Signal Depth",
+        "canonical": "#00588A",
+        "tonalRamp": [
+          "#152B37",
+          "#1A4A65",
+          "#196B9A",
+          "#108ED6",
+          "#1AACFF",
+          "#6AC0F0",
+          "#B4D9EE",
+          "#EDF4F8"
+        ]
+      },
+      "circuit-cyan": {
+        "role": "primary",
+        "displayName": "Circuit Cyan",
+        "canonical": "#56C4FF",
+        "tonalRamp": [
+          "#152B37",
+          "#1A4B65",
+          "#196D9A",
+          "#1091D6",
+          "#1AAFFF",
+          "#6AC2F0",
+          "#B4DAEE",
+          "#EDF4F8"
+        ]
+      },
+      "circuit-night": {
+        "role": "neutral",
+        "displayName": "Circuit Night",
+        "canonical": "#050B17",
+        "tonalRamp": [
+          "#1B2331",
+          "#283858",
+          "#304B83",
+          "#335EB2",
+          "#4274D6",
+          "#829FD8",
+          "#BFCBE4",
+          "#EFF1F6"
+        ]
+      },
+      "circuit-navy": {
+        "role": "neutral",
+        "displayName": "Circuit Navy",
+        "canonical": "#0A1428",
+        "tonalRamp": [
+          "#1C2331",
+          "#293856",
+          "#324C80",
+          "#375FAE",
+          "#4775D1",
+          "#85A0D6",
+          "#C0CBE2",
+          "#EFF1F6"
+        ]
+      },
+      "circuit-navy-alt": {
+        "role": "neutral",
+        "displayName": "Circuit Navy Alt",
+        "canonical": "#0B1526",
+        "tonalRamp": [
+          "#1D2430",
+          "#2B3A54",
+          "#36507D",
+          "#3C65A9",
+          "#4D7CCB",
+          "#88A4D2",
+          "#C1CDE1",
+          "#EFF1F5"
+        ]
+      },
+      "circuit-hairline": {
+        "role": "neutral",
+        "displayName": "Circuit Hairline",
+        "canonical": "#1E2E4A",
+        "tonalRamp": [
+          "#1F242E",
+          "#303B50",
+          "#3E5275",
+          "#49679D",
+          "#5C7FBD",
+          "#91A6CA",
+          "#C5CEDD",
+          "#F0F2F5"
+        ]
+      },
+      "circuit-hairline-strong": {
+        "role": "neutral",
+        "displayName": "Circuit Hairline Strong",
+        "canonical": "#2C436B",
+        "tonalRamp": [
+          "#1F242D",
+          "#303C4F",
+          "#3E5274",
+          "#49689C",
+          "#5C7FBC",
+          "#91A6C9",
+          "#C5CEDD",
+          "#F0F2F5"
+        ]
+      },
+      "pure-white": {
+        "role": "neutral",
+        "displayName": "Pure White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#8C8C8C",
+          "#ADADAD",
+          "#D1D1D1",
+          "#F2F2F2"
+        ]
+      },
+      "ink-silver": {
+        "role": "neutral",
+        "displayName": "Ink Silver",
+        "canonical": "#D1D5DB",
+        "tonalRamp": [
+          "#242628",
+          "#3B3F44",
+          "#515861",
+          "#67707F",
+          "#7E899A",
+          "#A5ACB6",
+          "#CED0D5",
+          "#F2F2F3"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#9CA3AF",
+        "tonalRamp": [
+          "#242628",
+          "#3C3F44",
+          "#525760",
+          "#68707D",
+          "#808998",
+          "#A6ACB5",
+          "#CED0D4",
+          "#F2F2F3"
+        ]
+      },
+      "paper-warm": {
+        "role": "neutral",
+        "displayName": "Paper Warm",
+        "canonical": "#FAFAF8",
+        "tonalRamp": [
+          "#292923",
+          "#46463A",
+          "#64644E",
+          "#838362",
+          "#9F9F79",
+          "#B9B9A2",
+          "#D6D6CC",
+          "#F3F3F1"
+        ]
+      },
+      "paper-blue": {
+        "role": "neutral",
+        "displayName": "Paper Blue",
+        "canonical": "#E8F5FD",
+        "tonalRamp": [
+          "#182A35",
+          "#20475F",
+          "#236690",
+          "#2087C6",
+          "#2CA3ED",
+          "#75BBE6",
+          "#B9D7E9",
+          "#EDF3F7"
+        ]
+      },
+      "ink-night": {
+        "role": "neutral",
+        "displayName": "Ink Night",
+        "canonical": "#0B1220",
+        "tonalRamp": [
+          "#1E232F",
+          "#2D3A52",
+          "#3A4F79",
+          "#4263A3",
+          "#547AC4",
+          "#8DA2CE",
+          "#C3CCDF",
+          "#EFF1F5"
+        ]
+      },
+      "ink-slate": {
+        "role": "neutral",
+        "displayName": "Ink Slate",
+        "canonical": "#334155",
+        "tonalRamp": [
+          "#22252B",
+          "#363E49",
+          "#495669",
+          "#5A6E8B",
+          "#7087A9",
+          "#9DAABE",
+          "#CAD0D8",
+          "#F1F2F4"
+        ]
+      },
+      "ink-slate-muted": {
+        "role": "neutral",
+        "displayName": "Ink Slate Muted",
+        "canonical": "#64748B",
+        "tonalRamp": [
+          "#232629",
+          "#3A3F46",
+          "#4F5764",
+          "#637083",
+          "#7A899F",
+          "#A2ABB8",
+          "#CCD0D6",
+          "#F1F2F3"
+        ]
+      },
+      "paper-hairline": {
+        "role": "neutral",
+        "displayName": "Paper Hairline",
+        "canonical": "#D9E5EF",
+        "tonalRamp": [
+          "#1F272D",
+          "#30414F",
+          "#3F5C74",
+          "#4A769B",
+          "#5E91BB",
+          "#92B0C9",
+          "#C5D2DD",
+          "#F0F2F5"
+        ]
+      },
+      "paper-hairline-strong": {
+        "role": "neutral",
+        "displayName": "Paper Hairline Strong",
+        "canonical": "#CBE6FA",
+        "tonalRamp": [
+          "#182834",
+          "#21445F",
+          "#24618F",
+          "#217FC4",
+          "#2E9AEB",
+          "#76B6E5",
+          "#B9D5E9",
+          "#EEF3F7"
+        ]
+      },
+      "error-bg-dark": {
+        "role": "validation",
+        "displayName": "Dark Error Surface",
+        "canonical": "rgba(127, 29, 29, 0.35)",
+        "tonalRamp": [
+          "#311B1B",
+          "#572828",
+          "#823131",
+          "#B13535",
+          "#D44444",
+          "#D78383",
+          "#E3BFBF",
+          "#F6EFEF"
+        ]
+      },
+      "error-border-dark": {
+        "role": "validation",
+        "displayName": "Dark Error Border",
+        "canonical": "#F87171",
+        "tonalRamp": [
+          "#361717",
+          "#621E1E",
+          "#941F1F",
+          "#CC1919",
+          "#F42424",
+          "#EA7171",
+          "#EBB7B7",
+          "#F7EDED"
+        ]
+      },
+      "error-text-dark": {
+        "role": "validation",
+        "displayName": "Dark Error Text",
+        "canonical": "#FECACA",
+        "tonalRamp": [
+          "#371616",
+          "#641C1C",
+          "#981B1B",
+          "#D21313",
+          "#FB1E1E",
+          "#EE6D6D",
+          "#EDB5B5",
+          "#F8EDED"
+        ]
+      },
+      "error-bg-light": {
+        "role": "validation",
+        "displayName": "Light Error Surface",
+        "canonical": "#FEF2F2",
+        "tonalRamp": [
+          "#351717",
+          "#602020",
+          "#912222",
+          "#C81E1E",
+          "#EF2A2A",
+          "#E77474",
+          "#EAB8B8",
+          "#F7EDED"
+        ]
+      },
+      "error-border-light": {
+        "role": "validation",
+        "displayName": "Light Error Border",
+        "canonical": "#FCA5A5",
+        "tonalRamp": [
+          "#361616",
+          "#631D1D",
+          "#961D1D",
+          "#CF1616",
+          "#F82121",
+          "#EC6F6F",
+          "#ECB6B6",
+          "#F8EDED"
+        ]
+      },
+      "error-text-light": {
+        "role": "validation",
+        "displayName": "Light Error Text",
+        "canonical": "#991B1B",
+        "tonalRamp": [
+          "#321A1A",
+          "#5A2626",
+          "#872C2C",
+          "#B82D2D",
+          "#DD3C3C",
+          "#DC7E7E",
+          "#E5BDBD",
+          "#F6EEEE"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page H1s and largest editorial statements."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2s with tight technical editorial hierarchy."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles, panel headings, project names, and service names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Readable paragraphs, descriptions, forms, and legal text."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Button and navigation labels."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Geist Mono metadata rails, section indices, compact numeric markers, and technical annotations."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "fast-state",
+        "value": "200ms ease",
+        "purpose": "Default color and state transitions for buttons, links, surfaces, borders, and theme changes."
+      },
+      {
+        "name": "reveal",
+        "value": "450ms",
+        "purpose": "Upper bound token for short entrance reveals; individual sections use lighter staggered motion."
+      },
+      {
+        "name": "particle-drift",
+        "value": "18s ease-in-out infinite alternate",
+        "purpose": "Slow grouped SVG particle drift; paused off-screen and disabled for reduced motion."
+      },
+      {
+        "name": "service-signal-pulse",
+        "value": "3.8s ease-in-out infinite",
+        "purpose": "Restrained pulse for selected hero-size service illustration signal particles only."
+      },
+      {
+        "name": "hero-to-work-scroll",
+        "value": "scrubbed GSAP ScrollTrigger timeline",
+        "purpose": "Continuous desktop shared-element transition from hero project stack into reserved Work grid slots."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "480px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "2xl",
+        "value": "1440px"
+      },
+      {
+        "name": "ultrawide",
+        "value": "2560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Filled rectangular main action for one decision area.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\"><span>Start a project</span><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M8 7h9v9\"/></svg></button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 28px;border:0;border-radius:0;background:var(--theme-button-background);color:var(--theme-button-text);font-family:'Inter Variable','Inter',system-ui,sans-serif;font-size:14px;font-weight:600;line-height:1.25;cursor:pointer;transition:background-color .2s ease,color .2s ease}.ds-btn-primary:hover{background:var(--theme-button-hover)}.ds-btn-primary:focus-visible{outline:2px solid var(--theme-focus);outline-offset:2px}.ds-btn-primary svg{width:16px;height:16px;flex:none}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Flat outlined rectangular action for secondary navigation or supporting decisions.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\"><span>See our work</span><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m13 6 6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border:1px solid var(--theme-border);border-radius:0;background:var(--theme-surface);color:var(--theme-text);font-family:'Inter Variable','Inter',system-ui,sans-serif;font-size:14px;font-weight:600;line-height:1.25;cursor:pointer;transition:border-color .2s ease,color .2s ease,background-color .2s ease}.ds-btn-secondary:hover{border-color:var(--theme-accent);color:var(--theme-accent-text)}.ds-btn-secondary:focus-visible{outline:2px solid var(--theme-focus);outline-offset:2px}.ds-btn-secondary svg{width:16px;height:16px;flex:none}"
+    },
+    {
+      "name": "Section Kicker",
+      "kind": "custom",
+      "description": "Geist Mono metadata label with the short Signal Blue construction tick.",
+      "html": "<div class=\"ds-kicker\"><span>03 / SERVICES</span><i aria-hidden=\"true\"></i></div>",
+      "css": ".ds-kicker{display:flex;align-items:center;gap:12px;color:var(--theme-text-secondary);font-family:'Geist Mono Variable','Geist Mono',ui-monospace,monospace;font-size:12px;font-weight:750;line-height:1.35;letter-spacing:.08em;text-transform:uppercase}.ds-kicker i{display:block;width:40px;height:2px;background:var(--color-brand)}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input-text",
+      "description": "Rectangular flat input with hairline border and accent focus state.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Your name</span><input class=\"ds-input\" type=\"text\" placeholder=\"Mario Example\" /></label>",
+      "css": ".ds-field{display:block;color:var(--theme-text);font-family:'Inter Variable','Inter',system-ui,sans-serif}.ds-field-label{display:block;margin-bottom:6px;font-size:14px;font-weight:600}.ds-input{display:block;width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--theme-input-border);border-radius:0;background:var(--theme-input-background);color:var(--theme-input-text);caret-color:var(--theme-accent);font-family:'Inter Variable','Inter',system-ui,sans-serif;font-size:16px;line-height:1.55;transition:border-color .2s ease}.ds-input::placeholder{color:var(--theme-input-placeholder)}.ds-input:focus{outline:0;border-color:var(--theme-accent)}.ds-input:focus-visible{outline:2px solid var(--theme-focus);outline-offset:2px}"
+    },
+    {
+      "name": "Surface Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Flat rectangular content card with tonal surface and hairline border.",
+      "html": "<article class=\"ds-card\"><span class=\"ds-card-number\">01</span><h3>Website design &amp; redesign</h3><p>Modern websites that help customers understand your offer and take the next step.</p><a href=\"#\">Explore service</a></article>",
+      "css": ".ds-card{display:flex;flex-direction:column;gap:12px;padding:24px;border:1px solid var(--theme-border);border-radius:0;background:var(--theme-surface);color:var(--theme-text);font-family:'Inter Variable','Inter',system-ui,sans-serif;transition:border-color .2s ease,background-color .2s ease}.ds-card:hover{border-color:var(--theme-accent)}.ds-card-number{align-self:flex-end;color:var(--theme-text-muted);font-family:'Geist Mono Variable','Geist Mono',ui-monospace,monospace;font-size:12px;font-weight:750;letter-spacing:.08em}.ds-card h3{margin:0;font-size:20px;font-weight:800;line-height:1.25;letter-spacing:-.03em}.ds-card p{margin:0;color:var(--theme-text-secondary);font-size:14px;line-height:1.55}.ds-card a{margin-top:auto;color:var(--theme-accent-text);font-family:'Geist Mono Variable','Geist Mono',ui-monospace,monospace;font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}.ds-card a:hover{color:var(--theme-text)}"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "refersTo": "navigation-link",
+      "description": "Header navigation link with active accent underline state.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Example navigation\"><a class=\"active\" href=\"#\" aria-current=\"page\">Services</a><a href=\"#\">Process</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:28px;font-family:'Inter Variable','Inter',system-ui,sans-serif}.ds-nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;color:var(--theme-text-secondary);font-size:15px;font-weight:500;text-decoration:none;transition:color .2s ease}.ds-nav a:hover,.ds-nav a.active{color:var(--theme-text)}.ds-nav a::after{content:\"\";position:absolute;left:0;right:0;bottom:5px;height:2px;background:transparent;opacity:0;transition:opacity .2s ease}.ds-nav a.active::after{background:var(--theme-accent);opacity:1}.ds-nav a:focus-visible{outline:2px solid var(--theme-focus);outline-offset:2px}"
+    },
+    {
+      "name": "Accordion Item",
+      "kind": "custom",
+      "description": "Rectangular FAQ row with icon tile, accent open border, and rotating chevron.",
+      "html": "<div class=\"ds-accordion open\"><button type=\"button\" aria-expanded=\"true\"><span class=\"ds-acc-icon\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M12 8v8\"/><path d=\"M8 12h8\"/><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z\"/></svg></span><span class=\"ds-acc-title\">How much does a website cost?</span><svg class=\"ds-acc-chevron\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></button><div class=\"ds-acc-panel\"><p>Guide prices depend on scope, content, integrations and ongoing care. A clear proposal follows the first project discussion.</p></div></div>",
+      "css": ".ds-accordion{border:1px solid var(--theme-accent);border-radius:0;background:var(--theme-surface);color:var(--theme-text);font-family:'Inter Variable','Inter',system-ui,sans-serif}.ds-accordion button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:64px;padding:16px 20px;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}.ds-acc-icon{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border:1px solid var(--theme-border);background:var(--theme-surface-alt);color:var(--theme-accent-text)}.ds-acc-title{flex:1;min-width:0;font-size:17px;font-weight:600;line-height:1.35}.ds-acc-chevron{color:var(--theme-text-secondary);transform:rotate(180deg);transition:transform .2s ease}.ds-acc-panel{padding:0 20px 20px 76px;color:var(--theme-text-secondary);font-size:16px;line-height:1.55}.ds-acc-panel p{margin:0}.ds-accordion button:focus-visible{outline:2px solid var(--theme-focus);outline-offset:2px}"
+    },
+    {
+      "name": "Service Illustration",
+      "kind": "custom",
+      "description": "Theme-aware geometric SVG language used by the five service illustration families.",
+      "html": "<svg class=\"ds-service-illo\" viewBox=\"0 0 320 200\" role=\"img\" aria-label=\"Abstract geometric service illustration\"><path class=\"guide\" d=\"M22 164C86 122 154 78 298 34\"/><path class=\"guide\" d=\"M18 46C92 84 178 130 302 158\"/><rect class=\"frame active\" x=\"24\" y=\"30\" width=\"182\" height=\"122\"/><path class=\"line\" d=\"M24 52H206\"/><rect class=\"block active\" x=\"40\" y=\"66\" width=\"72\" height=\"12\"/><rect class=\"block\" x=\"40\" y=\"88\" width=\"142\" height=\"8\"/><rect class=\"block\" x=\"40\" y=\"106\" width=\"104\" height=\"8\"/><rect class=\"frame\" x=\"220\" y=\"66\" width=\"58\" height=\"92\"/><path class=\"line\" d=\"M220 84H278\"/><rect class=\"block active\" x=\"230\" y=\"96\" width=\"34\" height=\"8\"/><circle class=\"particle\" cx=\"34\" cy=\"24\" r=\"1.7\"/><circle class=\"particle alt\" cx=\"180\" cy=\"16\" r=\"1.2\"/><circle class=\"particle\" cx=\"286\" cy=\"44\" r=\"2.2\"/><circle class=\"particle alt\" cx=\"78\" cy=\"184\" r=\"1.2\"/></svg>",
+      "css": ".ds-service-illo{display:block;width:100%;max-width:320px;height:auto;color:var(--theme-accent-text)}.ds-service-illo .frame{fill:rgba(6,147,227,.10);stroke:var(--theme-accent);stroke-width:1.4}.ds-service-illo .frame.active{fill:rgba(6,147,227,.16)}.ds-service-illo .line{fill:none;stroke:var(--theme-accent-text);stroke-width:1.5;stroke-linecap:square}.ds-service-illo .guide{fill:none;stroke:var(--theme-accent-text);stroke-width:1;stroke-linecap:square;stroke-dasharray:3 6;opacity:.44}.ds-service-illo .block{fill:var(--theme-accent-text);opacity:.24}.ds-service-illo .block.active{fill:var(--theme-accent);opacity:.72}.ds-service-illo .particle{fill:var(--theme-accent-text);opacity:.48}.ds-service-illo .particle.alt{fill:var(--theme-accent);opacity:.4}"
+    },
+    {
+      "name": "Process Connector",
+      "kind": "custom",
+      "description": "Measured technical connector language for process sequence nodes and hairline paths.",
+      "html": "<svg class=\"ds-process-connector\" viewBox=\"0 0 520 120\" aria-hidden=\"true\"><path class=\"rail\" d=\"M40 62H480\"/><g><path class=\"tick\" d=\"M40 62V86\"/><rect class=\"node\" x=\"35.5\" y=\"57.5\" width=\"9\" height=\"9\"/></g><g><path class=\"tick\" d=\"M150 62V76\"/><rect class=\"node\" x=\"145.5\" y=\"57.5\" width=\"9\" height=\"9\"/></g><g><path class=\"tick\" d=\"M260 62V68\"/><rect class=\"node\" x=\"255.5\" y=\"57.5\" width=\"9\" height=\"9\"/></g><g><path class=\"tick\" d=\"M370 62V76\"/><rect class=\"node\" x=\"365.5\" y=\"57.5\" width=\"9\" height=\"9\"/></g><g><path class=\"tick\" d=\"M480 62V86\"/><rect class=\"node\" x=\"475.5\" y=\"57.5\" width=\"9\" height=\"9\"/></g></svg>",
+      "css": ".ds-process-connector{display:block;width:100%;max-width:520px;height:auto}.ds-process-connector .rail{stroke:var(--theme-border);stroke-width:1;fill:none}.ds-process-connector .tick{stroke:var(--theme-accent);stroke-width:1;fill:none}.ds-process-connector .node{fill:var(--theme-accent);stroke:var(--theme-background);stroke-width:2}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Technical Editorial",
+    "overview": "Agence 25 looks like an engineered editorial system for digital work: precise grids, heavy compressed typography, monospace metadata, hairline structure, and a disciplined blue signal palette. The site earns attention through craft and exactness rather than decorative noise. It is a creative technical agency, not a generic SaaS template, an architecture studio, or a rounded consumer-product interface.\n\nThe homepage carries the system's one large spectacle: a theme-aware Three.js glass-ribbon sculpture, orbital service labels, real project previews, and the continuous Hero-to-Work shared-element transition. After that moment, the system becomes deliberately calm. Services, Process, About, FAQ, Contact, legal pages, and case studies privilege reading, comparison, and action.\n\nHistorical mockup documentation sometimes describes fixed dark and light page bands or repeated ribbon backgrounds. Those directions are superseded. The current system uses one global dark/light theme pair across every route, and repeated ribbon artwork is retired. Organic curvature remains only inside the signature hero sculpture and purposeful artwork geometry.",
+    "keyCharacteristics": [
+      "Engineered editorial clarity with one controlled moment of technical spectacle.",
+      "Inter Variable display and body typography; Geist Mono Variable metadata labels.",
+      "Global dark default and light theme, both driven by semantic `--theme-*` tokens.",
+      "Signal-blue palette used sparingly for emphasis, action, focus, and technical artwork.",
+      "Unified 1760px border-box site container with responsive 20–80px gutters.",
+      "Rectangular 0px UI geometry, flat tonal surfaces, and 1px hairline borders.",
+      "Real project imagery as evidence; geometric SVG artwork as explanation, never fake UI."
+    ],
+    "rules": [
+      {
+        "name": "The Signal Discipline Rule",
+        "body": "Blue is a signal, not a wash. Reserve it for actions, short headline emphasis, metadata accents, focus, borders on active states, and artwork. Never color every sentence or fill large sections with saturated blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Semantic Theme Rule",
+        "body": "Components consume semantic `--theme-*` variables rather than hard-coded dark or light hex values. The dark and light palettes are two expressions of one system, not separate visual identities.",
+        "section": "colors"
+      },
+      {
+        "name": "The Accessible Action Rule",
+        "body": "Primary actions use Deep Signal (`#006DAA`) with white text in both themes; hover uses Signal Depth (`#00588A`). Do not use the brighter brand blue as the main button fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Voice Type Rule",
+        "body": "Inter carries meaning; Geist Mono carries metadata. Do not set long paragraphs in mono, and do not use mono as a decorative substitute for weak hierarchy.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tight Display Rule",
+        "body": "Display and headline type remain heavy (800), tight (`-0.03em`), and compact (`1.05`). Do not introduce serif editorial type, thin fashion weights, or loose default heading metrics.",
+        "section": "typography"
+      },
+      {
+        "name": "The Numeric Precision Rule",
+        "body": "Statistics, process numbers, and ordering labels use tabular numerals so the technical grid stays visually stable.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Grid Rule",
+        "body": "Every page frame participates in the same 1760px border-box grid. Do not introduce a second max-width system for marketing pages, detail pages, header, or footer.",
+        "section": "layout"
+      },
+      {
+        "name": "The Measured Spectacle Rule",
+        "body": "The homepage Hero and Work transition may be expressive; everything after it must become easier to read and use. Internal pages demonstrate craft through precision, not competing animation.",
+        "section": "layout"
+      },
+      {
+        "name": "The Responsive Removal Rule",
+        "body": "If a composition only works on desktop, remove it cleanly below its breakpoint. Do not leave hidden spacing, duplicate images, inaccessible focus targets, or inactive animation listeners.",
+        "section": "layout"
+      },
+      {
+        "name": "The Tonal Layering Rule",
+        "body": "Use surface, alternate surface, border, and overlay tokens to create hierarchy. Do not add drop shadows, backdrop blur, glow wrappers, or floating-card effects to UI.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Artwork Depth Boundary Rule",
+        "body": "Rendered depth is allowed inside the signature sculpture and implied depth inside technical illustration, but interface containers remain flat and rectangular.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Zero-Radius Interface Rule",
+        "body": "UI chrome is always rectangular (`0px`). Do not introduce rounded cards, pill buttons, soft bento shapes, rounded input fields, or circular avatars as system patterns.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Hairline Construction Rule",
+        "body": "Structure is drawn with 1px lines. Use spacing and tonal surfaces for hierarchy before increasing border weight; 2px is reserved for small active underlines, focus outlines, and accent ticks.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do use the semantic `--theme-*` tokens for every surface, text, border, input, focus, overlay, and error state.",
+      "Do keep the shared 1760px border-box container and responsive gutters consistent across header, footer, marketing pages, detail pages, and legal pages.",
+      "Do use Inter Variable at weight 800 with `-0.03em` tracking for display hierarchy.",
+      "Do use Geist Mono Variable at 12px/750/`0.08em` for metadata labels, section indices, compact numeric markers, and technical annotations.",
+      "Do use blue sparingly as a signal for action, emphasis, focus, active states, and technical artwork.",
+      "Do preserve one WebGL scene only: the homepage hero sculpture.",
+      "Do preserve the continuous Hero-to-Work shared-element transition on capable desktop viewports.",
+      "Do use real owner-supplied project screenshots in original colors as portfolio evidence.",
+      "Do keep core copy, links, forms, and portfolio access usable without WebGL, without motion, and on mobile.",
+      "Do use measured responsive connectors rather than fixed decorative lines that misrepresent layout.",
+      "Do keep standalone links and controls at 44px-class hit targets on touch-sized screens."
+    ],
+    "donts": [
+      "Don't reintroduce the retired repeated `BlueRibbonBackdrop` or ribbon sweeps behind customer-facing sections.",
+      "Don't use rounded cards, pill buttons, circular avatars, soft bento grids, or consumer-app geometry in the interface.",
+      "Don't add drop shadows, backdrop blur, glow wrappers, heavy gradients, spotlight cards, or glassmorphism to standard UI.",
+      "Don't copy generic SaaS/template patterns, serif editorial moodboards, architecture-studio austerity, stock imagery, or another agency's composition.",
+      "Don't bake text into images, fabricate client interfaces, invent screenshots, or present illustrations as real project evidence.",
+      "Don't add more WebGL renderers, continuous canvas backgrounds, particle-heavy sections, or decorative render loops outside the approved artwork system.",
+      "Don't hide essential information behind hover, pointer motion, canvas, or scroll animation.",
+      "Don't force fixed dark/light section bands; every route follows the active global theme.",
+      "Don't use bright brand blue as the primary button fill or as long-form text color.",
+      "Don't let artwork overlap primary copy, form fields, or controls; decorative SVG remains aria-hidden and non-focusable."
+    ]
+  }
+}

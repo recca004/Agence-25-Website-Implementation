@@ -58,6 +58,8 @@ export function ClientFeedbackSection({
               <img
                 src={sitePath(item.projectImage)}
                 alt={item.projectImageAlt}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto block object-cover"
               />
             </div>

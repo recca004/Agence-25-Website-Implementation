@@ -82,7 +82,7 @@ export function Accordion({ items, defaultOpenId }: AccordionProps) {
                   <span className="w-10 h-10 rounded-none shrink-0 inline-flex items-center justify-center bg-[var(--theme-surface-alt)] border border-[var(--theme-border)]">
                     <FaqIcon icon={item.icon} />
                   </span>
-                  <span className="text-base sm:text-[1.0625rem] font-semibold leading-snug text-[var(--theme-text)]">
+                  <span className="text-base sm:text-[var(--font-size-accordion-question)] font-semibold leading-snug text-[var(--theme-text)]">
                     {item.question}
                   </span>
                 </span>

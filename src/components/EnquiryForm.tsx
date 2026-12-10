@@ -9,6 +9,7 @@ interface EnquiryFormProps {
   preselectedService?: string;
   onSuccess?: () => void;
   onNavigate?: (path: string) => void;
+  headingLevel?: 2 | 3;
 }
 
 const SERVICE_OPTIONS = [
@@ -41,7 +42,9 @@ export function EnquiryForm({
   preselectedService = '',
   onSuccess,
   onNavigate,
+  headingLevel = 3,
 }: EnquiryFormProps) {
+  const FormHeading = headingLevel === 2 ? 'h2' : 'h3';
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
@@ -117,14 +120,14 @@ export function EnquiryForm({
   };
 
   const submitLabel =
-    mode === 'home' ? 'Send enquiry' : 'Tell Mario about your project';
+    mode === 'home' ? 'Check enquiry details' : 'Check project details';
 
   const belowButtonCopy =
     mode === 'about'
-      ? 'Tell me what you’d like to change about your website. I’ll read your message and get back to you about the next step.'
+      ? 'This preview checks your draft locally. No message is sent or read yet.'
       : mode === 'services'
-      ? 'Tell me what you want customers to do on your website and what gets in their way today.'
-      : 'We use your details to respond to your enquiry.';
+      ? 'Use this preview to prepare the project details you want to discuss. No message is sent.'
+      : 'This preview checks your details locally; it does not send them.';
 
   const handlePrivacyClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (!onNavigate) return;
@@ -145,12 +148,12 @@ export function EnquiryForm({
             aria-hidden="true"
           />
           <div className="space-y-1.5">
-            <h3 className="text-lg font-bold text-[var(--theme-text)]">
-              Enquiry details checked
-            </h3>
+            <FormHeading className="text-lg font-bold text-[var(--theme-text)]">
+              Preview details checked
+            </FormHeading>
             <p className="text-sm text-[var(--theme-text-secondary)] leading-relaxed">
-              This is a website preview. Enquiries are not sent. Review your summary below or edit
-              your details.
+              This is local validation only. No enquiry has been transmitted. Review your summary below
+              or edit your details.
             </p>
           </div>
         </div>
@@ -222,12 +225,12 @@ export function EnquiryForm({
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
       {mode === 'home' && (
-        <h3 className="text-xl font-bold text-[var(--theme-text)]">
+        <FormHeading className="text-xl font-bold text-[var(--theme-text)]">
           Tell us about your project.
-        </h3>
+        </FormHeading>
       )}
       {mode === 'services' && (
-        <h3 className="text-xl font-bold text-[var(--theme-text)]">Quick enquiry</h3>
+        <FormHeading className="text-xl font-bold text-[var(--theme-text)]">Quick enquiry</FormHeading>
       )}
 
       {hasErrors && (
@@ -511,7 +514,7 @@ export function EnquiryForm({
         disabled={isSubmitting}
         className="w-full min-h-[50px] inline-flex items-center justify-center gap-2 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] disabled:opacity-60 text-[var(--theme-button-text)] text-base font-semibold px-6 py-3 transition-colors duration-200 cursor-pointer"
       >
-        <span>{isSubmitting ? 'Validating enquiry...' : submitLabel}</span>
+        <span>{isSubmitting ? 'Checking details locally...' : submitLabel}</span>
         <ArrowRight className="w-4 h-4" aria-hidden="true" />
       </button>
 
@@ -528,7 +531,7 @@ export function EnquiryForm({
           .
         </p>
         <p className="text-xs text-[var(--theme-text-secondary)] font-medium">
-          This is a website preview. Enquiries are not sent.
+          Preview only — details are checked locally and are not sent.
         </p>
       </div>
     </form>

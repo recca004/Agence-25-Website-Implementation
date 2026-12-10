@@ -1,14 +1,16 @@
 # Agence 25 — DESIGN.md
 
-Version 1.8.1 · 9 December 2026 (Mobile Layout Refinement)
+Version 1.9.1 · 9 December 2026 (documentation corrected for the v1.9.2 review; implementation unchanged)
 
-Use with [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) (normative tokens), PRD.md (requirements and acceptance), Copy.md (public copy), GITHUB-PREVIEW.md, and LEGAL-REVIEW.md. Based on v1.3–v1.8. Selected references remain the main visual direction, adapted globally into semantic `[data-theme="dark"]` (default) and `[data-theme="light"]` tokens. Do not paste a mockup in as a website section.
+Use with the root `DESIGN.md` (current visual rules), `PRODUCT.md` (confirmed product/business truth), [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) (technical tokens), PRD.md (requirements and acceptance), Copy.md (public copy), ARTWORK-SYSTEM.md (artwork architecture), GITHUB-PREVIEW.md, and LEGAL-REVIEW.md.
+
+> **v1.9.2 documentation authority note:** This file is the detailed page-layout and interaction record. Where older mockup instructions conflict with the root visual rules, current implementation, v1.9 artwork decisions or v1.9.1 refinement notes, the newer rules win. Historical text is retained only when marked as superseded or clearly tied to archived reference images. Based on v1.3–v1.8. Selected references remain the main visual direction, adapted globally into semantic `[data-theme="dark"]` (default) and `[data-theme="light"]` tokens. Do not paste a mockup in as a website section.
 
 ### Design language across pages
 
 **Creative digital agency, not architecture studio or generic SaaS.** The home hero is the expressive showpiece; internal pages keep the same brand but prioritise decisions, real work and readable content. Use one real wordmark, not the alternative logo or extra tagline drawn in the Services hero mockup. Do not reintroduce the removed Swiss Digital Craft tagline. Keep 2024 as the founding year and omit earlier career dates from public copy.
 
-The following token values extend the approved visual direction for implementation (`src/index.css` v1.7):
+The following token block is retained as compact implementation orientation. v1.9.2 corrections are reflected inline: typography clamps are the current `4.4vw`/`3.4vw` values, and `--section-space` is deprecated legacy compatibility rather than the active section rhythm.
 
 ```css
 :root {
@@ -33,24 +35,24 @@ The following token values extend the approved visual direction for implementati
   --container-standard: var(--container-site);
   --container-reading: 720px;
   --gutter: 20px; /* 24px @ 480px, 32px @ 768px, 40px @ 1024px, 48px @ 1280px, 64px @ 1440px, 80px @ 2560px */
-  --section-space: 64px; /* 80px @ 768px, 96px @ 1024px, 112px @ 1280px, 128px @ 1440px */
+  --section-space: 64px; /* DEPRECATED legacy token: 80px @ 768px, 96px @ 1024px, 112px @ 1280px, 128px @ 1440px; use v1.9.1 spacing categories instead */
   --radius-ui: 0px;
   --radius-card: 0px;
   --radius-control: 0px;
   --radius-pill: 0px;
-  --h1-size: clamp(2.25rem, 4.5vw, 4.75rem);
-  --h2-size: clamp(1.9rem, 3.5vw, 3.5rem);
+  --h1-size: clamp(2.25rem, 4.4vw, 4.75rem);
+  --h2-size: clamp(1.9rem, 3.4vw, 3.5rem);
   --body-size: 16px;
   --motion-fast: 200ms;
   --motion-reveal: 450ms;
 }
 ```
 
-Use bold, closely spaced display type, readable body type (about 1.55 line height), generous whitespace, aligned grids and restrained hairline borders. Use blue for actions and headline emphasis, not every sentence. Check contrast; brand blue (`#0693E3`) on light surfaces uses `#006DAA` for text and small labels (`>= 5.0:1`), and `#56C4FF` on dark surfaces. One primary action per decision area. Set button hit areas to about 44px or larger. No text baked into images. No fake controls, cursor graphics or fabricated screenshots. Keep decorative ribbons behind content, limited to key compositions. The selected service selector uses simple line icons, not miniature 3D scenes or device previews in each card.
+Use bold, closely spaced display type, readable body type (about 1.55 line height), generous whitespace, aligned grids and restrained hairline borders. Use blue for actions and headline emphasis, not every sentence. Check contrast; brand blue (`#0693E3`) on light surfaces uses `#006DAA` for text and small labels (`>= 5.0:1`), and `#56C4FF` on dark surfaces. One primary action per decision area. Set button hit areas to about 44px or larger. No text baked into images. No fake controls, cursor graphics or fabricated screenshots. Repeated decorative BlueRibbon artwork is retired; expressive curvature remains in the hero sculpture and purposeful artwork only. The current service selector uses the v1.9.1 integrated service-illustration family, not miniature 3D scenes, device previews or duplicate large-card icons.
 
 ### Shared components and routes
 
-Use one global Header, Footer, button/link style, service data source, project data source, accordion and enquiry handler. Header links connect to dedicated routes: Work (`/work/`), Services (`/services/`), Process (`/process/`), and About (`/about/`), with homepage anchor links (`/#work`, `/#process`, `/#faq`) preserved for in-page navigation. All four project entries route to `/work/<slug>/`, all five services route to `/services/<slug>/` (`01–05`), primary Contact CTAs reach `/contact/` (or the shared modal on Homepage), and footer legal links open `/privacy-policy/` and `/legal-notice/`. Mark the active route on internal pages; the fixed home section index has been removed. The logo always returns to `/`. Unknown URLs render a dedicated `404` page rather than silently redirecting home. Service selection is optional across all forms, with an explicit `Not decided / Other` option. Avoid forcing a budget or service choice before an enquiry, and never pass personal data in URL query strings.
+Use one global Header, Footer, button/link style, service data source, project data source, accordion and enquiry handler. Header links connect to dedicated routes: Work (`/work/`), Services (`/services/`), Process (`/process/`), and About (`/about/`). Homepage anchor links (`/#work`, `/#process`, `/#faq`) are not menu architecture; they remain only where intentionally used for in-page navigation, footer shortcuts or approved CTAs. All four project entries route to `/work/<slug>/`, all five services route to `/services/<slug>/` (`01–05`), primary Contact CTAs reach `/contact/` (or the shared modal on Homepage), and footer legal links open `/privacy-policy/` and `/legal-notice/`. Mark the active route on internal pages; the fixed home section index has been removed. The logo always returns to `/`. Unknown URLs render a dedicated `404` page rather than silently redirecting home. Service selection is optional across all forms, with an explicit `Not decided / Other` option. Avoid forcing a budget or service choice before an enquiry, and never pass personal data in URL query strings.
 
 For layout and responsive work, start with the static HTML and CSS, then add animation. Use one accessible motion helper with reduced-motion support; do not apply WebGL to every page. Do not hard-code screenshots as full-section backgrounds or use the generated mockups as final webpage images.
 
@@ -199,9 +201,9 @@ These percentages describe a proposed scrubbed timeline, not fixed scroll distan
 
 ### Composition and artwork
 
-- Dark navy background, matching the actual liked mockup (the earlier written suggestion of an off-white Services section is superseded).
+- Historical mockup background note only: the actual v1.8+ section follows the global `--theme-*` tokens rather than a fixed dark band.
 - Large heading on the left; short explanation and action on the right.
-- Four equal service cards across on large screens. Each has a line icon, number, title, short description and restrained blue artwork near the bottom.
+- Four equal service cards across on large screens. v1.9.1 card anatomy is artwork-first: number, integrated service illustration, hairline divider, title, short description and bottom-aligned CTA; duplicate large-card icons and nested artwork frames are removed.
 - Artwork ideas: browser-like glass shape, stacked commerce panels, calendar/checkmark, two connected automation forms. Prefer optimized static images or SVG when movement adds little value.
 - Keep the card text independent of the artwork. Each card can link to a service detail page, once that page exists.
 - Tablet: two columns. Mobile: one column. Maintenance row follows the cards.
@@ -218,7 +220,7 @@ Reveal the heading and cards with short opacity/vertical transitions; about 350�
 
 ### Composition
 
-- Warm off-white background, as shown in the Process mockup. This is the transition from the previous dark sections to a lighter reading area.
+- Historical mockup background note (superseded): the archived Process mockup used a warm off-white band. The active v1.8+ implementation uses the global theme background rather than a fixed light/dark page-band flip.
 - Headline and intro at top, five gently staggered cards below. Use a thin curved blue connector with five nodes.
 - Simple blue glass illustrations: research shape, design panels, code symbol, paper plane and growth bars.
 - Keep step numbers and text aligned and readable. The upward curve is decorative, not a claim about growth.
@@ -317,13 +319,13 @@ Light off-white and pale blue backgrounds, navy text, signature blue `#0693E3`, 
 
 ## 14.1 — Meet Mario, founder of Agence 25
 
-**Reference — Liked / working reference:** Large personal introduction on left, portrait on right framed by a blue ribbon. Use a genuine founder photo, not this AI portrait.
+**Reference — Historical / superseded artwork note:** Large personal introduction on left and portrait on right. The blue ribbon frame in the archived reference is superseded by the v1.9 artwork system; use a genuine founder photo, not this AI portrait.
 
 ![01-founder-hero](images/about/01-founder-hero.png)
 
 Use the global header with About active. Work and Process lead to homepage anchors; Services leads to `/services/`. The homepage About teaser should link to `/about/`. Language information is not a language selector; the global header retains that role. Avoid a redundant second contact link unless approved.
 
-**Layout:** approximately 52% text and 48% real founder portrait on desktop. Blue ribbon frames the portrait without covering the face. On mobile stack the text, info, CTA and portrait. Use a clearly labelled portrait placeholder until Mario supplies a photo; no fabricated signature. **Motion:** 450–650ms heading reveal, 650–850ms portrait reveal, optional subtle ribbon movement, accessible anchor link. Static fallback for reduced motion and no JavaScript.
+**Layout:** approximately 52% text and 48% real founder portrait on desktop. Do not reinstate the retired ribbon frame; keep the portrait treatment rectangular, restrained and theme-aware. On mobile stack the text, info, CTA and portrait. Use a clearly labelled portrait placeholder until Mario supplies a photo; no fabricated signature. **Motion:** 450–650ms heading reveal, 650–850ms portrait reveal, optional subtle ribbon movement, accessible anchor link. Static fallback for reduced motion and no JavaScript.
 
 **Reference:** `meet_mario_founder_of_agence_25.png` (approved layout, fictional portrait).
 
@@ -365,7 +367,7 @@ Use the global header with About active. Work and Process lead to homepage ancho
 
 ![06-client-view-selected-v6](images/about/06-client-view-selected-v6.png)
 
-**Layout:** Theme-aware two-column editorial section (`--theme-background` / `--theme-surface`, `BlueRibbonBackdrop` behind content, browser-style real project screenshot left, quote panel right). `ClientFeedbackSection.tsx` stays hidden in production while `APPROVED_TESTIMONIALS` is empty, and renders numbered `05` once an approved quote is supplied.
+**Layout:** Theme-aware two-column editorial section (`--theme-background` / `--theme-surface`, browser-style real project screenshot left, quote panel right). `BlueRibbonBackdrop` is retired; if this hidden section is activated, use no ribbon backdrop or replace it with an approved particle-field treatment. `ClientFeedbackSection.tsx` stays hidden in production while `APPROVED_TESTIMONIALS` is empty, and renders numbered `05` once an approved quote is supplied.
 
 **Motion:** subtle screenshot reveal and quote fade. No autoplay or unsupported star ratings. On mobile stack screenshot and quote cleanly.
 
@@ -398,37 +400,37 @@ Use the global header with About active. Work and Process lead to homepage ancho
 
 ![01-hero](images/services/01-hero.png)
 
-**Layout:** Global header with Services active; light off-white / pale blue hero; left copy and actions, right restrained glass ribbon and a website, booking and shop preview. The mockup used an altered TCM design and a new logo. Use the real agence25 wordmark and original TCM screenshot. Booking and shop previews can be clearly illustrative; do not claim a fabricated shop is completed work. Keep any stock or generated illustration separate from real portfolio evidence.
+**Layout:** Global header with Services active; theme-aware hero using the global background; left copy and actions, right website/booking/shop preview composition. The restrained glass ribbon in the archived reference is superseded by the v1.9 particle-field/service-artwork system. The mockup used an altered TCM design and a new logo. Use the real agence25 wordmark and original TCM screenshot. Booking and shop previews can be clearly illustrative; do not claim a fabricated shop is completed work. Keep any stock or generated illustration separate from real portfolio evidence.
 
-Desktop target (`>= 1024px`): two-column layout (about 55% text / 45% right-side visual composition showing Online booking card, Online shop card, unaltered TCM screenshot + caption, and `BlueRibbonBackdrop`), with `flex-wrap lg:flex-nowrap` on the five-service shortcut bar (`768px+`).
+Desktop target (`>= 1024px`): two-column layout (implemented as a tested `7/5` composition: copy/actions left; Online booking card, Online shop card, unaltered TCM screenshot + caption right), with `flex-wrap lg:flex-nowrap` on the five-service shortcut bar (`768px+`). `BlueRibbonBackdrop` is retired; the current accent is the diagonal particle field.
 
-Mobile and tablet (`< 1024px`, added v1.8.1): completely removes the right-side visual composition (booking panel, shop panel, TCM screenshot/caption, and hero ribbon backdrop) from DOM layout and keyboard focus so hero copy spans the full `.container-standard` width with trimmed vertical padding (`pt-10 pb-12` mobile / `md:pt-12 md:pb-14` tablet) to reach `Choose a service` cleanly.
+Mobile and tablet (`< 1024px`, added v1.8.1): completely removes the right-side visual composition (booking panel, shop panel, TCM screenshot/caption) from DOM layout and keyboard focus so hero copy spans the full `.container-standard` width with trimmed vertical padding (`pt-10 pb-12` mobile / `md:pt-12 md:pb-14` tablet) to reach `Choose a service` cleanly.
 
 **Interaction:** short heading and artwork reveal; mild image movement only if useful. CTA scrolls cleanly to `#choose-a-service` (respecting `prefers-reduced-motion`); no pin, parallax requirement, carousel or hero-to-Work motion on this page. Artwork does not obscure content. Static fallback and real links work without JavaScript.
 
 ## 15.2 — Choose a service (`#choose-a-service`)
 
-**Reference — Selected:** Selected simple icon-only three main cards and two separate full-width rows. No device mockups. Correct three-service intro to five services.
+**Reference — Historical selected structure, v1.9.1 artwork superseded:** Three main cards and two separate full-width rows remain the structural reference. The simple icon-only artwork shown in the archived mockup is superseded by the integrated service-illustration family. No device mockups. Correct three-service intro to five services.
 
 ![02-choose-service-selected-v3](images/services/02-choose-service-selected-v3.png)
 
 **Layout and anatomy:**
 
-- Three equally sized primary cards: web design, booking, e-commerce, in that order. Simple blue line icon in a pale-blue square, navy title, thin divider, short description, sharp rectangular blue button (`0px` radius). Equal button baseline on desktop; no device mockups or decorative orbs here.
-- Two full-width secondary rows, automation then care. Icon left, service title, sentence and outlined rectangular action right. These services are not less accessible; each has its own direct link and visible text.
+- Three equally sized primary cards: web design, booking, e-commerce, in that order. v1.9.1 anatomy is number, integrated unframed service illustration, hairline divider, title, short description and sharp rectangular blue button (`0px` radius). Equal button baseline on desktop; no device mockups, decorative orbs, duplicate large-card icons or nested artwork frames.
+- Two full-width secondary rows, automation then care. Compact service illustration left, service title, sentence and outlined rectangular action right. These services are not less accessible; each has its own direct link and visible text.
 - Section background light and calm; keep actual buttons distinguishable from static icons or decoration.
 - Tablet: wrap main cards into two columns or a single column when text requires. Mobile: all five in one column, same order, direct actions visible; no tabs, horizontal carousel or service filter. Use normal anchors with descriptive labels.
 - Proposed layout values: 24–32px gaps desktop, 16–20px mobile; 24–32px card padding; `0px` radius with `1px` hairline borders. Card heights derive from copy; no clipping for DE/FR.
 
 **Interaction:** reveal top cards with a short stagger (60–100ms); two secondary rows fade in as they enter view. On hover or focus, accent border and slight arrow translation. No 3D spin, cursor tracking or glow-heavy hover. Do not wrap a button in a second link. The explicit CTA is the single accessible service link per card. Do not link to missing pages; during staged development mark the routes as pending, and resolve all five before launching the full Services page. Do not turn the five service choices into a compulsory enquiry step.
 
-## 15.3 — See how services work together (`#services-together`) — PENDING
+## 15.3 — See how services work together (`#services-together`) — APPROVED
 
-**Proposed design:** editorial split composition, one real screenshot paired with a compact three-step flow; light canvas, restrained blue connecting line. Static images, simple reveals and direct links. On mobile stack in reading order. Only build this module as a public section if the owner chooses to include it. Until then the hero secondary link should reach existing Work rather than a missing anchor.
+**Proposed design:** editorial split composition, one real screenshot paired with a compact three-step flow; light canvas, restrained blue connecting line. Static images, simple reveals and direct links. On mobile stack in reading order. The owner has confirmed this module is approved and remains a public Services-overview section. Any future redesign must preserve the real TCM evidence boundary and must not invent booking-flow screenshots or outcomes.
 
-## 15.4 — Budget and ongoing costs (`#service-budget`) — PENDING
+## 15.4 — Budget and ongoing costs (`#service-budget`) — APPROVED
 
-**Proposed layout:** simple readable table, separate monthly-care row, links to published service pages. No price calculator, slider or automatic quote is needed. On mobile use stacked rows if the table is too wide. No animation beyond an optional reveal. Owner to decide whether this appears on the Services overview or stays in the Home FAQ and future detail pages.
+**Proposed layout:** simple readable table, separate monthly-care row, links to published service pages. No price calculator, slider or automatic quote is needed. On mobile use stacked rows if the table is too wide. No animation beyond an optional reveal. The owner has confirmed this approved guide remains on the Services overview. It must stay visibly non-binding and must not become a calculator, automatic quote or fixed package promise without a separate approval.
 
 ## 15.5 — Help choosing (`#help-choosing`)
 
@@ -446,7 +448,7 @@ Mobile and tablet (`< 1024px`, added v1.8.1): completely removes the right-side 
 
 ![06-contact](images/services/06-contact.png)
 
-**Layout:** pale blue rectangular outer composition (`0px` radius, `1px` border); left editorial heading and intro; right white enquiry panel; one rectangular blue submit button. Mobile stacks intro above form, fields in one column, CTA full width. Use same form styles and shared backend as Home and About, with page-specific copy. Include approved privacy notice link beside form.
+**Layout:** theme-aware rectangular outer composition (`0px` radius, `1px` border); left editorial heading and intro; right surface enquiry panel; one rectangular blue submit button. Historical fixed pale-blue/white panel language is superseded by semantic theme tokens. Mobile stacks intro above form, fields in one column, CTA full width. Use same form styles and shared backend as Home and About, with page-specific copy. Include approved privacy notice link beside form.
 
 **Behavior:** submit only on explicit action; validate both client and server, preserve values on errors, prevent repeated submissions while sending, show accessible inline errors and a summary when needed. Success only after server receipt: “Thank you for your message. I’ll review your project and get back to you about the next step.” Failure: “Your message could not be sent. Please try again.” No simulated success in production. Use the agreed contact channel and spam protection. If the user arrives from a service card or detail page, a service can be preselected but must remain editable and optional. No personal data passed in URL query strings. Light entrance, button hover only; no heavy scene.
 
@@ -674,7 +676,7 @@ All 59 available top-level image files (58 unique by SHA-256) from the design co
 
 ## Shared site grid and hero refinement — 9 December 2026
 
-This update supersedes earlier 1760px wide / 1600px standard layout rules. All page sections, header and footer share the border-box 1760px site container; existing wide/standard/agence classes are aliases. Legal text remains a centered 720px reading column inside the common grid. Gutters: 20px below 480px, 24px at 480px, 32px at 768px, 40px at 1024px, 48px at 1280px, 64px at 1440px, 80px at 2560px. Standard section spacing: 64/80/96/112/128px at base/768/1024/1280/1440. Existing compact mobile hero exceptions remain.
+This update supersedes earlier 1760px wide / 1600px standard layout rules. All page sections, header and footer share the border-box 1760px site container; existing wide/standard/agence classes are aliases. Legal text remains a centered 720px reading column inside the common grid. Gutters: 20px below 480px, 24px at 480px, 32px at 768px, 40px at 1024px, 48px at 1280px, 64px at 1440px, 80px at 2560px. The universal 64/80/96/112/128px section rhythm in the original update is superseded by v1.9.1 spacing categories; see DESIGN-SYSTEM.md for exact responsive values. Existing compact mobile hero exceptions remain.
 
 Desktop uses a single full-bleed Three.js canvas behind the content grid, with a larger initial sculpture and a measured right-side rotation target. The existing shared project anchors are 22–24% of the right frame (previously 30–33%). Final Work grid sizes remain unchanged. Mobile artwork and static Selected Work behavior are preserved. The fixed right-side section index is removed. Header and footer Process links open /process/; active header states reflect page routes, not homepage scrolling. Intentional in-page CTAs and FAQ links remain.
 

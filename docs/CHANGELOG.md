@@ -2,7 +2,28 @@
 
 All notable implementation milestones across the Agence 25 website build are recorded here.
 
+> Documentation note (v1.9.2 review): entries below are chronological history. Where they mention retired ribbon artwork, fixed section bands, the 1600px standard container, old type clamps or universal section spacing, those instructions are superseded by the root `DESIGN.md`, `docs/DESIGN-SYSTEM.md` and v1.9/v1.9.1 refinement notes.
+
 ---
+
+## [v1.9.2] — 2026-12-10 — Impeccable Refinement, Reliability Gate & Performance Splitting
+
+### Added
+- Mandatory v1.9.2 acceptance gate (`tests/v1.9.2/acceptance-gate.cjs`) with explicit assertions and nonzero failure exits, plus GitHub Pages enforcement before artifact upload.
+- Route-level React lazy loading for all pages, separating the Three.js/GSAP-heavy homepage chunk from internal-route first visits.
+- Brand SVG favicon, browser theme color and code-generated social sharing image with GitHub Pages base paths.
+- v1.9.2 implementation and evidence structure under `tests/v1.9.2/` and `test-results/v1.9.2/`.
+
+### Changed
+- Enquiry modal accessibility: dialog semantics, initial focus, focus trap/restoration, Escape/backdrop handling, background interaction prevention and in-memory form-state preservation.
+- Homepage project previews and non-interactive moving cards use link semantics rather than button semantics while preserving the shared-element Hero-to-Work animation.
+- Contact mobile order, tablet header breakpoint behavior, Services/Work/Process editorial spacing, compound-word handling, accordion metadata, and preview-only enquiry copy.
+- WebGL animation loop suspends hidden/offscreen scheduling; selective below-fold images use lazy/async decoding.
+- Services connected-services and budget documentation corrected to approved status.
+
+### Removed
+- Rendered unconfirmed career figures (`100+ websites`, `60+ clients`, `20+ maintained`, `5 countries`) pending owner confirmation; retained internally only as unconfirmed context.
+- Verified unused dependencies (`@google/genai`, `dotenv`, `express`, `motion`, `@types/express`) and dead legacy CSS hooks (`--section-space`, `.container-agence`, `.section-header`, `.editorial-grid`).
 
 ## [v1.9.1] - 2026-12-09 - Service Artwork, Layout and Responsive Process Refinement
 

@@ -1,10 +1,41 @@
-# Agence 25 — Implementation Status (Phase 4 · v1.8.1 Mobile Layout Refinement)
+# Agence 25 — Implementation Status (v1.9.2 Impeccable Refinement)
 
-Date: 9 December 2026  
+Date: 10 December 2026  
 Stack: React 19, TypeScript, Vite, Tailwind CSS v4, `@fontsource-variable/inter`, `@fontsource-variable/geist-mono`, Three.js, GSAP ScrollTrigger  
-Preview State: Static website preview (`"This is a website preview. Enquiries are not sent."`) across 17 public routes + accessible 404 fallback, with persistent dark/light global theming (`data-theme="dark"` default) and refined `< 1024px` mobile/tablet hero layouts (local preview only, unpushed pending visual approval).
+Preview State: static GitHub Pages preview across 17 public routes + accessible 404 fallback, with persistent dark/light global theming (`data-theme="dark"` default). Public enquiry forms intentionally perform local validation only; no enquiry is transmitted and no false delivery success is displayed.
 
 ---
+
+## Current v1.9.2 implementation summary
+
+v1.9.2 is a refinement and reliability phase, not a redesign. It preserves the Technical Editorial identity, Signal/Circuit palette, Inter Variable + Geist Mono Variable typography, 1760px shared container, rectangular hairline construction, dark/light themes, homepage Three.js sculpture, forward/reverse Hero-to-Work transition, service illustration families, particle fields, all 17 routes and the 404 fallback.
+
+Implemented and verified highlights:
+
+- Route-based React lazy loading separates the homepage renderer/artwork bundle from internal routes. Internal first visits no longer download the homepage chunk.
+- The v1.9.2 acceptance gate (`npm run test:acceptance` / `bun run test:acceptance`) is the authoritative browser gate and returns nonzero on failed criteria; it is wired into the GitHub Pages workflow before artifact upload.
+- The enquiry dialog implements dialog semantics, initial focus, focus trapping, Escape/backdrop behavior, focus restoration and in-memory form-state preservation. No personal enquiry data is written to browser storage.
+- Homepage project previews use real anchor semantics while preserving the Hero-to-Work animation and keyboard access.
+- Unconfirmed owner-reported career figures are hidden from rendered public pages and retained only in internal documentation as pending confirmation.
+- Contact mobile ordering places the heading/introduction/form before the explanatory process card; tablet header behavior uses the compact menu below the desktop breakpoint and preserves the 32px gutter at 768px.
+- Services, Work, Process and project/service detail compositions received controlled editorial spacing, split-heading and typography refinements without removing approved connected-services or budget content.
+- Metadata now includes a brand SVG favicon, theme color and code-generated social sharing artwork with deployment-aware base paths.
+- Verified unused dependencies were removed; dead legacy CSS tokens/classes were removed; below-fold imagery uses selective lazy/async decoding; the WebGL render loop suspends scheduling while hidden or offscreen.
+
+Pre-launch dependencies remain unchanged: real enquiry delivery/backend/spam protection/receipt behavior, production legal entity/contact/privacy details, approved direct contact fallback, approved proof assets/testimonials/founder photography, and final translation launch strategy.
+
+## Route status
+
+All 17 public routes remain implemented and included in the static GitHub Pages preparation output, plus `404.html` and `.nojekyll`:
+
+`/`; `/about/`; `/work/`; four project detail routes; `/services/`; five service detail routes; `/process/`; `/contact/`; `/privacy-policy/`; `/legal-notice/`; and the 404 fallback.
+
+---
+
+## Historical implementation record
+
+The sections below are the earlier v1.8.x/v1.9.x implementation record. Where they conflict with the v1.9.2 summary, root `DESIGN.md`, `docs/DESIGN-SYSTEM.md`, or the v1.9.2 implementation report, the current v1.9.2 documents take precedence.
+
 
 ## 1. Completed Pages & Routes (17 Public Routes + 404 Fallback)
 
@@ -31,7 +62,7 @@ Preview State: Static website preview (`"This is a website preview. Enquiries ar
   - `ThemeProvider` (`useTheme`) exposes `theme`, `setTheme`, and `toggleTheme` while keeping `agence25-theme` synced cleanly.
   - Full semantic `--theme-*` token set for `[data-theme="dark"]` and `[data-theme="light"]`, with `#006DAA` (`5.57:1`) and hover `#00588A` (`7.60:1`) standardized across every primary CTA button.
 - **Global Header Switcher (`SiteHeader.tsx`, `App.tsx`):** Removed route-based `isLightHeaderSurface` / section color overrides from `App.tsx`. Added accessible Sun/Moon toggle (`44×44px`, `0px` radius, `aria-label="Switch to light mode"` / `"Switch to dark mode"`) beside the language selector and in the mobile menu drawer.
-- **Reactive WebGL & SVG Illustrations (`HeroSculptureCanvas.tsx`, `BlueRibbonBackdrop.tsx`, `ServicesSection.tsx`, `ProcessSection.tsx`):** Theme changes update lights, material opacities, blending (`AdditiveBlending` vs `NormalBlending`), SVG gradients (`React.useId()`), and strokes in place without recreating WebGL contexts or tearing down ScrollTrigger timelines.
+- **Reactive WebGL & SVG Illustrations (`HeroSculptureCanvas.tsx`, `ServicesSection.tsx`, `ProcessSection.tsx`, service illustrations and particle fields):** Theme changes update lights, material opacities, blending (`AdditiveBlending` vs `NormalBlending`), SVG gradients (`React.useId()`), and strokes in place without recreating WebGL contexts or tearing down ScrollTrigger timelines. `BlueRibbonBackdrop` was retired in v1.9 and is superseded as active artwork.
 - **Full-Width Breakpoint Container System & History Routing (`src/utils/sitePath.ts`, `src/utils/navigation.ts`):** Uses the shared `1760px` site container and `720px` inner reading column, base-aware routing across `/` and `/Agence-25-Website-Implementation/`, and `scripts/prepare-pages-preview.mjs`.
 
 ---
@@ -57,7 +88,7 @@ Preview State: Static website preview (`"This is a website preview. Enquiries ar
 
 ## Shared site grid and hero refinement — 9 December 2026
 
-This update supersedes earlier 1760px wide / 1600px standard layout rules. All page sections, header and footer share the border-box 1760px site container; existing wide/standard/agence classes are aliases. Legal text remains a centered 720px reading column inside the common grid. Gutters: 20px below 480px, 24px at 480px, 32px at 768px, 40px at 1024px, 48px at 1280px, 64px at 1440px, 80px at 2560px. Standard section spacing: 64/80/96/112/128px at base/768/1024/1280/1440. Existing compact mobile hero exceptions remain.
+This update supersedes earlier 1760px wide / 1600px standard layout rules. All page sections, header and footer share the border-box 1760px site container; existing wide/standard/agence classes are aliases. Legal text remains a centered 720px reading column inside the common grid. Gutters: 20px below 480px, 24px at 480px, 32px at 768px, 40px at 1024px, 48px at 1280px, 64px at 1440px, 80px at 2560px. The universal 64/80/96/112/128px section rhythm in the original update is superseded by v1.9.1 spacing categories; exact responsive values are recorded in `docs/DESIGN-SYSTEM.md`. Existing compact mobile hero exceptions remain.
 
 Desktop uses a single full-bleed Three.js canvas behind the content grid, with a larger initial sculpture and a measured right-side rotation target. The existing shared project anchors are 22–24% of the right frame (previously 30–33%). Final Work grid sizes remain unchanged. Mobile artwork and static Selected Work behavior are preserved. The fixed right-side section index is removed. Header and footer Process links open /process/; active header states reflect page routes, not homepage scrolling. Intentional in-page CTAs and FAQ links remain.
 

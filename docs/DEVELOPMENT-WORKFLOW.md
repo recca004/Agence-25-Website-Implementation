@@ -1,6 +1,6 @@
 # Agence 25 — Development, Testing and GitHub Preview Workflow
 
-This document is the practical workflow for future development sessions. It reflects the v1.9.1 implementation and repository protections.
+This document is the practical workflow for future development sessions. It reflects the v1.9.2 implementation and repository protections.
 
 ## 1. Project locations and branch rules
 
@@ -28,18 +28,23 @@ bun install --frozen-lockfile
 
 Do not restore obsolete `@fontsource/rethink-sans` or static `@fontsource/geist-mono` packages. The project uses `@fontsource-variable/inter` and `@fontsource-variable/geist-mono`.
 
-## 3. Design authority
+## 3. Documentation and design authority
 
-Before changing UI, read in this order:
+Before changing UI or planning design work, read in this order:
 
-1. `docs/PRD.md`
-2. `docs/DESIGN.md`
-3. `docs/DESIGN-SYSTEM.md`
-4. `docs/ARTWORK-SYSTEM.md`
-5. `docs/V1.9.1-VISUAL-REVIEW.md`
-6. relevant page/component source files
+1. `PRODUCT.md` — confirmed business information, product goals, audience and positioning.
+2. `DESIGN.md` — current visual design rules and machine-readable design tokens.
+3. `docs/PRD.md` — scope, functional requirements, acceptance gates and open product decisions.
+4. `docs/Copy.md` — approved public copy.
+5. `docs/DESIGN.md` — detailed page layouts, interaction intent and useful visual history.
+6. `docs/DESIGN-SYSTEM.md` — technical design-token reference.
+7. `docs/ARTWORK-SYSTEM.md` — artwork architecture and responsive artwork rules.
+8. `docs/V1.9.1-VISUAL-REVIEW.md` — accepted v1.9.1 layout and artwork decisions.
+9. `src/index.css` and relevant page/component source files — implementation evidence.
 
-The Agence 25 design system takes priority over generic MCP or skill recommendations. Preserve the 1760px shared container, horizontal gutter scale, Inter Variable / Geist Mono Variable typography, rectangular geometry, 1px hairlines, brand colours, dark/light themes and existing copy.
+Where historical documentation conflicts with the root `DESIGN.md` or the current implementation, treat the root visual rules and current source as current, and preserve the older text only as marked project history. `.impeccable/design.json` is derived design metadata: its tonal ramps and demonstration snippets do not authorise new production colours or components by themselves.
+
+The Agence 25 design system takes priority over generic MCP or skill recommendations. Preserve the 1760px shared container, horizontal gutter scale, Inter Variable / Geist Mono Variable typography, rectangular interface geometry, 1px hairlines, brand colours, dark/light themes and existing copy.
 
 ## 4. Development server
 
@@ -61,23 +66,25 @@ bun run lint
 bun run build:gh-pages
 ```
 
-Then run browser regression tests against the local preview. Core v1.9 coverage:
+Then run the mandatory v1.9.2 acceptance gate against the production build. On Windows/Git Bash, build first, serve `dist` with a static server that strips the GitHub Pages base path, then run:
 
 ```bash
-node tests/v1.9/final-acceptance.cjs
-node tests/v1.9/supplemental-acceptance.cjs
-node tests/v1.9/boundary-check.cjs
-node tests/v1.9/link-regression-check.cjs
-node tests/v1.9/form-regression-check.cjs
-node tests/v1.9/zoom-check.cjs
-node tests/v1.9/zoom-layout-check.cjs
+bun run test:acceptance
 ```
 
-v1.9.1-specific coverage:
+For local static-server verification, set:
 
 ```bash
-node tests/v1.9.1/v191-acceptance.cjs
+GATE_BASE_URL=http://localhost:4174/Agence-25-Website-Implementation/
 ```
+
+Optional performance evidence:
+
+```bash
+PERF_BASE_URL=http://localhost:4174/Agence-25-Website-Implementation/ bun run test:performance
+```
+
+The v1.9.2 acceptance gate is the authoritative required browser gate. Older scripts under `tests/v1.9/` and `tests/v1.9.1/` remain historical diagnostic probes, not independent deployment gates, because several report failures without reliably returning a nonzero process exit code. Do not use them to override the v1.9.2 gate. The GitHub Pages workflow must install Playwright Chromium and run `bun run test:acceptance` after `bun run build:gh-pages` and before artifact upload.
 
 Set `OUTPUT_DIR=test-results/...` when a report should be written to a non-default evidence directory.
 
@@ -123,7 +130,7 @@ Confirm:
 Commit with a descriptive message. For v1.9.1 the suggested message was:
 
 ```text
-feat: refine v1.9.1 service artwork, layouts and responsive process
+feat: implement v1.9.2 impeccable design refinements and performance improvements
 ```
 
 Push only the authorised development branch:

@@ -370,9 +370,11 @@ export function HeroSculptureCanvas({
     let isVisible = true;
     let isTabHidden = document.hidden;
 
+    let wakeAnimation: () => void = () => {};
     const observer = new IntersectionObserver(
       (entries) => {
         isVisible = entries[0]?.isIntersecting ?? true;
+        wakeAnimation();
       },
       { threshold: 0.01 },
     );
@@ -380,6 +382,7 @@ export function HeroSculptureCanvas({
 
     const handleVisibility = () => {
       isTabHidden = document.hidden;
+      wakeAnimation();
     };
     document.addEventListener('visibilitychange', handleVisibility);
 
@@ -449,12 +452,25 @@ export function HeroSculptureCanvas({
       frameId = window.setTimeout(poll, 8);
     }
 
+    function scheduleNextFrame() {
+      if (disposed) return;
+      if (isSoftwareGl) {
+        afterDraw(tick);
+      } else {
+        frameId = requestAnimationFrame(tick);
+      }
+    }
+
     function tick() {
       if (disposed) return;
+      frameId = 0;
+      const shouldAnimate = isVisible && !isTabHidden;
+      if (!shouldAnimate) return;
+
       const dt = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.getElapsedTime();
 
-      if (isVisible && !isTabHidden) {
+      {
         const scrollP = THREE.MathUtils.clamp(scrollProgressRef.current, 0, 1);
         const pointerWeight = 1 - scrollP * 0.85;
         const isLight = themeRef.current === 'light';
@@ -488,12 +504,15 @@ export function HeroSculptureCanvas({
         renderer.render(scene, camera);
       }
 
-      if (isSoftwareGl) {
-        afterDraw(tick);
-      } else {
-        frameId = requestAnimationFrame(tick);
-      }
+      scheduleNextFrame();
     }
+
+    wakeAnimation = () => {
+      if (!disposed && frameId === 0 && isVisible && !isTabHidden) {
+        clock.getDelta();
+        scheduleNextFrame();
+      }
+    };
 
     tick();
 
