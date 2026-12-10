@@ -258,7 +258,15 @@ WCAG 2.2 Level AA is the target standard. Review accessibility from the design s
 Manual review checklist — run once per release and record evidence or pending status honestly:
 
 1. Keyboard-only walkthrough of every page type, including completing the enquiry dialog with validation errors and recovery.
-2. Screen-reader smoke test (NVDA on Windows or VoiceOver on macOS): homepage, one service page, contact form, enquiry dialog, one case study. **Status: pending — no screen-reader evidence exists yet.**
+2. Screen-reader smoke test. **Status: pending — no screen-reader evidence exists yet.** Exact instructions:
+   - Install NVDA (free, Windows) from nvaccess.org, or use VoiceOver (Cmd+F5) on macOS.
+   - Homepage: press H to jump between headings — confirm the order reads logically (H1 once, then section H2s). Confirm the hero copy is announced before the artwork, which should be silent.
+   - Tab to the theme toggle — it must announce "Toggle between dark and light mode, button" and its pressed state must not depend on the current visual theme.
+   - One service page: confirm the service H1, section headings and the enquiry CTA are announced; illustration markup should be silent (decorative).
+   - Contact form: Tab into the Name field — NVDA must announce the label "Name, edit, required". Submit empty — each invalid field must announce its error message, and focus must move to the first error.
+   - Enquiry dialog: open "Start a project" — focus must move inside, NVDA must announce the dialog name; Escape closes and focus returns to the trigger.
+   - One case study: confirm project sections read in order and the measurement-plan framing sentence is announced.
+   Record the NVDA version, browser and date in the release report.
 3. 400% zoom (or 320px-equivalent reflow) on interior pages, not only the homepage.
 4. Reduced-motion verification on interior pages with reveal animations.
 5. Focus behavior after theme toggle and target spacing on a touch layout.
