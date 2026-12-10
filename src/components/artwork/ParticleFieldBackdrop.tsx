@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useTheme } from '../../context/ThemeContext';
 
 type Variant = 'horizontal' | 'diagonal' | 'cluster' | 'orbital';
 
@@ -37,12 +36,9 @@ export function ParticleFieldBackdrop({
   animated = true,
   seed = 25,
 }: ParticleFieldBackdropProps) {
-  const { theme } = useTheme();
   const svgRef = useRef<SVGSVGElement>(null);
   const [inView, setInView] = useState(true);
-  const isLight = theme === 'light';
-
-  useEffect(() => {
+    useEffect(() => {
     if (!animated || typeof IntersectionObserver === 'undefined') return;
     const el = svgRef.current;
     if (!el) return;
@@ -108,11 +104,10 @@ export function ParticleFieldBackdrop({
     });
   }, [variant, density, seed]);
 
-  const baseOpacity = intensity <= 0
-    ? 0
-    : Math.min(0.8, Math.max(0, intensity * (isLight ? 0.45 : 0.65)));
-  const c1 = isLight ? '#006DAA' : '#56C4FF';
-  const c2 = isLight ? '#0693E3' : '#25A4F0';
+  // Theme-responsive through shared CSS tokens so prerendered markup matches both themes.
+  const baseOpacity = intensity <= 0 ? 0 : `min(0.8, calc(${intensity} * var(--theme-field-scale)))`;
+  const c1 = 'var(--theme-accent-text)';
+  const c2 = 'var(--theme-accent)';
 
   return (
     <svg
@@ -126,20 +121,20 @@ export function ParticleFieldBackdrop({
       data-particle-variant={variant}
     >
       {variant === 'orbital' && (
-        <g fill="none" stroke={c1} strokeOpacity={isLight ? 0.16 : 0.24} strokeWidth="0.16">
+        <g fill="none" stroke={c1} strokeOpacity="var(--theme-field-ring-opacity)" strokeWidth="0.16">
           <ellipse cx="50" cy="50" rx="39" ry="22" transform="rotate(-12 50 50)" />
           <ellipse cx="50" cy="50" rx="28" ry="15" transform="rotate(16 50 50)" />
           <ellipse cx="50" cy="50" rx="16" ry="8" transform="rotate(-25 50 50)" />
         </g>
       )}
       {variant === 'horizontal' && (
-        <g stroke={c1} strokeOpacity={isLight ? 0.10 : 0.16} strokeWidth="0.14">
+        <g stroke={c1} strokeOpacity="var(--theme-field-lane-opacity)" strokeWidth="0.14">
           <path d="M3 31 C25 22 58 38 97 27" fill="none" />
           <path d="M3 68 C34 57 64 78 97 61" fill="none" />
         </g>
       )}
       {variant === 'diagonal' && (
-        <g stroke={c1} strokeOpacity={isLight ? 0.10 : 0.16} strokeWidth="0.14">
+        <g stroke={c1} strokeOpacity="var(--theme-field-lane-opacity)" strokeWidth="0.14">
           <path d="M7 84 C32 68 61 43 90 16" fill="none" />
           <path d="M18 93 C44 78 70 56 96 31" fill="none" />
         </g>

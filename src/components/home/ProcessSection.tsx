@@ -3,17 +3,15 @@ import { HOME_PROCESS_STEPS } from '../../data/process';
 import { sitePath } from '../../utils/navigation';
 import { ProcessConnector } from '../artwork/ProcessConnector';
 import { ParticleFieldBackdrop } from '../artwork/ParticleFieldBackdrop';
-import { useTheme } from '../../context/ThemeContext';
 
 interface ProcessSectionProps {
   onNavigate: (path: string) => void;
 }
 
+// Theme-responsive through shared CSS tokens so prerendered markup matches both themes.
 function ProcessIllustration({ index }: { index: number }) {
-  const { theme } = useTheme();
-  const isLight = theme === 'light';
-  const strokeAccent = isLight ? '#006DAA' : '#56C4FF';
-  const strokeBright = isLight ? '#0693E3' : '#25A4F0';
+  const strokeAccent = 'var(--theme-accent-text)';
+  const strokeBright = 'var(--theme-accent)';
 
   if (index === 0) {
     return (
@@ -25,7 +23,7 @@ function ProcessIllustration({ index }: { index: number }) {
           ry="18"
           transform="rotate(-8 90 74)"
           fill="#0693E3"
-          fillOpacity={isLight ? '0.24' : '0.28'}
+          fillOpacity="var(--theme-process-ellipse-opacity)"
           stroke={strokeBright}
           strokeOpacity="0.65"
         />
@@ -35,7 +33,7 @@ function ProcessIllustration({ index }: { index: number }) {
           rx="62"
           ry="18"
           transform="rotate(-8 94 44)"
-          fill={isLight ? '#FFFFFF' : '#0A1428'}
+          fill="var(--theme-surface)"
           fillOpacity="0.85"
           stroke={strokeAccent}
         />

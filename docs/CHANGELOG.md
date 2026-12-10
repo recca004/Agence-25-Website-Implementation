@@ -6,6 +6,25 @@ All notable implementation milestones across the Agence 25 website build are rec
 
 ---
 
+## [1.10.0] — 2026-12-10 — Evidence-Led Portfolio, Accessibility & AI-Ready Foundations
+
+### Added
+- Build-time prerendering of all 17 canonical routes plus the 404 fallback: every page now serves meaningful route-specific HTML before JavaScript runs, generated from the existing React tree through `src/entry-server.tsx` and `scripts/prepare-pages-preview.mjs`, with hydration-safe theme-neutral artwork driven by CSS custom properties.
+- One shared route-metadata source (`src/data/routeMeta.ts`) feeding both the client runtime and generated HTML: per-route titles, descriptions, Open Graph metadata, language and indexing instructions. Preview `noindex, nofollow` protection is unchanged.
+- Evidence-led case study architecture: `evidenceSections` in `src/data/projects.ts` carries an explicit evidence status per section (confirmed fact, observable feature, retrospective analysis, intended benefit, test result, measured outcome, measurement plan), rendered by the shared `ProjectDetailPage` with honest framing. All four projects now publish proposed outcome measurements — explicitly labeled as unmeasured.
+- Permanent accessibility validation in the v1.9.2 acceptance gate: rendered text contrast, required non-text (input boundary) contrast, keyboard focus visibility with real Tab navigation, focus obscured by the fixed header, programmatic form labels, accessible error semantics, 24px target sizes, heading-level order, plus raw-HTML prerendering verification across representative routes in both themes.
+- Permanent agency standards in `docs/DEVELOPMENT-WORKFLOW.md` §11: evidence-led design, accessibility-first development targeting WCAG 2.2 AA, AI-ready content, measurement-ready projects and existing-code-first implementation.
+
+### Changed
+- Input boundary contrast corrected through the shared `--theme-input-border` token: measured 1.28–1.45:1 before, now 3.32–3.82:1 in both themes, without touching decorative card borders.
+- Form fields no longer suppress the global `:focus-visible` outline; keyboard focus on inputs uses the shared strong indicator instead of a border-color-only change.
+- `scroll-padding-top` compensation for the fixed 72px header, so anchor targets and programmatically focused controls are not hidden behind it.
+- The theme toggle is hydration-neutral with a stable accessible name (no render-time theme branching), and artwork components render theme-neutral markup themed through CSS variables.
+- The reduced-motion guard now prevents even a transient WebGL canvas mount for visitors who requested reduced motion.
+
+### Preserved
+- All v1.9.5 artwork and viewport behavior: exact hero viewport fit, four-line desktop H1, Hero-to-Work animation, sculpture bounds and rotations, services artwork, mobile/tablet/reduced-motion/no-WebGL fallbacks, route-level code splitting and the preview-only enquiry flow. No new runtime dependencies, no framework migration.
+
 ## [1.9.5] — 2026-12-10 — Hero Composition & Artwork Refinement
 
 ### Added

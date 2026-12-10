@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
-import { PROJECTS, ProjectItem } from '../data/projects';
+import { PROJECTS, ProjectItem, EvidenceStatus } from '../data/projects';
 import { getServiceBySlug } from '../data/services';
 import { sitePath } from '../utils/navigation';
 
@@ -16,6 +16,29 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
   const relatedProjects = PROJECTS.filter((p) => p.slug !== project.slug);
   const capabilitiesNumber = project.businessChallenge ? '03' : '02';
   const decisionNumber = project.businessChallenge ? '04' : '03';
+  const evidenceStartNumber = (project.businessChallenge ? 4 : 3) + (project.designDecision ? 1 : 0);
+
+  // Honest visible framing per evidence status: unconfirmed or unmeasured
+  // content must never read as verified project history.
+  const evidenceStatusFraming: Record<EvidenceStatus, string | null> = {
+    'confirmed-fact': null,
+    'observable-feature': null,
+    'confirmed-decision': null,
+    'retrospective-analysis': 'Retrospective analysis — written after the project, not an original artifact.',
+    'intended-benefit': 'Intended benefit — a goal, not a measured result.',
+    'test-result': null,
+    'measured-outcome': null,
+    'measurement-plan': 'Proposed measurement — no results measured yet.',
+  };
+  const evidenceStageLabel: Record<string, string> = {
+    problem: 'ORIGINAL PROBLEM',
+    evidence: 'AVAILABLE EVIDENCE',
+    hypothesis: 'DESIGN HYPOTHESIS',
+    exploration: 'EXPLORED APPROACHES',
+    decision: 'DESIGN DECISION',
+    testing: 'TESTING & VALIDATION',
+    outcome: 'OUTCOME MEASUREMENT',
+  };
 
   return (
     <main
@@ -184,6 +207,45 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
                 </div>
               </div>
             )}
+
+            {project.evidenceSections?.map((section, idx) => {
+              const number = String(evidenceStartNumber + idx).padStart(2, '0');
+              const framing = evidenceStatusFraming[section.status];
+              return (
+                <div key={`${section.stage}-${idx}`} className="space-y-5 pt-8 border-t border-[var(--theme-border)]">
+                  <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                    {number} / {evidenceStageLabel[section.stage] ?? 'CASE STUDY'}
+                  </p>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
+                    {section.title}
+                  </h2>
+                  {section.body && (
+                    <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55] max-w-2xl">
+                      {section.body}
+                    </p>
+                  )}
+                  {framing && (
+                    <p className="text-sm font-semibold text-[var(--theme-accent-text)]">
+                      {framing}
+                    </p>
+                  )}
+                  {section.points && (
+                    <div className="hairline-grid bg-[var(--theme-border)] border border-[var(--theme-border)] grid-cols-1 sm:grid-cols-3">
+                      {section.points.map((pt) => (
+                        <div key={pt.title} className="bg-[var(--theme-surface)] p-5 space-y-1.5">
+                          <h3 className="text-sm font-extrabold text-[var(--theme-text)]">
+                            {pt.title}
+                          </h3>
+                          <p className="text-sm text-[var(--theme-text-secondary)] leading-relaxed">
+                            {pt.detail}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
 
           {/* Sidebar: Services Used & Project Enquiry CTA */}

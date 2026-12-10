@@ -131,7 +131,10 @@ export function HeroSculptureCanvas({
 
   useEffect(() => {
     const container = mountRef.current;
-    if (!container || reducedMotion) return;
+    // The reducedMotion prop corrects after mount for hydration determinism;
+    // check the media query directly here so a WebGL canvas is never even
+    // briefly created for visitors who requested reduced motion.
+    if (!container || reducedMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const isSoftwareGl = (() => {
       try {
@@ -672,10 +675,8 @@ export function HeroSculptureCanvas({
     };
   }, [reducedMotion, scrollProgressRef]);
 
-  const isLight = theme === 'light';
-  const auraBackground = isLight
-    ? 'radial-gradient(circle at 46% 50%, rgba(6,147,227,0.18) 0%, rgba(203,230,250,0.22) 34%, rgba(250,250,248,0) 70%)'
-    : 'radial-gradient(circle at 46% 50%, rgba(6,147,227,0.32) 0%, rgba(0,109,170,0.12) 32%, rgba(5,11,23,0) 68%)';
+  // Theme-responsive through the shared token so prerendered markup matches both themes.
+  const auraBackground = 'var(--theme-hero-aura)';
 
   return (
     <div
@@ -696,7 +697,7 @@ export function HeroSculptureCanvas({
         >
           <defs>
             <linearGradient id="hero-poster-ribbon" x1="20%" y1="20%" x2="80%" y2="80%">
-              <stop offset="0%" stopColor={isLight ? '#006DAA' : '#56C4FF'} stopOpacity="0.6" />
+              <stop offset="0%" stopColor="var(--theme-accent-text)" stopOpacity="0.6" />
               <stop offset="50%" stopColor="#0693E3" stopOpacity="0.4" />
               <stop offset="100%" stopColor="#006DAA" stopOpacity="0.14" />
             </linearGradient>
@@ -707,7 +708,7 @@ export function HeroSculptureCanvas({
             rx="240"
             ry="135"
             transform="rotate(-22 460 330)"
-            stroke={isLight ? 'rgba(0, 109, 170, 0.32)' : 'rgba(103, 203, 255, 0.35)'}
+            stroke="var(--theme-hero-poster-stroke)"
             strokeWidth="1.5"
           />
           <path

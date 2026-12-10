@@ -200,7 +200,7 @@ function esc(route) { return route.replace(/\//g, '_').replace(/^_+|_+$/g, '') |
   const historyContext = await browser.newContext({ viewport: { width: 1440, height: 950 } });
   const hp = await historyContext.newPage();
   await hp.goto(url('/'), { waitUntil: 'networkidle' });
-  await hp.getByRole('button', { name: /switch to light mode/i }).first().click();
+  await hp.getByRole('button', { name: /toggle between dark and light mode/i }).first().click();
   await hp.reload({ waitUntil: 'domcontentloaded' });
   assert((await hp.evaluate(() => document.documentElement.dataset.theme)) === 'light', 'theme preference persists across reload');
   await hp.getByRole('link', { name: /^Work$/ }).first().click();
@@ -477,6 +477,221 @@ function esc(route) { return route.replace(/\//g, '_').replace(/^_+|_+$/g, '') |
       await c.close();
     }
   }
+
+  // ---------------------------------------------------------------------------
+  // Prerendered content regression: raw server-delivered HTML must expose
+  // meaningful content and correct metadata before any JavaScript executes.
+  // ---------------------------------------------------------------------------
+  summary.checks.prerenderedHtml = [];
+  for (const route of ROUTES.filter((r) => r !== '/missing-gate-route/')) {
+    const response = await page.request.get(url(route));
+    const raw = await response.text();
+    const rootMatch = raw.match(/<div id="root">([\s\S]*)<\/div>\s*<\/body>/);
+    const rootHtml = rootMatch ? rootMatch[1] : '';
+    const textContent = rootHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const probe = {
+      route,
+      htmlBytes: raw.length,
+      rootTextLength: textContent.length,
+      hasLoadingFallback: raw.includes('Loading page'),
+      hasStreamingPatch: raw.includes('<template id="B:') || raw.includes('hidden id="S:'),
+      hasNoindex: raw.includes('noindex'),
+      title: (raw.match(/<title>([^<]*)<\/title>/) || [])[1] || '',
+      anchorCount: (rootHtml.match(/<a[\s][^>]*href=/g) || []).length,
+    };
+    assert(probe.rootTextLength > 500, `prerendered HTML exposes meaningful text content on ${route}`, probe.rootTextLength);
+    assert(!probe.hasLoadingFallback, `prerendered HTML does not contain the client loading fallback on ${route}`);
+    assert(!probe.hasStreamingPatch, `prerendered HTML has no streaming patch residue on ${route}`);
+    assert(probe.hasNoindex, `preview indexing protection present in static HTML on ${route}`);
+    assert(!probe.title.startsWith('Agence 25 — Web Design') || route === '/', `route-specific document title in static HTML on ${route}`, probe.title);
+    assert(probe.anchorCount >= 5, `prerendered HTML exposes usable internal links on ${route}`, probe.anchorCount);
+    summary.checks.prerenderedHtml.push(probe);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Accessibility measurements (WCAG 2.2 AA targets). These are measurable
+  // automated checks only; they do not establish full compliance by themselves.
+  // ---------------------------------------------------------------------------
+  const a11yContrastRoutes = ['/', '/services/', '/contact/', '/work/tcm-praxis-weissenberger-lu/'];
+  summary.checks.a11y = [];
+  for (const theme of ['dark', 'light']) {
+    for (const route of a11yContrastRoutes) {
+      const c = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const p = await c.newPage();
+      await p.addInitScript((t) => localStorage.setItem('agence25-theme', t), theme);
+      await p.goto(url(route), { waitUntil: 'networkidle' });
+      await p.waitForTimeout(250);
+      const probe = await p.evaluate(() => {
+        const lum = (rgb) => {
+          const m = rgb.match(/rgba?\(([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/);
+          if (!m) return null;
+          const vals = [+m[1], +m[2], +m[3]].map((v) => {
+            const x = v / 255;
+            return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+          });
+          return 0.2126 * vals[0] + 0.7152 * vals[1] + 0.0722 * vals[2];
+        };
+        const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+        const seen = new Set();
+        const textFailures = [];
+        let checked = 0;
+        for (const el of document.querySelectorAll('h1,h2,h3,h4,p,span,a,button,label,li,dt,dd,small')) {
+          if (checked > 300) break;
+          const r = el.getBoundingClientRect();
+          if (!r.width || !r.height || r.top > innerHeight * 3) continue;
+          const cs = getComputedStyle(el);
+          if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+          const text = (el.innerText || '').trim();
+          if (!text) continue;
+          const key = cs.color + '|' + cs.fontSize + '|' + (el.closest('section,header,footer')?.className || 'root');
+          if (seen.has(key)) continue;
+          seen.add(key);
+          checked++;
+          let bg = '';
+          let node = el;
+          while (node && node !== document.documentElement) {
+            const b = getComputedStyle(node).backgroundColor;
+            if (b && b !== 'rgba(0, 0, 0, 0)' && b !== 'transparent') { bg = b; break; }
+            node = node.parentElement;
+          }
+          if (!bg) bg = getComputedStyle(document.body).backgroundColor;
+          const fgL = lum(cs.color);
+          const bgL = lum(bg);
+          if (fgL == null || bgL == null) continue;
+          const r2 = ratio(fgL, bgL);
+          const large = parseFloat(cs.fontSize) >= 24 || (parseFloat(cs.fontSize) >= 18.66 && parseInt(cs.fontWeight) >= 700);
+          const need = large ? 3 : 4.5;
+          if (r2 < need) textFailures.push({ text: text.slice(0, 30), ratio: +r2.toFixed(2), need, color: cs.color, bg });
+        }
+        // Required non-text contrast: input boundaries must reach 3:1 against the control fill.
+        const inputs = [...document.querySelectorAll('input,textarea,select')].filter((el) => {
+          const cs = getComputedStyle(el);
+          return cs.display !== 'none' && cs.visibility !== 'hidden';
+        });
+        const inputContrast = inputs.slice(0, 4).map((el) => {
+          const cs = getComputedStyle(el);
+          const borderL = lum(cs.borderTopColor);
+          const fillL = lum(cs.backgroundColor);
+          return borderL == null || fillL == null ? null : +ratio(borderL, fillL).toFixed(2);
+        }).filter((v) => v != null);
+        // Form fields expose programmatic labels.
+        const unlabelled = inputs.filter((el) => {
+          const id = el.id;
+          const hasLabel = id && document.querySelector(`label[for="${id}"]`);
+          return !hasLabel && !el.getAttribute('aria-label') && !el.getAttribute('aria-labelledby');
+        }).length;
+        // Touch targets: interactive elements must meet the 24px WCAG 2.2 minimum.
+        const smallTargets = [...document.querySelectorAll('main a[href],main button,main input,main select,main textarea,footer a[href],header a[href],header button')]
+          .filter((el) => {
+            const r = el.getBoundingClientRect();
+            const cs = getComputedStyle(el);
+            return r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden';
+          })
+          .filter((el) => {
+            // WCAG 2.5.8 inline exception: links flowing inside text blocks
+            // are exempt from the target-size minimum.
+            if (el.tagName === 'A') {
+              const parent = el.parentElement;
+              if (parent && /^(P|LI|DD|DT|SMALL|SPAN|TD|CAPTION|FIGCAPTION)$/.test(parent.tagName) && parent.innerText.trim().length > (el.innerText || '').trim().length) {
+                return false;
+              }
+            }
+            const r = el.getBoundingClientRect();
+            return r.height < 24 || r.width < 24;
+          })
+          .map((el) => ({ tag: el.tagName.toLowerCase(), text: (el.innerText || el.getAttribute('aria-label') || '').trim().slice(0, 25), w: Math.round(el.getBoundingClientRect().width), h: Math.round(el.getBoundingClientRect().height) }))
+          .slice(0, 6);
+        // Heading levels must not skip.
+        const levels = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => +h.tagName[1]);
+        let skips = 0;
+        for (let i = 1; i < levels.length; i++) if (levels[i] > levels[i - 1] + 1) skips++;
+        return { textFailures, inputContrast, unlabelled, smallTargets, headingSkips: skips, inputCount: inputs.length };
+      });
+      assert(probe.textFailures.length === 0, `text contrast meets WCAG AA on ${route} ${theme}`, probe.textFailures.slice(0, 4));
+      if (probe.inputContrast.length > 0) {
+        assert(Math.min(...probe.inputContrast) >= 3, `input boundary contrast reaches 3:1 on ${route} ${theme}`, probe.inputContrast);
+      }
+      assert(probe.unlabelled === 0, `every form control has a programmatic label on ${route} ${theme}`, probe.unlabelled);
+      assert(probe.smallTargets.length === 0, `interactive targets meet the 24px minimum on ${route} ${theme}`, probe.smallTargets);
+      assert(probe.headingSkips === 0, `heading levels do not skip on ${route} ${theme}`, probe.headingSkips);
+      summary.checks.a11y.push({ route, theme, ...probe });
+      await c.close();
+    }
+  }
+
+  // Keyboard focus visibility with real Tab navigation (settled state).
+  const focusContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const fp = await focusContext.newPage();
+  await fp.goto(url('/contact/'), { waitUntil: 'networkidle' });
+  await fp.waitForTimeout(250);
+  await fp.evaluate(() => document.body.focus());
+  const focusStops = [];
+  for (let i = 0; i < 10; i++) {
+    await fp.keyboard.press('Tab');
+    await fp.waitForTimeout(320);
+    const stop = await fp.evaluate(() => {
+      const el = document.activeElement;
+      if (!el || el === document.body) return null;
+      const cs = getComputedStyle(el);
+      return {
+        tag: el.tagName.toLowerCase(),
+        text: (el.innerText || el.getAttribute('aria-label') || el.id || '').trim().slice(0, 30),
+        outlineWidth: parseFloat(cs.outlineWidth) || 0,
+        outlineStyle: cs.outlineStyle,
+        outlineColor: cs.outlineColor,
+      };
+    });
+    if (stop) focusStops.push(stop);
+  }
+  const invisibleStops = focusStops.filter((st) => st.outlineWidth < 2 || st.outlineStyle === 'none');
+  assert(focusStops.length >= 6, 'keyboard Tab reaches at least six visible controls on contact', focusStops.length);
+  assert(invisibleStops.length === 0, 'every keyboard focus stop shows a visible indicator', invisibleStops);
+  summary.checks.a11yFocusVisibility = focusStops;
+
+  // Focus must not be obscured by the fixed header after programmatic scrolling.
+  const obscuredProbe = await fp.evaluate(async () => {
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' });
+    await new Promise((r) => setTimeout(r, 300));
+    const input = document.querySelector('#enquiry-name-home');
+    // The preceding Tab walk may already have focused this input; blur first
+    // so focus() is a genuine focus transition that must scroll it into view.
+    if (document.activeElement === input) input.blur();
+    input.focus();
+    // Focus scrolling uses the CSS smooth behavior and the animation can
+    // start a few hundred ms after focus(); a fixed generous wait is more
+    // reliable here than a stability poll that can exit before it begins.
+    await new Promise((r) => setTimeout(r, 2000));
+    const rect = input.getBoundingClientRect();
+    const header = document.querySelector('header');
+    const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+    const visibleTop = Math.max(rect.top, headerBottom);
+    const visibleHeight = Math.min(rect.bottom, innerHeight) - visibleTop;
+    return { inputTop: rect.top, inputBottom: rect.bottom, headerBottom, visibleHeight, hidden: visibleHeight < rect.height * 0.5 };
+  });
+  assert(!obscuredProbe.hidden, 'focused form control is not obscured by the fixed header', obscuredProbe);
+  summary.checks.a11yFocusObscured = obscuredProbe;
+
+  // Accessible error messages: invalid fields expose aria-invalid and working descriptions.
+  await fp.evaluate(() => window.scrollTo(0, 0));
+  await fp.locator('#enquiry-name-home').fill('');
+  await fp.getByRole('button', { name: /check project details|check enquiry details/i }).click();
+  await fp.waitForTimeout(250);
+  const errorProbe = await fp.evaluate(() => {
+    const name = document.querySelector('#enquiry-name-home');
+    const describedBy = name?.getAttribute('aria-describedby');
+    const target = describedBy ? document.getElementById(describedBy) : null;
+    return {
+      ariaInvalid: name?.getAttribute('aria-invalid'),
+      describedBy,
+      targetExists: Boolean(target),
+      targetText: target?.textContent?.slice(0, 40) || '',
+      alertCount: document.querySelectorAll('[role="alert"]').length,
+    };
+  });
+  assert(errorProbe.ariaInvalid === 'true', 'invalid field exposes aria-invalid', errorProbe);
+  assert(errorProbe.targetExists && errorProbe.targetText.length > 5, 'invalid field description references a real error message', errorProbe);
+  summary.checks.a11yErrorMessages = errorProbe;
+  await focusContext.close();
 
   assert(consoleErrors.length === 0, 'no browser console errors during acceptance gate', consoleErrors.slice(0, 5));
   assert(pageErrors.length === 0, 'no page errors during acceptance gate', pageErrors.slice(0, 5));

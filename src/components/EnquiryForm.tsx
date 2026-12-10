@@ -220,7 +220,7 @@ export function EnquiryForm({
 
   const hasErrors = Object.keys(errors).length > 0;
   const inputBase =
-    'w-full min-h-[46px] rounded-none border bg-[var(--theme-input-background)] px-3.5 py-2.5 text-base text-[var(--theme-input-text)] placeholder:text-[var(--theme-input-placeholder)] transition-colors focus:outline-none focus:border-[var(--theme-accent)]';
+    'w-full min-h-[46px] rounded-none border bg-[var(--theme-input-background)] px-3.5 py-2.5 text-base text-[var(--theme-input-text)] placeholder:text-[var(--theme-input-placeholder)] transition-colors focus:border-[var(--theme-accent)]';
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
@@ -493,7 +493,7 @@ export function EnquiryForm({
           }
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? `enquiry-msg-err-${mode}` : undefined}
-          className={`w-full rounded-none border bg-[var(--theme-input-background)] px-3.5 py-2.5 text-base text-[var(--theme-input-text)] placeholder:text-[var(--theme-input-placeholder)] transition-colors focus:outline-none focus:border-[var(--theme-accent)] ${
+          className={`w-full rounded-none border bg-[var(--theme-input-background)] px-3.5 py-2.5 text-base text-[var(--theme-input-text)] placeholder:text-[var(--theme-input-placeholder)] transition-colors focus:border-[var(--theme-accent)] ${
             errors.message
               ? 'border-[var(--theme-error-border)]'
               : 'border-[var(--theme-input-border)]'

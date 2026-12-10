@@ -1,4 +1,4 @@
-# Agence 25 — Implementation Status (v1.9.5 Hero Composition & Artwork Refinement)
+# Agence 25 — Implementation Status (v1.10 Evidence, Accessibility & AI-Ready Foundations)
 
 Date: 10 December 2026  
 Stack: React 19, TypeScript, Vite, Tailwind CSS v4, `@fontsource-variable/inter`, `@fontsource-variable/geist-mono`, Three.js, GSAP ScrollTrigger  
@@ -6,7 +6,19 @@ Preview State: deployed static GitHub Pages preview across 17 public routes + ac
 
 ---
 
-## Current v1.9.5 implementation summary
+## Current v1.10 implementation summary
+
+v1.10 is a technical-foundations release implementing the owner-approved research in `docs/V1.10-EVIDENCE-ACCESSIBILITY-AI-RESEARCH.md`:
+
+- **Build-time prerendering.** All 17 canonical routes plus the 404 fallback are rendered to meaningful static HTML at build time from the existing React tree (`src/entry-server.tsx` + `scripts/prepare-pages-preview.mjs`). Route-specific titles, descriptions and Open Graph metadata come from one shared source (`src/data/routeMeta.ts`). Artwork markup is hydration-neutral and themed through CSS custom properties; no framework migration, no new runtime dependencies, preview `noindex, nofollow` unchanged.
+- **Accessibility corrections.** Input boundary contrast corrected through the shared `--theme-input-border` token (measured 1.28–1.45:1 before, 3.32–3.82:1 after in both themes); form fields restored to the shared `:focus-visible` indicator; `scroll-padding-top` compensates the fixed header for anchor and focus scrolling; the reduced-motion guard prevents even a transient WebGL canvas mount.
+- **Permanent validation.** The v1.9.2 acceptance gate now measures rendered text/non-text contrast, keyboard focus visibility, focus-obscuring, form labels, error semantics, target sizes, heading structure and raw-HTML prerendering across representative routes in both themes. Screen-reader verification remains pending as an honestly labeled manual requirement (see `docs/DEVELOPMENT-WORKFLOW.md` §11.2).
+- **Evidence-led case studies.** `src/data/projects.ts` now carries `evidenceSections` with an explicit evidence status per section; the shared `ProjectDetailPage` renders them with honest framing. All four projects publish proposed outcome measurements explicitly labeled as unmeasured. Unconfirmed first-person design rationale remains unpublished pending owner confirmation.
+- **Permanent standards.** `docs/DEVELOPMENT-WORKFLOW.md` §11 establishes evidence-led design, accessibility-first development (WCAG 2.2 AA target), AI-ready content, measurement-ready projects and existing-code-first implementation as permanent agency requirements.
+
+All v1.9.5 artwork and viewport behavior is preserved: exact hero viewport fit, four-line desktop H1, Hero-to-Work animation, sculpture bounds/rotations, services artwork, mobile/tablet/reduced-motion/no-WebGL fallbacks and route-level code splitting.
+
+## Previous v1.9.5 implementation summary
 
 v1.9.5 is a targeted visual correction release, not a redesign. It corrects owner-reviewed homepage hero composition, Three.js sculpture framing and Services overview artwork while preserving the Technical Editorial identity, Signal/Circuit palette, Inter Variable + Geist Mono Variable typography, 1760px shared container, rectangular hairline construction, dark/light themes, forward/reverse Hero-to-Work transition, service illustration families, particle fields, all 17 routes and the 404 fallback.
 

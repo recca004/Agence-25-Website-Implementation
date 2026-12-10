@@ -40,7 +40,7 @@ export function NotFoundPage({ requestedPath, onNavigate }: NotFoundPageProps) {
           </h1>
 
           <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55]">
-            No page exists at <span className="font-label text-[var(--theme-text)]">{requestedPath}</span>.
+            No page exists at <span className="font-label text-[var(--theme-text)]" suppressHydrationWarning>{requestedPath}</span>.
             Use the navigation below to return to the homepage or explore another section.
           </p>
 

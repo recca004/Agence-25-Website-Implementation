@@ -233,3 +233,47 @@ When a phase changes design or implementation behaviour, update the relevant fil
 - phase-specific review documentation
 
 Record actual executed commands and results. Do not claim approval, performance improvement, accessibility compliance or hosted verification without evidence.
+
+## 11. Permanent agency standards (v1.10)
+
+The following standards are permanent project requirements, adopted with the v1.10 milestone. They apply to every future phase on this website and to the agency's client work.
+
+### 11.1 Evidence-led design
+
+Document business requirements, available evidence, reasoning, decisions, testing and outcomes during each project — not retrospectively from memory. In case studies and portfolio content:
+
+- distinguish confirmed facts, observable website features, confirmed design decisions, retrospective analysis, intended benefits, actual test results, measured business outcomes and proposed measurement plans;
+- never present retrospective analysis as an original project artifact, and never publish invented research, wireframes, testing, testimonials, statistics or analytics;
+- if information requires owner or client confirmation and does not exist yet, leave the section unpublished — absence is honest, fiction is not;
+- use the shared `evidenceSections` model in `src/data/projects.ts`, which carries an explicit `EvidenceStatus` per section and renders honest framing for unconfirmed or unmeasured content.
+
+### 11.2 Accessibility-first development
+
+WCAG 2.2 Level AA is the target standard. Review accessibility from the design stage through implementation and final testing:
+
+- the acceptance gate now measures rendered text contrast, required non-text (input boundary) contrast, keyboard focus visibility with real Tab navigation, focus obscured by the fixed header, programmatic form labels, accessible error messages, 24px minimum target sizes and heading-level order across representative routes in both themes — keep these checks passing;
+- automated testing covers roughly a third of WCAG criteria. Never claim full compliance based on automated testing alone;
+- use shared semantic tokens for control boundaries and the shared `:focus-visible` outline instead of per-component one-off treatments.
+
+Manual review checklist — run once per release and record evidence or pending status honestly:
+
+1. Keyboard-only walkthrough of every page type, including completing the enquiry dialog with validation errors and recovery.
+2. Screen-reader smoke test (NVDA on Windows or VoiceOver on macOS): homepage, one service page, contact form, enquiry dialog, one case study. **Status: pending — no screen-reader evidence exists yet.**
+3. 400% zoom (or 320px-equivalent reflow) on interior pages, not only the homepage.
+4. Reduced-motion verification on interior pages with reveal animations.
+5. Focus behavior after theme toggle and target spacing on a touch layout.
+
+### 11.3 AI-ready content
+
+- Use clear headings, semantic HTML, original first-hand evidence, descriptive links, useful direct answers and accurate per-route metadata.
+- Prefer meaningful server-delivered HTML for public content: the v1.10 build prerenders every route at build time through `src/entry-server.tsx` and `scripts/prepare-pages-preview.mjs`. The acceptance gate verifies raw HTML content, route-specific titles and the absence of streaming-patch residue — keep these checks passing.
+- Preserve `noindex, nofollow` on the preview until production launch is approved. Do not add canonical URLs, sitemap or robots.txt targeting production until the production domain is decided.
+- Do not introduce unsupported AI-specific markup as a requirement, and never promise rankings, citations or visibility.
+
+### 11.4 Measurement-ready projects
+
+Define the business goal and proposed success metrics before implementing a project. Record actual measurements only when supported by data, and always distinguish delivered functionality from measured business outcomes. Qualitative client-reported feedback is legitimate evidence when labeled as such.
+
+### 11.5 Existing-code-first
+
+Inspect, reuse, repair and simplify existing implementations before introducing new code. This rule already governs the project; it now explicitly includes accessibility and metadata work: prefer shared tokens, shared rules and the existing audit/acceptance infrastructure over new parallel frameworks.

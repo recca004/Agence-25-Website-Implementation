@@ -44,9 +44,9 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
   const primaryServices = SERVICES.filter((s) => s.tier === 'primary');
   const secondaryServices = SERVICES.filter((s) => s.tier === 'secondary');
   const tcmProject = PROJECTS.find((p) => p.id === 'tcm')!;
-  const [isDesktop, setIsDesktop] = useState(() =>
-    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true,
-  );
+  // Deterministic initial render for prerendering/hydration; the effect below
+  // removes the desktop-only artwork on smaller viewports after mount.
+  const [isDesktop, setIsDesktop] = useState(true);
 
   useEffect(() => {
     const mqDesktop = window.matchMedia('(min-width: 1024px)');

@@ -11,6 +11,39 @@ export type ServiceSlug =
   | 'ai-automation'
   | 'website-care';
 
+/**
+ * Evidence-led case study model (v1.10). Every section carries an explicit
+ * evidence status so public pages can distinguish confirmed facts from
+ * retrospective analysis and unmeasured intentions. Sections that require
+ * owner confirmation stay unpublished — absence is honest, fiction is not.
+ */
+export type CaseStudyStage =
+  | 'problem'
+  | 'evidence'
+  | 'hypothesis'
+  | 'exploration'
+  | 'decision'
+  | 'testing'
+  | 'outcome';
+
+export type EvidenceStatus =
+  | 'confirmed-fact'
+  | 'observable-feature'
+  | 'confirmed-decision'
+  | 'retrospective-analysis'
+  | 'intended-benefit'
+  | 'test-result'
+  | 'measured-outcome'
+  | 'measurement-plan';
+
+export interface CaseStudyEvidenceSection {
+  stage: CaseStudyStage;
+  status: EvidenceStatus;
+  title: string;
+  body?: string;
+  points?: Array<{ title: string; detail: string }>;
+}
+
 export interface ProjectItem {
   id: 'tcm' | 'samaritains' | 'lia-noble' | 'ecrin-du-felin';
   slug: ProjectSlug;
@@ -35,6 +68,7 @@ export interface ProjectItem {
     intendedBenefit: string;
     points: Array<{ title: string; detail: string }>;
   };
+  evidenceSections?: CaseStudyEvidenceSection[];
 }
 
 // Order in Selected Work grid: TCM, Samaritains, Lia Noble, Écrin du félin.
@@ -94,6 +128,32 @@ export const PROJECTS: ProjectItem[] = [
         },
       ],
     },
+    evidenceSections: [
+      {
+        stage: 'outcome',
+        status: 'measurement-plan',
+        title: 'Proposed outcome measurement',
+        body: 'No business results have been measured for this project yet. These are the measurements proposed for the site’s actual purpose — patient information and appointment booking — together with the data each one would require.',
+        points: [
+          {
+            title: 'Booking completion rate',
+            detail: 'Share of booking-flow starts that finish — the core conversion this site exists for. Requires booking-system analytics or manual counts; no historical data known.',
+          },
+          {
+            title: 'Booking entry click-through',
+            detail: 'Clicks on the navigation and hero booking actions per session. Requires lightweight privacy-respecting analytics agreed with the client.',
+          },
+          {
+            title: 'Language usage split (DE / EN)',
+            detail: 'Proportion of visitors using each language, validating the bilingual investment. Requires analytics data.',
+          },
+          {
+            title: 'Treatment-page engagement',
+            detail: 'Which treatments visitors review before booking, informing content priority. Requires analytics data.',
+          },
+        ],
+      },
+    ],
   },
   {
     id: 'samaritains',
@@ -146,6 +206,28 @@ export const PROJECTS: ProjectItem[] = [
         },
       ],
     },
+    evidenceSections: [
+      {
+        stage: 'outcome',
+        status: 'measurement-plan',
+        title: 'Proposed outcome measurement',
+        body: 'No business results have been measured for this project yet. These are the measurements proposed for the site’s actual purpose — course discovery and registration — together with the data each one would require.',
+        points: [
+          {
+            title: 'Registration click-through rate',
+            detail: 'Clicks on the registration action per homepage session — the measurable handoff the homepage is built around. Requires analytics data.',
+          },
+          {
+            title: 'Registration completion',
+            detail: 'Only meaningful if the project scope confirms involvement in the registration flow itself; otherwise honest measurement stops at handoff clicks.',
+          },
+          {
+            title: 'Course-page engagement',
+            detail: 'Which courses attract attention, informing content priority. Requires analytics data.',
+          },
+        ],
+      },
+    ],
   },
   {
     id: 'lia-noble',
@@ -173,6 +255,24 @@ export const PROJECTS: ProjectItem[] = [
     missingNotes: [
       'Full project scope, design rationale, and whether any commerce/shop functionality was included remain unconfirmed.',
       'Additional page screenshots and approved client feedback pending.',
+    ],
+    evidenceSections: [
+      {
+        stage: 'outcome',
+        status: 'measurement-plan',
+        title: 'Proposed outcome measurement',
+        body: 'No business results have been measured for this project yet. For a personal brand site, honest measurement means traffic and engagement rather than a forced conversion narrative.',
+        points: [
+          {
+            title: 'Content engagement',
+            detail: 'Blog reads, time on content, and navigation from the visual card menu into sections. Requires analytics data if any exists.',
+          },
+          {
+            title: 'Book-interest clicks',
+            detail: 'Clicks towards the book showcase or purchase paths, depending on the confirmed project scope.',
+          },
+        ],
+      },
     ],
   },
   {
@@ -202,6 +302,28 @@ export const PROJECTS: ProjectItem[] = [
     missingNotes: [
       'Documented business challenge, design rationale, and full service breakdown pending owner input.',
       'No branding or e-commerce services claimed without confirmation.',
+    ],
+    evidenceSections: [
+      {
+        stage: 'outcome',
+        status: 'measurement-plan',
+        title: 'Proposed outcome measurement',
+        body: 'No business results have been measured for this project yet. These are the measurements proposed for the site’s actual purpose — presenting the cattery and generating enquiries — together with the data each one would require.',
+        points: [
+          {
+            title: 'Enquiry and contact actions',
+            detail: 'Clicks towards contact or adoption-enquiry paths. Requires analytics data or client-reported enquiry counts.',
+          },
+          {
+            title: 'Language usage',
+            detail: 'Which languages visitors use, validating the multilingual investment. Requires analytics data.',
+          },
+          {
+            title: 'Client-reported enquiries',
+            detail: 'Even qualitative feedback — whether enquirers mention the website — is legitimate evidence when labeled as client-reported.',
+          },
+        ],
+      },
     ],
   },
 ];

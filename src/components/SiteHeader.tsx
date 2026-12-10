@@ -13,7 +13,7 @@ export function SiteHeader({
   currentRoute,
   onNavigate,
 }: SiteHeaderProps) {
-  const { theme, toggleTheme } = useTheme();
+  const { toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
@@ -88,8 +88,8 @@ export function SiteHeader({
     onNavigate(href);
   };
 
-  const isDark = theme === 'dark';
-  const themeToggleLabel = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+  // Theme-neutral label keeps server-rendered markup identical for both themes.
+  const themeToggleLabel = 'Toggle between dark and light mode';
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 h-[var(--header-height)] border-b border-[var(--theme-border)] bg-[var(--theme-background)] text-[var(--theme-text)] transition-colors duration-200">
@@ -180,11 +180,8 @@ export function SiteHeader({
             title={themeToggleLabel}
             className="inline-flex items-center justify-center w-11 h-11 rounded-none border border-[var(--theme-border)] bg-[var(--theme-surface)] hover:border-[var(--theme-accent)] hover:bg-[var(--theme-surface-alt)] text-[var(--theme-text)] transition-colors cursor-pointer"
           >
-            {isDark ? (
-              <Sun className="w-[18px] h-[18px]" aria-hidden="true" />
-            ) : (
-              <Moon className="w-[18px] h-[18px]" aria-hidden="true" />
-            )}
+            <Sun className="theme-dark-only w-[18px] h-[18px]" aria-hidden="true" />
+            <Moon className="theme-light-only w-[18px] h-[18px]" aria-hidden="true" />
           </button>
 
           <a
@@ -246,19 +243,17 @@ export function SiteHeader({
               aria-label={themeToggleLabel}
               className="w-full min-h-[44px] px-3 flex items-center justify-between rounded-none border border-[var(--theme-border)] bg-[var(--theme-surface)] hover:border-[var(--theme-accent)] text-sm font-medium text-[var(--theme-text)] transition-colors cursor-pointer"
             >
-              <span>{isDark ? 'Dark mode active' : 'Light mode active'}</span>
+              <span className="theme-dark-only">Dark mode active</span>
+              <span className="theme-light-only">Light mode active</span>
               <span className="inline-flex items-center gap-2 font-label uppercase text-[var(--theme-accent-text)]">
-                {isDark ? (
-                  <>
-                    <Sun className="w-4 h-4" aria-hidden="true" />
-                    <span>Light</span>
-                  </>
-                ) : (
-                  <>
-                    <Moon className="w-4 h-4" aria-hidden="true" />
-                    <span>Dark</span>
-                  </>
-                )}
+                <span className="theme-dark-only inline-flex items-center gap-2">
+                  <Sun className="w-4 h-4" aria-hidden="true" />
+                  <span>Light</span>
+                </span>
+                <span className="theme-light-only inline-flex items-center gap-2">
+                  <Moon className="w-4 h-4" aria-hidden="true" />
+                  <span>Dark</span>
+                </span>
               </span>
             </button>
             <a

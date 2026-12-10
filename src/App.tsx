@@ -1,7 +1,8 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { ComponentType, lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { getProjectBySlug, ProjectItem } from './data/projects';
 import { getServiceBySlug } from './data/services';
 import { AppRoute, parseRoute, sitePath } from './utils/navigation';
+import { getRouteMeta } from './data/routeMeta';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
 import { EnquiryModal } from './components/EnquiryModal';
@@ -26,88 +27,48 @@ function RouteLoadingFallback() {
   );
 }
 
-function getRouteMeta(route: AppRoute): { title: string; description: string } {
-  switch (route.name) {
-    case 'home':
-      return {
-        title: 'Agence 25 — Web Design, E-commerce, Online Booking & AI Automation',
-        description:
-          'Independent digital agency in Zürich designing and building websites, e-commerce stores, online booking systems, and AI automation.',
-      };
-    case 'about':
-      return {
-        title: 'About — Agence 25',
-        description:
-          'Meet Mario, founder of Agence 25 in Zürich. Learn about our personal, hands-on approach to websites, booking systems, and AI automation.',
-      };
-    case 'work':
-      return {
-        title: 'Selected Work — Agence 25',
-        description:
-          'Explore selected client projects from Agence 25 across health & wellness, training services, personal websites, and showcase platforms.',
-      };
-    case 'project': {
-      const proj = getProjectBySlug(route.slug);
-      return {
-        title: proj ? `${proj.title} — Agence 25` : 'Project — Agence 25',
-        description: proj
-          ? proj.scopeSummary
-          : 'Selected project overview from Agence 25.',
-      };
-    }
-    case 'services':
-      return {
-        title: 'Services — Agence 25',
-        description:
-          'Website design & redesign, online booking, e-commerce, AI automation, and ongoing website care for Swiss businesses.',
-      };
-    case 'service': {
-      const svc = getServiceBySlug(route.slug);
-      return {
-        title: svc ? `${svc.overviewTitle} — Agence 25` : 'Service — Agence 25',
-        description: svc
-          ? svc.overviewDescription
-          : 'Digital services from Agence 25 in Zürich.',
-      };
-    }
-    case 'process':
-      return {
-        title: 'Process — Agence 25',
-        description:
-          'Our five-stage process from research and strategy through design, development, testing, launch, and ongoing support.',
-      };
-    case 'contact':
-      return {
-        title: 'Contact — Agence 25',
-        description:
-          'Start a project enquiry with Agence 25 in Zürich. Available in German, French, and English.',
-      };
-    case 'privacy-policy':
-      return {
-        title: 'Privacy policy — Agence 25',
-        description:
-          'Privacy policy and Swiss FADP data protection information for the Agence 25 website.',
-      };
-    case 'legal-notice':
-      return {
-        title: 'Legal notice — Agence 25',
-        description:
-          'Publisher and legal notice information for Agence 25 in Zürich, Switzerland.',
-      };
-    case 'not-found':
-      return {
-        title: 'Page Not Found — Agence 25',
-        description: 'The requested page could not be found on Agence 25.',
-      };
-  }
+export interface EagerPageComponents {
+  HomePage: ComponentType<any>;
+  AboutPage: ComponentType<any>;
+  WorkPage: ComponentType<any>;
+  ProjectDetailPage: ComponentType<any>;
+  ServicesPage: ComponentType<any>;
+  ServiceDetailPage: ComponentType<any>;
+  ProcessPage: ComponentType<any>;
+  ContactPage: ComponentType<any>;
+  PrivacyPolicyPage: ComponentType<any>;
+  LegalNoticePage: ComponentType<any>;
+  NotFoundPage: ComponentType<any>;
 }
 
-export default function App() {
+interface AppProps {
+  initialPath?: string;
+  /** Statically imported page components used for build-time prerendering so
+      no lazy component suspends and the output inlines without streaming patches.
+      Client navigation always uses the lazily code-split components. */
+  eagerPages?: EagerPageComponents;
+}
+
+export default function App({ initialPath, eagerPages }: AppProps) {
   const [currentRoute, setCurrentRoute] = useState<AppRoute>(() =>
-    parseRoute(window.location.pathname),
+    parseRoute(initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/')),
   );
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [enquiryService, setEnquiryService] = useState<string | undefined>(undefined);
+  const requestedBrowserPath =
+    typeof window !== 'undefined' ? window.location.pathname : initialPath ?? '/';
+
+  const Home = eagerPages?.HomePage ?? HomePage;
+  const About = eagerPages?.AboutPage ?? AboutPage;
+  const Work = eagerPages?.WorkPage ?? WorkPage;
+  const ProjectDetail = eagerPages?.ProjectDetailPage ?? ProjectDetailPage;
+  const Services = eagerPages?.ServicesPage ?? ServicesPage;
+  const ServiceDetail = eagerPages?.ServiceDetailPage ?? ServiceDetailPage;
+  const Process = eagerPages?.ProcessPage ?? ProcessPage;
+  const Contact = eagerPages?.ContactPage ?? ContactPage;
+  const PrivacyPolicy = eagerPages?.PrivacyPolicyPage ?? PrivacyPolicyPage;
+  const LegalNotice = eagerPages?.LegalNoticePage ?? LegalNoticePage;
+  const NotFound = eagerPages?.NotFoundPage ?? NotFoundPage;
   const [contactPreselectedService, setContactPreselectedService] = useState<string | undefined>(
     undefined,
   );
@@ -222,45 +183,45 @@ export default function App() {
 
       <Suspense fallback={<RouteLoadingFallback />}>
       {currentRoute.name === 'home' && (
-        <HomePage
+        <Home
           onNavigate={navigate}
           onSelectProject={handleSelectProject}
           onOpenEnquiry={handleOpenEnquiry}
         />
       )}
 
-      {currentRoute.name === 'about' && <AboutPage onNavigate={navigate} />}
+      {currentRoute.name === 'about' && <About onNavigate={navigate} />}
 
-      {currentRoute.name === 'work' && <WorkPage onNavigate={navigate} />}
+      {currentRoute.name === 'work' && <Work onNavigate={navigate} />}
 
       {currentRoute.name === 'project' &&
         (resolvedProject ? (
-          <ProjectDetailPage project={resolvedProject} onNavigate={navigate} />
+          <ProjectDetail project={resolvedProject} onNavigate={navigate} />
         ) : (
-          <NotFoundPage requestedPath={window.location.pathname} onNavigate={navigate} />
+          <NotFound requestedPath={requestedBrowserPath} onNavigate={navigate} />
         ))}
 
-      {currentRoute.name === 'services' && <ServicesPage onNavigate={navigate} />}
+      {currentRoute.name === 'services' && <Services onNavigate={navigate} />}
 
       {currentRoute.name === 'service' &&
         (resolvedService ? (
-          <ServiceDetailPage service={resolvedService} onNavigate={navigate} />
+          <ServiceDetail service={resolvedService} onNavigate={navigate} />
         ) : (
-          <NotFoundPage requestedPath={window.location.pathname} onNavigate={navigate} />
+          <NotFound requestedPath={requestedBrowserPath} onNavigate={navigate} />
         ))}
 
-      {currentRoute.name === 'process' && <ProcessPage onNavigate={navigate} />}
+      {currentRoute.name === 'process' && <Process onNavigate={navigate} />}
 
       {currentRoute.name === 'contact' && (
-        <ContactPage preselectedService={contactPreselectedService} onNavigate={navigate} />
+        <Contact preselectedService={contactPreselectedService} onNavigate={navigate} />
       )}
 
-      {currentRoute.name === 'privacy-policy' && <PrivacyPolicyPage onNavigate={navigate} />}
+      {currentRoute.name === 'privacy-policy' && <PrivacyPolicy onNavigate={navigate} />}
 
-      {currentRoute.name === 'legal-notice' && <LegalNoticePage onNavigate={navigate} />}
+      {currentRoute.name === 'legal-notice' && <LegalNotice onNavigate={navigate} />}
 
       {currentRoute.name === 'not-found' && (
-        <NotFoundPage requestedPath={currentRoute.path} onNavigate={navigate} />
+        <NotFound requestedPath={currentRoute.path} onNavigate={navigate} />
       )}
 
       </Suspense>

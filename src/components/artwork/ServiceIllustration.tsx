@@ -1,4 +1,3 @@
-import { useTheme } from '../../context/ThemeContext';
 import { ServiceId } from '../../data/services';
 
 type ServiceIllustrationSubject = ServiceId | 'connected-services';
@@ -15,15 +14,15 @@ const PARTICLES: Array<[number, number]> = [
 ];
 
 export function ServiceIllustration({ service, size = 'standard', className = '' }: Props) {
-  const { theme } = useTheme();
-  const light = theme === 'light';
   const compact = size === 'compact';
   const hero = size === 'hero';
 
-  const accent = light ? '#006DAA' : '#56C4FF';
-  const blue = light ? '#0693E3' : '#25A4F0';
-  const fill = light ? 'rgba(6,147,227,.10)' : 'rgba(6,147,227,.16)';
-  const soft = light ? 'rgba(0,109,170,.07)' : 'rgba(86,196,255,.08)';
+  // Theme-responsive through shared CSS tokens (see index.css), so server-rendered
+  // markup is identical for both themes and hydration is deterministic.
+  const accent = 'var(--theme-accent-text)';
+  const blue = 'var(--theme-accent)';
+  const fill = 'var(--theme-artwork-fill)';
+  const soft = 'var(--theme-artwork-soft)';
 
   const line = {
     stroke: accent,
@@ -73,7 +72,9 @@ export function ServiceIllustration({ service, size = 'standard', className = ''
           cy={y}
           r={hero && i % 3 === 0 ? 2.2 : i % 2 ? 1.2 : 1.7}
           fill={i % 2 ? blue : accent}
-          opacity={(light ? 0.32 : 0.48) + (hero && i % 3 === 0 ? 0.18 : 0)}
+          style={{
+            opacity: `calc(var(--theme-artwork-particle-opacity)${hero && i % 3 === 0 ? ' + 0.18' : ''})`,
+          }}
         />
       ))}
     </g>
