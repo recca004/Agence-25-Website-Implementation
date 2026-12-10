@@ -138,3 +138,72 @@ Deployment verification:
 - The Pages deployment payload used `pages_build_version` `659150c333af230fc8a335dc4d29338e158a232e`, matching the source commit exactly.
 - Hosted acceptance gate: passed with `pass: true`, `failureCount: 0`.
 - Hosted browser spot check: correct title, one H1, zero horizontal overflow, WebGL canvas present, no unconfirmed `100+`/`60+` career figures, no exposed live-mode tooling and 0 console errors. The only console warning remains the non-blocking upstream Three.js `Clock` deprecation warning.
+
+---
+
+# v1.9.3.1 verification addendum — Code Guardian hardening
+
+This addendum records the independent-review corrections without replacing the original v1.9.3 evidence. The public website implementation did not change in v1.9.3.1; the changes are maintenance tooling, lifecycle verification and documentation. `v1.9.3.1` is the owner-facing milestone label; because npm package versions use three-part semver, `package.json` records the implementation version as `1.9.4`.
+
+## Corrected guardrail limitations
+
+- Visual audit now validates expected HTTP status, requires exactly 17 valid public routes plus one 404 test, separates mandatory failures from advisory findings and missing measurement data, waits for route content/fonts/relevant images, measures actual content containers and documented section-spacing categories, captures full-page evidence, returns nonzero for mandatory failures and compares computed component styles/positions across pages.
+- Theme token expectations are read from `src/index.css` where available rather than depending only on copied constants. Documented variant/artwork exceptions remain explicit.
+- Static audit now reports structural review candidates: repeated function bodies/JSX/utilities/CSS declarations, repeated state/event patterns, unused-export candidates, new CSS overrides and potentially replaced implementations. TypeScript remains the authoritative unused-import check.
+- Pre-commit validates the staged index in an isolated snapshot rather than trusting unrelated unstaged working-tree content.
+- Pre-push reads Git hook stdin, requires a nonzero outgoing revision and validates that revision in an isolated clone. Failed, interrupted or missing command statuses fail validation.
+- Stop lifecycle classification uses the session baseline and lightweight file fingerprints to distinguish read-only work, new unvalidated source files, source changes committed during the session, pre-existing unrelated changes (including modified files left untouched), completed validation and missing/failed validation. `stop_hook_active` remains a loop guard.
+
+## Detection fixtures
+
+`node scripts/devin-hooks/test-hooks.cjs` now covers 33/33 passing scenarios, including valid component variants and approved artwork exceptions as non-blocking cases; incorrect section width, incorrect section-spacing category, incorrect header/container gutter, incorrect button radius, incorrect typography, broken route status, missing measurement data, duplicate implementation candidates, unused imports, unexpected new implementation files, staged conflict markers and staged TypeScript errors as blocking/reporting cases; and unstaged unrelated defects as non-commit content. Temporary fixtures are created in the OS temporary directory and removed by the test harness.
+
+## Lifecycle evidence
+
+Actual fresh non-interactive Devin sessions invoked project hooks through `.devin/hooks.v1.json`:
+
+- `rose-boar`: SessionStart, UserPromptSubmit and Stop.
+- `ludicrous-breath`: SessionStart, UserPromptSubmit, PreToolUse for `write`, PostToolUse for `write` and Stop; the write created the local probe `test-results/devin-hook-live-probe.txt` containing `probe`.
+
+Entries are recorded in ignored `test-results/code-guardian/hook-invocations.jsonl`. Interactive `/hooks` inspection still cannot be scripted from inside the agent session. Manual owner verification: start a fresh Devin session in this project, run `/hooks`, confirm the project events are listed, make a trivial edit and confirm new PreToolUse/PostToolUse lines appear in the JSONL file.
+
+## Design findings and intentional exceptions
+
+The final full browser matrix measures 18 route entries × 7 widths × 2 themes = 252 combinations. It reports zero mandatory failures and zero advisory findings. Therefore there are no newly verified design inconsistencies in v1.9.3.1.
+
+Intentional differences not treated as defects:
+
+- approved compact/standard/hero service-artwork sizes and artwork-specific constants;
+- visually equivalent calculated gutter expressions such as `calc(50% - 880px)` versus `calc(50% - 720px)` for their different container families;
+- documented button variants (small/normal/large and primary/secondary/light hierarchy);
+- cards whose 1px border is intentionally present only on selected sides for connectors or editorial composition;
+- hidden responsive/desktop-only artwork containers that legitimately have zero width at some breakpoints;
+- preview-only form behavior and missing external proof/business evidence, which are product limitations rather than design-system defects.
+
+## Static review candidates
+
+The final static audit reports no exact duplicate source files, no duplicate component names and a passing TypeScript unused check. It reports review candidates only:
+
+- identical `scrollToSection` bodies in the privacy and legal pages;
+- similarly named `handleKeyDown` keyboard logic in the header and enquiry modal;
+- repeated keydown add/remove listener patterns in those components;
+- large-file complexity candidates already documented in v1.9.3;
+- artwork hex constants and reduced-motion `!important` rules already classified as intentional or requiring separate audit.
+
+These are not proof of unsafe duplication and were not automatically refactored. Cross-component differences in behavior/context matter, and no production source was changed merely to satisfy a detector.
+
+## Measurements
+
+Production measurements before and after v1.9.3.1 are unchanged: 37 production source files, 9,315 production source lines, 10,236 CSS bytes / 411 CSS lines, 16 component files, 11 runtime dependencies, 9 development dependencies, 1,160,635 raw built JS bytes and 319,714 gzip JS bytes. The maintenance tooling itself increased because the requested verification behavior is real code: the Code Guardian/hook scripts measured 163 lines in the v1.9.3 implementation versus 731 lines after the hardening work. Test fixture coverage also increased. This tooling is reported separately from production source and adds no runtime dependency.
+
+## Final validation evidence
+
+- `node scripts/devin-hooks/test-hooks.cjs`: 33/33 passed.
+- `node scripts/code-guardian/audit.cjs`: completed; candidates listed above, TypeScript unused check passed.
+- `bun install --frozen-lockfile`: passed.
+- `bun run lint`: passed.
+- `bun run build:gh-pages`: passed; 17 preview routes, 4 project images and the 404 fallback prepared.
+- `GATE_BASE_URL=http://localhost:4174/Agence-25-Website-Implementation/ bun run test:acceptance`: passed with `failureCount: 0`.
+- `node scripts/code-guardian/visual-audit.cjs`: passed with 252 combinations, 0 mandatory failures and 0 advisory findings.
+
+Remaining limitations: computed design comparison is necessarily heuristic; component-family signatures can detect only rendered style differences, not every semantic/intentional design exception; static structural duplicates are review candidates rather than authoritative proof; interactive `/hooks` inspection requires the owner; and large-file refactoring decisions remain separate scoped work. No GitHub Pages deployment is required for this tooling-only update because the public website build and production source are unchanged.

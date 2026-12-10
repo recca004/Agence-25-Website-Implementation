@@ -33,11 +33,22 @@ Remove them permanently by unsetting `core.hooksPath`; the files remain inert in
 Useful local commands:
 
 ```bash
-node scripts/devin-hooks/test-hooks.cjs
-node scripts/code-guardian/audit.cjs
-node scripts/code-guardian/measure.cjs
-node scripts/code-guardian/visual-audit.cjs
+node scripts/devin-hooks/test-hooks.cjs      # lifecycle, hook and isolated detector fixtures
+node scripts/code-guardian/audit.cjs         # read-only static review candidates
+node scripts/code-guardian/measure.cjs       # production/test/tooling measurements
+node scripts/code-guardian/visual-audit.cjs  # browser design/consistency audit; nonzero on mandatory failure
 ```
+
+The visual audit validates exactly 17 valid routes plus one 404 test by default. It waits for fonts/content, measures actual containers, section-spacing categories and computed styles, separates mandatory failures from advisory findings, and writes `visual-audit.json` plus representative/defect screenshots. `VISUAL_BASE_URL`, `VISUAL_ROUTES`, `VISUAL_WIDTHS`, `VISUAL_THEMES` and `VISUAL_OUT` may be overridden for isolated fixtures.
+
+Git hook behavior:
+
+- pre-commit inspects the staged index through an isolated snapshot; unrelated unstaged working-tree changes are not validated as commit content;
+- pre-push reads the outgoing refs supplied on Git hook stdin and validates the outgoing commit in an isolated local clone, leaving the working tree untouched;
+- failed commands, interrupted validation, missing exit statuses or missing outgoing revisions are failures;
+- the GitHub Actions acceptance gate remains mandatory and must not be weakened.
+
+Lifecycle session baselines use lightweight file fingerprints so pre-existing local modifications can be distinguished from files edited during the session. Verification evidence is written locally to ignored `test-results/code-guardian/hook-invocations.jsonl`. To verify actual loading manually in a fresh session, start Devin in the project, run `/hooks` to inspect loaded events, then make a trivial edit and confirm new `PreToolUse`/`PostToolUse` entries appear in that JSONL file. A fresh non-interactive smoke session can verify `SessionStart`, `UserPromptSubmit` and `Stop` without editing source.
 
 Do not rename historical `tests/v1.9.2/` or `test-results/v1.9.2/` paths merely because the current release number advances; they are accurate versioned artifacts. New v1.9.3 evidence belongs in ignored `test-results/v1.9.3/`.
 

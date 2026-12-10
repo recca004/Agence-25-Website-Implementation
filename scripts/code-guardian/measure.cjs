@@ -6,7 +6,8 @@ const tests=walk('tests').filter(f=>/\.(cjs|js|ts)$/.test(f));
 const lines=f=>fs.readFileSync(f,'utf8').split(/\r?\n/).length;
 const pkg=JSON.parse(fs.readFileSync('package.json','utf8'));
 const components=prod.filter(f=>f.split(path.sep).join('/').includes('/components/')&&f.endsWith('.tsx'));
-const result={generatedAt:new Date().toISOString(),productionSourceFiles:prod.length,productionSourceLines:prod.reduce((a,f)=>a+lines(f),0),cssBytes:fs.statSync('src/index.css').size,cssLines:lines('src/index.css'),componentFiles:components.length,runtimeDependencies:Object.keys(pkg.dependencies||{}).length,developmentDependencies:Object.keys(pkg.devDependencies||{}).length,testFiles:tests.length,testLines:tests.reduce((a,f)=>a+lines(f),0)};
+const tooling=[...walk('scripts/code-guardian'),...walk('scripts/devin-hooks')].filter(f=>/\.(cjs|js)$/.test(f));
+const result={generatedAt:new Date().toISOString(),productionSourceFiles:prod.length,productionSourceLines:prod.reduce((a,f)=>a+lines(f),0),cssBytes:fs.statSync('src/index.css').size,cssLines:lines('src/index.css'),componentFiles:components.length,runtimeDependencies:Object.keys(pkg.dependencies||{}).length,developmentDependencies:Object.keys(pkg.devDependencies||{}).length,testFiles:tests.length,testLines:tests.reduce((a,f)=>a+lines(f),0),guardrailFiles:tooling.length,guardrailLines:tooling.reduce((a,f)=>a+lines(f),0)};
 if(fs.existsSync('dist/assets')){
  const assets=fs.readdirSync('dist/assets').filter(f=>f.endsWith('.js'));const zlib=require('zlib');
  result.bundles={jsRaw:0,jsGzip:0,chunks:assets.length,largest:[]};

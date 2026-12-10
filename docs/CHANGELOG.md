@@ -6,6 +6,18 @@ All notable implementation milestones across the Agence 25 website build are rec
 
 ---
 
+## [1.9.4] — 2026-12-10 — v1.9.3.1 Code Guardian Verification Hardening
+
+### Changed
+- Corrected Code Guardian visual audit exit behavior, route-status validation, inventory checks, missing-data classification, content-container measurement and computed design-style comparison.
+- Expanded static audit review candidates for repeated function bodies, JSX structures, utilities, CSS declarations, state/event patterns, unused exports, overrides and replaced implementations.
+- Corrected pre-commit staged-content isolation and pre-push outgoing-revision validation using isolated snapshots.
+- Improved Devin lifecycle baselines, Stop-hook classification and actual hook invocation evidence.
+- Expanded isolated fixture tests for mandatory visual failures, duplicate implementations, unused imports, staged-content isolation and approved component/artwork variants.
+
+### Preserved
+- No production component redesign, no new runtime dependency and no change to the approved public website behavior.
+
 ## [v1.9.3] — 2026-12-10 — Code Guardian, Consistency Audit & Maintenance Guardrails
 
 ### Added

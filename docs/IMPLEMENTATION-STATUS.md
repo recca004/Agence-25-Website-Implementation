@@ -1,4 +1,4 @@
-# Agence 25 — Implementation Status (v1.9.3 Code Guardian Maintenance)
+# Agence 25 — Implementation Status (v1.9.3.1 Code Guardian Verification)
 
 Date: 10 December 2026  
 Stack: React 19, TypeScript, Vite, Tailwind CSS v4, `@fontsource-variable/inter`, `@fontsource-variable/geist-mono`, Three.js, GSAP ScrollTrigger  
@@ -6,10 +6,10 @@ Preview State: deployed static GitHub Pages preview across 17 public routes + ac
 
 ---
 
-## Current v1.9.3 implementation summary
+## Current v1.9.3.1 implementation summary
 
 v1.9.2 is a refinement and reliability phase, not a redesign.
-v1.9.3 is a maintenance/guardrail release. The public website implementation remains v1.9.2-compatible; the only production source cleanup is verified removal of two unused ServiceIllustration values/expressions. The main additions are root `AGENTS.md`, the reusable `.devin/skills/code-guardian` skill, project lifecycle hooks, version-controlled Git hook scripts, baseline measurement/audit tooling and visual regression coverage. Historical `tests/v1.9.2/` names are intentionally retained because they are working versioned test assets, not incorrect references.
+v1.9.3 is a maintenance/guardrail release. v1.9.3.1 is the owner-facing verification milestone; because npm package versions use three-part semver, `package.json` records the corresponding implementation version as `1.9.4`. v1.9.3.1 hardens the guardrail implementation itself: visual audits now fail nonzero for mandatory defects, static audit coverage is broader, Git hooks validate staged/outgoing revisions in isolation, lifecycle Stop classification uses a session baseline, and isolated fixture tests verify detector behavior. The public website implementation remains v1.9.2-compatible; the only production source cleanup is verified removal of two unused ServiceIllustration values/expressions. The main additions are root `AGENTS.md`, the reusable `.devin/skills/code-guardian` skill, project lifecycle hooks, version-controlled Git hook scripts, baseline measurement/audit tooling and visual regression coverage. Historical `tests/v1.9.2/` names are intentionally retained because they are working versioned test assets, not incorrect references.
  It preserves the Technical Editorial identity, Signal/Circuit palette, Inter Variable + Geist Mono Variable typography, 1760px shared container, rectangular hairline construction, dark/light themes, homepage Three.js sculpture, forward/reverse Hero-to-Work transition, service illustration families, particle fields, all 17 routes and the 404 fallback.
 
 Implemented and verified highlights:

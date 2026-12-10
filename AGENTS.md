@@ -16,7 +16,7 @@ Remove obsolete imports, verified unreachable code, obsolete styles, unused vari
 
 ## Verification
 
-Run relevant tests after changes, inspect rendered output for visual changes, review the final diff, and report unresolved issues. Never claim an unexecuted check passed.
+Run relevant tests after changes, inspect rendered output for visual changes, review the final diff, and report unresolved issues. For guardrail changes, run `node scripts/devin-hooks/test-hooks.cjs` plus the relevant audit/visual checks; mandatory browser failures must exit nonzero. Never claim an unexecuted check passed.
 
 ## Project boundaries
 

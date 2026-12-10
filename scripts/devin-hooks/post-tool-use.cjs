@@ -1,5 +1,5 @@
-const fs=require('fs');const path=require('path');const {root,readStdin,out,context,rel,fileFromInput}=require('./lib.cjs');
-const p=readStdin();if(p.tool_response&&p.tool_response.success===false)process.exit(0);
+const fs=require('fs');const path=require('path');const {root,readStdin,out,context,rel,fileFromInput,logHook}=require('./lib.cjs');
+const p=readStdin();logHook('PostToolUse',p);if(p.tool_response&&p.tool_response.success===false)process.exit(0);
 const file=rel(fileFromInput(p.tool_input));const abs=path.join(root,file);const notes=[];
 if(/^src\/.*\.(ts|tsx|js|jsx|css)$/.test(file)&&fs.existsSync(abs)){
  const s=fs.readFileSync(abs,'utf8');
