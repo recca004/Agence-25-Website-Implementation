@@ -152,3 +152,78 @@ bun run build --base <pages-base>
 bun scripts/prepare-pages-preview.mjs
 GATE_BASE_URL=http://localhost:3000/Agence-25-Website-Implementation/ bun run test:acceptance
 ```
+
+
+## 11. GitHub deployment and hosted verification
+
+Final deployment branch: `feature/v1.9-artwork-system` (not merged to `main`; not published to `agence25.com`).
+
+Relevant commits:
+
+- Implementation commit: `2b8a7d0047dd731d5c74cc932c114246d43cb950` — `feat: implement v1.9.2 impeccable design refinements and performance improvements`
+- Deployed test-stability commit: `720e71fed12203b945a4a4e0ab75658718bda2b1` — `test: stabilize lazy hash assertions in CI`
+
+The first automatically triggered Pages run correctly failed because the new acceptance gate detected a lazy hash-target timing failure in CI (`/Agence-25-Website-Implementation/#faq`). The assertion was not bypassed; the test was corrected to wait long enough for the lazy homepage route to render, the local gate was rerun successfully, and the workflow was manually dispatched for the fixed branch head.
+
+Successful GitHub Actions run:
+
+- <https://github.com/recca004/Agence-25-Website-Implementation/actions/runs/48464458722>
+- Build: success
+- Mandatory acceptance gate: success
+- Pages artifact upload: success
+- GitHub Pages deployment: success
+
+Verified hosted preview:
+
+- <https://recca004.github.io/Agence-25-Website-Implementation/>
+- Commit verified by deployment run: `720e71fed12203b945a4a4e0ab75658718bda2b1`
+- Commit URL: <https://github.com/recca004/Agence-25-Website-Implementation/commit/720e71fed12203b945a4a4e0ab75658718bda2b1>
+
+Hosted HTTP checks:
+
+| Target | Result |
+|---|---:|
+| `/` | 200 |
+| `/work/` | 200 |
+| `/services/e-commerce/` | 200 |
+| `/contact/` | 200 |
+| `/missing-verification-route/` | 404 |
+| `/favicon.svg` | 200 |
+| `/og-image.png` | 200 |
+
+Hosted acceptance result:
+
+- `GATE_BASE_URL=https://recca004.github.io/Agence-25-Website-Implementation/ npm run test:acceptance` exited **0**.
+- Final result: `pass: true`, `failureCount: 0`, `failures: []`.
+- Coverage included all 17 routes plus the 404 fallback, dark/light route probes, the 17-width homepage overflow matrix, internal links/hash targets, browser history behavior, four moving project previews, forward/reverse Hero-to-Work restoration, reduced-motion fallback, five process nodes, console errors and page errors.
+
+Hosted performance probe:
+
+| Route | Script transfer | Encoded script | Decoded script | Chunks | Canvas | CLS |
+|---|---:|---:|---:|---:|---:|---:|
+| `/` | 297,583 bytes | 294,583 bytes | 1,044,954 bytes | 10 | 1 | 0 |
+| `/contact/` | 93,011 bytes | 91,511 bytes | 299,590 bytes | 5 | 0 | 0 |
+| `/services/e-commerce/` | 100,880 bytes | 98,780 bytes | 329,478 bytes | 7 | 0 | 0 |
+| `/work/` | 91,481 bytes | 90,881 bytes | 299,493 bytes | 2 | 0 | 0 |
+
+Devin Playwright MCP hosted observations:
+
+- Dark homepage exposes `data-theme="dark"`, one WebGL canvas, four project previews, no `100+`/`60+` career figures, no Impeccable/live-mode tooling and zero horizontal overflow.
+- Theme toggle exposes `data-theme="light"` with the expected light surface color.
+- Contact exposes the form in the first viewport, explicit preview wording and the submit label `Check enquiry details`.
+- Hosted browser console showed **0 errors**; there is one non-blocking upstream Three.js `Clock` deprecation warning from the approved artwork bundle.
+
+Final local technical audit evidence:
+
+- 18 route entries audited (17 routes plus missing-route fallback).
+- Page errors: 0.
+- Unlabeled fields: 0.
+- Missing alt text: 0.
+- Approximate contrast violations: 0.
+- Modal focus did not leave the dialog; dirty values survived close/reopen.
+- Internal link failures: none.
+- Reduced-motion fallback: no canvas and four static project previews.
+- WebGL-disabled fallback: no canvas, one visible H1 and no page errors.
+- The single console-error record is the expected HTTP 404 resource response while intentionally auditing the missing route.
+
+Final generated evidence is stored locally under `test-results/v1.9.2/`, including `hosted-verification.json`, `acceptance-gate-report.json`, `performance-probe.json`, detector JSON, final-audit reports and hosted screenshot matrices. Evidence artifacts are intentionally excluded from git.

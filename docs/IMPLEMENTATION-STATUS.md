@@ -2,7 +2,7 @@
 
 Date: 10 December 2026  
 Stack: React 19, TypeScript, Vite, Tailwind CSS v4, `@fontsource-variable/inter`, `@fontsource-variable/geist-mono`, Three.js, GSAP ScrollTrigger  
-Preview State: static GitHub Pages preview across 17 public routes + accessible 404 fallback, with persistent dark/light global theming (`data-theme="dark"` default). Public enquiry forms intentionally perform local validation only; no enquiry is transmitted and no false delivery success is displayed.
+Preview State: deployed static GitHub Pages preview across 17 public routes + accessible 404 fallback at `https://recca004.github.io/Agence-25-Website-Implementation/`, with persistent dark/light global theming (`data-theme="dark"` default). Public enquiry forms intentionally perform local validation only; no enquiry is transmitted and no false delivery success is displayed.
 
 ---
 
