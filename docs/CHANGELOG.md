@@ -59,6 +59,15 @@ All notable implementation milestones across the Agence 25 website build are rec
 - Asset paths (`/images/...`) no longer receive locale prefixes — localized pages load media.
 - `<html lang>` now syncs during client-side language switches.
 - Localized 404 hydration mismatch (React #418) resolved by conditional hydration.
+- **Switching to English re-applied the active locale prefix** (final review catch): because
+  English lives unprefixed at the root, EN switch targets were indistinguishable from neutral
+  navigation input and were re-prefixed — on any FR/DE page the English switch pointed back at the
+  active locale in both static HTML and live navigation (FR↔DE directions only ever worked by
+  accident). Switchers now pass the target locale explicitly and build hrefs with the deployment
+  base only; the i18n gate pins the regression with static and behavioural →EN coverage.
+- Decorative eyebrow accent bars removed across all pages per the refined hairline construction
+  rule; vestigial `preselectedService` navigation parameter dropped (preselection flows through
+  the `?service=` query string).
 
 ### Preserved
 - All v1.11 interface work, the Technical Editorial design, both themes, the preview-only honest

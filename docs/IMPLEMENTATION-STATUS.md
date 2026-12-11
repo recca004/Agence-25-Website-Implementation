@@ -46,6 +46,13 @@ Validation gates: acceptance gate 0 failures across 55 probed routes (all langua
 for EN); i18n gate 0 failures across 54 localized routes; complete link audit green; backend
 58/58; PHP boundary 33/33. Details in the v2.0-rc.1 final report.
 
+Final-review corrections after the first rc.1 build: switching **to** English from a localized
+page re-applied the active locale prefix (unprefixed EN targets are indistinguishable from
+neutral navigation input — FR↔DE only worked by accident). Fixed at the source with explicit
+target-locale disambiguation in both the static hrefs and the SPA pipeline, pinned by new i18n
+gate coverage. Decorative eyebrow accent bars removed per the refined hairline construction
+rule. Both corrections validated: acceptance gate 0 failures, i18n gate 0 failures.
+
 ---
 
 ## Previous v1.11.0 implementation summary
