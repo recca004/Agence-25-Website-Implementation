@@ -1,31 +1,16 @@
 import { ArrowRight, ArrowUpRight, Check, Layers, Target, Zap } from 'lucide-react';
-import { sitePath } from '../../utils/navigation';
+import { useI18n } from '../../i18n/I18nContext';
 
 interface AboutTeaserSectionProps {
   onNavigate: (path: string) => void;
 }
 
-const VALUES = [
-  {
-    icon: Target,
-    title: 'Business-focused',
-    description: 'Solutions that create measurable value.',
-  },
-  {
-    icon: Layers,
-    title: 'Hands-on expertise',
-    description: 'Design, development and automation in-house.',
-  },
-  {
-    icon: Zap,
-    title: 'Long-term support',
-    description: 'A reliable partner for your ongoing growth.',
-  },
-];
+const VALUE_ICONS = [Target, Layers, Zap];
 
 export function AboutTeaserSection({
   onNavigate,
 }: AboutTeaserSectionProps) {
+  const { t, url } = useI18n();
   return (
     <section
       id="about"
@@ -38,7 +23,7 @@ export function AboutTeaserSection({
           <div className="lg:col-span-7 space-y-6">
             <div className="flex items-center gap-3">
               <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                05 / ABOUT US
+                {t.home.about.eyebrow}
               </p>
               <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
             </div>
@@ -48,27 +33,23 @@ export function AboutTeaserSection({
               className="font-extrabold tracking-[-0.03em] leading-[1.05]"
               style={{ fontSize: 'var(--h2-size)' }}
             >
-              <span className="block text-[var(--theme-text)]">Your digital partner</span>
-              <span className="block text-[var(--theme-accent)]">for ambitious projects.</span>
+              <span className="block text-[var(--theme-text)]">{t.home.about.titleA}</span>
+              <span className="block text-[var(--theme-accent)]">{t.home.about.titleB}</span>
             </h2>
 
             <div className="space-y-4 text-[var(--theme-text-secondary)] text-base leading-[1.55] max-w-2xl">
               <p>
-                Agence 25 is an independent digital agency based in Zürich. We help businesses
-                design, build and grow modern websites, online booking systems, e-commerce stores
-                and AI automations that deliver real results.
+                {t.home.about.bodyA}
               </p>
               <p>
-                Founded in 2024, Agence 25 brings together design, technology and business
-                understanding. We work closely with our clients, from the first conversation to
-                long-term support.
+                {t.home.about.bodyB}
               </p>
             </div>
 
             {/* 3 Values separated by 1px rules */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4 border-t border-[var(--theme-border)]">
-              {VALUES.map((val) => {
-                const Icon = val.icon;
+              {t.home.about.values.map((val, valIdx) => {
+                const Icon = VALUE_ICONS[valIdx];
                 return (
                   <div
                     key={val.title}
@@ -89,26 +70,26 @@ export function AboutTeaserSection({
             {/* Actions */}
             <div className="flex flex-wrap items-center gap-5 pt-2">
               <a
-                href={sitePath('/start-a-project/')}
+                href={url('/start-a-project/')}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('/start-a-project/');
                 }}
                 className="inline-flex items-center gap-2 min-h-[48px] px-7 py-3 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-sm font-semibold transition-colors cursor-pointer"
               >
-                <span>Start a project</span>
+                <span>{t.home.about.startProject}</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
 
               <a
-                href={sitePath('/about/')}
+                href={url('/about/')}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('/about/');
                 }}
                 className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-[var(--theme-text)] hover:text-[var(--theme-accent-text)] transition-colors"
               >
-                <span>Meet Mario, founder of Agence 25</span>
+                <span>{t.home.about.meetMario}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
@@ -121,32 +102,25 @@ export function AboutTeaserSection({
                 <div>
                   <div className="text-2xl font-extrabold">Mario</div>
                   <div className="font-label uppercase text-[var(--theme-text-secondary)] mt-1">
-                    Founder &amp; Director
+                    {t.home.about.founderRole}
                   </div>
                 </div>
                 <span className="font-label uppercase text-[var(--theme-accent-text)]">
-                  Zürich · Est. 2024
+                  {t.home.about.founderMeta}
                 </span>
               </div>
 
               <p className="text-sm text-[var(--theme-text-secondary)] leading-[1.55]">
-                You work directly with the person planning, designing, and building your website—in
-                German, French, or English.
+                {t.home.about.founderNote}
               </p>
 
               <ul className="space-y-3 text-sm text-[var(--theme-text-secondary)] pt-2 border-t border-[var(--theme-border)]">
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[var(--theme-accent-text)] shrink-0" aria-hidden="true" />
-                  <span>Web Design &amp; Development</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[var(--theme-accent-text)] shrink-0" aria-hidden="true" />
-                  <span>Digital Automation &amp; AI</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[var(--theme-accent-text)] shrink-0" aria-hidden="true" />
-                  <span>Business Growth</span>
-                </li>
+                {t.home.about.founderSkills.map((skill) => (
+                  <li key={skill} className="flex items-center gap-2.5">
+                    <Check className="w-4 h-4 text-[var(--theme-accent-text)] shrink-0" aria-hidden="true" />
+                    <span>{skill}</span>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>

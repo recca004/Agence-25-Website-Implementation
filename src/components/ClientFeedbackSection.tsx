@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import { sitePath } from '../utils/navigation';
+import { useI18n } from '../i18n/I18nContext';
 
 export interface ApprovedTestimonial {
   quote: string;
@@ -22,6 +22,7 @@ export function ClientFeedbackSection({
   onNavigate,
   sectionNumber = '05',
 }: ClientFeedbackSectionProps) {
+  const { t, url } = useI18n();
   if (testimonials.length === 0) {
     return null;
   }
@@ -38,7 +39,7 @@ export function ClientFeedbackSection({
         <div className="max-w-2xl space-y-3 mb-10">
           <div className="flex items-center gap-3">
             <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-              {sectionNumber} / A CLIENT’S VIEW
+              {sectionNumber} / {t.home.feedback.eyebrow}
             </p>
             <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
           </div>
@@ -47,8 +48,8 @@ export function ClientFeedbackSection({
             className="font-extrabold tracking-[-0.03em] leading-[1.05]"
             style={{ fontSize: 'var(--h2-size)' }}
           >
-            <span className="text-[var(--theme-text)]">A client’s </span>
-            <span className="text-[var(--theme-accent)]">view.</span>
+            <span className="text-[var(--theme-text)]">{t.home.feedback.titleA}</span>
+            <span className="text-[var(--theme-accent)]">{t.home.feedback.titleB}</span>
           </h2>
         </div>
 
@@ -56,7 +57,7 @@ export function ClientFeedbackSection({
           <div className="lg:col-span-6 space-y-3">
             <div className="overflow-hidden border border-[var(--theme-border)] bg-[var(--theme-surface)]">
               <img
-                src={sitePath(item.projectImage)}
+                src={url(item.projectImage)}
                 alt={item.projectImageAlt}
                 loading="lazy"
                 decoding="async"
@@ -73,14 +74,14 @@ export function ClientFeedbackSection({
                 </div>
               </div>
               <a
-                href={sitePath(item.projectRoute)}
+                href={url(item.projectRoute)}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate(item.projectRoute);
                 }}
                 className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 border border-[var(--theme-border)] hover:border-[var(--theme-accent)] bg-[var(--theme-surface)] text-[var(--theme-accent-text)] hover:bg-[var(--theme-surface-alt)] text-xs font-semibold transition-colors"
               >
-                <span>View the project</span>
+                <span>{t.home.feedback.viewProject}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             </div>

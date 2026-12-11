@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowUpRight, CheckCircle2, ShieldCheck } from 'lucide-react';
-import { DETAILED_PROCESS_STAGES } from '../data/process';
-import { sitePath } from '../utils/navigation';
+import { getDetailedProcessStages } from '../data/process';
+import { useI18n } from '../i18n/I18nContext';
 import { ParticleFieldBackdrop } from '../components/artwork/ParticleFieldBackdrop';
 
 interface ProcessPageProps {
@@ -8,6 +8,8 @@ interface ProcessPageProps {
 }
 
 export function ProcessPage({ onNavigate }: ProcessPageProps) {
+  const { locale, t, url } = useI18n();
+  const stages = getDetailedProcessStages(locale);
   return (
     <main
       id="main-content"
@@ -22,7 +24,7 @@ export function ProcessPage({ onNavigate }: ProcessPageProps) {
           <div className="lg:col-span-7 space-y-4">
             <div className="flex items-center gap-3">
               <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                04 / PROCESS
+                {t.pages.process.eyebrow}
               </p>
               <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
             </div>
@@ -32,23 +34,21 @@ export function ProcessPage({ onNavigate }: ProcessPageProps) {
               className="font-extrabold tracking-[-0.03em] leading-[1.05]"
               style={{ fontSize: 'var(--h1-size)' }}
             >
-              <span className="block text-[var(--theme-text)]">A clear process</span>
-              <span className="block text-[var(--theme-accent)]">from idea to impact.</span>
+              <span className="block text-[var(--theme-text)]">{t.pages.process.titleA}</span>
+              <span className="block text-[var(--theme-accent)]">{t.pages.process.titleB}</span>
             </h1>
           </div>
 
           <div className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-[var(--theme-border)]">
             <p className="text-[var(--theme-text-secondary)] text-base leading-[1.55] max-w-md">
-              A structured and collaborative approach that turns your goals into a high-performing
-              digital solution—with clear review points, direct feedback, and agreed support after
-              launch.
+              {t.pages.process.intro}
             </p>
           </div>
         </div>
       </section>
 
       {/* Five Stages — Numbered editorial rows */}
-      <section aria-label="Five project stages" className="section relative overflow-hidden">
+      <section aria-label={t.pages.process.stagesAria} className="section relative overflow-hidden">
         <ParticleFieldBackdrop
           variant="orbital"
           density={0.35}
@@ -58,7 +58,7 @@ export function ProcessPage({ onNavigate }: ProcessPageProps) {
         />
         <div className="container-standard relative z-10">
           <div className="process-page-timeline border-b border-[var(--theme-border)]">
-            {DETAILED_PROCESS_STAGES.map((stage) => (
+            {stages.map((stage) => (
               <article
                 key={stage.step}
                 data-process-step
@@ -66,7 +66,7 @@ export function ProcessPage({ onNavigate }: ProcessPageProps) {
               >
                 <div className="lg:col-span-5 space-y-3">
                   <span className="font-label uppercase text-[var(--theme-accent-text)] tabular-nums block">
-                    Stage {stage.step}
+                    {t.pages.process.stageLabel}{stage.step}
                   </span>
                   <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
                     {stage.title}
@@ -79,7 +79,7 @@ export function ProcessPage({ onNavigate }: ProcessPageProps) {
                 <div className="lg:col-span-7 space-y-5">
                   <div>
                     <h3 className="font-label uppercase text-[var(--theme-text-secondary)] mb-3">
-                      What to expect
+                      {t.pages.process.whatToExpect}
                     </h3>
                     <ul className="space-y-2.5">
                       {stage.clientExpectations.map((item) => (
@@ -113,44 +113,43 @@ export function ProcessPage({ onNavigate }: ProcessPageProps) {
           <div className="lg:col-span-7 space-y-4">
             <div className="inline-flex items-center gap-2 text-[var(--theme-accent-text)] font-label uppercase">
               <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-              <span>Working together</span>
+              <span>{t.pages.process.togetherEyebrow}</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold">
-              My goal is to keep you informed about what happens next.
+              {t.pages.process.togetherTitle}
             </h2>
             <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55] max-w-2xl">
-              From initial intake and concept review to launch sign-off and ongoing support,
-              feedback is built into every stage before development or changes move forward.
+              {t.pages.process.togetherBody}
             </p>
             <div className="pt-2 flex flex-wrap gap-4">
               <a
-                href={sitePath('/about/#working-together')}
+                href={url('/about/#working-together')}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('/about/#working-together');
                 }}
                 className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-[var(--theme-surface)] border border-[var(--theme-border)] hover:border-[var(--theme-accent)] text-sm font-semibold text-[var(--theme-text)] hover:text-[var(--theme-accent-text)] transition-colors"
               >
-                <span>How collaboration works</span>
+                <span>{t.pages.process.collaborationCta}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
           </div>
 
           <div className="lg:col-span-5 bg-[var(--theme-surface)] border border-[var(--theme-border)] p-7 space-y-4">
-            <h3 className="text-xl font-extrabold">Ready to start Stage 01?</h3>
+            <h3 className="text-xl font-extrabold">{t.pages.process.readyTitle}</h3>
             <p className="text-sm text-[var(--theme-text-secondary)] leading-[1.55]">
-              Share a few details about your goals and what you’d like to build or improve.
+              {t.pages.process.readyBody}
             </p>
             <a
-              href={sitePath('/start-a-project/')}
+              href={url('/start-a-project/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/start-a-project/');
               }}
               className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-sm font-semibold transition-colors"
             >
-              <span>Start a project</span>
+              <span>{t.pages.shared.startProject}</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>

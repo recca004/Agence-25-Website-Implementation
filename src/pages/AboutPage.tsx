@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { PROJECTS } from '../data/projects';
-import { ABOUT_COLLABORATION_STEPS } from '../data/process';
-import { sitePath } from '../utils/navigation';
+import { getProjects } from '../data/projects';
+import { getAboutCollaborationSteps } from '../data/process';
+import { useI18n } from '../i18n/I18nContext';
 import {
   ApprovedTestimonial,
   ClientFeedbackSection,
@@ -14,38 +14,12 @@ interface AboutPageProps {
 // Keep empty until the owner supplies a verified client quote.
 const APPROVED_TESTIMONIALS: ApprovedTestimonial[] = [];
 
-const AUDIENCES = [
-  {
-    number: '01',
-    title: 'Practices & wellness',
-    description:
-      'Help patients find the right treatment, read clear practice information, and book appointments online.',
-    projectId: 'tcm' as const,
-  },
-  {
-    number: '02',
-    title: 'Shops & e-commerce',
-    description:
-      'Make it straightforward for customers to browse products, place orders, and pay securely.',
-    projectId: null,
-  },
-  {
-    number: '03',
-    title: 'Local businesses & services',
-    description:
-      'Present your services clearly, build confidence early, and make requesting a quote or contacting you simple.',
-    projectId: 'samaritains' as const,
-  },
-];
-
-const INDUSTRIES = [
-  'Beauty & personal care',
-  'Health & wellness',
-  'E-commerce & retail',
-  'Local businesses',
-];
+const AUDIENCE_PROJECT_IDS: ('tcm' | null | 'samaritains')[] = ['tcm', null, 'samaritains'];
 
 export function AboutPage({ onNavigate }: AboutPageProps) {
+  const { locale, t, url } = useI18n();
+  const projects = getProjects(locale);
+  const collabSteps = getAboutCollaborationSteps(locale);
   const contactSectionNumber = APPROVED_TESTIMONIALS.length > 0 ? '06' : '05';
 
   const scrollToEnquiry = () => {
@@ -71,7 +45,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           <div className="lg:col-span-7 space-y-6">
             <div className="flex items-center gap-3">
               <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                01 / ABOUT AGENCE 25
+                {t.pages.about.heroEyebrow}
               </p>
               <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
             </div>
@@ -81,8 +55,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               className="font-extrabold tracking-[-0.03em] leading-[1.05]"
               style={{ fontSize: 'var(--h1-size)' }}
             >
-              <span className="text-[var(--theme-text)]">Meet Mario, founder of </span>
-              <span className="text-[var(--theme-accent)]">Agence 25.</span>
+              <span className="text-[var(--theme-text)]">{t.pages.about.heroTitleLead}</span>
+              <span className="text-[var(--theme-accent)]">{t.pages.about.heroTitleAccent}</span>
             </h1>
 
             <div className="pt-2">
@@ -91,7 +65,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 onClick={scrollToEnquiry}
                 className="inline-flex items-center gap-2 min-h-[48px] px-7 py-3 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-sm sm:text-base font-semibold transition-colors cursor-pointer"
               >
-                <span>Tell Mario about your project</span>
+                <span>{t.pages.about.heroCta}</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
@@ -100,28 +74,26 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           <div className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-[var(--theme-border)] space-y-6">
             <div className="space-y-4 text-[var(--theme-text-secondary)] text-base leading-[1.55]">
               <p>
-                Hi, I’m Mario, the founder of Agence 25, based in Zürich. I help businesses create
-                websites, online stores, booking systems, and AI automation, with a personal,
-                hands-on approach.
+                {t.pages.about.heroBodyA}
               </p>
               <p>
-                I founded Agence 25 in 2024. You can speak with me in German, French, or English.
+                {t.pages.about.heroBodyB}
               </p>
             </div>
 
             <dl className="grid grid-cols-3 gap-4 pt-5 border-t border-[var(--theme-border)]">
               <div>
-                <dt className="font-label uppercase text-[var(--theme-text-muted)]">Location</dt>
+                <dt className="font-label uppercase text-[var(--theme-text-muted)]">{t.pages.about.locationLabel}</dt>
                 <dd className="text-sm font-semibold text-[var(--theme-text)] mt-1">Zürich</dd>
               </div>
               <div>
-                <dt className="font-label uppercase text-[var(--theme-text-muted)]">Founded</dt>
+                <dt className="font-label uppercase text-[var(--theme-text-muted)]">{t.pages.about.foundedLabel}</dt>
                 <dd className="text-sm font-semibold text-[var(--theme-text)] mt-1 tabular-nums">
                   2024
                 </dd>
               </div>
               <div>
-                <dt className="font-label uppercase text-[var(--theme-text-muted)]">Languages</dt>
+                <dt className="font-label uppercase text-[var(--theme-text-muted)]">{t.pages.about.languagesLabel}</dt>
                 <dd className="text-sm font-semibold text-[var(--theme-text)] mt-1">
                   DE / FR / EN
                 </dd>
@@ -143,7 +115,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           <div className="lg:col-span-5 space-y-3">
             <div className="flex items-center gap-3">
               <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                02 / MY STORY
+                {t.pages.about.storyEyebrow}
               </p>
               <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
             </div>
@@ -153,31 +125,25 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               className="font-extrabold tracking-[-0.03em] leading-[1.05]"
               style={{ fontSize: 'var(--h2-size)' }}
             >
-              <span className="block text-[var(--theme-text)]">Why I started</span>
-              <span className="block text-[var(--theme-accent)]">Agence 25.</span>
+              <span className="block text-[var(--theme-text)]">{t.pages.about.storyTitleA}</span>
+              <span className="block text-[var(--theme-accent)]">{t.pages.about.storyTitleB}</span>
             </h2>
           </div>
 
           <div className="lg:col-span-7 space-y-6 max-w-2xl">
             <div className="space-y-4 text-[var(--theme-text-secondary)] text-base leading-[1.55]">
               <p>
-                Many business owners end up coordinating separate freelancers or waiting through slow
-                agency handoffs just to get a dependable website online. I launched Agence 25 in
-                2024 so you can work directly with the person planning, designing, and building your
-                solution.
+                {t.pages.about.storyBodyA}
               </p>
               <p>
-                My focus is bringing clear visual design, clean engineering, and practical business
-                priorities together—creating websites and workflows that work reliably and deliver
-                real day-to-day value.
+                {t.pages.about.storyBodyB}
               </p>
             </div>
 
             <div className="border-l-2 border-[var(--color-brand)] bg-[var(--theme-surface-alt)] p-6 space-y-1.5">
-              <h3 className="text-base font-extrabold text-[var(--theme-text)]">What drives me?</h3>
+              <h3 className="text-base font-extrabold text-[var(--theme-text)]">{t.pages.about.drivesTitle}</h3>
               <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55]">
-                Working directly with business owners, understanding their goals, and turning them
-                into clear, practical digital solutions.
+                {t.pages.about.drivesBody}
               </p>
             </div>
           </div>
@@ -197,7 +163,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             <div className="lg:col-span-7 space-y-3">
               <div className="flex items-center gap-3">
                 <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  03 / WHO I WORK WITH
+                  {t.pages.about.whoEyebrow}
                 </p>
                 <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
               </div>
@@ -207,26 +173,24 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 className="font-extrabold tracking-[-0.03em] leading-[1.05]"
                 style={{ fontSize: 'var(--h2-size)' }}
               >
-                <span className="block text-[var(--theme-text)]">I work with businesses</span>
+                <span className="block text-[var(--theme-text)]">{t.pages.about.whoTitleA}</span>
                 <span className="block text-[var(--theme-accent)]">
-                  that want a stronger online presence.
+                  {t.pages.about.whoTitleB}
                 </span>
               </h2>
             </div>
 
             <div className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-[var(--theme-border)]">
               <p className="text-[var(--theme-text-secondary)] text-base leading-[1.55] max-w-md">
-                Different businesses, similar priorities: be easy to find, earn visitor trust, and
-                make the next step simple for customers.
+                {t.pages.about.whoIntro}
               </p>
             </div>
           </div>
 
           <div className="hairline-grid bg-[var(--theme-border)] border border-[var(--theme-border)] grid-cols-1 md:grid-cols-3">
-            {AUDIENCES.map((item) => {
-              const proj = item.projectId
-                ? PROJECTS.find((p) => p.id === item.projectId)
-                : undefined;
+            {t.pages.about.audiences.map((item, audIdx) => {
+              const projectId = AUDIENCE_PROJECT_IDS[audIdx];
+              const proj = projectId ? projects.find((p) => p.id === projectId) : undefined;
               return (
                 <article
                   key={item.title}
@@ -236,7 +200,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                     {proj ? (
                       <div className="aspect-[16/10] bg-[var(--theme-background)] overflow-hidden border-b border-[var(--theme-border)]">
                         <img
-                          src={sitePath(proj.image)}
+                          src={url(proj.image)}
                           alt={proj.imageAlt}
                           loading="lazy"
                           decoding="async"
@@ -246,17 +210,17 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                     ) : (
                       <div className="aspect-[16/10] bg-[var(--theme-surface-alt)] text-[var(--theme-text)] p-7 flex flex-col justify-between border-b border-[var(--theme-border)]">
                         <span className="font-label uppercase text-[var(--theme-accent-text)]">
-                          Custom online stores
+                          {t.pages.about.storeCardLabel}
                         </span>
                         <p className="text-lg font-extrabold leading-[1.2] text-[var(--theme-text)]">
-                          Structured product discovery, clear pricing, and seamless checkout.
+                          {t.pages.about.storeCardText}
                         </p>
                       </div>
                     )}
 
                     <div className="p-6 sm:p-7 space-y-2.5">
                       <span className="font-label text-[var(--theme-accent-text)] tabular-nums block">
-                        {item.number}
+                        {String(audIdx + 1).padStart(2, '0')}
                       </span>
                       <h3 className="text-xl font-extrabold text-[var(--theme-text)]">
                         {item.title}
@@ -272,9 +236,9 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           </div>
 
           <div className="mt-10 pt-8 border-t border-[var(--theme-border)] flex flex-wrap items-center justify-between gap-4">
-            <span className="font-label uppercase text-[var(--theme-text-muted)]">Industries</span>
+            <span className="font-label uppercase text-[var(--theme-text-muted)]">{t.pages.about.industriesLabel}</span>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-2 text-sm font-semibold text-[var(--theme-text)]">
-              {INDUSTRIES.map((label) => (
+              {t.pages.about.industries.map((label) => (
                 <span key={label}>{label}</span>
               ))}
             </div>
@@ -295,7 +259,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             <div className="lg:col-span-7 space-y-3">
               <div className="flex items-center gap-3">
                 <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  04 / WHAT IT’S LIKE TO WORK WITH ME
+                  {t.pages.about.collabEyebrow}
                 </p>
                 <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
               </div>
@@ -305,32 +269,31 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 className="font-extrabold tracking-[-0.03em] leading-[1.05]"
                 style={{ fontSize: 'var(--h2-size)' }}
               >
-                <span className="block text-[var(--theme-text)]">Working together,</span>
-                <span className="block text-[var(--theme-accent)]">from idea to launch.</span>
+                <span className="block text-[var(--theme-text)]">{t.pages.about.collabTitleA}</span>
+                <span className="block text-[var(--theme-accent)]">{t.pages.about.collabTitleB}</span>
               </h2>
             </div>
 
             <div className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-[var(--theme-border)] space-y-3">
               <p className="text-[var(--theme-text-secondary)] text-base leading-[1.55]">
-                I work closely with you from initial planning through launch and ongoing support,
-                keeping you informed at every milestone.
+                {t.pages.about.collabIntro}
               </p>
               <a
-                href={sitePath('/process/')}
+                href={url('/process/')}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('/process/');
                 }}
                 className="inline-flex items-center gap-2 min-h-[40px] text-sm font-semibold text-[var(--theme-accent-text)] hover:text-[var(--theme-text)] transition-colors"
               >
-                <span>See the detailed five-stage process</span>
+                <span>{t.pages.about.processLink}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
           </div>
 
           <div className="hairline-grid bg-[var(--theme-border)] border border-[var(--theme-border)] grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
-            {ABOUT_COLLABORATION_STEPS.map((step) => (
+            {collabSteps.map((step) => (
               <article
                 key={step.step}
                 className="bg-[var(--theme-surface)] p-6 sm:p-7 flex flex-col gap-4"
@@ -349,46 +312,43 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           <div className="mt-8 hairline-grid bg-[var(--theme-border)] border border-[var(--theme-border)] grid-cols-1 md:grid-cols-3">
             <div className="bg-[var(--theme-surface-alt)] p-6 sm:p-7 space-y-3">
               <p className="font-label uppercase text-[var(--theme-accent-text)]">
-                WHAT MARIO HANDLES
+                {t.pages.about.marioHandlesEyebrow}
               </p>
               <h3 className="text-lg font-extrabold text-[var(--theme-text)]">
-                Strategy, design, and build
+                {t.pages.about.marioHandlesTitle}
               </h3>
               <ul className="list-disc pl-4 space-y-2 text-sm text-[var(--theme-text-secondary)] leading-[1.55]">
-                <li>Project structure, layout concept, and visual design</li>
-                <li>Responsive front-end development and clean code</li>
-                <li>Agreed booking, e-commerce, or workflow integrations</li>
-                <li>Testing, launch preparation, and agreed post-launch care</li>
+                {t.pages.about.marioHandles.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
               </ul>
             </div>
 
             <div className="bg-[var(--theme-surface-alt)] p-6 sm:p-7 space-y-3">
               <p className="font-label uppercase text-[var(--theme-accent-text)]">
-                WHAT YOU PROVIDE
+                {t.pages.about.youProvideEyebrow}
               </p>
               <h3 className="text-lg font-extrabold text-[var(--theme-text)]">
-                Business context and materials
+                {t.pages.about.youProvideTitle}
               </h3>
               <ul className="list-disc pl-4 space-y-2 text-sm text-[var(--theme-text-secondary)] leading-[1.55]">
-                <li>Your goals, services, pricing, and practical priorities</li>
-                <li>Existing website, tool, or hosting access where relevant</li>
-                <li>Text, imagery, and real business information to feature</li>
-                <li>Decisions and feedback at each agreed milestone</li>
+                {t.pages.about.youProvide.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
               </ul>
             </div>
 
             <div className="bg-[var(--theme-surface-alt)] p-6 sm:p-7 space-y-3">
               <p className="font-label uppercase text-[var(--theme-accent-text)]">
-                WHEN YOU REVIEW
+                {t.pages.about.youReviewEyebrow}
               </p>
               <h3 className="text-lg font-extrabold text-[var(--theme-text)]">
-                Clear checkpoints before each step
+                {t.pages.about.youReviewTitle}
               </h3>
               <ul className="list-disc pl-4 space-y-2 text-sm text-[var(--theme-text-secondary)] leading-[1.55]">
-                <li>Scope and schedule agreed before design starts</li>
-                <li>Design concept reviewed before development begins</li>
-                <li>Feedback via comments, call, or shared list incorporated</li>
-                <li>Working preview checked and signed off prior to launch</li>
+                {t.pages.about.youReview.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
               </ul>
             </div>
           </div>
@@ -416,7 +376,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           <div className="lg:col-span-5 space-y-5">
             <div className="flex items-center gap-3">
               <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                {contactSectionNumber} / TALK ABOUT YOUR PROJECT
+                {contactSectionNumber} / {t.pages.about.contactSuffix}
               </p>
               <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
             </div>
@@ -426,50 +386,48 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               className="font-extrabold tracking-[-0.03em] leading-[1.05]"
               style={{ fontSize: 'var(--h2-size)' }}
             >
-              <span className="text-[var(--theme-text)]">Talk about </span>
-              <span className="text-[var(--theme-accent)]">your project.</span>
+              <span className="text-[var(--theme-text)]">{t.pages.shared.talkTitleA}</span>
+              <span className="text-[var(--theme-accent)]">{t.pages.shared.talkTitleB}</span>
             </h2>
 
             <p className="text-[var(--theme-text-secondary)] text-base leading-[1.55] max-w-md">
-              Share what you’d like to improve, and we can talk about how I can help your business
-              move forward.
+              {t.pages.about.contactIntro}
             </p>
 
             <p className="font-label uppercase text-[var(--theme-text-secondary)] pt-2 border-t border-[var(--theme-border)]">
-              Zürich · DE / FR / EN
+              {t.pages.about.contactMeta}
             </p>
           </div>
 
           <div className="lg:col-span-7">
             <div className="bg-[var(--theme-surface)] border border-[var(--theme-border)] p-6 sm:p-10 space-y-5">
               <h3 className="text-xl font-bold text-[var(--theme-text)]">
-                Start with the project enquiry.
+                {t.pages.shared.enquiryPanelTitle}
               </h3>
               <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55] max-w-xl">
-                The dedicated project enquiry covers goals, scope, budget and timing — the details
-                that help us prepare a useful answer before the first conversation.
+                {t.pages.shared.enquiryPanelBody}
               </p>
               <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-2">
                 <a
-                  href={sitePath('/start-a-project/')}
+                  href={url('/start-a-project/')}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('/start-a-project/');
                   }}
                   className="inline-flex items-center justify-center gap-2 min-h-[50px] px-7 py-3 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-base font-semibold transition-colors"
                 >
-                  <span>Start a project</span>
+                  <span>{t.pages.shared.startProject}</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
                 <a
-                  href={sitePath('/contact/')}
+                  href={url('/contact/')}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('/contact/');
                   }}
                   className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-[var(--theme-accent-text)] hover:text-[var(--theme-text)] transition-colors"
                 >
-                  <span>Or send a general message</span>
+                  <span>{t.pages.shared.generalMessage}</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               </div>

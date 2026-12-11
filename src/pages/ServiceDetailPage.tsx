@@ -1,8 +1,8 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { getProjectBySlug } from '../data/projects';
-import { ServiceItem, getServiceById } from '../data/services';
-import { DETAILED_PROCESS_STAGES } from '../data/process';
-import { sitePath } from '../utils/navigation';
+import { ServiceItem, getServices } from '../data/services';
+import { getDetailedProcessStages } from '../data/process';
+import { useI18n } from '../i18n/I18nContext';
 import { Accordion } from '../components/Accordion';
 import { ServiceIllustration } from '../components/artwork/ServiceIllustration';
 
@@ -12,13 +12,17 @@ interface ServiceDetailPageProps {
 }
 
 export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProps) {
+  const { locale, t, url } = useI18n();
+  const allServices = getServices(locale);
   const relatedServices = service.relatedServices
-    .map((id) => getServiceById(id))
+    .map((id) => allServices.find((s) => s.id === id))
     .filter((s): s is ServiceItem => Boolean(s));
 
   const relevantProjects = service.confirmedProjects
-    .map((slug) => getProjectBySlug(slug))
+    .map((slug) => getProjectBySlug(slug, locale))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+  const processStages = getDetailedProcessStages(locale);
 
   const faqItems = service.faqs.map((faq, idx) => ({
     id: `${service.slug}-faq-${idx}`,
@@ -39,7 +43,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
       >
         <div className="container-standard">
           <a
-            href={sitePath('/services/')}
+            href={url('/services/')}
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/services/');
@@ -47,14 +51,14 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
             className="inline-flex items-center gap-2 min-h-[44px] font-label uppercase text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Back to all services</span>
+            <span>{t.pages.serviceDetail.backToServices}</span>
           </a>
 
           <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-5">
               <div className="flex items-center gap-3">
                 <p className="font-label uppercase text-[var(--theme-accent-text)] tabular-nums">
-                  {service.number} / SERVICE OVERVIEW
+                  {service.number} / {t.pages.serviceDetail.overviewSuffix}
                 </p>
                 <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
               </div>
@@ -73,7 +77,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
 
               <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 pt-2">
                 <a
-                  href={sitePath(`/start-a-project/?service=${service.slug}`)}
+                  href={url(`/start-a-project/?service=${service.slug}`)}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate(`/start-a-project/?service=${service.slug}`);
@@ -85,14 +89,14 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
                 </a>
 
                 <a
-                  href={sitePath('/process/')}
+                  href={url('/process/')}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('/process/');
                   }}
                   className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 bg-[var(--theme-surface)] border border-[var(--theme-border)] hover:border-[var(--theme-accent)] text-[var(--theme-text)] text-sm sm:text-base font-semibold transition-colors"
                 >
-                  <span>See our process</span>
+                  <span>{t.pages.shared.seeOurProcess}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               </div>
@@ -129,7 +133,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
 
             <div className="lg:col-span-6 space-y-4">
               <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                PROBLEMS WE SOLVE
+                {t.pages.serviceDetail.problemsEyebrow}
               </p>
               <div className="divide-y divide-[var(--theme-border)] border-y border-[var(--theme-border)]">
                 {service.problemsAndGoals.map((item) => (
@@ -224,21 +228,21 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="space-y-2">
                 <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  RELEVANT EXAMPLES
+                  {t.pages.serviceDetail.examplesEyebrow}
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
-                  Documented project examples
+                  {t.pages.serviceDetail.examplesTitle}
                 </h2>
               </div>
               <a
-                href={sitePath('/work/')}
+                href={url('/work/')}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('/work/');
                 }}
                 className="inline-flex items-center gap-2 min-h-[44px] font-label uppercase text-[var(--theme-accent-text)] hover:text-[var(--theme-text)]"
               >
-                <span>View all projects</span>
+                <span>{t.pages.shared.viewAllProjects}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
@@ -247,7 +251,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
               {relevantProjects.map((proj) => (
                 <a
                   key={proj.id}
-                  href={sitePath(proj.route)}
+                  href={url(proj.route)}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate(proj.route);
@@ -256,7 +260,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
                 >
                   <div className="aspect-[16/10] bg-[var(--theme-background)] overflow-hidden border-b border-[var(--theme-border)]">
                     <img
-                      src={sitePath(proj.image)}
+                      src={url(proj.image)}
                       alt={proj.imageAlt}
                       loading="lazy"
                       decoding="async"
@@ -292,13 +296,13 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
         <div className="container-standard grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 space-y-3">
             <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-              WHAT’S INCLUDED
+              {t.pages.serviceDetail.includedEyebrow}
             </p>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
               {service.whatsIncludedTitle}
             </h2>
             <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55] max-w-md">
-              Exact deliverables are agreed in your project scope before work starts.
+              {t.pages.serviceDetail.includedNote}
             </p>
           </div>
 
@@ -367,27 +371,27 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div className="space-y-1.5">
                   <p className="font-label uppercase text-[var(--theme-accent-text)]">
-                    PROJECT STEPS
+                    {t.pages.serviceDetail.stepsEyebrow}
                   </p>
                   <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--theme-text)]">
-                    Five stages from first conversation to support
+                    {t.pages.serviceDetail.stepsTitle}
                   </h3>
                 </div>
                 <a
-                  href={sitePath('/process/')}
+                  href={url('/process/')}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('/process/');
                   }}
                   className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2 bg-[var(--theme-surface)] border border-[var(--theme-border)] hover:border-[var(--theme-accent)] text-sm font-semibold text-[var(--theme-text)] hover:text-[var(--theme-accent-text)] transition-colors"
                 >
-                  <span>Full process overview</span>
+                  <span>{t.pages.serviceDetail.fullProcess}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               </div>
 
               <div className="hairline-grid bg-[var(--theme-border)] border border-[var(--theme-border)] grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
-                {DETAILED_PROCESS_STAGES.map((stage) => (
+                {processStages.map((stage) => (
                   <div key={stage.step} className="bg-[var(--theme-surface)] p-6 space-y-2">
                     <span className="font-label text-[var(--theme-accent-text)] tabular-nums block">
                       {stage.step}
@@ -412,10 +416,10 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
           <div className="lg:col-span-7 space-y-6">
             <div className="space-y-2">
               <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                FREQUENTLY ASKED QUESTIONS
+                {t.pages.serviceDetail.faqEyebrow}
               </p>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
-                Common questions
+                {t.pages.serviceDetail.faqTitle}
               </h2>
             </div>
             <Accordion items={faqItems} defaultOpenId={faqItems[0]?.id} />
@@ -424,10 +428,10 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-2">
               <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                RELATED SERVICES
+                {t.pages.serviceDetail.relatedEyebrow}
               </p>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
-                Services that pair well
+                {t.pages.serviceDetail.relatedTitle}
               </h2>
             </div>
 
@@ -435,7 +439,7 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
               {relatedServices.map((rel) => (
                 <a
                   key={rel.id}
-                  href={sitePath(rel.route)}
+                  href={url(rel.route)}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate(rel.route);
@@ -468,22 +472,19 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
       <section className="section section-cta bg-[var(--theme-surface-alt)] border-t border-[var(--theme-border)]">
         <div className="container-standard flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-2 max-w-xl">
-            <p className="font-label uppercase text-[var(--theme-accent-text)]">GET STARTED</p>
+            <p className="font-label uppercase text-[var(--theme-accent-text)]">{t.pages.serviceDetail.ctaEyebrow}</p>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
-              Ready to discuss{' '}
-              {service.overviewTitle.replace(/^([A-Z])([a-z]+)/, (_, first, rest) =>
-                `${first.toLowerCase()}${rest}`,
-              )}
+              {t.pages.serviceDetail.ctaTitleLead}
+              {service.overviewTitle}
               ?
             </h2>
             <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55]">
-              Share what you have in mind. We’ll review your project and recommend the next step
-              with no obligation.
+              {t.pages.serviceDetail.ctaBody}
             </p>
           </div>
 
           <a
-            href={sitePath(`/start-a-project/?service=${service.slug}`)}
+            href={url(`/start-a-project/?service=${service.slug}`)}
             onClick={(e) => {
               e.preventDefault();
               onNavigate(`/start-a-project/?service=${service.slug}`);

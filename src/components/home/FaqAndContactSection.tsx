@@ -1,31 +1,16 @@
 import { ArrowUpRight, Calendar, FileCheck2, MessageSquare } from 'lucide-react';
-import { HOME_FAQ } from '../../data/faq';
-import { sitePath } from '../../utils/navigation';
+import { getHomeFaq } from '../../data/faq';
+import { useI18n } from '../../i18n/I18nContext';
 import { Accordion } from '../Accordion';
 
 interface FaqAndContactSectionProps {
   onNavigate: (path: string) => void;
 }
 
-const CONTACT_STEPS = [
-  {
-    icon: MessageSquare,
-    title: '1. You send your enquiry',
-    detail: 'Share a few details about your project.',
-  },
-  {
-    icon: Calendar,
-    title: '2. We discuss your goals',
-    detail: 'A short call or message to understand your needs.',
-  },
-  {
-    icon: FileCheck2,
-    title: '3. You get a clear proposal',
-    detail: 'A project plan, estimated timeline and clear pricing, where a proposal is appropriate.',
-  },
-];
+const STEP_ICONS = [MessageSquare, Calendar, FileCheck2];
 
 export function FaqAndContactSection({ onNavigate }: FaqAndContactSectionProps) {
+  const { locale, t, url } = useI18n();
   return (
     <section
       id="faq"
@@ -39,7 +24,7 @@ export function FaqAndContactSection({ onNavigate }: FaqAndContactSectionProps) 
             <div className="space-y-3">
               <div className="flex items-center gap-3">
                 <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  06 / FAQ
+                  {t.home.faq.eyebrow}
                 </p>
                 <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
               </div>
@@ -48,15 +33,15 @@ export function FaqAndContactSection({ onNavigate }: FaqAndContactSectionProps) 
                 className="font-extrabold tracking-[-0.03em] leading-[1.05]"
                 style={{ fontSize: 'var(--h2-size)' }}
               >
-                <span className="text-[var(--theme-text)]">Frequently asked </span>
-                <span className="text-[var(--theme-accent)]">questions.</span>
+                <span className="text-[var(--theme-text)]">{t.home.faq.titleA}</span>
+                <span className="text-[var(--theme-accent)]">{t.home.faq.titleB}</span>
               </h2>
               <p className="text-[var(--theme-text-secondary)] text-base leading-[1.55]">
-                Quick answers to the questions we hear most often.
+                {t.home.faq.intro}
               </p>
             </div>
 
-            <Accordion items={HOME_FAQ} defaultOpenId="cost" />
+            <Accordion items={getHomeFaq(locale)} defaultOpenId="cost" />
           </div>
 
           {/* Right: Contact Panel (5 cols) */}
@@ -67,25 +52,24 @@ export function FaqAndContactSection({ onNavigate }: FaqAndContactSectionProps) 
             <div className="space-y-3">
               <div className="flex items-center gap-3">
                 <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  GET IN TOUCH
+                  {t.home.faq.contactEyebrow}
                 </p>
                 <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
               </div>
 
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] leading-[1.05]">
-                <span className="block text-[var(--theme-text)]">Let’s build</span>
-                <span className="block text-[var(--theme-accent)]">your next project.</span>
+                <span className="block text-[var(--theme-text)]">{t.home.faq.contactTitleA}</span>
+                <span className="block text-[var(--theme-accent)]">{t.home.faq.contactTitleB}</span>
               </h2>
 
               <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55]">
-                Tell us about your idea, your goals and what you need. We’ll get back to you with
-                a clear next step.
+                {t.home.faq.contactIntro}
               </p>
             </div>
 
             <div className="space-y-4 pt-2 border-t border-[var(--theme-border)]">
-              {CONTACT_STEPS.map((step) => {
-                const Icon = step.icon;
+              {t.home.faq.steps.map((step, stepIdx) => {
+                const Icon = STEP_ICONS[stepIdx];
                 return (
                   <div key={step.title} className="flex items-start gap-3.5 pt-2">
                     <span className="w-10 h-10 rounded-none bg-[var(--theme-surface-alt)] border border-[var(--theme-border)] inline-flex items-center justify-center shrink-0 text-[var(--theme-accent-text)]">
@@ -106,20 +90,19 @@ export function FaqAndContactSection({ onNavigate }: FaqAndContactSectionProps) 
 
             <div className="pt-2 space-y-3">
               <a
-                href={sitePath('/start-a-project/')}
+                href={url('/start-a-project/')}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('/start-a-project/');
                 }}
                 className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-base font-semibold px-6 py-3 transition-colors duration-200 cursor-pointer"
               >
-                <span>Start a project</span>
+                <span>{t.home.faq.startProject}</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
 
               <p className="text-xs text-[var(--theme-text-secondary)] text-center leading-relaxed">
-                The project enquiry covers goals, scope, budget and timing — we’ll review your
-                project and get in touch about the next steps.
+                {t.home.faq.note}
               </p>
             </div>
           </div>

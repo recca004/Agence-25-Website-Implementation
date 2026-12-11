@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { HOME_SERVICES_ORDER, SERVICES } from '../../data/services';
-import { sitePath } from '../../utils/navigation';
+import { HOME_SERVICES_ORDER, getServices } from '../../data/services';
+import { useI18n } from '../../i18n/I18nContext';
 import { ServiceIllustration } from '../artwork/ServiceIllustration';
 import { ParticleFieldBackdrop } from '../artwork/ParticleFieldBackdrop';
 
@@ -9,10 +9,12 @@ interface ServicesSectionProps {
 }
 
 export function ServicesSection({ onNavigate }: ServicesSectionProps) {
+  const { locale, t, url } = useI18n();
+  const services = getServices(locale);
   const mainServices = HOME_SERVICES_ORDER.map(
-    (id) => SERVICES.find((s) => s.id === id)!,
+    (id) => services.find((s) => s.id === id)!,
   );
-  const maintenance = SERVICES.find((s) => s.id === 'maintenance')!;
+  const maintenance = services.find((s) => s.id === 'maintenance')!;
 
   return (
     <section
@@ -33,7 +35,7 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
           <div className="lg:col-span-7 space-y-3">
             <div className="flex items-center gap-3">
               <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                03 / SERVICES
+                {t.home.services.eyebrow}
               </p>
               <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
             </div>
@@ -42,24 +44,24 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
               className="font-extrabold tracking-[-0.03em] leading-[1.05]"
               style={{ fontSize: 'var(--h2-size)' }}
             >
-              <span className="block text-[var(--theme-text)]">From strategy to</span>
-              <span className="block text-[var(--theme-accent)]">launch and beyond.</span>
+              <span className="block text-[var(--theme-text)]">{t.home.services.titleA}</span>
+              <span className="block text-[var(--theme-accent)]">{t.home.services.titleB}</span>
             </h2>
           </div>
 
           <div className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-[var(--theme-border)] space-y-5">
             <p className="text-[var(--theme-text-secondary)] text-base leading-[1.55] max-w-md">
-              We design, build and grow digital solutions that create real business impact.
+              {t.home.services.intro}
             </p>
             <a
-              href={sitePath('/services/')}
+              href={url('/services/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/services/');
               }}
               className="inline-flex items-center gap-2 min-h-[46px] px-6 py-2.5 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-sm font-semibold transition-colors"
             >
-              <span>Our services</span>
+              <span>{t.home.services.cta}</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
@@ -90,7 +92,7 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
               </p>
 
               <a
-                href={sitePath(svc.route)}
+                href={url(svc.route)}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate(svc.route);
@@ -124,7 +126,7 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
             <ServiceIllustration service="maintenance" size="compact" />
           </div>
           <a
-            href={sitePath(maintenance.route)}
+            href={url(maintenance.route)}
             onClick={(e) => {
               e.preventDefault();
               onNavigate(maintenance.route);
@@ -140,43 +142,18 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
         <div className="mt-10 pt-8 border-t border-[var(--theme-border)] space-y-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-              CHOOSE BY BUSINESS GOAL
+              {t.home.services.goalsEyebrow}
             </p>
             <p className="text-sm text-[var(--theme-text-secondary)]">
-              Find the right starting point for what your customers need to do.
+              {t.home.services.goalsIntro}
             </p>
           </div>
 
           <div className="hairline-grid bg-[var(--theme-border)] border border-[var(--theme-border)] grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                sector: 'Beauty & personal care',
-                goal: 'Help customers compare services, see prices, and book with a stylist or practitioner.',
-                cta: 'Online booking',
-                href: '/services/online-booking/',
-              },
-              {
-                sector: 'Health & wellness',
-                goal: 'Help visitors understand a service, choose a practitioner, and find an appointment.',
-                cta: 'Online booking',
-                href: '/services/online-booking/',
-              },
-              {
-                sector: 'Retail & e-commerce',
-                goal: 'Help shoppers find products and complete a purchase, including on mobile.',
-                cta: 'E-commerce',
-                href: '/services/e-commerce/',
-              },
-              {
-                sector: 'Local service businesses',
-                goal: 'Help customers check services and coverage, review past work, and request a quote.',
-                cta: 'Website design & redesign',
-                href: '/services/web-design/',
-              },
-            ].map((item) => (
+            {t.home.services.goals.map((item) => (
               <a
                 key={item.sector}
-                href={sitePath(item.href)}
+                href={url(item.href)}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate(item.href);

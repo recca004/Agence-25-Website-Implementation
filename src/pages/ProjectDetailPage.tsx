@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
-import { PROJECTS, ProjectItem, EvidenceStatus } from '../data/projects';
-import { getServiceBySlug } from '../data/services';
-import { sitePath } from '../utils/navigation';
+import { getProjects, ProjectItem, EvidenceStatus } from '../data/projects';
+import { getServices } from '../data/services';
+import { useI18n } from '../i18n/I18nContext';
 
 interface ProjectDetailPageProps {
   project: ProjectItem;
@@ -9,11 +9,13 @@ interface ProjectDetailPageProps {
 }
 
 export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProps) {
+  const { locale, t, url } = useI18n();
+  const services = getServices(locale);
   const confirmedServices = project.confirmedServices
-    .map((slug) => getServiceBySlug(slug))
+    .map((slug) => services.find((s) => s.slug === slug))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
-  const relatedProjects = PROJECTS.filter((p) => p.slug !== project.slug);
+  const relatedProjects = getProjects(locale).filter((p) => p.slug !== project.slug);
   // Section numbering follows the shared case-study structure:
   // goal, solution, scope, design, visitor capabilities, evidence.
   let sectionCounter = 0;
@@ -31,20 +33,12 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
     'confirmed-fact': null,
     'observable-feature': null,
     'confirmed-decision': null,
-    'retrospective-analysis': 'Retrospective analysis — written after the project, not an original artifact.',
-    'intended-benefit': 'Intended benefit — a goal, not a measured result.',
+    'retrospective-analysis': t.pages.projectDetail.evidenceFraming.retrospective,
+    'intended-benefit': t.pages.projectDetail.evidenceFraming.intendedBenefit,
     'test-result': null,
     'measured-outcome': null,
   };
-  const evidenceStageLabel: Record<string, string> = {
-    problem: 'ORIGINAL PROBLEM',
-    evidence: 'AVAILABLE EVIDENCE',
-    hypothesis: 'DESIGN HYPOTHESIS',
-    exploration: 'EXPLORED APPROACHES',
-    decision: 'DESIGN DECISION',
-    testing: 'TESTING & VALIDATION',
-    outcome: 'OUTCOME MEASUREMENT',
-  };
+  const evidenceStageLabel = t.pages.projectDetail.stageLabels;
 
   return (
     <main
@@ -59,7 +53,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
         <div className="container-wide space-y-10">
           <div>
             <a
-              href={sitePath('/work/')}
+              href={url('/work/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/work/');
@@ -67,7 +61,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
               className="inline-flex items-center gap-2 min-h-[44px] font-label uppercase text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-              <span>Back to all projects</span>
+              <span>{t.pages.projectDetail.backToProjects}</span>
             </a>
           </div>
 
@@ -91,17 +85,17 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
 
               <dl className="grid grid-cols-2 gap-4 pt-5 border-t border-[var(--theme-border)] text-sm">
                 <div>
-                  <dt className="font-label uppercase text-[var(--theme-text-muted)]">Client</dt>
+                  <dt className="font-label uppercase text-[var(--theme-text-muted)]">{t.pages.projectDetail.clientLabel}</dt>
                   <dd className="font-semibold text-[var(--theme-text)] mt-1">{project.client}</dd>
                 </div>
                 <div>
-                  <dt className="font-label uppercase text-[var(--theme-text-muted)]">Industry</dt>
+                  <dt className="font-label uppercase text-[var(--theme-text-muted)]">{t.pages.projectDetail.industryLabel}</dt>
                   <dd className="font-semibold text-[var(--theme-text)] mt-1">{project.industry}</dd>
                 </div>
                 {project.location && (
                   <div>
                     <dt className="font-label uppercase text-[var(--theme-text-muted)]">
-                      Location
+                      {t.pages.projectDetail.locationLabel}
                     </dt>
                     <dd className="font-semibold text-[var(--theme-text)] mt-1">
                       {project.location}
@@ -114,7 +108,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
             <div className="lg:col-span-7">
               <div className="overflow-hidden border border-[var(--theme-border)] bg-[var(--theme-surface)]">
                 <img
-                  src={sitePath(project.image)}
+                  src={url(project.image)}
                   alt={project.imageAlt}
                   className="w-full h-auto block object-cover"
                 />
@@ -131,10 +125,10 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
             {project.businessChallenge && (
               <div className="space-y-3">
                 <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  {goalNumber} / SUPPORTED PROJECT GOAL
+                  {goalNumber} / {t.pages.projectDetail.goalEyebrow}
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
-                  Project goal
+                  {t.pages.projectDetail.goalTitle}
                 </h2>
                 <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55] max-w-2xl">
                   {project.businessChallenge}
@@ -144,10 +138,10 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
 
             <div className="space-y-3 pt-8 border-t border-[var(--theme-border)]">
               <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                {solutionNumber} / CONFIRMED SCOPE &amp; OBSERVABLE FEATURES
+                {solutionNumber} / {t.pages.projectDetail.solutionEyebrow}
               </p>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
-                Solution provided
+                {t.pages.projectDetail.solutionTitle}
               </h2>
               <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55] max-w-2xl">
                 {project.solutionProvided}
@@ -156,10 +150,10 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
 
             <div className="space-y-4 pt-8 border-t border-[var(--theme-border)]">
               <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                {scopeNumber} / PROJECT SCOPE &amp; MARIO’S ROLE
+                {scopeNumber} / {t.pages.projectDetail.scopeEyebrow}
               </p>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
-                Scope &amp; deliverables
+                {t.pages.projectDetail.scopeTitle}
               </h2>
               <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55] max-w-2xl">
                 {project.roleSummary}
@@ -179,16 +173,16 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
             {project.designDecision && (
               <div className="space-y-5 pt-8 border-t border-[var(--theme-border)]">
                 <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  {decisionNumber} / DESIGN &amp; IMPLEMENTATION
+                  {decisionNumber} / {t.pages.projectDetail.decisionEyebrow}
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
-                  Design and implementation
+                  {t.pages.projectDetail.decisionTitle}
                 </h2>
                 <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55] max-w-2xl">
                   {project.designDecision.decision}
                 </p>
                 <p className="text-sm font-semibold text-[var(--theme-accent-text)]">
-                  Intended benefit: {project.designDecision.intendedBenefit}
+                  {t.pages.projectDetail.intendedBenefit}{project.designDecision.intendedBenefit}
                 </p>
                 <div className="hairline-grid bg-[var(--theme-border)] border border-[var(--theme-border)] grid-cols-1 sm:grid-cols-3">
                   {project.designDecision.points.map((pt) => (
@@ -207,10 +201,10 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
 
             <div className="space-y-4 pt-8 border-t border-[var(--theme-border)]">
               <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                {capabilitiesNumber} / ON THE FINISHED SITE
+                {capabilitiesNumber} / {t.pages.projectDetail.capabilitiesEyebrow}
               </p>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
-                What visitors can do
+                {t.pages.projectDetail.capabilitiesTitle}
               </h2>
               <ul className="divide-y divide-[var(--theme-border)] border-y border-[var(--theme-border)] max-w-2xl">
                 {project.visitorCapabilities.map((cap, idx) => (
@@ -232,7 +226,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
               return (
                 <div key={`${section.stage}-${idx}`} className="space-y-5 pt-8 border-t border-[var(--theme-border)]">
                   <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                    {number} / {evidenceStageLabel[section.stage] ?? 'CASE STUDY'}
+                    {number} / {evidenceStageLabel[section.stage] ?? t.pages.projectDetail.fallbackEyebrow}
                   </p>
                   <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
                     {section.title}
@@ -270,13 +264,13 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
           <aside className="lg:col-span-4 space-y-6">
             <div className="bg-[var(--theme-surface)] border border-[var(--theme-border)] p-6 space-y-4">
               <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                SERVICES PROVIDED
+                {t.pages.projectDetail.servicesProvided}
               </p>
               <div className="space-y-2.5">
                 {confirmedServices.map((svc) => (
                   <a
                     key={svc.id}
-                    href={sitePath(svc.route)}
+                    href={url(svc.route)}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(svc.route);
@@ -291,19 +285,19 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
             </div>
 
             <div className="bg-[var(--theme-surface)] border border-[var(--theme-border)] text-[var(--theme-text)] p-6 space-y-4">
-              <h3 className="text-lg font-extrabold">Interested in a similar project?</h3>
+              <h3 className="text-lg font-extrabold">{t.pages.projectDetail.similarTitle}</h3>
               <p className="text-sm text-[var(--theme-text-secondary)] leading-[1.55]">
-                Tell us about your goals and we’ll discuss the right structure and next step.
+                {t.pages.projectDetail.similarBody}
               </p>
               <a
-                href={sitePath(`/start-a-project/${confirmedServices[0] ? `?service=${confirmedServices[0].slug}` : ''}`)}
+                href={url(`/start-a-project/${confirmedServices[0] ? `?service=${confirmedServices[0].slug}` : ''}`)}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate(`/start-a-project/${confirmedServices[0] ? `?service=${confirmedServices[0].slug}` : ''}`);
                 }}
                 className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-sm font-semibold transition-colors"
               >
-                <span>Start a project</span>
+                <span>{t.pages.shared.startProject}</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
@@ -319,17 +313,17 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
         <div className="container-standard space-y-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 id="related-projects-heading" className="text-2xl sm:text-3xl font-extrabold">
-              Explore other projects
+              {t.pages.projectDetail.relatedTitle}
             </h2>
             <a
-              href={sitePath('/work/')}
+              href={url('/work/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/work/');
               }}
               className="inline-flex items-center gap-2 min-h-[44px] font-label uppercase text-[var(--theme-accent-text)] hover:text-[var(--theme-text)]"
             >
-              <span>View all projects</span>
+              <span>{t.pages.shared.viewAllProjects}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
@@ -338,7 +332,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
             {relatedProjects.map((rel) => (
               <a
                 key={rel.id}
-                href={sitePath(rel.route)}
+                href={url(rel.route)}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate(rel.route);
@@ -347,7 +341,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
               >
                 <div className="aspect-[16/10] bg-[var(--theme-background)] overflow-hidden border-b border-[var(--theme-border)]">
                   <img
-                    src={sitePath(rel.image)}
+                    src={url(rel.image)}
                     alt={rel.imageAlt}
                     loading="lazy"
                     decoding="async"

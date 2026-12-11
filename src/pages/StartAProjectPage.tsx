@@ -1,33 +1,17 @@
 import { useEffect, useState } from 'react';
 import { Calendar, FileCheck2, Globe, MapPin, MessageSquare } from 'lucide-react';
 import { EnquiryForm } from '../components/EnquiryForm';
-import { getServiceBySlug } from '../data/services';
+import { getServices } from '../data/services';
+import { useI18n } from '../i18n/I18nContext';
 
 interface StartAProjectPageProps {
   onNavigate?: (path: string) => void;
 }
 
-const ENQUIRY_STEPS = [
-  {
-    icon: MessageSquare,
-    title: '1. You prepare your enquiry',
-    detail:
-      'Share a few details about your project, goals, and what you need. In this preview, the form checks them locally.',
-  },
-  {
-    icon: Calendar,
-    title: '2. We discuss your goals',
-    detail: 'A short call or message to understand your needs before any commitment.',
-  },
-  {
-    icon: FileCheck2,
-    title: '3. You get a clear proposal',
-    detail:
-      'A project plan, estimated timeline, and clear pricing where a proposal is appropriate.',
-  },
-];
+const STEP_ICONS = [MessageSquare, Calendar, FileCheck2];
 
 export function StartAProjectPage({ onNavigate }: StartAProjectPageProps) {
+  const { locale, t, url } = useI18n();
   // URL-based service preselection (?service=<slug>) is applied after hydration
   // so server-rendered markup stays deterministic; validated against known services.
   const [urlService, setUrlService] = useState<string | undefined>(undefined);
@@ -35,10 +19,10 @@ export function StartAProjectPage({ onNavigate }: StartAProjectPageProps) {
     const params = new URLSearchParams(window.location.search);
     const slug = params.get('service');
     if (slug) {
-      const svc = getServiceBySlug(slug);
+      const svc = getServices(locale).find((s) => s.slug === slug);
       if (svc) setUrlService(svc.formOptionLabel);
     }
-  }, []);
+  }, [locale]);
 
   return (
     <main
@@ -54,7 +38,7 @@ export function StartAProjectPage({ onNavigate }: StartAProjectPageProps) {
             <div className="space-y-4">
               <div className="flex items-center gap-3">
                 <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  START A PROJECT
+                  {t.pages.startProject.eyebrow}
                 </p>
                 <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
               </div>
@@ -64,13 +48,12 @@ export function StartAProjectPage({ onNavigate }: StartAProjectPageProps) {
                 className="font-extrabold tracking-[-0.03em] leading-[1.05]"
                 style={{ fontSize: 'var(--h1-size)' }}
               >
-                <span className="block text-[var(--theme-text)]">Talk about</span>
-                <span className="block text-[var(--theme-accent)]">your project.</span>
+                <span className="block text-[var(--theme-text)]">{t.pages.startProject.titleA}</span>
+                <span className="block text-[var(--theme-accent)]">{t.pages.startProject.titleB}</span>
               </h1>
 
               <p className="text-[var(--theme-text-secondary)] text-base leading-[1.55] max-w-md">
-                Hi, I’m Mario, founder of Agence 25. Share what you’d like to build or improve,
-                and we’ll review your project and get back to you about the next step.
+                {t.pages.startProject.intro}
               </p>
             </div>
 
@@ -80,14 +63,14 @@ export function StartAProjectPage({ onNavigate }: StartAProjectPageProps) {
                   className="w-4 h-4 text-[var(--theme-accent-text)] shrink-0"
                   aria-hidden="true"
                 />
-                <span>Zürich, Switzerland</span>
+                <span>{t.pages.shared.locationBadge}</span>
               </span>
               <span className="inline-flex items-center gap-2 px-3.5 py-2 bg-[var(--theme-surface)] border border-[var(--theme-border)]">
                 <Globe
                   className="w-4 h-4 text-[var(--theme-accent-text)] shrink-0"
                   aria-hidden="true"
                 />
-                <span>German · French · English</span>
+                <span>{t.pages.shared.languagesBadge}</span>
               </span>
             </div>
           </div>
@@ -104,11 +87,11 @@ export function StartAProjectPage({ onNavigate }: StartAProjectPageProps) {
 
           <div className="order-3 lg:col-span-5 bg-[var(--theme-surface)] border border-[var(--theme-border)] p-6 space-y-4">
             <h2 className="text-base font-extrabold text-[var(--theme-text)]">
-              How the enquiry conversation works
+              {t.pages.startProject.howTitle}
             </h2>
             <div className="space-y-4">
-              {ENQUIRY_STEPS.map((step) => {
-                const Icon = step.icon;
+              {t.pages.startProject.steps.map((step, stepIdx) => {
+                const Icon = STEP_ICONS[stepIdx];
                 return (
                   <div key={step.title} className="flex items-start gap-3.5">
                     <span className="w-9 h-9 bg-[var(--theme-surface-alt)] border border-[var(--theme-border)] inline-flex items-center justify-center shrink-0 text-[var(--theme-accent-text)]">

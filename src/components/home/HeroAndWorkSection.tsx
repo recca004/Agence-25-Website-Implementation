@@ -2,8 +2,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, ArrowRight, ArrowUpRight, Calendar, Code2, ShoppingCart, Sparkles } from 'lucide-react';
-import { PROJECTS, ProjectItem } from '../../data/projects';
-import { sitePath } from '../../utils/navigation';
+import { getProjects, ProjectItem } from '../../data/projects';
+import { useI18n } from '../../i18n/I18nContext';
 import { HeroSculptureCanvas } from '../HeroSculptureCanvas';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -27,31 +27,11 @@ const HERO_STACK_CONFIG: Record<
   'ecrin-du-felin': { top: '64%', left: '64%', width: '28%', rotate: -2, zIndex: 40 },
 };
 
-const ORBIT_LABELS = [
-  {
-    label: 'Websites',
-    serviceId: 'web-design',
-    icon: Code2,
-    pos: 'top-[4%] left-[2%]',
-  },
-  {
-    label: 'E-commerce',
-    serviceId: 'e-commerce',
-    icon: ShoppingCart,
-    pos: 'top-[6%] left-[38%]',
-  },
-  {
-    label: 'Online Booking',
-    serviceId: 'online-booking',
-    icon: Calendar,
-    pos: 'bottom-[12%] left-[2%]',
-  },
-  {
-    label: 'AI Automation',
-    serviceId: 'ai-automation',
-    icon: Sparkles,
-    pos: 'bottom-[6%] left-[32%]',
-  },
+const ORBIT_LAYOUT = [
+  { serviceId: 'web-design', icon: Code2, pos: 'top-[4%] left-[2%]' },
+  { serviceId: 'e-commerce', icon: ShoppingCart, pos: 'top-[6%] left-[38%]' },
+  { serviceId: 'online-booking', icon: Calendar, pos: 'bottom-[12%] left-[2%]' },
+  { serviceId: 'ai-automation', icon: Sparkles, pos: 'bottom-[6%] left-[32%]' },
 ];
 
 export function HeroAndWorkSection({
@@ -60,6 +40,19 @@ export function HeroAndWorkSection({
   onNavigateService,
   onJumpToSection,
 }: HeroAndWorkSectionProps) {
+  const { locale, t, url } = useI18n();
+  const projects = getProjects(locale);
+  const orbitLabels = ORBIT_LAYOUT.map((item) => ({
+    ...item,
+    label:
+      item.serviceId === 'web-design'
+        ? t.home.hero.orbitWebsites
+        : item.serviceId === 'e-commerce'
+          ? t.home.hero.orbitEcommerce
+          : item.serviceId === 'online-booking'
+            ? t.home.hero.orbitBooking
+            : t.home.hero.orbitAi,
+  }));
   const stageRef = useRef<HTMLDivElement>(null);
   const heroTriggerRef = useRef<HTMLDivElement>(null);
   const workGridRef = useRef<HTMLDivElement>(null);
@@ -140,7 +133,7 @@ export function HeroAndWorkSection({
           },
         });
 
-        PROJECTS.forEach((project, idx) => {
+        projects.forEach((project, idx) => {
           const heroEl = heroSlotRefs.current[project.id];
           const workEl = workSlotRefs.current[project.id];
           const cardEl = movingCardRefs.current[project.id];
@@ -263,7 +256,7 @@ export function HeroAndWorkSection({
       <section
         id="hero"
         ref={heroTriggerRef}
-        aria-label="Hero introduction"
+        aria-label={t.home.hero.aria}
         className="relative pt-[var(--header-height)] pb-0 flex flex-col justify-between border-b border-[var(--theme-border)]"
       >
         <div className="container-wide relative z-20 flex-1 flex flex-col justify-center">
@@ -272,7 +265,7 @@ export function HeroAndWorkSection({
             <div className="relative z-20 min-w-0 lg:col-span-6 space-y-6 pt-6 lg:pt-0">
               <div className="flex items-center gap-3">
                 <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  Zürich, Switzerland
+                  {t.home.hero.location}
                 </p>
                 <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
               </div>
@@ -282,14 +275,13 @@ export function HeroAndWorkSection({
                 style={{ fontSize: 'var(--h1-size)' }}
               >
                 <span className="text-[var(--theme-text)]">
-                  We build websites, e‑commerce, online booking{' '}
+                  {t.home.hero.titleLead}
                 </span>
-                <span className="text-[var(--theme-accent)]">and AI automation.</span>
+                <span className="text-[var(--theme-accent)]">{t.home.hero.titleAccent}</span>
               </h1>
 
               <p className="text-[var(--theme-text-secondary)] text-base leading-[1.55] max-w-md">
-                Digital solutions that attract, convert and automate your business, from stunning
-                websites to smart, AI-powered workflows.
+                {t.home.hero.intro}
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-1">
@@ -301,19 +293,19 @@ export function HeroAndWorkSection({
                   }}
                   className="inline-flex items-center gap-2 min-h-[48px] px-7 py-3 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-sm sm:text-base font-semibold transition-colors duration-200"
                 >
-                  <span>See our work</span>
+                  <span>{t.home.hero.seeWork}</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
 
                 <a
-                  href={sitePath('/start-a-project/')}
+                  href={url('/start-a-project/')}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('/start-a-project/');
                   }}
                   className="inline-flex items-center gap-2 min-h-[48px] px-6 py-3 rounded-none bg-[var(--theme-surface)] border border-[var(--theme-border)] hover:border-[var(--theme-accent)] text-[var(--theme-text)] text-sm sm:text-base font-semibold transition-colors duration-200"
                 >
-                  <span>Start a project</span>
+                  <span>{t.home.hero.startProject}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               </div>
@@ -338,7 +330,7 @@ export function HeroAndWorkSection({
                   ref={orbitRef}
                   className="hidden sm:block absolute inset-0 pointer-events-none z-30"
                 >
-                  {ORBIT_LABELS.map((item) => {
+                  {orbitLabels.map((item) => {
                     const Icon = item.icon;
                     return (
                       <button
@@ -360,7 +352,7 @@ export function HeroAndWorkSection({
                 {/* Unrotated Desktop Anchor Slots for GSAP Shared-Element Transition */}
                 {isDesktopInteractive && (
                   <div className="hidden lg:block absolute inset-0 pointer-events-none">
-                    {PROJECTS.map((project) => {
+                    {projects.map((project) => {
                       const cfg = HERO_STACK_CONFIG[project.id];
                       return (
                         <div
@@ -393,7 +385,7 @@ export function HeroAndWorkSection({
                 Zürich
               </div>
               <div className="font-label uppercase text-[var(--theme-text-secondary)] mt-1">
-                Based in Switzerland
+                {t.home.hero.basedLabel}
               </div>
             </div>
             <div className="pr-6 border-r border-[var(--theme-border)]">
@@ -401,7 +393,7 @@ export function HeroAndWorkSection({
                 2024
               </div>
               <div className="font-label uppercase text-[var(--theme-text-secondary)] mt-1">
-                Founded
+                {t.home.hero.foundedLabel}
               </div>
             </div>
             <div>
@@ -409,7 +401,7 @@ export function HeroAndWorkSection({
                 DE · FR · EN
               </div>
               <div className="font-label uppercase text-[var(--theme-text-secondary)] mt-1">
-                Working languages
+                {t.home.hero.languagesLabel}
               </div>
             </div>
           </div>
@@ -422,11 +414,11 @@ export function HeroAndWorkSection({
             <span className="w-8 h-8 rounded-none border border-[var(--theme-border)] inline-flex items-center justify-center">
               <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
             </span>
-            <span>Scroll to explore</span>
+            <span>{t.home.hero.scrollCue}</span>
           </button>
 
           <p className="hidden xl:block font-label uppercase text-[var(--theme-text-muted)] text-right leading-relaxed">
-            Strategy / Design / Development / Automation
+            {t.home.hero.strategyMeta}
           </p>
         </div>
 
@@ -445,7 +437,7 @@ export function HeroAndWorkSection({
             <div className="lg:col-span-7 space-y-3">
               <div className="flex items-center gap-3">
                 <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  02 / SELECTED WORK
+                  {t.home.work.eyebrow}
                 </p>
                 <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
               </div>
@@ -455,25 +447,24 @@ export function HeroAndWorkSection({
                 className="font-extrabold tracking-[-0.03em] leading-[1.05] max-w-2xl"
                 style={{ fontSize: 'var(--h2-size)' }}
               >
-                <span className="block text-[var(--theme-text)]">Different businesses.</span>
-                <span className="block text-[var(--theme-accent)]">Real digital impact.</span>
+                <span className="block text-[var(--theme-text)]">{t.home.work.titleA}</span>
+                <span className="block text-[var(--theme-accent)]">{t.home.work.titleB}</span>
               </h2>
             </div>
 
             <div className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-[var(--theme-border)] space-y-5">
               <p className="text-[var(--theme-text-secondary)] text-base leading-[1.55] max-w-md">
-                Explore our selected projects across health &amp; wellness, emergency training,
-                personal publishing, and showcase platforms.
+                {t.home.work.intro}
               </p>
               <a
-                href={sitePath('/work/')}
+                href={url('/work/')}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('/work/');
                 }}
                 className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-none border border-[var(--theme-border)] hover:border-[var(--theme-accent)] bg-[var(--theme-surface)] font-label uppercase text-[var(--theme-accent-text)] hover:text-[var(--theme-text)] transition-colors"
               >
-                <span>View all projects</span>
+                <span>{t.home.work.viewAll}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
@@ -481,7 +472,7 @@ export function HeroAndWorkSection({
 
           {/* Expansive 2-Column Work Grid Slots */}
           <div ref={workGridRef} className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-            {PROJECTS.map((project, idx) => (
+            {projects.map((project, idx) => (
               <div key={project.id} className="space-y-4 pb-4 border-b border-[var(--theme-border)]">
                 {isDesktopInteractive ? (
                   <div
@@ -493,16 +484,16 @@ export function HeroAndWorkSection({
                   />
                 ) : (
                   <a
-                    href={sitePath(project.route)}
+                    href={url(project.route)}
                     onClick={(e) => {
                       e.preventDefault();
                       onSelectProject(project);
                     }}
-                    aria-label={`View ${project.title}`}
+                    aria-label={t.home.hero.viewProject.replace('{title}', project.title)}
                     className="group block w-full aspect-[16/10] rounded-none overflow-hidden border border-[var(--theme-border)] hover:border-[var(--theme-accent)] bg-[var(--theme-surface)] text-left cursor-pointer transition-colors"
                   >
                     <img
-                      src={sitePath(project.image)}
+                      src={url(project.image)}
                       alt={project.imageAlt}
                       onLoad={handleImageLoaded}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
@@ -551,22 +542,22 @@ export function HeroAndWorkSection({
           ============================================================ */}
       {isDesktopInteractive && (
         <div className="hidden lg:block pointer-events-none absolute inset-0 z-[25]">
-          {PROJECTS.map((project) => (
+          {projects.map((project) => (
             <a
               key={project.id}
               ref={(el) => {
                 movingCardRefs.current[project.id] = el;
               }}
-              href={sitePath(project.route)}
+              href={url(project.route)}
               onClick={(e) => {
                 e.preventDefault();
                 onSelectProject(project);
               }}
-              aria-label={`View ${project.title}`}
+              aria-label={t.home.hero.viewProject.replace('{title}', project.title)}
               className="pointer-events-auto group rounded-none overflow-hidden border border-[var(--theme-border)] hover:border-[var(--theme-accent)] bg-[var(--theme-surface)] transition-colors duration-200 cursor-pointer text-left"
             >
               <img
-                src={sitePath(project.image)}
+                src={url(project.image)}
                 alt={project.imageAlt}
                 onLoad={handleImageLoaded}
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"

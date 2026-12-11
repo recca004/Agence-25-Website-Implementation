@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
-import { HOME_PROCESS_STEPS } from '../../data/process';
-import { sitePath } from '../../utils/navigation';
+import { getHomeProcessSteps } from '../../data/process';
+import { useI18n } from '../../i18n/I18nContext';
 import { ProcessConnector } from '../artwork/ProcessConnector';
 import { ParticleFieldBackdrop } from '../artwork/ParticleFieldBackdrop';
 
@@ -141,6 +141,8 @@ const STEP_OFFSETS = [
 ];
 
 export function ProcessSection({ onNavigate }: ProcessSectionProps) {
+  const { locale, t, url } = useI18n();
+  const steps = getHomeProcessSteps(locale);
   return (
     <section
       id="process"
@@ -160,7 +162,7 @@ export function ProcessSection({ onNavigate }: ProcessSectionProps) {
           <div className="lg:col-span-7 space-y-3">
             <div className="flex items-center gap-3">
               <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                04 / PROCESS
+                {t.home.process.eyebrow}
               </p>
               <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
             </div>
@@ -169,25 +171,24 @@ export function ProcessSection({ onNavigate }: ProcessSectionProps) {
               className="font-extrabold tracking-[-0.03em] leading-[1.05]"
               style={{ fontSize: 'var(--h2-size)' }}
             >
-              <span className="block text-[var(--theme-text)]">A clear process</span>
-              <span className="block text-[var(--theme-accent)]">from idea to impact.</span>
+              <span className="block text-[var(--theme-text)]">{t.home.process.titleA}</span>
+              <span className="block text-[var(--theme-accent)]">{t.home.process.titleB}</span>
             </h2>
           </div>
 
           <div className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-[var(--theme-border)] space-y-5">
             <p className="text-[var(--theme-text-secondary)] text-base leading-[1.55] max-w-md">
-              A structured and collaborative approach that turns your goals into a high-performing
-              digital solution.
+              {t.home.process.intro}
             </p>
             <a
-              href={sitePath('/process/')}
+              href={url('/process/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/process/');
               }}
               className="inline-flex items-center gap-2 min-h-[46px] px-6 py-2.5 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-sm font-semibold transition-colors"
             >
-              <span>Our process</span>
+              <span>{t.home.process.cta}</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
@@ -195,7 +196,7 @@ export function ProcessSection({ onNavigate }: ProcessSectionProps) {
 
         {/* Responsive measured process connector */}
         <ProcessConnector className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4 lg:gap-5 items-stretch pt-8 xl:pt-14">
-          {HOME_PROCESS_STEPS.map((item, idx) => (
+          {steps.map((item, idx) => (
             <article
               key={item.step}
               data-process-step
@@ -215,7 +216,7 @@ export function ProcessSection({ onNavigate }: ProcessSectionProps) {
               {item.clientInput && (
                 <div className="pt-3 mb-4 border-t border-[var(--theme-border)]">
                   <span className="font-label uppercase text-[var(--theme-text-muted)] block mb-1">
-                    Your input
+                    {t.home.process.yourInput}
                   </span>
                   <p className="text-xs text-[var(--theme-accent-text)] font-medium leading-[1.5]">
                     {item.clientInput}

@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { sitePath } from '../utils/navigation';
+import { useI18n } from '../i18n/I18nContext';
 
 interface NotFoundPageProps {
   requestedPath: string;
@@ -7,13 +7,14 @@ interface NotFoundPageProps {
 }
 
 export function NotFoundPage({ requestedPath, onNavigate }: NotFoundPageProps) {
+  const { t, url } = useI18n();
   const quickLinks = [
-    { label: 'Homepage', href: '/' },
-    { label: 'Selected Work', href: '/work/' },
-    { label: 'Services', href: '/services/' },
-    { label: 'Process', href: '/process/' },
-    { label: 'About', href: '/about/' },
-    { label: 'Contact', href: '/contact/' },
+    { label: t.chrome.nav.home, href: '/' },
+    { label: t.chrome.nav.work, href: '/work/' },
+    { label: t.chrome.nav.services, href: '/services/' },
+    { label: t.chrome.nav.process, href: '/process/' },
+    { label: t.chrome.nav.about, href: '/about/' },
+    { label: t.chrome.nav.contact, href: '/contact/' },
   ];
 
   return (
@@ -26,7 +27,7 @@ export function NotFoundPage({ requestedPath, onNavigate }: NotFoundPageProps) {
           <div className="max-w-3xl space-y-6">
           <div className="flex items-center gap-3">
             <p className="font-label uppercase text-[var(--theme-accent-text)] tabular-nums">
-              404 / PAGE NOT FOUND
+              {t.pages.notFound.eyebrow}
             </p>
             <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
           </div>
@@ -36,17 +37,17 @@ export function NotFoundPage({ requestedPath, onNavigate }: NotFoundPageProps) {
             className="font-extrabold tracking-[-0.03em] leading-[1.05]"
             style={{ fontSize: 'var(--h1-size)' }}
           >
-            This page could not be found.
+            {t.pages.notFound.title}
           </h1>
 
           <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55]">
-            No page exists at <span className="font-label text-[var(--theme-text)]" suppressHydrationWarning>{requestedPath}</span>.
-            Use the navigation below to return to the homepage or explore another section.
+            {t.pages.notFound.bodyLead}<span className="font-label text-[var(--theme-text)]" suppressHydrationWarning>{requestedPath}</span>.
+            {' '}{t.pages.notFound.bodyTrail}
           </p>
 
           <div className="pt-2 flex flex-wrap gap-3">
             <a
-              href={sitePath('/')}
+              href={url('/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/');
@@ -54,19 +55,19 @@ export function NotFoundPage({ requestedPath, onNavigate }: NotFoundPageProps) {
               className="inline-flex items-center gap-2 min-h-[48px] px-6 py-3 bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-sm font-semibold transition-colors"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-              <span>Back to homepage</span>
+              <span>{t.pages.notFound.backHome}</span>
             </a>
           </div>
 
           <div className="pt-8 border-t border-[var(--theme-border)]">
             <p className="font-label uppercase text-[var(--theme-text-muted)] mb-4">
-              Available pages
+              {t.pages.notFound.availablePages}
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {quickLinks.map((link) => (
                 <a
                   key={link.href}
-                  href={sitePath(link.href)}
+                  href={url(link.href)}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate(link.href);

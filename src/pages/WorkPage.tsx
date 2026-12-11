@@ -1,13 +1,17 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { PROJECTS } from '../data/projects';
-import { getServiceBySlug } from '../data/services';
-import { sitePath } from '../utils/navigation';
+import { getProjects } from '../data/projects';
+import { getServices } from '../data/services';
+import { useI18n } from '../i18n/I18nContext';
 
 interface WorkPageProps {
   onNavigate: (path: string) => void;
 }
 
 export function WorkPage({ onNavigate }: WorkPageProps) {
+  const { locale, t, url } = useI18n();
+  const projects = getProjects(locale);
+  const services = getServices(locale);
+  const getSvc = (slug: string) => services.find((s) => s.slug === slug);
   return (
     <main
       id="main-content"
@@ -22,7 +26,7 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
           <div className="lg:col-span-7 space-y-4">
             <div className="flex items-center gap-3">
               <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                SELECTED WORK
+                {t.pages.work.eyebrow}
               </p>
               <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
             </div>
@@ -32,28 +36,27 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
               className="font-extrabold tracking-[-0.03em] leading-[1.05]"
               style={{ fontSize: 'var(--h1-size)' }}
             >
-              <span className="block text-[var(--theme-text)]">Different businesses.</span>
-              <span className="block text-[var(--theme-accent)]">Real digital impact.</span>
+              <span className="block text-[var(--theme-text)]">{t.pages.work.titleA}</span>
+              <span className="block text-[var(--theme-accent)]">{t.pages.work.titleB}</span>
             </h1>
           </div>
 
           <div className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-[var(--theme-border)]">
             <p className="text-[var(--theme-text-secondary)] text-base leading-[1.55] max-w-md">
-              From business websites to online booking and personal platforms. Explore our selected
-              projects and see how structure, clarity, and practical design support each business.
+              {t.pages.work.intro}
             </p>
           </div>
         </div>
       </section>
 
       {/* Wide 2-Column Projects Grid with clean hairline framing */}
-      <section aria-label="Selected projects" className="section">
+      <section aria-label={t.pages.work.gridAria} className="section">
         <div className="container-wide grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12">
-          {PROJECTS.map((project, idx) => {
+          {projects.map((project, idx) => {
             const deliveredServices = project.confirmedServices
-              .map((slug) => getServiceBySlug(slug)?.overviewTitle)
+              .map((slug) => getSvc(slug)?.overviewTitle)
               .filter((label): label is string => Boolean(label));
-            const linkLabel = project.designDecision ? 'Read case study' : 'View project overview';
+            const linkLabel = project.designDecision ? t.pages.work.readCaseStudy : t.pages.work.viewProjectOverview;
 
             return (
               <article
@@ -62,7 +65,7 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
               >
                 <div className="space-y-5">
                   <a
-                    href={sitePath(project.route)}
+                    href={url(project.route)}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(project.route);
@@ -71,7 +74,7 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
                     className="block aspect-[16/10] bg-[var(--theme-surface)] overflow-hidden border border-[var(--theme-border)] hover:border-[var(--theme-accent)] transition-colors"
                   >
                     <img
-                      src={sitePath(project.image)}
+                      src={url(project.image)}
                       alt={project.imageAlt}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                     />
@@ -97,11 +100,11 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
 
                 <div className="mt-5 pt-4 border-t border-[var(--theme-border)] flex flex-wrap items-center justify-between gap-4">
                   <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                    Delivered: {deliveredServices.join(' · ')}
+                    {t.pages.work.delivered}{deliveredServices.join(' · ')}
                   </p>
 
                   <a
-                    href={sitePath(project.route)}
+                    href={url(project.route)}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(project.route);
@@ -123,26 +126,25 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
         <div className="container-standard flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-2 max-w-xl">
             <p className="font-label uppercase text-[var(--theme-accent-text)]">
-              DISCUSS A SIMILAR PROJECT
+              {t.pages.work.ctaEyebrow}
             </p>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em]">
-              Planning a similar website or booking setup?
+              {t.pages.work.ctaTitle}
             </h2>
             <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55]">
-              Tell us about your business, your goals, and what you need. We’ll get back to you
-              with a clear next step.
+              {t.pages.work.ctaBody}
             </p>
           </div>
 
           <a
-            href={sitePath('/start-a-project/')}
+            href={url('/start-a-project/')}
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/start-a-project/');
             }}
             className="inline-flex items-center justify-center gap-2 min-h-[50px] px-7 py-3 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-base font-semibold whitespace-nowrap self-start md:self-center transition-colors"
           >
-            <span>Start a project</span>
+            <span>{t.pages.shared.startProject}</span>
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
           </a>
         </div>
