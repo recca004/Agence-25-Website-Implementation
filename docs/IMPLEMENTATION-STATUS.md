@@ -1,4 +1,4 @@
-# Agence 25 — Implementation Status (v1.11.0 Production Integrations & Final Interface Refinement)
+# Agence 25 — Implementation Status (v2.0.0-rc.1 Final Production Release Candidate)
 
 Date: 11 December 2026
 Stack: React 19, TypeScript, Vite, Tailwind CSS v4, `@fontsource-variable/inter`, `@fontsource-variable/geist-mono`, Three.js, GSAP ScrollTrigger
@@ -6,7 +6,49 @@ Preview State: deployed static GitHub Pages preview across 18 public routes + ac
 
 ---
 
-## Current v1.11.0 implementation summary
+## Current v2.0.0-rc.1 implementation summary
+
+v2.0.0-rc.1 is the final production release candidate: a verified trilingual website with a
+prepared-and-tested production backend, awaiting owner launch approval. Nothing is live in
+production; the preview stays noindex,nofollow with local-validation-only forms.
+
+- **Trilingual public website.** English (root), French (`/fr/`), Swiss Standard German (`/de/`):
+  54 prerendered public pages + localized error handling, reciprocal hreflang, matching-language
+  canonicals, `<html lang>` per locale (incl. `de-CH`), localized metadata/OG, language switching
+  to the corresponding page with service preselection preserved, sitemap with 54 entries and
+  alternates. Translations marked pending owner review.
+- **Structured data.** JSON-LD per route per locale: Organization/ProfessionalService, WebSite,
+  Service, BreadcrumbList — built only from verified visible content. No invented reviews,
+  ratings, results or identifiers.
+- **Production backend corrected and hardened (TypeScript reference).** Durable acceptance
+  decoupled from email delivery; idempotency keys make retries safe; collision-safe references;
+  protected (HMAC) duplicate fingerprints with a duplicate window; runtime validation of all
+  untrusted input with controlled errors; persistent storage; authenticated review/export/delete;
+  notification states with retry. 58/58 automated tests including real HTTP boundary tests.
+- **PHP production adapter prepared and locally verified.** Mirrors the contract on the existing
+  shared hosting (PDO/SQLite, environment-only secrets, Bearer-protected admin + worker,
+  pluggable mail transport). Verified 33/33 at the real HTTP boundary including end-to-end
+  worker delivery through the log transport. Activation requires owner approval — see
+  `server/php/README.md`.
+- **Analytics prepared, disabled.** Consent-aware tracker enforcing an approved event set with a
+  no-personal-data contract, inactive everywhere until owner approval; existing live tracking
+  stack inventoried in `docs/MEASUREMENT-PLAN.md` (GTM/GA4/Clarity/Facebook pixel).
+- **WordPress migration inventory.** 179 live URLs inventoried and classified with verified
+  business facts and the translated-slug redirect problem documented —
+  `docs/WORDPRESS-MIGRATION-INVENTORY.md`. WordPress untouched.
+- **Legal documents production-aware.** Privacy policy describes the actual production processing
+  in honest dual-state framing (EN/FR/DE); owner-dependent facts remain marked launch blockers.
+- **Production build verified.** `npm run build:production` — root asset paths, production
+  canonicals, sitemap/robots, indexing protection intact until the documented launch switch.
+  Rollback keeps WordPress in place until verified cutover.
+
+Validation gates: acceptance gate 0 failures across 55 probed routes (all languages, both themes
+for EN); i18n gate 0 failures across 54 localized routes; complete link audit green; backend
+58/58; PHP boundary 33/33. Details in the v2.0-rc.1 final report.
+
+---
+
+## Previous v1.11.0 implementation summary
 
 v1.11 combines the remaining interface corrections with production-integration preparation. Everything backend-related is **prepared and mock-tested — nothing is live in production**; see `docs/PRODUCTION-INTEGRATION.md` for the audit, recommendation, security model and owner decision checklist.
 

@@ -6,6 +6,68 @@ All notable implementation milestones across the Agence 25 website build are rec
 
 ---
 
+## [2.0.0-rc.1] — 2026-12-11 — Final Production Release Candidate
+
+### Added
+- **Trilingual public website** — English (root), French (`/fr/`), Swiss Standard German (`/de/`):
+  54 prerendered public routes plus localized error pages, reciprocal hreflang alternates,
+  matching-language canonicals, `<html lang>` per locale (`de-CH` for Swiss German), localized
+  titles/descriptions/OG metadata, language switching to the corresponding page with valid service
+  preselection preserved, and a sitemap covering all 54 entries with alternates. All FR/DE copy is
+  marked pending owner review. Hydration is language-aware: a localized missing-route shell is
+  re-rendered client-side instead of noisily reusing the shared English 404 document.
+- **Structured data** per route per locale (`src/data/structuredData.ts`): Organization +
+  ProfessionalService, WebSite, Service and BreadcrumbList JSON-LD built only from verified visible
+  content — no invented reviews, ratings, results or business identifiers.
+- **Backend corrections (TypeScript reference)** following independent review: durable acceptance
+  fully decoupled from email delivery (201 after atomic storage; notification states pending/sent/
+  failed with retry attempts persisted); idempotency keys — a network retry returns the original
+  reference without duplicating the request or notifications; collision-safe references with
+  database uniqueness; protected HMAC duplicate fingerprints inside a duplicate window;
+  runtime validation of all untrusted input (types before string access, controlled 400s for
+  invalid JSON, unknown kinds, wrong types, unsupported enums, invalid metadata, oversized bodies);
+  real HTTP boundary tests. Backend suite: 58/58 including the v2 HTTP boundary tests.
+- **PHP production adapter** (`server/php/`) mirroring the contract for the existing shared
+  hosting: PDO/SQLite persistence outside the web root, environment-only secrets, pluggable mail
+  transport (`mail` production / `log` staging), worker-based delivery so acceptance never depends
+  on mail transport health, Bearer-protected worker + minimal admin (list/get/set-status/export/
+  delete). Locally verified **33/33 HTTP boundary checks** on PHP 8.5 — see `server/php/README.md`.
+- **Analytics preparation** (`src/lib/analytics/tracker.ts`): consent-aware, disabled by default,
+  approved event set enforced by tests, no personal form data ever, preview/test traffic excluded.
+  Measurement plan with the inventoried live tracking stack in `docs/MEASUREMENT-PLAN.md`.
+- **WordPress migration inventory** (`docs/WORDPRESS-MIGRATION-INVENTORY.md`): 179 live URLs
+  classified migrate/preserve/replace/retire/pending, verified business facts, the translated-slug
+  redirect problem, existing tracking integrations, tools inventory. WordPress untouched.
+- **Production build** `npm run build:production`: root asset paths, production canonicals,
+  production robots+sitemap — while every page keeps `noindex, nofollow` until the documented
+  launch switch. Rollback keeps WordPress in place until verified cutover.
+- **i18n acceptance gate** (`tests/v2/i18n-gate.cjs`): 54 localized routes validated for html lang,
+  hreflang reciprocity, canonicals, sitemap coverage, language switching and locale isolation —
+  wired into CI as `test:i18n`.
+
+### Changed
+- Privacy policy now describes the actual production processing in honest dual-state framing
+  (accurate for the preview today and production at launch) across EN/FR/DE: same-hosting endpoint,
+  database outside public access, references, receipts without response-time promises, spam
+  metadata handling, keyed-hash rate limiting, authenticated review/export/deletion, analytics
+  consent gating. Owner-dependent facts remain marked launch blockers.
+- Acceptance gate extended programmatically to all localized routes (55 probes: EN in both themes,
+  FR/DE in canonical dark) — full link audit, structural and accessibility coverage per language.
+
+### Fixed
+- Language switcher double-prefix (`/fr/fr/...`) — locale prefixing is now idempotent everywhere.
+- Asset paths (`/images/...`) no longer receive locale prefixes — localized pages load media.
+- `<html lang>` now syncs during client-side language switches.
+- Localized 404 hydration mismatch (React #418) resolved by conditional hydration.
+
+### Preserved
+- All v1.11 interface work, the Technical Editorial design, both themes, the preview-only honest
+  form behavior (no transmission on GitHub Pages), all 18 neutral routes per language, approved
+  pricing identical across languages, and every existing quality gate. Nothing is live in
+  production; no endpoint or secret appears in any build.
+
+---
+
 ## [1.11.0] — 2026-12-11 — Production Integrations & Final Interface Refinement
 
 ### Added
