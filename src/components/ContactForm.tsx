@@ -1,7 +1,8 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect} from 'react';
 import { AlertCircle, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { ContactPayload } from '../lib/requests/contract';
 import { useSubmission } from '../lib/requests/useSubmission';
+import { trackFormStart, trackSubmissionAccepted } from '../lib/analytics/tracker';
 import { useI18n } from '../i18n/I18nContext';
 import { CANONICAL_REASON_VALUES } from '../i18n/ui/forms';
 
@@ -18,7 +19,7 @@ interface FormErrors {
 }
 
 export function ContactForm({ onNavigate, headingLevel = 2 }: ContactFormProps) {
-  const { t, url } = useI18n();
+  const { t, url, locale } = useI18n();
   const failureMessage = (kind: 'network-failure' | 'server-failure' | 'rate-limited' | 'duplicate') =>
     kind === 'network-failure'
       ? t.forms.shared.failure.network
@@ -36,6 +37,25 @@ export function ContactForm({ onNavigate, headingLevel = 2 }: ContactFormProps) 
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const submission = useSubmission();
+
+  const formStartTracked = useRef(false);
+
+  // Measurement: form-start fires once per form mount, only when measurement
+  // is active (consent + configured endpoint); otherwise a strict no-op.
+  const noteFormStart = () => {
+    if (formStartTracked.current) return;
+    formStartTracked.current = true;
+    trackFormStart('contact', window.location.pathname, locale);
+  };
+
+  // Measurement: conversion fires exactly once per accepted reference —
+  // retries can never duplicate it (deduplicated in the tracker).
+  useEffect(() => {
+    if (submission.state.phase === 'accepted') {
+      trackSubmissionAccepted('contact', window.location.pathname, locale, submission.state.reference);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [submission.state.phase]);
   const isSubmitting = submission.state.phase === 'sending';
   const formOpenedAt = useRef<number>(0);
   const [honeypot, setHoneypot] = useState('');
@@ -200,7 +220,7 @@ export function ContactForm({ onNavigate, headingLevel = 2 }: ContactFormProps) 
     'w-full min-h-[46px] rounded-none border bg-[var(--theme-input-background)] px-3.5 py-2.5 text-base text-[var(--theme-input-text)] placeholder:text-[var(--theme-input-placeholder)] transition-colors focus:border-[var(--theme-accent)]';
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4">
+    <form onSubmit={handleSubmit} onFocusCapture={noteFormStart} noValidate className="space-y-4">
       <FormHeading className="text-xl font-bold text-[var(--theme-text)]">{t.forms.contact.heading}</FormHeading>
 
       {hasErrors && (

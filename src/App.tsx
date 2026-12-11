@@ -5,6 +5,8 @@ import { AppRoute, parseRouteWithLocale, sitePath } from './utils/navigation';
 import { I18nProvider, useI18n } from './i18n/I18nContext';
 import { HTML_LANG, localePath, resolveLocaleInput } from './i18n/locale';
 import { getRouteMeta } from './data/routeMeta';
+import { trackPageView, trackServicePageView, trackCaseStudyView } from './lib/analytics/tracker';
+import { getCanonicalPath } from './utils/navigation';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
 
@@ -108,6 +110,14 @@ export default function App({ initialPath, eagerPages }: AppProps) {
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, [scrollToHash]);
+
+  // Measurement events (no-op unless consented + configured — see tracker).
+  useEffect(() => {
+    const path = getCanonicalPath(currentRoute);
+    trackPageView(path, locale);
+    if (currentRoute.name === 'service') trackServicePageView(path, locale);
+    if (currentRoute.name === 'project') trackCaseStudyView(path, locale);
+  }, [currentRoute, locale]);
 
   // Keep the document language in sync during client-side language switches
   // (the static HTML carries the right lang at load, but client navigation
