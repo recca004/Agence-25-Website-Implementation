@@ -1,6 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AlertCircle, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { sitePath } from '../utils/navigation';
+import { EnquiryPayload } from '../lib/requests/contract';
+import { FAILURE_MESSAGES } from '../lib/requests/submission';
+import { useSubmission } from '../lib/requests/useSubmission';
 
 interface EnquiryFormProps {
   preselectedService?: string;
@@ -53,7 +56,10 @@ export function EnquiryForm({
   const [targetDate, setTargetDate] = useState('');
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const submission = useSubmission();
+  const isSubmitting = submission.state.phase === 'sending';
+  const formOpenedAt = useRef<number>(0);
+  const [honeypot, setHoneypot] = useState('');
   const [submittedPayload, setSubmittedPayload] = useState<{
     name: string;
     email: string;
@@ -86,6 +92,30 @@ export function EnquiryForm({
     return next;
   };
 
+  if (!formOpenedAt.current && typeof performance !== 'undefined') {
+    formOpenedAt.current = performance.now();
+  }
+
+  const buildPayload = (): EnquiryPayload => ({
+    kind: 'enquiry',
+    name: name.trim(),
+    email: email.trim(),
+    company: company.trim() || undefined,
+    currentWebsite: currentWebsite.trim() || undefined,
+    service: service || undefined,
+    budget: budget || undefined,
+    targetDate: targetDate.trim() || undefined,
+    description: message.trim(),
+  });
+
+  const submissionMeta = () => ({
+    website: honeypot,
+    elapsedMs:
+      typeof performance !== 'undefined' && formOpenedAt.current
+        ? Math.round(performance.now() - formOpenedAt.current)
+        : undefined,
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (isSubmitting) return;
@@ -96,26 +126,27 @@ export function EnquiryForm({
       return;
     }
 
-    setIsSubmitting(true);
-    window.setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmittedPayload({
-        name: name.trim(),
-        email: email.trim(),
-        company: company.trim() || undefined,
-        currentWebsite: currentWebsite.trim() || undefined,
-        service: service || undefined,
-        budget: budget || undefined,
-        targetDate: targetDate.trim() || undefined,
-        message: message.trim(),
-      });
-      onSuccess?.();
-    }, 280);
+    setSubmittedPayload({
+      name: name.trim(),
+      email: email.trim(),
+      company: company.trim() || undefined,
+      currentWebsite: currentWebsite.trim() || undefined,
+      service: service || undefined,
+      budget: budget || undefined,
+      targetDate: targetDate.trim() || undefined,
+      message: message.trim(),
+    });
+    submission.submit(buildPayload(), submissionMeta());
+    onSuccess?.();
   };
 
   const handleReset = () => {
-    setSubmittedPayload(null);
+    submission.edit();
     setErrors({});
+  };
+
+  const handleRetry = () => {
+    submission.retry(buildPayload(), submissionMeta());
   };
 
   const handlePrivacyClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -124,7 +155,8 @@ export function EnquiryForm({
     onNavigate('/privacy-policy/');
   };
 
-  if (submittedPayload) {
+  if (submission.state.phase === 'accepted' && submittedPayload) {
+    const transmitted = submission.state.mode === 'transmitted';
     return (
       <div
         role="status"
@@ -138,11 +170,12 @@ export function EnquiryForm({
           />
           <div className="space-y-1.5">
             <FormHeading className="text-lg font-bold text-[var(--theme-text)]">
-              Preview details checked
+              {transmitted ? 'Enquiry sent' : 'Preview details checked'}
             </FormHeading>
             <p className="text-sm text-[var(--theme-text-secondary)] leading-relaxed">
-              This is local validation only. No enquiry has been transmitted. Review your summary
-              below or edit your details.
+              {transmitted
+                ? `Your enquiry has been received. Reference: ${submission.state.reference}. We will review the details you shared.`
+                : 'This is local validation only. No enquiry has been transmitted. Review your summary below or edit your details.'}
             </p>
           </div>
         </div>
@@ -229,6 +262,39 @@ export function EnquiryForm({
           </div>
         </div>
       )}
+
+      {submission.state.phase === 'failed' && (
+        <div
+          role="alert"
+          className="rounded-none bg-[var(--theme-error-bg)] border border-[var(--theme-error-border)] p-3.5 text-xs text-[var(--theme-error-text)] flex items-start gap-2.5"
+        >
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+          <div className="space-y-2">
+            <p className="font-semibold">{FAILURE_MESSAGES[submission.state.kind]}</p>
+            <button
+              type="button"
+              onClick={handleRetry}
+              className="inline-flex items-center justify-center min-h-[36px] px-3 py-1.5 rounded-none border border-[var(--theme-error-border)] bg-[var(--theme-surface)] font-semibold text-[var(--theme-text)] hover:border-[var(--theme-accent)] transition-colors cursor-pointer"
+            >
+              Try again
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Honeypot: invisible to visitors, skipped by assistive technology. */}
+      <div aria-hidden="true" className="absolute opacity-0 pointer-events-none h-0 overflow-hidden" style={{ position: 'absolute', left: '-100vw' }}>
+        <label htmlFor={`${idPrefix}-website-honeypot`}>Website</label>
+        <input
+          id={`${idPrefix}-website-honeypot`}
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
@@ -459,7 +525,15 @@ export function EnquiryForm({
         disabled={isSubmitting}
         className="w-full min-h-[50px] inline-flex items-center justify-center gap-2 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] disabled:opacity-60 text-[var(--theme-button-text)] text-base font-semibold px-6 py-3 transition-colors duration-200 cursor-pointer"
       >
-        <span>{isSubmitting ? 'Checking details locally...' : 'Check project details'}</span>
+        <span>
+          {isSubmitting
+            ? submission.transport.mode === 'local-validation'
+              ? 'Checking details locally...'
+              : 'Sending enquiry...'
+            : submission.transport.mode === 'local-validation'
+              ? 'Check project details'
+              : 'Send enquiry'}
+        </span>
         <ArrowRight className="w-4 h-4" aria-hidden="true" />
       </button>
 

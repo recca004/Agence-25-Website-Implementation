@@ -1,4 +1,6 @@
+import { useRef } from 'react';
 import { ServiceId } from '../../data/services';
+import { useViewportSignal } from './useViewportSignal';
 
 type ServiceIllustrationSubject = ServiceId | 'connected-services';
 
@@ -13,9 +15,45 @@ const PARTICLES: Array<[number, number]> = [
   [30, 176], [78, 184], [142, 178], [214, 184], [274, 166], [300, 102],
 ];
 
+// One-shot signal routes for hero artwork: each path follows the existing
+// connector geometry of its composition, so motion reads as part of the
+// artwork rather than decoration layered on top.
+const SIGNAL_PATHS: Partial<Record<ServiceIllustrationSubject, string>> = {
+  'web-design': 'M206 92H249V122',
+  'online-booking': 'M101 91C140 112 172 102 206 102',
+  'e-commerce': 'M140 92H250',
+  'ai-automation': 'M78 100H292',
+  maintenance: 'M172 92H208',
+};
+
+const CONNECTED_SIGNAL_PATHS = [
+  'M92 62C100 62 104 69 112 76',
+  'M228 62C220 62 216 69 208 76',
+  'M92 140C100 140 104 133 112 126',
+  'M228 140C220 140 216 133 208 126',
+];
+
+function SignalDot({ path, delay = 0, dur = 3.4 }: { path: string; delay?: number; dur?: number }) {
+  return (
+    <circle r="3" fill="var(--theme-accent)" opacity="0" data-signal-delay={delay}>
+      <animateMotion dur={`${dur}s`} begin="indefinite" fill="freeze" path={path} calcMode="paced" />
+      <animate
+        attributeName="opacity"
+        dur={`${dur}s`}
+        begin="indefinite"
+        fill="freeze"
+        values="0;0.9;0.9;0"
+        keyTimes="0;0.08;0.88;1"
+      />
+    </circle>
+  );
+}
+
 export function ServiceIllustration({ service, size = 'standard', className = '' }: Props) {
   const compact = size === 'compact';
   const hero = size === 'hero';
+  const svgRef = useRef<SVGSVGElement>(null);
+  useViewportSignal(svgRef);
 
   // Theme-responsive through shared CSS tokens (see index.css), so server-rendered
   // markup is identical for both themes and hydration is deterministic.
@@ -80,16 +118,19 @@ export function ServiceIllustration({ service, size = 'standard', className = ''
     </g>
   );
 
+  // Background guides support the composition instead of crossing it: one
+  // enlarged orbital ellipse whose visible segments stay near the canvas edges,
+  // at a quiet opacity, behind every functional element.
   const orbitalGuides = hero && (
-    <g opacity="0.44">
-      <path d="M22 164C86 122 154 78 298 34" {...hairline} strokeDasharray="3 6" />
-      <path d="M18 46C92 84 178 130 302 158" {...hairline} strokeDasharray="3 6" />
-      <ellipse cx="160" cy="100" rx="138" ry="70" {...hairline} strokeDasharray="2 7" />
+    <g opacity="0.2">
+      <ellipse cx="160" cy="100" rx="176" ry="94" {...hairline} strokeDasharray="2 7" />
+      <path d="M8 178C88 162 232 162 312 178" {...hairline} strokeDasharray="3 6" />
     </g>
   );
 
   return (
     <svg
+      ref={svgRef}
       viewBox={compact ? '10 18 300 164' : '0 0 320 200'}
       className={`service-illustration service-illustration-${size} w-full h-auto block ${className}`}
       aria-hidden="true"
@@ -396,6 +437,10 @@ export function ServiceIllustration({ service, size = 'standard', className = ''
           <path d="M256 137l5 5 11-13" stroke={blue} strokeWidth="2.8" fill="none" />
         </>
       )}
+
+      {hero && service === 'connected-services' &&
+        CONNECTED_SIGNAL_PATHS.map((d, i) => <SignalDot key={i} path={d} delay={i * 0.45} dur={3.4} />)}
+      {hero && SIGNAL_PATHS[service] && <SignalDot path={SIGNAL_PATHS[service] as string} />}
 
       {particles}
     </svg>

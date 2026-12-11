@@ -14,9 +14,16 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
   const relatedProjects = PROJECTS.filter((p) => p.slug !== project.slug);
-  const capabilitiesNumber = project.businessChallenge ? '03' : '02';
-  const decisionNumber = project.businessChallenge ? '04' : '03';
-  const evidenceStartNumber = (project.businessChallenge ? 4 : 3) + (project.designDecision ? 1 : 0);
+  // Section numbering follows the shared case-study structure:
+  // goal, solution, scope, design, visitor capabilities, evidence.
+  let sectionCounter = 0;
+  const nextNumber = () => String(++sectionCounter).padStart(2, '0');
+  const goalNumber = nextNumber();
+  const solutionNumber = nextNumber();
+  const scopeNumber = nextNumber();
+  const decisionNumber = project.designDecision ? nextNumber() : null;
+  const capabilitiesNumber = nextNumber();
+  const evidenceStartNumber = sectionCounter + 1;
 
   // Honest visible framing per evidence status: unconfirmed or unmeasured
   // content must never read as verified project history.
@@ -121,9 +128,35 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
       <section className="section bg-[var(--theme-background)]">
         <div className="container-standard grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
           <div className="lg:col-span-8 space-y-10">
-            <div className="space-y-4">
+            {project.businessChallenge && (
+              <div className="space-y-3">
+                <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                  {goalNumber} / SUPPORTED PROJECT GOAL
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
+                  Project goal
+                </h2>
+                <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55] max-w-2xl">
+                  {project.businessChallenge}
+                </p>
+              </div>
+            )}
+
+            <div className="space-y-3 pt-8 border-t border-[var(--theme-border)]">
               <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                01 / PROJECT SCOPE &amp; MARIO’S ROLE
+                {solutionNumber} / CONFIRMED SCOPE &amp; OBSERVABLE FEATURES
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
+                Solution provided
+              </h2>
+              <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55] max-w-2xl">
+                {project.solutionProvided}
+              </p>
+            </div>
+
+            <div className="space-y-4 pt-8 border-t border-[var(--theme-border)]">
+              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                {scopeNumber} / PROJECT SCOPE &amp; MARIO’S ROLE
               </p>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
                 Scope &amp; deliverables
@@ -138,41 +171,6 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
                       <Check className="w-4 h-4" aria-hidden="true" />
                     </span>
                     <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {project.businessChallenge && (
-              <div className="space-y-3 pt-8 border-t border-[var(--theme-border)]">
-                <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  02 / ORIGINAL PROBLEM OR NEED
-                </p>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
-                  Business challenge
-                </h2>
-                <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55] max-w-2xl">
-                  {project.businessChallenge}
-                </p>
-              </div>
-            )}
-
-            <div className="space-y-4 pt-8 border-t border-[var(--theme-border)]">
-              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                {capabilitiesNumber} / ON THE FINISHED SITE
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
-                What visitors can do
-              </h2>
-              <ul className="divide-y divide-[var(--theme-border)] border-y border-[var(--theme-border)] max-w-2xl">
-                {project.visitorCapabilities.map((cap, idx) => (
-                  <li key={cap} className="py-3.5 flex items-start gap-4">
-                    <span className="font-label text-[var(--theme-accent-text)] tabular-nums pt-0.5 shrink-0">
-                      0{idx + 1}
-                    </span>
-                    <span className="text-base text-[var(--theme-text-secondary)] leading-[1.55]">
-                      {cap}
-                    </span>
                   </li>
                 ))}
               </ul>
@@ -206,6 +204,27 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
                 </div>
               </div>
             )}
+
+            <div className="space-y-4 pt-8 border-t border-[var(--theme-border)]">
+              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                {capabilitiesNumber} / ON THE FINISHED SITE
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
+                What visitors can do
+              </h2>
+              <ul className="divide-y divide-[var(--theme-border)] border-y border-[var(--theme-border)] max-w-2xl">
+                {project.visitorCapabilities.map((cap, idx) => (
+                  <li key={cap} className="py-3.5 flex items-start gap-4">
+                    <span className="font-label text-[var(--theme-accent-text)] tabular-nums pt-0.5 shrink-0">
+                      0{idx + 1}
+                    </span>
+                    <span className="text-base text-[var(--theme-text-secondary)] leading-[1.55]">
+                      {cap}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
             {project.evidenceSections?.filter((section) => section.status !== 'measurement-plan').map((section, idx) => {
               const number = String(evidenceStartNumber + idx).padStart(2, '0');

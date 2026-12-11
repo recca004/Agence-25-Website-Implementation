@@ -1,6 +1,9 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { AlertCircle, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { sitePath } from '../utils/navigation';
+import { ContactPayload } from '../lib/requests/contract';
+import { FAILURE_MESSAGES } from '../lib/requests/submission';
+import { useSubmission } from '../lib/requests/useSubmission';
 
 interface ContactFormProps {
   onNavigate?: (path: string) => void;
@@ -32,7 +35,10 @@ export function ContactForm({ onNavigate, headingLevel = 2 }: ContactFormProps) 
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const submission = useSubmission();
+  const isSubmitting = submission.state.phase === 'sending';
+  const formOpenedAt = useRef<number>(0);
+  const [honeypot, setHoneypot] = useState('');
   const [submittedPayload, setSubmittedPayload] = useState<{
     name: string;
     email: string;
@@ -60,6 +66,20 @@ export function ContactForm({ onNavigate, headingLevel = 2 }: ContactFormProps) 
     return next;
   };
 
+  if (!formOpenedAt.current && typeof performance !== 'undefined') {
+    formOpenedAt.current = performance.now();
+  }
+
+  const buildPayload = (): ContactPayload => ({
+    kind: 'contact',
+    name: name.trim(),
+    email: email.trim(),
+    company: company.trim() || undefined,
+    reason: reason as ContactPayload['reason'],
+    subject: subject.trim(),
+    message: message.trim(),
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (isSubmitting) return;
@@ -70,23 +90,32 @@ export function ContactForm({ onNavigate, headingLevel = 2 }: ContactFormProps) 
       return;
     }
 
-    setIsSubmitting(true);
-    window.setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmittedPayload({
-        name: name.trim(),
-        email: email.trim(),
-        company: company.trim() || undefined,
-        reason,
-        subject: subject.trim(),
-        message: message.trim(),
-      });
-    }, 280);
+    setSubmittedPayload({
+      name: name.trim(),
+      email: email.trim(),
+      company: company.trim() || undefined,
+      reason,
+      subject: subject.trim(),
+      message: message.trim(),
+    });
+    submission.submit(buildPayload(), submissionMeta());
   };
 
+  const submissionMeta = () => ({
+    website: honeypot,
+    elapsedMs:
+      typeof performance !== 'undefined' && formOpenedAt.current
+        ? Math.round(performance.now() - formOpenedAt.current)
+        : undefined,
+  });
+
   const handleReset = () => {
-    setSubmittedPayload(null);
+    submission.edit();
     setErrors({});
+  };
+
+  const handleRetry = () => {
+    submission.retry(buildPayload(), submissionMeta());
   };
 
   const handlePrivacyClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -101,7 +130,8 @@ export function ContactForm({ onNavigate, headingLevel = 2 }: ContactFormProps) 
     onNavigate('/start-a-project/');
   };
 
-  if (submittedPayload) {
+  if (submission.state.phase === 'accepted' && submittedPayload) {
+    const transmitted = submission.state.mode === 'transmitted';
     return (
       <div
         role="status"
@@ -115,11 +145,12 @@ export function ContactForm({ onNavigate, headingLevel = 2 }: ContactFormProps) 
           />
           <div className="space-y-1.5">
             <FormHeading className="text-lg font-bold text-[var(--theme-text)]">
-              Preview message checked
+              {transmitted ? 'Message sent' : 'Preview message checked'}
             </FormHeading>
             <p className="text-sm text-[var(--theme-text-secondary)] leading-relaxed">
-              This is local validation only. No message has been transmitted. Review your summary
-              below or edit your message.
+              {transmitted
+                ? `Your message has been received. Reference: ${submission.state.reference}. We will review what you shared.`
+                : 'This is local validation only. No message has been transmitted. Review your summary below or edit your message.'}
             </p>
           </div>
         </div>
@@ -189,6 +220,40 @@ export function ContactForm({ onNavigate, headingLevel = 2 }: ContactFormProps) 
           </div>
         </div>
       )}
+
+      {submission.state.phase === 'failed' && (
+        <div
+          role="alert"
+          className="rounded-none bg-[var(--theme-error-bg)] border border-[var(--theme-error-border)] p-3.5 text-xs text-[var(--theme-error-text)] flex items-start gap-2.5"
+        >
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+          <div className="space-y-2">
+            <p className="font-semibold">{FAILURE_MESSAGES[submission.state.kind]}</p>
+            <button
+              type="button"
+              onClick={handleRetry}
+              className="inline-flex items-center justify-center min-h-[36px] px-3 py-1.5 rounded-none border border-[var(--theme-error-border)] bg-[var(--theme-surface)] font-semibold text-[var(--theme-text)] hover:border-[var(--theme-accent)] transition-colors cursor-pointer"
+            >
+              Try again
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Honeypot: invisible to visitors, skipped by assistive technology.
+          Genuine users never fill it; bots that do are discarded server-side. */}
+      <div aria-hidden="true" className="absolute opacity-0 pointer-events-none h-0 overflow-hidden" style={{ position: 'absolute', left: '-100vw' }}>
+        <label htmlFor="contact-website">Website</label>
+        <input
+          id="contact-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
@@ -404,7 +469,15 @@ export function ContactForm({ onNavigate, headingLevel = 2 }: ContactFormProps) 
         disabled={isSubmitting}
         className="w-full min-h-[50px] inline-flex items-center justify-center gap-2 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] disabled:opacity-60 text-[var(--theme-button-text)] text-base font-semibold px-6 py-3 transition-colors duration-200 cursor-pointer"
       >
-        <span>{isSubmitting ? 'Checking message locally...' : 'Check message'}</span>
+        <span>
+          {isSubmitting
+            ? submission.transport.mode === 'local-validation'
+              ? 'Checking message locally...'
+              : 'Sending message...'
+            : submission.transport.mode === 'local-validation'
+              ? 'Check message'
+              : 'Send message'}
+        </span>
         <ArrowRight className="w-4 h-4" aria-hidden="true" />
       </button>
 

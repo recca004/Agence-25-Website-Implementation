@@ -59,6 +59,7 @@ export interface ProjectItem {
   roleSummary: string;
   deliverables: string[];
   businessChallenge?: string;
+  solutionProvided: string;
   visitorCapabilities: string[];
   confirmedServices: ServiceSlug[];
   missingNotes: string[];
@@ -97,6 +98,8 @@ export const PROJECTS: ProjectItem[] = [
     ],
     businessChallenge:
       'Help patients in Zürich-Seebach quickly understand available TCM treatments in German or English and reach appointment booking without friction.',
+    solutionProvided:
+      'A bilingual German and English practice website in which treatment information, first-visit guidance and the online booking entry point form one connected path: visitors can read about a treatment and continue directly to appointment booking from the navigation bar or the hero.',
     visitorCapabilities: [
       'Review TCM treatments and first-visit guidance from the main navigation',
       'Switch between German (DE) and English (EN) via the header language switcher',
@@ -150,6 +153,10 @@ export const PROJECTS: ProjectItem[] = [
       'Separated sections for first-aid courses, defibrillators, and medico-sanitary services',
       'High-contrast online course registration entry point in the hero',
     ],
+    businessChallenge:
+      'Present first-aid training, AED resources and medico-sanitary services clearly in French, and give prospective participants a direct route to online course registration.',
+    solutionProvided:
+      'A structured French-language information website that separates first-aid courses, defibrillator resources and medico-sanitary services into distinct sections, with a high-contrast online registration action placed directly beside the homepage introduction.',
     visitorCapabilities: [
       'Browse first-aid courses, defibrillator (AED) resources, and medico-sanitary services in French',
       'Follow the direct online registration action paired with the homepage introduction',
@@ -199,6 +206,10 @@ export const PROJECTS: ProjectItem[] = [
       'Personal brand website with illustrated visual card navigation',
       'Dedicated pathways for biography, blog, book showcase, and reader support',
     ],
+    businessChallenge:
+      'Bring biography, blog writing, book showcase and reader touchpoints together in one personal website visitors can navigate without searching.',
+    solutionProvided:
+      'A personal brand website organised around an illustrated visual card menu, giving the biography, blog, book showcase and reader support their own clear pathways from a single entry point.',
     visitorCapabilities: [
       'Explore Ma bio, Blog, Librairie, and Coffee sections directly from the visual card menu',
     ],
@@ -227,6 +238,10 @@ export const PROJECTS: ProjectItem[] = [
       'Multilingual showcase website with top-bar language menu',
       'Breed presentation for Maine Coon and Norwegian Forest cats and cattery story access',
     ],
+    businessChallenge:
+      'Introduce a family cattery and its Maine Coon and Norwegian Forest cats to visitors in more than one language.',
+    solutionProvided:
+      'A multilingual showcase website with a top-bar language menu, dedicated breed presentations and direct access to the cattery story from the introduction.',
     visitorCapabilities: [
       'Switch site language from the top language menu',
       'Read the cattery introduction and navigate to Notre histoire and breed pages',

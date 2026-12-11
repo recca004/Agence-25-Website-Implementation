@@ -133,11 +133,11 @@ function ProcessIllustration({ index }: { index: number }) {
 }
 
 const STEP_OFFSETS = [
-  'xl:mt-20',
-  'xl:mt-15',
-  'xl:mt-10',
-  'xl:mt-5',
-  'lg:mt-0',
+  'xl:mt-12',
+  'xl:mt-9',
+  'xl:mt-6',
+  'xl:mt-3',
+  '',
 ];
 
 export function ProcessSection({ onNavigate }: ProcessSectionProps) {
@@ -194,7 +194,7 @@ export function ProcessSection({ onNavigate }: ProcessSectionProps) {
         </div>
 
         {/* Responsive measured process connector */}
-        <ProcessConnector className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4 lg:gap-5 items-stretch pt-8 xl:pt-10">
+        <ProcessConnector className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4 lg:gap-5 items-stretch pt-8 xl:pt-14">
           {HOME_PROCESS_STEPS.map((item, idx) => (
             <article
               key={item.step}
