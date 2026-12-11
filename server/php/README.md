@@ -99,6 +99,15 @@ accept-and-discard (never stored), foreign-origin 403, persistent rate limiting 
 token enforcement, list/get/set-status/delete, worker auth + delivery + retry states, mail
 composition content, oversized-body 413, method enforcement 405.
 
+Windows note for rerunning the harness: the boundary test contains attack-simulation strings
+(header-injection payloads), and some antivirus products quarantine freshly written PHP files
+that spawn servers or contain such strings — files may vanish mid-run or become unreadable
+under previously scanned names. Workaround used during the original verification: extract and
+execute in a single command from a neutral directory outside the project tree, use fresh
+file names on retries, and pass extensions with `-d` flags (as above) instead of a custom
+`php.ini`, since `php -c` with backslash paths silently mis-parses and ini files were equally
+quarantined. The git objects are unaffected by quarantine and are the reliable source.
+
 ## Admin endpoint usage (no dashboard — curl or a small script)
 
 ```
