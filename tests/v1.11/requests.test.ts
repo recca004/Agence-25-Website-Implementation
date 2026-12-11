@@ -209,6 +209,7 @@ function makeDeps(overrides: Partial<HandlerDeps> = {}) {
     ownerNotificationAddress: 'owner@example.test',
     senderAddress: 'no-reply@agence25.example',
     sendCustomerReceipt: true,
+    fingerprintSecret: 'test-fingerprint-secret',
     composeOwnerNotification: (env) => composeOwnerNotification(env, 'owner@example.test', 'no-reply@agence25.example'),
     composeCustomerReceipt: (env) => composeCustomerReceipt(env, 'no-reply@agence25.example'),
     ...overrides,
@@ -276,12 +277,16 @@ describe('request handler integration', () => {
     expect(mailer.sent).toHaveLength(0);
   });
 
-  test('email failure surfaces 502 but the request is not lost', async () => {
+  test('email failure still accepts the request; notification state is failed, not lost', async () => {
     const { deps, store, mailer } = makeDeps();
     mailer.failuresBeforeSuccess = 99;
     const result = await handleRequest({ payload: contactPayload, meta: {} }, deps);
-    expect(result.status).toBe(502);
+    expect(result.status).toBe(201);
     expect(store.count()).toBe(1);
+    if (result.status === 201) {
+      const states = store.notificationStates.get(result.reference);
+      expect(states?.owner).toBe('failed');
+    }
   });
 
   test('header injection cannot reach email subjects', async () => {

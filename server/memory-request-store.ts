@@ -1,39 +1,52 @@
 /**
- * Minimal private request store (v1.11) — reference implementation.
- *
- * In-memory for local integration testing; the same interface maps onto a
- * small SQLite file or the approved host's database in production. Provides
- * the authorised management operations: review (list/get), export (JSON) and
- * delete, plus status transitions following the documented workflow.
+ * In-memory test double (v2.0) implementing the same PersistentStore contract
+ * as the SQLite store. Used for fast unit tests; production uses
+ * SqliteRequestStore. Management operations mirror the persistent store.
  */
 
 import { RequestStatus } from '../src/lib/requests/contract';
-import { RequestStore, StoredRequest } from './request-handler';
+import { PersistentStore, StoredRequest } from './request-handler';
+import { InsertOutcome } from './sqlite-request-store';
 
-export class MemoryRequestStore implements RequestStore {
+export class MemoryRequestStore implements PersistentStore {
   private readonly records = new Map<string, StoredRequest>();
-  private readonly fingerprints = new Map<string, string>();
+  private readonly idempotencyKeys = new Map<string, string>();
+  private readonly fingerprints = new Map<string, { reference: string; createdMs: number }>();
+  readonly notificationStates = new Map<string, { owner: string; receipt: string }>();
 
-  async insertIfNew(record: StoredRequest): Promise<boolean> {
-    if (this.fingerprints.has(record.fingerprint)) return false;
+  constructor(
+    private readonly duplicateWindowMs = 24 * 60 * 60 * 1000,
+    private readonly nowFn: () => number = () => Date.now(),
+  ) {}
+
+  insertIfNew(record: StoredRequest, idempotencyKey: string | null, fingerprintHash: string): InsertOutcome | { result: 'collision' } {
+    if (idempotencyKey) {
+      const existing = this.idempotencyKeys.get(idempotencyKey);
+      if (existing) return { result: 'idempotent-retry', reference: existing };
+    }
+    const since = this.nowFn() - this.duplicateWindowMs;
+    const duplicate = this.fingerprints.get(fingerprintHash);
+    if (duplicate && duplicate.createdMs >= since) return { result: 'duplicate' };
+    if (this.records.has(record.reference)) return { result: 'collision' };
     this.records.set(record.reference, record);
-    this.fingerprints.set(record.fingerprint, record.reference);
-    return true;
+    if (idempotencyKey) this.idempotencyKeys.set(idempotencyKey, record.reference);
+    this.fingerprints.set(fingerprintHash, { reference: record.reference, createdMs: this.nowFn() });
+    this.notificationStates.set(record.reference, { owner: 'pending', receipt: 'pending' });
+    return { result: 'inserted' };
   }
 
-  async findByFingerprint(fingerprint: string): Promise<StoredRequest | null> {
-    const reference = this.fingerprints.get(fingerprint);
-    return reference ? this.records.get(reference) ?? null : null;
+  setNotificationState(reference: string, kind: 'owner' | 'receipt', state: 'pending' | 'sent' | 'failed'): boolean {
+    const states = this.notificationStates.get(reference);
+    if (!states) return false;
+    states[kind] = state;
+    return true;
   }
 
   /* ---------------- management operations ---------------- */
 
   list(filter?: { status?: RequestStatus; type?: string }): StoredRequest[] {
     return [...this.records.values()]
-      .filter(
-        (r) =>
-          (!filter?.status || r.status === filter.status) && (!filter?.type || r.type === filter.type),
-      )
+      .filter((r) => (!filter?.status || r.status === filter.status) && (!filter?.type || r.type === filter.type))
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   }
 
@@ -48,7 +61,6 @@ export class MemoryRequestStore implements RequestStore {
     return true;
   }
 
-  /** JSON export for the authorised owner (backup, migration, legal requests). */
   exportAll(): string {
     return JSON.stringify([...this.records.values()], null, 2);
   }
@@ -57,7 +69,6 @@ export class MemoryRequestStore implements RequestStore {
     const record = this.records.get(reference);
     if (!record) return false;
     this.records.delete(reference);
-    this.fingerprints.delete(record.fingerprint);
     return true;
   }
 

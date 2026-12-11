@@ -29,6 +29,8 @@ jobs:
         run: bun install --frozen-lockfile
       - name: TypeScript check
         run: bun run lint
+      - name: Run mandatory backend tests
+        run: bun run test:requests
       - name: Install Playwright Chromium
         run: bunx playwright install --with-deps chromium
       - name: Build preview

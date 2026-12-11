@@ -93,6 +93,12 @@ export interface RequestEnvelope {
     homepage?: string;
     /** Milliseconds the form was visible before submission (spam timing). */
     elapsedMs?: number;
+    /**
+     * Client-generated idempotency key: one per form-fill session, reused on
+     * retries so a network retry can never create a second request or send
+     * duplicate notifications. Never exposed across visitors.
+     */
+    idempotencyKey?: string;
   };
 }
 
@@ -260,4 +266,94 @@ export function assessSpam(meta: RequestEnvelope['meta'], minElapsedMs = 2500): 
     reasons.push('submitted-too-fast');
   }
   return { spam: reasons.length > 0, reasons };
+}
+
+/* ------------------------------------------------------------------ */
+/* Runtime type guards — incoming HTTP data is untrusted               */
+/* ------------------------------------------------------------------ */
+
+function isString(value: unknown): value is string {
+  return typeof value === 'string';
+}
+
+function optionalString(value: unknown): boolean {
+  return value === undefined || typeof value === 'string';
+}
+
+const CONTACT_FIELDS = ['kind', 'name', 'email', 'company', 'reason', 'subject', 'message'];
+const ENQUIRY_FIELDS = ['kind', 'name', 'email', 'company', 'currentWebsite', 'service', 'budget', 'targetDate', 'description'];
+const META_FIELDS = ['locale', 'page', 'userAgent', 'homepage', 'elapsedMs', 'idempotencyKey'];
+const IDEMPOTENCY_KEY_PATTERN = /^[A-Za-z0-9_-]{8,80}$/;
+
+/**
+ * Runtime-narrow an untrusted value to a valid payload shape. Returns null for
+ * anything that is not a structurally valid payload — wrong types, unknown
+ * kinds, missing required fields or unexpected extra fields. String content
+ * rules (length, injection, enums) remain the job of validatePayload.
+ */
+export function narrowPayload(value: unknown): RequestPayload | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const raw = value as Record<string, unknown>;
+  if (raw.kind !== 'contact' && raw.kind !== 'enquiry') return null;
+  const fields = raw.kind === 'contact' ? CONTACT_FIELDS : ENQUIRY_FIELDS;
+  for (const key of Object.keys(raw)) {
+    if (!fields.includes(key)) return null;
+  }
+  if (!isString(raw.name) || !isString(raw.email)) return null;
+  if (!optionalString(raw.company)) return null;
+  if (raw.kind === 'contact') {
+    if (!isString(raw.reason) || !isString(raw.subject) || !isString(raw.message)) return null;
+    return {
+      kind: 'contact',
+      name: raw.name,
+      email: raw.email,
+      company: raw.company as string | undefined,
+      reason: raw.reason as ContactReason,
+      subject: raw.subject,
+      message: raw.message,
+    };
+  }
+  if (!isString(raw.description)) return null;
+  if (!optionalString(raw.currentWebsite) || !optionalString(raw.service) || !optionalString(raw.budget) || !optionalString(raw.targetDate)) {
+    return null;
+  }
+  return {
+    kind: 'enquiry',
+    name: raw.name,
+    email: raw.email,
+    company: raw.company as string | undefined,
+    currentWebsite: raw.currentWebsite as string | undefined,
+    service: raw.service as string | undefined,
+    budget: raw.budget as string | undefined,
+    targetDate: raw.targetDate as string | undefined,
+    description: raw.description,
+  };
+}
+
+/**
+ * Runtime-narrow untrusted submission metadata. Returns null on incorrect
+ * types or an invalid idempotency key format.
+ */
+export function narrowMeta(value: unknown): RequestEnvelope['meta'] | null {
+  if (value === undefined || value === null) return {};
+  if (typeof value !== 'object' || Array.isArray(value)) return null;
+  const raw = value as Record<string, unknown>;
+  for (const key of Object.keys(raw)) {
+    if (!META_FIELDS.includes(key)) return null;
+  }
+  if (!optionalString(raw.locale) || !optionalString(raw.page) || !optionalString(raw.userAgent) || !optionalString(raw.homepage)) {
+    return null;
+  }
+  if (raw.elapsedMs !== undefined && (typeof raw.elapsedMs !== 'number' || !Number.isFinite(raw.elapsedMs) || raw.elapsedMs < 0)) {
+    return null;
+  }
+  if (raw.idempotencyKey !== undefined) {
+    if (typeof raw.idempotencyKey !== 'string' || !IDEMPOTENCY_KEY_PATTERN.test(raw.idempotencyKey)) return null;
+  }
+  return value as RequestEnvelope['meta'];
+}
+
+/** Normalised content used for duplicate detection — hashing happens server-side. */
+export function normalizedContent(payload: RequestPayload): string {
+  return contentFingerprint(payload);
 }

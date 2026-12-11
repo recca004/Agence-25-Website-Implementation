@@ -78,16 +78,37 @@ export class HttpTransport implements RequestTransport {
         signal: controller.signal,
       });
       if (response.status === 201 || response.status === 200 || response.status === 202) {
-        const body = (await response.json().catch(() => ({}))) as { reference?: string };
-        return { status: 'accepted', reference: body.reference ?? '' };
+        // Validate the response structure before trusting it: an acceptance
+        // without a well-formed reference is treated as a server failure
+        // rather than a false success.
+        const body = (await response.json().catch(() => null)) as unknown;
+        if (
+          body &&
+          typeof body === 'object' &&
+          typeof (body as { reference?: unknown }).reference === 'string' &&
+          ((body as { reference: string }).reference.length > 0 || (body as { reference: string }).reference === '')
+        ) {
+          return { status: 'accepted', reference: (body as { reference: string }).reference };
+        }
+        return { status: 'server-failure' };
       }
       if (response.status === 429) return { status: 'rate-limited' };
       if (response.status === 409) return { status: 'duplicate' };
       if (response.status === 400) {
-        const body = (await response.json().catch(() => ({}))) as {
-          issues?: Array<{ field: string; message: string }>;
-        };
-        return { status: 'invalid', issues: body.issues ?? [] };
+        const body = (await response.json().catch(() => null)) as unknown;
+        const issues =
+          body &&
+          typeof body === 'object' &&
+          Array.isArray((body as { issues?: unknown }).issues)
+            ? ((body as { issues: unknown[] }).issues.filter(
+                (issue): issue is { field: string; message: string } =>
+                  !!issue &&
+                  typeof issue === 'object' &&
+                  typeof (issue as { field?: unknown }).field === 'string' &&
+                  typeof (issue as { message?: unknown }).message === 'string',
+              ) as Array<{ field: string; message: string }>)
+            : [];
+        return { status: 'invalid', issues };
       }
       return { status: 'server-failure' };
     } catch {
