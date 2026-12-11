@@ -11,7 +11,7 @@ export const GUIDE_PRICES_FR: PriceGuideRow[] = [
   { type: 'Site vitrine / réservation en ligne', range: 'CHF 500–7,000' },
   { type: 'E-commerce avancé / sur mesure / IA', range: 'CHF 1,500–12,000' },
   { type: 'Grand projet / intégrations', range: 'CHF 5,000–20,000' },
-  { type: 'Maintenance mensuelle continue', range: 'CHF 150–650 / month' },
+  { type: 'Maintenance mensuelle continue', range: 'CHF 150–650 / mois' },
 ];
 
 export const HOME_FAQ_FR: FaqItem[] = [
@@ -111,7 +111,7 @@ export const GUIDE_PRICES_DE: PriceGuideRow[] = [
   { type: 'Business-Website / Online-Buchung', range: 'CHF 500–7,000' },
   { type: 'Fortgeschrittener E-Commerce / individuell / KI', range: 'CHF 1,500–12,000' },
   { type: 'Grosses Projekt / Integrationen', range: 'CHF 5,000–20,000' },
-  { type: 'Laufende monatliche Betreuung', range: 'CHF 150–650 / month' },
+  { type: 'Laufende monatliche Betreuung', range: 'CHF 150–650 / Monat' },
 ];
 
 export const HOME_FAQ_DE: FaqItem[] = [

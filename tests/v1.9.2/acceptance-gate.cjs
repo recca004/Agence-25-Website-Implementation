@@ -16,12 +16,27 @@ fs.mkdirSync(OUT, { recursive: true });
 const shotDir = path.join(OUT, 'screenshots');
 fs.mkdirSync(shotDir, { recursive: true });
 
-const ROUTES = [
+// v2.0: the public inventory is derived, not hard-coded — 18 language-neutral
+// routes x 3 locales (English at root, French under /fr/, German under /de/)
+// plus the 404 probe. Structural probes (landmarks, overflow, images, ids) are
+// language-neutral and run across every localized route; copy-specific probes
+// remain on the English master routes.
+const NEUTRAL_ROUTES = [
   '/', '/about/', '/work/', '/work/tcm-praxis-weissenberger-lu/', '/work/samaritains-fribourg/',
   '/work/lia-noble/', '/work/ecrin-du-felin/', '/services/', '/services/web-design/',
   '/services/online-booking/', '/services/e-commerce/', '/services/ai-automation/',
-  '/services/website-care/', '/process/', '/contact/', '/start-a-project/', '/privacy-policy/', '/legal-notice/', '/missing-gate-route/'
+  '/services/website-care/', '/process/', '/contact/', '/start-a-project/', '/privacy-policy/', '/legal-notice/'
 ];
+function localize(locale, neutral) {
+  if (locale === 'en') return neutral;
+  const clean = neutral.replace(/^\/+|\/+$/g, '');
+  return clean ? `/${locale}/${clean}/` : `/${locale}/`;
+}
+const ROUTES = [
+  ...NEUTRAL_ROUTES.flatMap((r) => [localize('en', r), localize('fr', r), localize('de', r)]),
+  '/missing-gate-route/'
+];
+const EXPECTED_ROUTE_COUNT = NEUTRAL_ROUTES.length * 3 + 1;
 const WIDTHS = [320, 360, 390, 430, 480, 600, 768, 820, 1024, 1100, 1280, 1366, 1440, 1600, 1920, 2560, 3440];
 
 const failures = [];
@@ -34,8 +49,8 @@ function esc(route) { return route.replace(/\//g, '_').replace(/^_+|_+$/g, '') |
 
 (async () => {
   const browser = await chromium.launch({ headless: true });
-  const summary = { base: BASE, routesExpected: 19, routeCount: ROUTES.length, checks: {}, failures, notes };
-  assert(ROUTES.length === 19, 'route inventory must contain exactly 19 entries (18 public routes plus the 404 probe)', ROUTES.length);
+  const summary = { base: BASE, routesExpected: EXPECTED_ROUTE_COUNT, routeCount: ROUTES.length, checks: {}, failures, notes };
+  assert(ROUTES.length === EXPECTED_ROUTE_COUNT, `route inventory must contain exactly ${EXPECTED_ROUTE_COUNT} entries (54 localized public routes plus the 404 probe)`, ROUTES.length);
 
   const context = await browser.newContext({ viewport: { width: 1440, height: 950 } });
   const page = await context.newPage();
@@ -46,10 +61,15 @@ function esc(route) { return route.replace(/\//g, '_').replace(/^_+|_+$/g, '') |
   });
   page.on('pageerror', (err) => pageErrors.push(String(err)));
 
-  // Full route inventory in both themes: semantic shell, overflow, images.
+  // Full route inventory: semantic shell, overflow, images. English master
+  // routes are probed in both themes; French and German variants share the
+  // same templates and locale-independent theme tokens, so they are probed in
+  // the canonical dark theme (the audit's canonical pass) — what differs
+  // across languages is text length and translated alt text, not theming.
   summary.checks.routeProbe = [];
   for (const theme of ['dark', 'light']) {
     for (const route of ROUTES) {
+      if (theme === 'light' && (route.startsWith('/fr/') || route.startsWith('/de/'))) continue;
       await page.addInitScript((t) => localStorage.setItem('agence25-theme', t), theme);
       const response = await page.goto(url(route), { waitUntil: 'networkidle' });
       await page.waitForTimeout(120);

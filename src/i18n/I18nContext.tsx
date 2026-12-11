@@ -8,7 +8,7 @@
  */
 
 import { createContext, useContext } from 'react';
-import { DEFAULT_LOCALE, Locale, localePath } from './locale';
+import { DEFAULT_LOCALE, Locale, localePath, resolveLocaleInput } from './locale';
 import { getSiteBase } from '../utils/sitePath';
 import { UiCatalog, catalogs } from './ui';
 
@@ -38,10 +38,13 @@ export function localizeHref(locale: Locale, path: string): string {
     const baseNoTrailing = base === '/' ? '' : base.slice(0, -1);
     return baseNoTrailing ? `${baseNoTrailing}/${path}` : `/${path}`;
   }
+  // Static assets (images, bundled assets) are locale-independent files:
+  // they receive the deployment base but never a locale prefix.
+  const isAssetPath = /^\/(images|assets)\//.test(path);
   // Split query/hash so the locale prefix lands on the path portion only.
   const [pathWithQuery, hash] = path.split('#');
   const [pathOnly, query] = pathWithQuery.split('?');
-  const localized = localePath(locale, pathOnly || '/');
+  const localized = isAssetPath ? pathOnly || '/' : resolveLocaleInput(locale, pathOnly || '/');
   const base = getSiteBase();
   const baseNoTrailing = base === '/' ? '' : base.slice(0, -1);
   const withBase = baseNoTrailing && !localized.startsWith(`${baseNoTrailing}/`) ? `${baseNoTrailing}${localized}` : localized;

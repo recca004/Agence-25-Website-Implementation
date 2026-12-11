@@ -34,6 +34,7 @@ const eagerPages = {
 
 export { getRouteMeta } from './data/routeMeta';
 export { parseRoute } from './utils/navigation';
+export { getStructuredData } from './data/structuredData';
 
 /**
  * Build-time server rendering entry. Uses the static prerender API, which waits

@@ -77,7 +77,7 @@ await viteBuild({
 });
 
 const serverEntry = await import(pathToFileURL(join(process.cwd(), ssrOutDir, 'entry-server.js')).href);
-const { renderRoute, getRouteMeta, parseRoute } = serverEntry;
+const { renderRoute, getRouteMeta, parseRoute, getStructuredData } = serverEntry;
 
 function escapeHtmlText(value) {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -125,13 +125,30 @@ function injectRoute(html, routeMeta, renderedApp, fontPreloads, routeContext) {
     `  <link rel="alternate" hreflang="x-default" href="${escapeHtmlAttribute(absoluteUrl(routeContext.neutralPath))}" />`,
   ].join('\n');
   const ogLocale = routeContext.locale === 'en' ? 'en_US' : routeContext.locale === 'fr' ? 'fr_CH' : 'de_CH';
+  // JSON-LD structured data, built from verified visible content only
+  // (Organization/ProfessionalService, WebSite, Service, BreadcrumbList).
+  // Escaped for safe embedding: '<' must never appear raw inside a script tag.
+  const structuredData = getStructuredData(parseRoute(routeContext.neutralPath), routeContext.locale, SITE_ORIGIN);
+  const jsonLd = JSON.stringify(structuredData).replace(/</g, '\u003c');
+  const ogImageUrl = `${SITE_ORIGIN}/og-image.png`;
   out = out.replace(
     '</head>',
     `    ${canonicalTag}
 ${hreflangLinks}
     <meta property="og:url" content="${escapeHtmlAttribute(canonicalUrl)}" />
     <meta property="og:locale" content="${ogLocale}" />
+    <meta property="og:site_name" content="Agence 25" />
+    <script type="application/ld+json">${jsonLd}</script>
   </head>`,
+  );
+
+  // Social sharing image: crawlers require an absolute URL; replace the
+  // shell's build-relative reference with the production absolute URL.
+  const ogImagePattern = /<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/;
+  if (!ogImagePattern.test(out)) throw new Error('Build HTML is missing its og:image');
+  out = out.replace(
+    ogImagePattern,
+    `<meta property="og:image" content="${escapeHtmlAttribute(ogImageUrl)}" />`,
   );
 
   const titlePattern = /<title>[^<]*<\/title>/;

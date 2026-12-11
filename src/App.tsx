@@ -3,7 +3,7 @@ import { getProjectBySlug, ProjectItem } from './data/projects';
 import { getServiceBySlug } from './data/services';
 import { AppRoute, parseRouteWithLocale, sitePath } from './utils/navigation';
 import { I18nProvider, useI18n } from './i18n/I18nContext';
-import { localePath } from './i18n/locale';
+import { localePath, resolveLocaleInput } from './i18n/locale';
 import { getRouteMeta } from './data/routeMeta';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
@@ -138,9 +138,9 @@ export default function App({ initialPath, eagerPages }: AppProps) {
     const [rawPathWithQuery, hash] = href.split('#');
     const [rawPathOnly, query] = rawPathWithQuery.split('?');
     const neutralPath = rawPathOnly || '/';
-    // Logical inputs are language-neutral; the browser path carries the
-    // active locale prefix. Inputs that already carry one pass through.
-    const logicalPath = localePath(locale, neutralPath);
+    // Logical inputs are language-neutral; inputs that already carry an
+    // explicit locale prefix (language switcher targets) pass through.
+    const logicalPath = resolveLocaleInput(locale, neutralPath);
     const targetParsed = parseRouteWithLocale(logicalPath);
     const fullBrowserHref = `${sitePath(logicalPath)}${query ? `?${query}` : ''}${hash ? `#${hash}` : ''}`;
 

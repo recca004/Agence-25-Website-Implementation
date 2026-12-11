@@ -71,3 +71,19 @@ export function switchLocalePath(currentLogicalPath: string, target: Locale): st
   const { path } = stripLocalePrefix(currentLogicalPath);
   return localePath(target, path);
 }
+
+/**
+ * Resolve a navigation input to a localized logical path. Inputs are
+ * normally language-neutral and receive the active locale's prefix; inputs
+ * that already carry an explicit /fr/ or /de/ prefix pass through unchanged
+ * so language switchers can target a different locale without the active
+ * prefix being applied on top (idempotent — never produces /fr/fr/...).
+ */
+export function resolveLocaleInput(activeLocale: Locale, inputPath: string): string {
+  const { locale: embedded } = stripLocalePrefix(inputPath);
+  if (embedded !== DEFAULT_LOCALE) {
+    const normalized = inputPath.startsWith('/') ? inputPath : `/${inputPath}`;
+    return normalized;
+  }
+  return localePath(activeLocale, inputPath);
+}
