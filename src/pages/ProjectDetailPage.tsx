@@ -5,7 +5,7 @@ import { useI18n } from '../i18n/I18nContext';
 
 interface ProjectDetailPageProps {
   project: ProjectItem;
-  onNavigate: (path: string, preselectedService?: string) => void;
+  onNavigate: (path: string) => void;
 }
 
 export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProps) {

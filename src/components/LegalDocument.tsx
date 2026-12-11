@@ -49,12 +49,9 @@ export function LegalDocument({ doc, headingId, onNavigate }: LegalDocumentProps
           </div>
 
           <header className="pb-10 border-b border-[var(--theme-border)] space-y-5">
-            <div className="flex items-center gap-3">
-              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                {doc.eyebrow}
-              </p>
-              <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
-            </div>
+            <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+              {doc.eyebrow}
+            </p>
 
             <h1
               id={headingId}

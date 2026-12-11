@@ -37,12 +37,9 @@ export function ClientFeedbackSection({
     >
       <div className="container-standard">
         <div className="max-w-2xl space-y-3 mb-10">
-          <div className="flex items-center gap-3">
-            <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-              {sectionNumber} / {t.home.feedback.eyebrow}
-            </p>
-            <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
-          </div>
+          <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+            {sectionNumber} / {t.home.feedback.eyebrow}
+          </p>
           <h2
             id="about-client-view-heading"
             className="font-extrabold tracking-[-0.03em] leading-[1.05]"

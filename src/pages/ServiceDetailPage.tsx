@@ -8,7 +8,7 @@ import { ServiceIllustration } from '../components/artwork/ServiceIllustration';
 
 interface ServiceDetailPageProps {
   service: ServiceItem;
-  onNavigate: (path: string, preselectedService?: string) => void;
+  onNavigate: (path: string) => void;
 }
 
 export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProps) {
@@ -56,12 +56,9 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
 
           <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <div className="flex items-center gap-3">
-                <p className="font-label uppercase text-[var(--theme-accent-text)] tabular-nums">
-                  {service.number} / {t.pages.serviceDetail.overviewSuffix}
-                </p>
-                <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
-              </div>
+              <p className="font-label uppercase text-[var(--theme-accent-text)] tabular-nums">
+                {service.number} / {t.pages.serviceDetail.overviewSuffix}
+              </p>
 
               <h1
                 id="service-detail-heading"
@@ -179,12 +176,9 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
           <div className="container-standard space-y-8">
             <div className="split-head mb-0">
               <div className="lg:col-span-7 space-y-3">
-                <div className="flex items-center gap-3">
-                  <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                    {section.eyebrow}
-                  </p>
-                  <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
-                </div>
+                <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                  {section.eyebrow}
+                </p>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
                   {section.heading}
                 </h2>

@@ -73,7 +73,7 @@ A synchronous inline script in `index.html` reads `localStorage.getItem('agence2
 
 | Semantic Token | Dark (`[data-theme="dark"]`, default) | Light (`[data-theme="light"]`) | Usage |
 |---|---|---|---|
-| `--color-brand` | `#0693E3` | `#0693E3` | Signature brand mark (`25`), accent bars, decorative highlights |
+| `--color-brand` | `#0693E3` | `#0693E3` | Signature brand mark (`25`) and decorative highlights |
 | `--theme-background` | `#050B17` | `#FAFAF8` | Global page and section canvas |
 | `--theme-surface` | `#0A1428` | `#FFFFFF` | Cards, panels, accordions, header dropdowns, modal surfaces |
 | `--theme-surface-alt` | `#0B1526` | `#E8F5FD` | Callouts, icon tiles, e-commerce tile, legal notice preview banners |

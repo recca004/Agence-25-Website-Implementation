@@ -33,12 +33,9 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
         {/* Top split header */}
         <div className="split-head">
           <div className="lg:col-span-7 space-y-3">
-            <div className="flex items-center gap-3">
-              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                {t.home.services.eyebrow}
-              </p>
-              <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
-            </div>
+            <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+              {t.home.services.eyebrow}
+            </p>
             <h2
               id="home-services-heading"
               className="font-extrabold tracking-[-0.03em] leading-[1.05]"

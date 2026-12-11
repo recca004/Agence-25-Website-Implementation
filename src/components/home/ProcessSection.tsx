@@ -160,12 +160,9 @@ export function ProcessSection({ onNavigate }: ProcessSectionProps) {
       <div className="container-standard relative z-10">
         <div className="split-head">
           <div className="lg:col-span-7 space-y-3">
-            <div className="flex items-center gap-3">
-              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                {t.home.process.eyebrow}
-              </p>
-              <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
-            </div>
+            <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+              {t.home.process.eyebrow}
+            </p>
             <h2
               id="home-process-heading"
               className="font-extrabold tracking-[-0.03em] leading-[1.05]"

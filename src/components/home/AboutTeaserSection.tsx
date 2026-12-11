@@ -21,12 +21,9 @@ export function AboutTeaserSection({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Copy Column (7 cols) */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="flex items-center gap-3">
-              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                {t.home.about.eyebrow}
-              </p>
-              <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
-            </div>
+            <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+              {t.home.about.eyebrow}
+            </p>
 
             <h2
               id="home-about-heading"

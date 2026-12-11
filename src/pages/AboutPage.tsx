@@ -8,7 +8,7 @@ import {
 } from '../components/ClientFeedbackSection';
 
 interface AboutPageProps {
-  onNavigate: (path: string, preselectedService?: string) => void;
+  onNavigate: (path: string) => void;
 }
 
 // Keep empty until the owner supplies a verified client quote.
@@ -43,12 +43,9 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       >
         <div className="container-standard relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end">
           <div className="lg:col-span-7 space-y-6">
-            <div className="flex items-center gap-3">
-              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                {t.pages.about.heroEyebrow}
-              </p>
-              <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
-            </div>
+            <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+              {t.pages.about.heroEyebrow}
+            </p>
 
             <h1
               id="about-hero-heading"
@@ -113,12 +110,9 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       >
         <div className="container-standard grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-5 space-y-3">
-            <div className="flex items-center gap-3">
-              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                {t.pages.about.storyEyebrow}
-              </p>
-              <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
-            </div>
+            <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+              {t.pages.about.storyEyebrow}
+            </p>
 
             <h2
               id="about-story-heading"
@@ -161,12 +155,9 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         <div className="container-standard">
           <div className="split-head">
             <div className="lg:col-span-7 space-y-3">
-              <div className="flex items-center gap-3">
-                <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  {t.pages.about.whoEyebrow}
-                </p>
-                <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
-              </div>
+              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                {t.pages.about.whoEyebrow}
+              </p>
 
               <h2
                 id="about-who-heading"
@@ -257,12 +248,9 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         <div className="container-standard">
           <div className="split-head">
             <div className="lg:col-span-7 space-y-3">
-              <div className="flex items-center gap-3">
-                <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  {t.pages.about.collabEyebrow}
-                </p>
-                <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
-              </div>
+              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                {t.pages.about.collabEyebrow}
+              </p>
 
               <h2
                 id="about-collab-heading"
@@ -374,12 +362,9 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       >
         <div className="container-standard relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-5 space-y-5">
-            <div className="flex items-center gap-3">
-              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                {contactSectionNumber} / {t.pages.about.contactSuffix}
-              </p>
-              <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
-            </div>
+            <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+              {contactSectionNumber} / {t.pages.about.contactSuffix}
+            </p>
 
             <h2
               id="about-contact-heading"

@@ -91,10 +91,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
 
         <div className="container-standard relative z-10 block lg:grid lg:grid-cols-12 lg:gap-14 lg:items-center">
           <div className="lg:col-span-7 space-y-5">
-            <div className="flex items-center gap-3">
-              <p className="font-label uppercase text-[var(--theme-text-secondary)]">{t.pages.servicesPage.eyebrow}</p>
-              <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
-            </div>
+            <p className="font-label uppercase text-[var(--theme-text-secondary)]">{t.pages.servicesPage.eyebrow}</p>
 
             <h1
               id="services-hero-heading"
@@ -194,12 +191,9 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
         <div className="container-standard">
           <div className="split-head">
             <div className="lg:col-span-7 space-y-3">
-              <div className="flex items-center gap-3">
-                <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  {t.pages.servicesPage.chooseEyebrow}
-                </p>
-                <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
-              </div>
+              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                {t.pages.servicesPage.chooseEyebrow}
+              </p>
 
               <h2
                 id="services-choose-heading"
@@ -322,12 +316,9 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
         <div className="container-standard">
           <div className="split-head">
             <div className="lg:col-span-7 space-y-3">
-              <div className="flex items-center gap-3">
-                <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  {t.pages.servicesPage.connectedEyebrow}
-                </p>
-                <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
-              </div>
+              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                {t.pages.servicesPage.connectedEyebrow}
+              </p>
 
               <h2
                 id="services-together-heading"
@@ -444,12 +435,9 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
         <div className="container-standard">
           <div className="split-head">
             <div className="lg:col-span-7 space-y-3">
-              <div className="flex items-center gap-3">
-                <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  {t.pages.servicesPage.budgetEyebrow}
-                </p>
-                <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
-              </div>
+              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                {t.pages.servicesPage.budgetEyebrow}
+              </p>
 
               <h2
                 id="services-budget-heading"
@@ -560,12 +548,9 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
         <div className="container-standard grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-3">
-              <div className="flex items-center gap-3">
-                <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  {t.pages.servicesPage.helpEyebrow}
-                </p>
-                <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
-              </div>
+              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                {t.pages.servicesPage.helpEyebrow}
+              </p>
 
               <h2
                 id="services-help-heading"
@@ -627,12 +612,9 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
         <div className="container-standard grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-3">
-              <div className="flex items-center gap-3">
-                <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  {t.pages.servicesPage.contactEyebrow}
-                </p>
-                <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
-              </div>
+              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                {t.pages.servicesPage.contactEyebrow}
+              </p>
 
               <h2
                 id="services-contact-heading"

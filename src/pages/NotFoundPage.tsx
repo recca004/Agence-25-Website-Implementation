@@ -25,12 +25,9 @@ export function NotFoundPage({ requestedPath, onNavigate }: NotFoundPageProps) {
       <section aria-labelledby="not-found-heading" className="section section-compact">
         <div className="container-site">
           <div className="max-w-3xl space-y-6">
-          <div className="flex items-center gap-3">
-            <p className="font-label uppercase text-[var(--theme-accent-text)] tabular-nums">
-              {t.pages.notFound.eyebrow}
-            </p>
-            <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
-          </div>
+          <p className="font-label uppercase text-[var(--theme-accent-text)] tabular-nums">
+            {t.pages.notFound.eyebrow}
+          </p>
 
           <h1
             id="not-found-heading"

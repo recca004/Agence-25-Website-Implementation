@@ -263,12 +263,9 @@ export function HeroAndWorkSection({
           <div className="hero-grid">
             {/* Left Copy Column (6 of 12 columns) */}
             <div className="relative z-20 min-w-0 lg:col-span-6 space-y-6 pt-6 lg:pt-0">
-              <div className="flex items-center gap-3">
-                <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  {t.home.hero.location}
-                </p>
-                <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
-              </div>
+              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                {t.home.hero.location}
+              </p>
 
               <h1
                 className="font-extrabold tracking-[-0.03em] leading-[1.05]"
@@ -435,12 +432,9 @@ export function HeroAndWorkSection({
         <div className="container-wide relative z-20">
           <div className="split-head">
             <div className="lg:col-span-7 space-y-3">
-              <div className="flex items-center gap-3">
-                <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  {t.home.work.eyebrow}
-                </p>
-                <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
-              </div>
+              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                {t.home.work.eyebrow}
+              </p>
 
               <h2
                 id="selected-work-heading"

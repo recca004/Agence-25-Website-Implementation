@@ -174,7 +174,7 @@ Historical mockup documentation sometimes describes fixed dark and light page ba
 The palette is a focused blue signal system suspended in deep circuit navy or warm paper neutrals, with color doing structural rather than decorative work.
 
 ### Primary
-- **Signal Blue** (`#0693E3`): the stable brand color. Used for the blue `25` in the wordmark, short accent bars, active illustration strokes, selection color, and core artwork.
+- **Signal Blue** (`#0693E3`): the stable brand color. Used for the blue `25` in the wordmark, active illustration strokes, selection color, and core artwork.
 - **Bright Signal** (`#25A4F0`): the large display-accent color in dark mode and a luminous blue in artwork. Use for short headline phrases, not whole paragraphs.
 - **Deep Signal** (`#006DAA`): the primary button background in both themes and the small-text accent in light mode. It is the accessible action blue.
 - **Signal Depth** (`#00588A`): the primary-button hover color in both themes.
@@ -288,7 +288,7 @@ The retired repeated ribbon background must not be reintroduced. The organic rib
 ### Named Rules
 **The Zero-Radius Interface Rule.** UI chrome is always rectangular (`0px`). Do not introduce rounded cards, pill buttons, soft bento shapes, rounded input fields, or circular avatars as system patterns.
 
-**The Hairline Construction Rule.** Structure is drawn with 1px lines. Use spacing and tonal surfaces for hierarchy before increasing border weight; 2px is reserved for small active underlines, focus outlines, and accent ticks.
+**The Hairline Construction Rule.** Structure is drawn with 1px lines. Use spacing and tonal surfaces for hierarchy before increasing border weight; 2px is reserved for small active underlines, focus outlines, and structural accent borders.
 
 ## Components
 

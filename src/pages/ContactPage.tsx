@@ -26,12 +26,9 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
         <div className="container-standard grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="order-1 lg:col-span-5 space-y-6">
             <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  {t.pages.contact.eyebrow}
-                </p>
-                <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
-              </div>
+              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                {t.pages.contact.eyebrow}
+              </p>
 
               <h1
                 id="contact-page-heading"

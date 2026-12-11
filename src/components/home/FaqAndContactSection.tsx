@@ -22,12 +22,9 @@ export function FaqAndContactSection({ onNavigate }: FaqAndContactSectionProps) 
           {/* Left: FAQ (7 cols) */}
           <div className="lg:col-span-7 space-y-6">
             <div className="space-y-3">
-              <div className="flex items-center gap-3">
-                <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  {t.home.faq.eyebrow}
-                </p>
-                <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
-              </div>
+              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                {t.home.faq.eyebrow}
+              </p>
               <h2
                 id="home-faq-heading"
                 className="font-extrabold tracking-[-0.03em] leading-[1.05]"
@@ -50,12 +47,9 @@ export function FaqAndContactSection({ onNavigate }: FaqAndContactSectionProps) 
             className="lg:col-span-5 rounded-none bg-[var(--theme-surface)] text-[var(--theme-text)] p-7 sm:p-10 border border-[var(--theme-border)] space-y-6"
           >
             <div className="space-y-3">
-              <div className="flex items-center gap-3">
-                <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  {t.home.faq.contactEyebrow}
-                </p>
-                <span className="w-10 h-[2px] bg-[var(--color-brand)]" aria-hidden="true" />
-              </div>
+              <p className="font-label uppercase text-[var(--theme-text-secondary)]">
+                {t.home.faq.contactEyebrow}
+              </p>
 
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] leading-[1.05]">
                 <span className="block text-[var(--theme-text)]">{t.home.faq.contactTitleA}</span>
