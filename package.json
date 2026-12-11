@@ -13,7 +13,8 @@
     "test:acceptance": "node tests/v1.9.2/acceptance-gate.cjs",
     "test:performance": "node tests/v1.9.2/performance-probe.cjs",
     "test:requests": "bun test tests/v1.11/ tests/v2/",
-    "test:links": "node tests/v1.9.2/acceptance-gate.cjs"
+    "test:links": "node tests/v1.9.2/acceptance-gate.cjs",
+    "test:i18n": "node tests/v2/i18n-gate.cjs"
   },
   "dependencies": {
     "@fontsource-variable/geist-mono": "^5.3.1",

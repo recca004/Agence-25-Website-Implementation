@@ -3,7 +3,7 @@ import { getProjectBySlug, ProjectItem } from './data/projects';
 import { getServiceBySlug } from './data/services';
 import { AppRoute, parseRouteWithLocale, sitePath } from './utils/navigation';
 import { I18nProvider, useI18n } from './i18n/I18nContext';
-import { localePath, resolveLocaleInput } from './i18n/locale';
+import { HTML_LANG, localePath, resolveLocaleInput } from './i18n/locale';
 import { getRouteMeta } from './data/routeMeta';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
@@ -108,6 +108,13 @@ export default function App({ initialPath, eagerPages }: AppProps) {
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, [scrollToHash]);
+
+  // Keep the document language in sync during client-side language switches
+  // (the static HTML carries the right lang at load, but client navigation
+  // never reloads the document element).
+  useEffect(() => {
+    document.documentElement.lang = HTML_LANG[locale];
+  }, [locale]);
 
   // Update page title, meta description, and draft legal robots meta tag per route
   useEffect(() => {

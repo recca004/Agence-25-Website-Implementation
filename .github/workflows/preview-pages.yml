@@ -49,6 +49,7 @@ jobs:
           done
           curl -fsS http://localhost:3000/Agence-25-Website-Implementation/ >/dev/null
           GATE_BASE_URL=http://localhost:3000/Agence-25-Website-Implementation/ bun run test:acceptance
+          GATE_BASE_URL=http://localhost:3000/Agence-25-Website-Implementation/ bun run test:i18n
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

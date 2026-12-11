@@ -46,6 +46,11 @@ export function parseRoute(pathname: string): AppRoute {
   return parseRouteWithLocale(pathname).route;
 }
 
+/** Just the locale encoded in a browser pathname (base path aware). */
+export function parseRouteLocale(pathname: string): Locale {
+  return stripLocalePrefix(stripSiteBase(pathname)).locale;
+}
+
 function parseRouteStripped(stripped: string): AppRoute {
   const normalized = stripped.replace(/\/+$/, '') || '/';
 

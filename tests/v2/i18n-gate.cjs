@@ -86,7 +86,8 @@ const PROBES = {
       });
       const status = response && response.status();
       assert(status === 200, `HTTP 200 for ${route}`, status);
-      assert(probe.lang === locale, `<html lang="${locale}"> on ${route}`, probe.lang);
+      const expectedLang = locale === 'de' ? 'de-CH' : locale;
+      assert(probe.lang === expectedLang, `<html lang="${expectedLang}"> on ${route}`, probe.lang);
       assert(probe.h1 === 1, `exactly one h1 on ${route}`, probe.h1);
       assert(probe.bodyLength > 400, `meaningful static HTML on ${route}`, probe.bodyLength);
       assert(!!probe.description, `meta description on ${route}`);
@@ -115,11 +116,15 @@ const PROBES = {
     const response = await page.goto(url(missing), { waitUntil: 'domcontentloaded' });
     const status = response && response.status();
     assert(status === 404, `HTTP 404 for unknown ${locale} route`, status);
+    await page.waitForTimeout(700);
     const probe = await page.evaluate(() => ({
       lang: document.documentElement.lang,
       h1: document.querySelectorAll('h1').length,
+      bodyLength: document.body.innerText.length,
     }));
-    assert(probe.lang === locale, `error page in ${locale} carries lang`, probe.lang);
+    const expectedLang = locale === 'de' ? 'de-CH' : locale;
+    assert(probe.lang === expectedLang, `error page in ${locale} localizes lang after hydration`, probe.lang);
+    assert(probe.bodyLength > 200, `error page in ${locale} renders meaningful content`, probe.bodyLength);
   }
 
   /* 3. Language-specific content proof: marker strings per language */
@@ -162,7 +167,7 @@ const PROBES = {
   /* 5. Metadata differs across languages for the same route */
   const metaByLocale = {};
   for (const locale of LOCALES) {
-    const html = fs.readFileSync(path.join('dist', localePath(locale, '/services/').replace(/^\/+/, ''), 'index.html'), 'utf-8');
+    const html = fs.readFileSync(path.join('dist', localePath(locale, '/process/').replace(/^\/+/, ''), 'index.html'), 'utf-8');
     const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || '';
     metaByLocale[locale] = title;
   }
