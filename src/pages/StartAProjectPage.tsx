@@ -11,7 +11,7 @@ interface StartAProjectPageProps {
 const STEP_ICONS = [MessageSquare, Calendar, FileCheck2];
 
 export function StartAProjectPage({ onNavigate }: StartAProjectPageProps) {
-  const { locale, t, url } = useI18n();
+  const { t } = useI18n();
   // URL-based service preselection (?service=<slug>) is applied after hydration
   // so server-rendered markup stays deterministic; validated against known services.
   const [urlService, setUrlService] = useState<string | undefined>(undefined);
@@ -19,10 +19,12 @@ export function StartAProjectPage({ onNavigate }: StartAProjectPageProps) {
     const params = new URLSearchParams(window.location.search);
     const slug = params.get('service');
     if (slug) {
-      const svc = getServices(locale).find((s) => s.slug === slug);
+      // Preselection uses the canonical English contract value; the form
+      // displays the localized label for it.
+      const svc = getServices('en').find((s) => s.slug === slug);
       if (svc) setUrlService(svc.formOptionLabel);
     }
-  }, [locale]);
+  }, []);
 
   return (
     <main

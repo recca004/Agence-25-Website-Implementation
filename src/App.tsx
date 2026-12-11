@@ -22,9 +22,10 @@ const LegalNoticePage = lazy(() => import('./pages/LegalNoticePage').then((m) =>
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 
 function RouteLoadingFallback() {
+  const { t } = useI18n();
   return (
-    <main id="main-content" className="min-h-[50vh] bg-[var(--theme-background)] text-[var(--theme-text)] pt-[var(--header-height)]" aria-label="Loading page">
-      <div className="container-site py-16"><p className="font-label uppercase text-[var(--theme-text-secondary)]">Loading page</p></div>
+    <main id="main-content" className="min-h-[50vh] bg-[var(--theme-background)] text-[var(--theme-text)] pt-[var(--header-height)]" aria-label={t.chrome.loading}>
+      <div className="container-site py-16"><p className="font-label uppercase text-[var(--theme-text-secondary)]">{t.chrome.loading}</p></div>
     </main>
   );
 }
@@ -165,9 +166,9 @@ export default function App({ initialPath, eagerPages }: AppProps) {
   );
 
   const resolvedProject =
-    currentRoute.name === 'project' ? getProjectBySlug(currentRoute.slug) : undefined;
+    currentRoute.name === 'project' ? getProjectBySlug(currentRoute.slug, locale) : undefined;
   const resolvedService =
-    currentRoute.name === 'service' ? getServiceBySlug(currentRoute.slug) : undefined;
+    currentRoute.name === 'service' ? getServiceBySlug(currentRoute.slug, locale) : undefined;
 
   return (
     <I18nProvider locale={locale}>

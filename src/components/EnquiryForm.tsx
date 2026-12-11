@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { AlertCircle, ArrowRight, CheckCircle2 } from 'lucide-react';
-import { sitePath } from '../utils/navigation';
 import { EnquiryPayload } from '../lib/requests/contract';
-import { FAILURE_MESSAGES } from '../lib/requests/submission';
 import { useSubmission } from '../lib/requests/useSubmission';
+import { useI18n } from '../i18n/I18nContext';
+import { CANONICAL_BUDGET_VALUES, CANONICAL_SERVICE_VALUES } from '../i18n/ui/forms';
 
 interface EnquiryFormProps {
   preselectedService?: string;
@@ -11,27 +11,6 @@ interface EnquiryFormProps {
   onNavigate?: (path: string) => void;
   headingLevel?: 2 | 3;
 }
-
-const SERVICE_OPTIONS = [
-  'Web Design',
-  'E-commerce',
-  'Online Booking',
-  'AI Automation',
-  'Website Maintenance',
-  'Not decided / Other',
-];
-
-const BUDGET_OPTIONS = [
-  'Under CHF 500',
-  'CHF 500 – under 1,500',
-  'CHF 1,500 – under 3,000',
-  'CHF 3,000 – under 5,000',
-  'CHF 5,000 – under 7,000',
-  'CHF 7,000 – under 12,000',
-  'CHF 12,000–20,000',
-  'Over CHF 20,000',
-  'Not decided yet',
-];
 
 interface FormErrors {
   name?: string;
@@ -45,6 +24,23 @@ export function EnquiryForm({
   onNavigate,
   headingLevel = 3,
 }: EnquiryFormProps) {
+  const { t, url } = useI18n();
+  const failureMessage = (kind: 'network-failure' | 'server-failure' | 'rate-limited' | 'duplicate') =>
+    kind === 'network-failure'
+      ? t.forms.shared.failure.network
+      : kind === 'server-failure'
+        ? t.forms.shared.failure.server
+        : kind === 'rate-limited'
+          ? t.forms.shared.failure.rateLimited
+          : t.forms.shared.failure.duplicate;
+  const displayService = (value: string) => {
+    const idx = CANONICAL_SERVICE_VALUES.indexOf(value);
+    return idx >= 0 ? t.forms.enquiry.serviceOptions[idx] : value;
+  };
+  const displayBudget = (value: string) => {
+    const idx = CANONICAL_BUDGET_VALUES.indexOf(value);
+    return idx >= 0 ? t.forms.enquiry.budgetOptions[idx] : value;
+  };
   const idPrefix = 'enquiry';
   const FormHeading = headingLevel === 2 ? 'h2' : 'h3';
   const [name, setName] = useState('');
@@ -80,14 +76,14 @@ export function EnquiryForm({
   const validate = (): FormErrors => {
     const next: FormErrors = {};
     if (!name.trim()) {
-      next.name = 'Please enter your name.';
+      next.name = t.forms.shared.errName;
     }
     const emailTrimmed = email.trim();
     if (!emailTrimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrimmed)) {
-      next.email = 'Please enter a valid email address.';
+      next.email = t.forms.shared.errEmail;
     }
     if (!message.trim()) {
-      next.message = 'Please tell us a little about your project.';
+      next.message = t.forms.enquiry.errMessage;
     }
     return next;
   };
@@ -170,57 +166,57 @@ export function EnquiryForm({
           />
           <div className="space-y-1.5">
             <FormHeading className="text-lg font-bold text-[var(--theme-text)]">
-              {transmitted ? 'Enquiry sent' : 'Preview details checked'}
+              {transmitted ? t.forms.enquiry.sentTitle : t.forms.enquiry.checkedTitle}
             </FormHeading>
             <p className="text-sm text-[var(--theme-text-secondary)] leading-relaxed">
               {transmitted
-                ? `Your enquiry has been received. Reference: ${submission.state.reference}. We will review the details you shared.`
-                : 'This is local validation only. No enquiry has been transmitted. Review your summary below or edit your details.'}
+                ? t.forms.enquiry.sentBody.replace('{reference}', submission.state.reference)
+                : t.forms.enquiry.checkedBody}
             </p>
           </div>
         </div>
 
         <dl className="rounded-none bg-[var(--theme-surface)] border border-[var(--theme-border)] p-4 text-xs space-y-2 text-[var(--theme-text-secondary)]">
           <div className="flex justify-between gap-4">
-            <dt className="font-semibold text-[var(--theme-text)]">Name</dt>
+            <dt className="font-semibold text-[var(--theme-text)]">{t.forms.enquiry.summaryName}</dt>
             <dd>{submittedPayload.name}</dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="font-semibold text-[var(--theme-text)]">Email</dt>
+            <dt className="font-semibold text-[var(--theme-text)]">{t.forms.enquiry.summaryEmail}</dt>
             <dd>{submittedPayload.email}</dd>
           </div>
           {submittedPayload.company && (
             <div className="flex justify-between gap-4">
-              <dt className="font-semibold text-[var(--theme-text)]">Company</dt>
+              <dt className="font-semibold text-[var(--theme-text)]">{t.forms.enquiry.summaryCompany}</dt>
               <dd>{submittedPayload.company}</dd>
             </div>
           )}
           {submittedPayload.currentWebsite && (
             <div className="flex justify-between gap-4">
-              <dt className="font-semibold text-[var(--theme-text)]">Current website</dt>
+              <dt className="font-semibold text-[var(--theme-text)]">{t.forms.enquiry.summaryWebsite}</dt>
               <dd className="break-all text-right">{submittedPayload.currentWebsite}</dd>
             </div>
           )}
           {submittedPayload.service && (
             <div className="flex justify-between gap-4">
-              <dt className="font-semibold text-[var(--theme-text)]">Service</dt>
-              <dd>{submittedPayload.service}</dd>
+              <dt className="font-semibold text-[var(--theme-text)]">{t.forms.enquiry.summaryService}</dt>
+              <dd>{displayService(submittedPayload.service!)}</dd>
             </div>
           )}
           {submittedPayload.budget && (
             <div className="flex justify-between gap-4">
-              <dt className="font-semibold text-[var(--theme-text)]">Estimated budget</dt>
-              <dd>{submittedPayload.budget}</dd>
+              <dt className="font-semibold text-[var(--theme-text)]">{t.forms.enquiry.summaryBudget}</dt>
+              <dd>{displayBudget(submittedPayload.budget!)}</dd>
             </div>
           )}
           {submittedPayload.targetDate && (
             <div className="flex justify-between gap-4">
-              <dt className="font-semibold text-[var(--theme-text)]">Target date</dt>
+              <dt className="font-semibold text-[var(--theme-text)]">{t.forms.enquiry.summaryTargetDate}</dt>
               <dd className="text-right">{submittedPayload.targetDate}</dd>
             </div>
           )}
           <div className="pt-2 border-t border-[var(--theme-border)]">
-            <dt className="font-semibold text-[var(--theme-text)] mb-1">Project goal &amp; description</dt>
+            <dt className="font-semibold text-[var(--theme-text)] mb-1">{t.forms.enquiry.summaryDescription}</dt>
             <dd className="leading-relaxed">{submittedPayload.message}</dd>
           </div>
         </dl>
@@ -230,7 +226,7 @@ export function EnquiryForm({
           onClick={handleReset}
           className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-none border border-[var(--theme-border)] hover:border-[var(--theme-accent)] bg-[var(--theme-surface)] text-[var(--theme-accent-text)] text-sm font-semibold transition-colors cursor-pointer"
         >
-          Edit enquiry details
+          {t.forms.enquiry.editDetails}
         </button>
       </div>
     );
@@ -243,7 +239,7 @@ export function EnquiryForm({
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
       <FormHeading className="text-xl font-bold text-[var(--theme-text)]">
-        Tell us about your project.
+        {t.forms.enquiry.heading}
       </FormHeading>
 
       {hasErrors && (
@@ -253,7 +249,7 @@ export function EnquiryForm({
         >
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
           <div>
-            <p className="font-semibold">Please check the highlighted fields:</p>
+            <p className="font-semibold">{t.forms.shared.errorSummary}</p>
             <ul className="list-disc pl-4 mt-1 space-y-0.5">
               {errors.name && <li>{errors.name}</li>}
               {errors.email && <li>{errors.email}</li>}
@@ -270,13 +266,13 @@ export function EnquiryForm({
         >
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
           <div className="space-y-2">
-            <p className="font-semibold">{FAILURE_MESSAGES[submission.state.kind]}</p>
+            <p className="font-semibold">{failureMessage(submission.state.kind)}</p>
             <button
               type="button"
               onClick={handleRetry}
               className="inline-flex items-center justify-center min-h-[36px] px-3 py-1.5 rounded-none border border-[var(--theme-error-border)] bg-[var(--theme-surface)] font-semibold text-[var(--theme-text)] hover:border-[var(--theme-accent)] transition-colors cursor-pointer"
             >
-              Try again
+              {t.forms.shared.tryAgain}
             </button>
           </div>
         </div>
@@ -284,7 +280,7 @@ export function EnquiryForm({
 
       {/* Honeypot: invisible to visitors, skipped by assistive technology. */}
       <div aria-hidden="true" className="absolute opacity-0 pointer-events-none h-0 overflow-hidden" style={{ position: 'absolute', left: '-100vw' }}>
-        <label htmlFor={`${idPrefix}-website-honeypot`}>Website</label>
+        <label htmlFor={`${idPrefix}-website-honeypot`}>{t.forms.shared.honeypotLabel}</label>
         <input
           id={`${idPrefix}-website-honeypot`}
           name="homepage"
@@ -302,7 +298,7 @@ export function EnquiryForm({
             htmlFor={`${idPrefix}-name`}
             className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
           >
-            Name{' '}
+            {t.forms.shared.nameLabel}{' '}
             <span className="text-[var(--theme-accent-text)]" aria-hidden="true">
               *
             </span>
@@ -318,7 +314,7 @@ export function EnquiryForm({
               setName(e.target.value);
               if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
             }}
-            placeholder="Your name"
+            placeholder={t.forms.shared.namePlaceholder}
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? `${idPrefix}-name-err` : undefined}
             className={`${inputBase} ${
@@ -339,7 +335,7 @@ export function EnquiryForm({
             htmlFor={`${idPrefix}-email`}
             className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
           >
-            Email{' '}
+            {t.forms.shared.emailLabel}{' '}
             <span className="text-[var(--theme-accent-text)]" aria-hidden="true">
               *
             </span>
@@ -355,7 +351,7 @@ export function EnquiryForm({
               setEmail(e.target.value);
               if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
             }}
-            placeholder="name@company.ch"
+            placeholder={t.forms.shared.emailPlaceholder}
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? `${idPrefix}-email-err` : undefined}
             className={`${inputBase} ${
@@ -378,8 +374,8 @@ export function EnquiryForm({
             htmlFor={`${idPrefix}-company`}
             className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
           >
-            Company{' '}
-            <span className="font-normal text-[var(--theme-text-muted)]">(optional)</span>
+            {t.forms.shared.companyLabel}{' '}
+            <span className="font-normal text-[var(--theme-text-muted)]">{t.forms.shared.optional}</span>
           </label>
           <input
             id={`${idPrefix}-company`}
@@ -388,7 +384,7 @@ export function EnquiryForm({
             autoComplete="organization"
             value={company}
             onChange={(e) => setCompany(e.target.value)}
-            placeholder="Company or practice name"
+            placeholder={t.forms.enquiry.companyPlaceholder}
             className={`${inputBase} border-[var(--theme-input-border)]`}
           />
         </div>
@@ -398,8 +394,8 @@ export function EnquiryForm({
             htmlFor={`${idPrefix}-website`}
             className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
           >
-            Current website{' '}
-            <span className="font-normal text-[var(--theme-text-muted)]">(optional)</span>
+            {t.forms.enquiry.currentWebsiteLabel}{' '}
+            <span className="font-normal text-[var(--theme-text-muted)]">{t.forms.shared.optional}</span>
           </label>
           <input
             id={`${idPrefix}-website`}
@@ -409,7 +405,7 @@ export function EnquiryForm({
             autoComplete="url"
             value={currentWebsite}
             onChange={(e) => setCurrentWebsite(e.target.value)}
-            placeholder="https://yourwebsite.ch"
+            placeholder={t.forms.enquiry.currentWebsitePlaceholder}
             className={`${inputBase} border-[var(--theme-input-border)]`}
           />
         </div>
@@ -421,8 +417,8 @@ export function EnquiryForm({
             htmlFor={`${idPrefix}-service`}
             className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
           >
-            Service of interest{' '}
-            <span className="font-normal text-[var(--theme-text-muted)]">(optional)</span>
+            {t.forms.enquiry.serviceLabel}{' '}
+            <span className="font-normal text-[var(--theme-text-muted)]">{t.forms.shared.optional}</span>
           </label>
           <select
             id={`${idPrefix}-service`}
@@ -431,10 +427,10 @@ export function EnquiryForm({
             onChange={(e) => setService(e.target.value)}
             className={`${inputBase} border-[var(--theme-input-border)]`}
           >
-            <option value="">Select a service (optional)</option>
-            {SERVICE_OPTIONS.map((opt) => (
-              <option key={opt} value={opt}>
-                {opt}
+            <option value="">{t.forms.enquiry.servicePlaceholder}</option>
+            {CANONICAL_SERVICE_VALUES.map((value, idx) => (
+              <option key={value} value={value}>
+                {t.forms.enquiry.serviceOptions[idx]}
               </option>
             ))}
           </select>
@@ -445,8 +441,8 @@ export function EnquiryForm({
             htmlFor={`${idPrefix}-budget`}
             className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
           >
-            Estimated budget{' '}
-            <span className="font-normal text-[var(--theme-text-muted)]">(optional)</span>
+            {t.forms.enquiry.budgetLabel}{' '}
+            <span className="font-normal text-[var(--theme-text-muted)]">{t.forms.shared.optional}</span>
           </label>
           <select
             id={`${idPrefix}-budget`}
@@ -455,10 +451,10 @@ export function EnquiryForm({
             onChange={(e) => setBudget(e.target.value)}
             className={`${inputBase} border-[var(--theme-input-border)]`}
           >
-            <option value="">Select a range (optional)</option>
-            {BUDGET_OPTIONS.map((opt) => (
-              <option key={opt} value={opt}>
-                {opt}
+            <option value="">{t.forms.enquiry.budgetPlaceholder}</option>
+            {CANONICAL_BUDGET_VALUES.map((value, idx) => (
+              <option key={value} value={value}>
+                {t.forms.enquiry.budgetOptions[idx]}
               </option>
             ))}
           </select>
@@ -470,8 +466,8 @@ export function EnquiryForm({
           htmlFor={`${idPrefix}-target-date`}
           className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
         >
-          Target date{' '}
-          <span className="font-normal text-[var(--theme-text-muted)]">(optional)</span>
+          {t.forms.enquiry.targetDateLabel}{' '}
+          <span className="font-normal text-[var(--theme-text-muted)]">{t.forms.shared.optional}</span>
         </label>
         <input
           id={`${idPrefix}-target-date`}
@@ -479,7 +475,7 @@ export function EnquiryForm({
           type="text"
           value={targetDate}
           onChange={(e) => setTargetDate(e.target.value)}
-          placeholder="e.g. Next month, a specific date, or flexible"
+          placeholder={t.forms.enquiry.targetDatePlaceholder}
           className={`${inputBase} border-[var(--theme-input-border)]`}
         />
       </div>
@@ -489,7 +485,7 @@ export function EnquiryForm({
           htmlFor={`${idPrefix}-message`}
           className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
         >
-          Project goal &amp; description{' '}
+          {t.forms.enquiry.messageLabel}{' '}
           <span className="text-[var(--theme-accent-text)]" aria-hidden="true">
             *
           </span>
@@ -504,7 +500,7 @@ export function EnquiryForm({
             setMessage(e.target.value);
             if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
           }}
-          placeholder="Tell me about your project, goals or what gets in the way today..."
+          placeholder={t.forms.enquiry.messagePlaceholder}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? `${idPrefix}-msg-err` : undefined}
           className={`w-full rounded-none border bg-[var(--theme-input-background)] px-3.5 py-2.5 text-base text-[var(--theme-input-text)] placeholder:text-[var(--theme-input-placeholder)] transition-colors focus:border-[var(--theme-accent)] ${
@@ -528,29 +524,29 @@ export function EnquiryForm({
         <span>
           {isSubmitting
             ? submission.transport.mode === 'local-validation'
-              ? 'Checking details locally...'
-              : 'Sending enquiry...'
+              ? t.forms.enquiry.submitChecking
+              : t.forms.enquiry.submitSending
             : submission.transport.mode === 'local-validation'
-              ? 'Check project details'
-              : 'Send enquiry'}
+              ? t.forms.enquiry.submitCheck
+              : t.forms.enquiry.submitSend}
         </span>
         <ArrowRight className="w-4 h-4" aria-hidden="true" />
       </button>
 
       <div className="space-y-1.5 text-center">
         <p className="text-xs text-[var(--theme-text-secondary)] leading-relaxed">
-          This preview checks your details locally; it does not send them.{' '}
+          {t.forms.shared.previewNoteEnquiry}{' '}
           <a
-            href={sitePath('/privacy-policy/')}
+            href={url('/privacy-policy/')}
             onClick={handlePrivacyClick}
             className="text-[var(--theme-accent-text)] underline underline-offset-2 hover:text-[var(--theme-text)]"
           >
-            Privacy policy
+            {t.forms.shared.privacyLink}
           </a>
           .
         </p>
         <p className="text-xs text-[var(--theme-text-secondary)] font-medium">
-          Preview only — details are checked locally and are not sent.
+          {t.forms.shared.previewOnlyEnquiry}
         </p>
       </div>
     </form>
