@@ -101,7 +101,9 @@ re-pointing DNS/web root; the WordPress backup remains the restore path.
 
 - Acceptance gate: 0 failures across 55 probed routes (all languages; EN in both themes)
   including the complete link audit (inventoried per-language).
-- i18n gate: 0 failures — 54 localized routes, sitemap, switching, isolation.
+- i18n gate: 0 failures — 54 localized routes, sitemap, switching (incl. the →EN regression
+  coverage added in final review), isolation.
 - Backend TypeScript suite: 58/58. PHP adapter HTTP boundary: 33/33.
 - TypeScript clean; frozen install; both builds green; performance probe 0 failures.
-- Exact commit, deployment links and the full consolidated measurements: final report.
+- Exact commit, deployment links and the full consolidated measurements:
+  `docs/IMPLEMENTATION-REPORT-V2.0.0-rc.1.md`.
