@@ -51,7 +51,7 @@ for (const locale of LOCALES) {
 // these never create duplicate-indexing risk and can be validated exactly as
 // they will appear in production.
 const SITE_ORIGIN = process.env.SITE_ORIGIN || 'https://agence25.com';
-const SITE_ENV = process.env.SITE_ENV || 'preview';
+const SITE_ENV = process.env.SITE_ENV || (process.argv.includes('--production') ? 'production' : 'preview');
 
 const dist = 'dist';
 const ssrOutDir = 'dist-ssr';

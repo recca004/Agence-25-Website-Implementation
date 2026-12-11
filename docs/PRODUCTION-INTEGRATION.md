@@ -178,17 +178,39 @@ build; the production build alone receives the endpoint through the deployment
 environment. The preview workflow never defines it — verified by the fact that
 no endpoint variable exists anywhere in the repository or CI configuration.
 
-**Production deployment preparation** (for the approved host, not executed):
+**Production deployment package — built and verified in v2.0-rc.1** (not deployed):
 
-- serve at domain root (`base: '/'` build — the vite base is already parameterized)
-- real HTTP 404 for unknown paths (host-dependent: static hosting rules or PHP fallback)
-- security headers: HSTS, `X-Content-Type-Options: nosniff`, frame protection, referrer policy
-- HTTPS redirect + HSTS once confirmed working
-- redirect map for legacy WordPress URLs (§1) — requires owner decisions on tools
-- rollback: keep the current WordPress site untouched in place until cutover is
-  verified; rollback = restore DNS/file root to the WordPress installation,
-  which never gets deleted during migration. Documented cutover window,
-  verified backup before any change.
+`npm run build:production` produces the verified root-domain package:
+
+- root asset paths (`/assets/...`) — verified in the built output
+- 54 prerendered localized routes + 3 localized error pages (~2.3 MB static HTML)
+- production canonicals and reciprocal hreflang on `https://agence25.com` — verified
+- `sitemap.xml` with 54 production URLs and alternates; `robots.txt` production form
+  referencing the sitemap
+- **indexing protection intact**: every page still carries `noindex, nofollow`. The
+  launch switch is the documented removal of that single meta line (robots.txt already
+  permits crawling, so indexing activates immediately without a second change)
+- security headers for the host configuration (`.htaccess` or control panel):
+  `Strict-Transport-Security` (after HTTPS verification), `X-Content-Type-Options: nosniff`,
+  `X-Frame-Options: SAMEORIGIN` (or CSP `frame-ancestors`), `Referrer-Policy: strict-origin-when-cross-origin`,
+  `Content-Security-Policy` scoped to self-hosted assets + the same-origin request endpoint
+  (the React/Three.js bundle needs no external script sources; verify against the real
+  deployment before enforcement — start with `Report-Only`)
+- compression (gzip/brotli for static assets) and cache rules: hashed `/assets/*` immutable
+  long-lived, HTML no-cache or short-lived
+- real HTTP 404 for unknown paths: the prerendered localized error pages are served with
+  status 404 through host configuration (static hosting rules or the PHP fallback)
+- secrets: the PHP adapter configuration lives outside the web root; nothing secret is in
+  the package (verified — the endpoint and secrets are environment-only)
+- redirect map for legacy WordPress URLs (§1 + `docs/WORDPRESS-MIGRATION-INVENTORY.md`) —
+  requires owner decisions on tools before finalization
+- the request storage database lives outside the public web root — never deployed inside it
+
+**Rollback procedure**: the current WordPress installation stays untouched in place until
+cutover verification is complete. Deployment uses a parallel directory or staging vhost,
+never in-place overwrite. Rollback = restore the web root/DNS target to the WordPress
+installation, which is never deleted during migration. Verified backup (files + database)
+before any change; documented cutover window with the owner.
 
 ---
 
@@ -212,7 +234,9 @@ Data/processing:
 Migration:
 12. Which existing tools/calculators migrate, which retire (redirect map)
 13. Backup verification and cutover window approval
-14. Approval of backend Option A, or instruction to evaluate B/C
+14. Approval of backend Option A — the PHP adapter is prepared and locally verified
+   (33/33 HTTP boundary checks); approval means: hosting access, secrets generation,
+   cron setup, staged delivery test
 15. Test recipient addresses for the staged email-delivery test
 
 Nothing above has been invented or assumed; legal pages remain unapproved

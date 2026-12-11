@@ -7,6 +7,7 @@
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
     "build:gh-pages": "vite build --base /Agence-25-Website-Implementation/ && node scripts/prepare-pages-preview.mjs",
+    "build:production": "vite build --base / && node scripts/prepare-pages-preview.mjs --production",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
