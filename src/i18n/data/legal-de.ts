@@ -163,6 +163,11 @@ export const legalDocsDe: LegalDocs = {
             type: 'paragraph',
             text: 'Der Website-Code von Agence 25 selbst betreibt keine Analysewerkzeuge Dritter, keine Werbetracker, keine Session-Recording-Skripte und keine Verhaltensprofilierung.',
           },
+          {
+            type: 'paragraph-lead',
+            lead: 'Vorbereitung der Reichweitenmessung:',
+            text: 'Ein datenschutzfreundliches Messsystem ist vorbereitet, aber deaktiviert. Es ist darauf ausgelegt, nur Seitenaufrufe, Besuche von Leistungen und Fallstudien sowie angenommene Anfragen zu zählen — niemals den Inhalt von Formularfeldern oder persönliche Angaben. Es wird erst nach Genehmigung durch die Inhaberin oder den Inhaber auf der Produktivdomain aktiviert, bleibt in Vorschau- und Testumgebungen inaktiv und erhebt, wo eine Einwilligung erforderlich ist, nichts, bevor die erforderliche Wahl getroffen wurde.',
+          },
         ],
       },
       {
@@ -177,11 +182,16 @@ export const legalDocsDe: LegalDocs = {
           {
             type: 'paragraph-lead',
             lead: 'Aktuelles Verhalten der Vorschau:',
-            text: 'Dies ist eine Website-Vorschau. Anfragen werden weder gesendet, in einer Datenbank gespeichert, per E-Mail übermittelt noch mit einem externen Formulardienst geteilt. Eingegebener Text verbleibt nur im Browser-Speicher, bis Sie die Seite verlassen oder neu laden.',
+            text: 'Diese Website ist derzeit als Vorschau veröffentlicht. In dieser Vorschau werden Anfragen weder gesendet, in einer Datenbank gespeichert, per E-Mail übermittelt noch mit einem externen Formulardienst geteilt. Eingegebener Text verbleibt nur im Browser-Speicher, bis Sie die Seite verlassen oder neu laden.',
+          },
+          {
+            type: 'paragraph-lead',
+            lead: 'Verhalten im Produktivbetrieb bei Lancierung:',
+            text: 'Bei der produktiven Lancierung werden gesendete Anfragen über HTTPS an einen kleinen Endpunkt übertragen, der auf demselben Hosting-Konto wie die Website selbst betrieben wird — es ist kein externer Formulardienst beteiligt. Ihre Eingabe wird validiert, erhält eine Anfragen-Referenz und wird in einer Datenbank gespeichert, die ausserhalb des öffentlichen Zugriffs auf diesem Hosting-Konto liegt. Die Agentur wird per E-Mail über Ihre Anfrage informiert, und Sie erhalten eine E-Mail-Eingangsbestätigung mit Ihrer Referenz; keine der beiden Nachrichten verspricht eine Antwortzeit.',
           },
           {
             type: 'paragraph',
-            text: 'Vor der produktiven Lancierung mit einem aktiven Anfragen-Handler wird dieser Abschnitt aktualisiert und nennt den genauen Zustellmechanismus, den Empfänger und den Speicherort.',
+            text: 'Der Spamschutz verarbeitet nur Übermittlungs-Metadaten (Ausfüllzeit des Formulars, ein verstecktes Feld, das legitime Besucher nie ausfüllen, sowie eine Ratenbegrenzung pro Client). Netzwerkadressen von Clients werden nie direkt gespeichert: die Begrenzung verwendet einen Einweg-Hash. Sie können die Korrektur oder Löschung Ihrer Anfrage jederzeit über die obigen Kontaktangaben unter Angabe Ihrer Referenz verlangen.',
           },
         ],
       },
@@ -237,7 +247,7 @@ export const legalDocsDe: LegalDocs = {
         blocks: [
           {
             type: 'paragraph',
-            text: 'Da das Absenden von Formularen in dieser Vorschau deaktiviert ist, bewahrt Agence 25 keine Formulareinträge von Vorschau-Besuchern auf. Hosting-Zugriffslogs folgen dem üblichen Aufbewahrungszyklus des Vorschau-Hosts. Konkrete Aufbewahrungsfristen für Kundenanfragen und Projektkorrespondenz werden dokumentiert, sobald die aktive Anfragenbearbeitung konfiguriert ist.',
+            text: 'Da das Absenden von Formularen in dieser Vorschau deaktiviert ist, bewahrt Agence 25 keine Formulareinträge von Vorschau-Besuchern auf. Im Produktivbetrieb werden Anfragen in der oben beschriebenen Datenbank auf dem Hosting-Konto gespeichert. Die genaue Aufbewahrungsdauer ist eine vor der Lancierung bestätigte Entscheidung der Inhaberin oder des Inhabers; Anfragen können über den authentifizierten Prüfmechanismus korrigiert, exportiert oder gelöscht werden, und Sie können jederzeit eine Löschung verlangen. Hosting-Zugriffslogs folgen dem üblichen Aufbewahrungszyklus des Hosting-Anbieters.',
           },
         ],
       },

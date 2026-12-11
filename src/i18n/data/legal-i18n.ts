@@ -205,6 +205,11 @@ const privacyEn: LegalDoc = {
           type: 'paragraph',
           text: 'The Agence 25 website code itself does not run third-party analytics, advertising trackers, session replay scripts, or behavioural profiling tools.',
         },
+        {
+          type: 'paragraph-lead',
+          lead: 'Analytics preparation:',
+          text: 'A privacy-respecting measurement system is prepared but disabled. It is designed to count page views, service and case-study visits, and accepted enquiry submissions only — never the content of form fields or any personal information. It will be activated only after owner approval on the production domain, will remain inactive on preview and test deployments, and where consent is required it will not collect anything before the required choice has been made.',
+        },
       ],
     },
     {
@@ -219,11 +224,16 @@ const privacyEn: LegalDoc = {
         {
           type: 'paragraph-lead',
           lead: 'Current preview behaviour:',
-          text: 'This is a website preview. Enquiries are not sent, stored in a database, emailed, or shared with any external form service. Entered text remains only in browser memory until you leave or refresh the page.',
+          text: 'This website is currently published as a preview. On this preview, enquiries are not sent, stored in a database, emailed, or shared with any external form service. Entered text remains only in browser memory until you leave or refresh the page.',
+        },
+        {
+          type: 'paragraph-lead',
+          lead: 'Production behaviour at launch:',
+          text: 'When this website launches in production, submitted enquiries are transmitted over HTTPS to a small request endpoint operated on the same hosting account as the website itself — no external form service is involved. Your input is validated, assigned a request reference, and stored in a database file that sits outside public access on that hosting account. The agency is notified of your enquiry by email, and you receive an email receipt carrying your request reference; neither message promises a response time.',
         },
         {
           type: 'paragraph',
-          text: 'Before this website launches in production with a live enquiry handler, this section will be updated to name the exact delivery mechanism, recipient, and storage location.',
+          text: 'Spam protection processes only submission metadata (form completion timing, a hidden field that legitimate visitors never fill in, and per-client submission rate limiting). Client network addresses are never stored directly: rate limiting uses a one-way keyed hash. You may request correction or deletion of your enquiry at any time using the contact details above, quoting your request reference.',
         },
       ],
     },
@@ -279,7 +289,7 @@ const privacyEn: LegalDoc = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Because enquiry submission is disabled in this website preview, Agence 25 does not retain any form entries from preview visitors. Hosting access logs follow the standard retention cycle of the preview host. Specific retention schedules for client enquiries and project correspondence will be documented once live enquiry handling is configured.',
+          text: 'Because enquiry submission is disabled in this website preview, Agence 25 does not retain any form entries from preview visitors. In production, enquiries are stored in the hosting-account database described above. The exact retention period is an owner decision confirmed before launch; enquiries can be corrected, exported, or deleted through the authenticated review mechanism, and you may request deletion at any time. Hosting access logs follow the standard retention cycle of the hosting provider.',
         },
       ],
     },

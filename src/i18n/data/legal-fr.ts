@@ -163,6 +163,11 @@ export const legalDocsFr: LegalDocs = {
             type: 'paragraph',
             text: 'Le code du site web Agence 25 lui-même n’exécute ni analyse tierce, ni traceurs publicitaires, ni scripts d’enregistrement de session, ni outils de profilage comportemental.',
           },
+          {
+            type: 'paragraph-lead',
+            lead: 'Préparation de la mesure d’audience :',
+            text: 'Un système de mesure respectueux de la vie privée est préparé mais désactivé. Il est conçu pour compter uniquement les pages vues, les visites de services et d’études de cas et les demandes acceptées — jamais le contenu des champs de formulaire ni aucune information personnelle. Il ne sera activé qu’après approbation du propriétaire sur le domaine de production, restera inactif sur les aperçus et environnements de test et, lorsque le consentement est requis, ne collectera rien avant que le choix requis ait été fait.',
+          },
         ],
       },
       {
@@ -177,11 +182,16 @@ export const legalDocsFr: LegalDocs = {
           {
             type: 'paragraph-lead',
             lead: 'Comportement actuel de l’aperçu :',
-            text: 'Ceci est un aperçu de site web. Les demandes ne sont ni envoyées, ni stockées dans une base de données, ni transmises par e-mail, ni partagées avec un service de formulaires externe. Le texte saisi reste uniquement dans la mémoire du navigateur jusqu’à ce que vous quittiez ou actualisiez la page.',
+            text: 'Ce site web est actuellement publié comme aperçu. Dans cet aperçu, les demandes ne sont ni envoyées, ni stockées dans une base de données, ni transmises par e-mail, ni partagées avec un service de formulaires externe. Le texte saisi reste uniquement dans la mémoire du navigateur jusqu’à ce que vous quittiez ou actualisiez la page.',
+          },
+          {
+            type: 'paragraph-lead',
+            lead: 'Comportement en production au lancement :',
+            text: 'Au lancement en production, les demandes envoyées sont transmises par HTTPS à un petit point de terminaison exploité sur le même compte d’hébergement que le site lui-même — aucun service de formulaires externe n’est impliqué. Votre saisie est validée, reçoit une référence de demande et est stockée dans une base de données située hors d’accès public sur ce compte d’hébergement. L’agence est informée de votre demande par e-mail et vous recevez un accusé de réception par e-mail portant votre référence ; ni l’un ni l’autre message ne promet de délai de réponse.',
           },
           {
             type: 'paragraph',
-            text: 'Avant le lancement en production avec un gestionnaire de demandes actif, cette section sera mise à jour pour nommer le mécanisme exact de livraison, le destinataire et le lieu de stockage.',
+            text: 'La protection anti-spam ne traite que des métadonnées d’envoi (durée de remplissage du formulaire, un champ caché que les visiteurs légitimes ne remplissent jamais, et une limitation du nombre d’envois par client). Les adresses réseau des clients ne sont jamais stockées directement : la limitation utilise un empreinte à sens unique. Vous pouvez demander la correction ou la suppression de votre demande à tout moment via les coordonnées ci-dessus, en indiquant votre référence.',
           },
         ],
       },
@@ -237,7 +247,7 @@ export const legalDocsFr: LegalDocs = {
         blocks: [
           {
             type: 'paragraph',
-            text: 'L’envoi des formulaires étant désactivé dans cet aperçu, Agence 25 ne conserve aucune saisie de formulaire des visiteurs. Les journaux d’accès de l’hébergeur suivent le cycle de conservation standard de l’hébergeur d’aperçu. Les durées de conservation spécifiques pour les demandes de clients et la correspondance de projet seront documentées une fois le traitement des demandes configuré.',
+            text: 'L’envoi des formulaires étant désactivé dans cet aperçu, Agence 25 ne conserve aucune saisie de formulaire des visiteurs de l’aperçu. En production, les demandes sont stockées dans la base de données du compte d’hébergement décrite ci-dessus. La durée exacte de conservation est une décision du propriétaire confirmée avant le lancement ; les demandes peuvent être corrigées, exportées ou supprimées via le mécanisme de consultation authentifié, et vous pouvez demander leur suppression à tout moment. Les journaux d’accès de l’hébergeur suivent son cycle de conservation standard.',
           },
         ],
       },
