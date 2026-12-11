@@ -221,7 +221,8 @@ decision after monitoring.
 
 ## 18. Exact commits and deployment links
 
-- Final head: `4b275c8` (see table at top for all v2.0 commits).
+- Final implementation head: `4b275c8` (see table at top for all v2.0 commits); this report and
+  the launch-package cross-reference are committed on top as documentation-only commits.
 - Branch: https://github.com/recca004/Agence-25-Website-Implementation/tree/feature/v1.9-artwork-system
 - Preview deployment run: https://github.com/recca004/Agence-25-Website-Implementation/actions/runs/48838640391
 - Live preview: https://recca004.github.io/Agence-25-Website-Implementation/ — verified deployed
