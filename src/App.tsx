@@ -3,7 +3,7 @@ import { getProjectBySlug, ProjectItem } from './data/projects';
 import { getServiceBySlug } from './data/services';
 import { AppRoute, parseRouteWithLocale, sitePath } from './utils/navigation';
 import { I18nProvider, useI18n } from './i18n/I18nContext';
-import { HTML_LANG, localePath, resolveLocaleInput } from './i18n/locale';
+import { HTML_LANG, Locale, localePath, resolveLocaleInput, stripLocalePrefix } from './i18n/locale';
 import { getRouteMeta } from './data/routeMeta';
 import { trackPageView, trackServicePageView, trackCaseStudyView } from './lib/analytics/tracker';
 import { getCanonicalPath } from './utils/navigation';
@@ -151,13 +151,18 @@ export default function App({ initialPath, eagerPages }: AppProps) {
     }
   }, [currentRoute, locale]);
 
-  const navigate = useCallback((href: string) => {
+  const navigate = useCallback((href: string, targetLocale?: Locale) => {
     const [rawPathWithQuery, hash] = href.split('#');
     const [rawPathOnly, query] = rawPathWithQuery.split('?');
     const neutralPath = rawPathOnly || '/';
     // Logical inputs are language-neutral; inputs that already carry an
-    // explicit locale prefix (language switcher targets) pass through.
-    const logicalPath = resolveLocaleInput(locale, neutralPath);
+    // explicit /fr/ or /de/ prefix pass through. English targets are
+    // indistinguishable from neutral input by shape (English lives at the
+    // root), so language switchers pass the target locale explicitly —
+    // otherwise switching TO English would re-apply the active prefix.
+    const logicalPath = targetLocale
+      ? localePath(targetLocale, stripLocalePrefix(neutralPath).path)
+      : resolveLocaleInput(locale, neutralPath);
     const targetParsed = parseRouteWithLocale(logicalPath);
     const fullBrowserHref = `${sitePath(logicalPath)}${query ? `?${query}` : ''}${hash ? `#${hash}` : ''}`;
 

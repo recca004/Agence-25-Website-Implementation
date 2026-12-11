@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
 import { BrandWordmark } from './BrandWordmark';
-import { AppRoute, getCanonicalPath } from '../utils/navigation';
+import { AppRoute, getCanonicalPath, sitePath } from '../utils/navigation';
 import { useTheme } from '../context/ThemeContext';
 import { useI18n } from '../i18n/I18nContext';
 import { HREFLANG, LOCALE_LABELS, LOCALES, Locale, stripLocalePrefix, localePath } from '../i18n/locale';
 
 interface SiteHeaderProps {
   currentRoute: AppRoute;
-  onNavigate: (path: string) => void;
+  onNavigate: (path: string, targetLocale?: Locale) => void;
 }
 
 export function SiteHeader({
@@ -100,11 +100,11 @@ export function SiteHeader({
     };
   }, [langOpen, mobileOpen]);
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string, targetLocale?: Locale) => {
     e.preventDefault();
     setMobileOpen(false);
     setLangOpen(false);
-    onNavigate(href);
+    onNavigate(href, targetLocale);
   };
 
   // Theme-neutral label keeps server-rendered markup identical for both themes.
@@ -186,11 +186,11 @@ export function SiteHeader({
                   return (
                     <a
                       key={target.locale}
-                      href={url(target.href)}
+                      href={sitePath(target.href)}
                       onClick={(e) => {
                         e.preventDefault();
                         setLangOpen(false);
-                        onNavigate(target.href);
+                        onNavigate(target.href, target.locale);
                       }}
                       aria-current={active ? 'true' : undefined}
                       hrefLang={HREFLANG[target.locale]}
@@ -275,8 +275,8 @@ export function SiteHeader({
                 {languageTargets.map((target) => (
                   <a
                     key={target.locale}
-                    href={url(target.href)}
-                    onClick={(e) => handleLinkClick(e, target.href)}
+                    href={sitePath(target.href)}
+                    onClick={(e) => handleLinkClick(e, target.href, target.locale)}
                     aria-current={target.locale === locale ? 'true' : undefined}
                     hrefLang={HREFLANG[target.locale]}
                     className={`inline-flex items-center min-h-[44px] text-sm ${

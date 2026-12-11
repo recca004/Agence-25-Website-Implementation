@@ -1,12 +1,12 @@
 import { BrandWordmark } from './BrandWordmark';
 import { getServices } from '../data/services';
-import { AppRoute, getCanonicalPath } from '../utils/navigation';
+import { AppRoute, getCanonicalPath, sitePath } from '../utils/navigation';
 import { useI18n } from '../i18n/I18nContext';
 import { HREFLANG, LOCALE_LABELS, LOCALES, Locale, localePath, stripLocalePrefix } from '../i18n/locale';
 
 interface SiteFooterProps {
   currentRoute: AppRoute;
-  onNavigate: (path: string) => void;
+  onNavigate: (path: string, targetLocale?: Locale) => void;
 }
 
 export function SiteFooter({ currentRoute, onNavigate }: SiteFooterProps) {
@@ -124,10 +124,10 @@ export function SiteFooter({ currentRoute, onNavigate }: SiteFooterProps) {
                   return (
                     <a
                       key={target.locale}
-                      href={url(target.href)}
+                      href={sitePath(target.href)}
                       onClick={(e) => {
                         e.preventDefault();
-                        onNavigate(target.href);
+                        onNavigate(target.href, target.locale);
                       }}
                       aria-current={active ? 'page' : undefined}
                       hrefLang={HREFLANG[target.locale]}

@@ -203,6 +203,42 @@ const PROBES = {
     assert(/\/fr\/services\/$/.test(landed.path) || /\/fr\/services\//.test(clicked || ''), 'clicking French switch lands on French services page', landed);
   }
 
+  /* 6b. Switching TO English from a localized page (regression coverage: English
+     targets are unprefixed and were re-prefixed by the navigation pipeline). */
+  await page.goto(url('/de/services/'), { waitUntil: 'networkidle' });
+  await page.waitForTimeout(400);
+  const enSwitches = await page.evaluate(() =>
+    [...document.querySelectorAll('a[hreflang="en"], a[hrefLang="en"]')]
+      .map((a) => a.getAttribute('href'))
+      .filter(Boolean),
+  );
+  assert(enSwitches.length > 0, 'German page exposes English language-switch links', enSwitches);
+  for (const href of enSwitches) {
+    assert(!/\/(de|fr)\//.test(href), `English switch href is unprefixed on /de/services/ (got ${href})`, href);
+    assert(/\/services\/$/.test(href), `English switch href targets the corresponding English page (got ${href})`, href);
+  }
+  // Static-HTML proof: prerendered German pages must carry correct unprefixed EN targets.
+  for (const locale of ['fr', 'de']) {
+    const html = fs.readFileSync(path.join('dist', locale, 'services', 'index.html'), 'utf-8');
+    const brokenEn = html.match(new RegExp(`href="[^"]*/${locale}/services/"[^>]*hrefLang="en"|hrefLang="en"[^>]*href="[^"]*/${locale}/services/"`));
+    assert(!brokenEn, `static ${locale} HTML: English switch does not point at the ${locale} URL`, brokenEn ? brokenEn[0].slice(0, 120) : null);
+  }
+  // Behavioural proof: clicking the English switch lands on the unprefixed English page.
+  const clickedEn = await page.evaluate(() => {
+    const link = [...document.querySelectorAll('a[hreflang="en"], a[hrefLang="en"]')][0];
+    if (!link) return null;
+    link.click();
+    return link.getAttribute('href');
+  });
+  await page.waitForTimeout(700);
+  const landedEn = await page.evaluate(() => ({ path: window.location.pathname, lang: document.documentElement.lang }));
+  assert(
+    !/\/(de|fr)\//.test(landedEn.path) && /\/services\/$/.test(landedEn.path),
+    'clicking English switch from German page lands on unprefixed English URL',
+    { ...landedEn, clickedEn },
+  );
+  assert(landedEn.lang === 'en', 'html lang switches to en after switching to English', landedEn.lang);
+
   /* 7. Sitemap covers every localized route with reciprocal alternates */
   const sitemap = fs.readFileSync(path.join('dist', 'sitemap.xml'), 'utf-8');
   const locCount = (sitemap.match(/<loc>/g) || []).length;
