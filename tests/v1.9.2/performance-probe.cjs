@@ -2,7 +2,7 @@ const { chromium } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
 const BASE = process.env.PERF_BASE_URL || 'http://localhost:4173/Agence-25-Website-Implementation/';
-const routes = ['/', '/contact/', '/services/e-commerce/', '/work/'];
+const routes = ['/', '/contact/', '/start-a-project/', '/services/e-commerce/', '/work/'];
 const out = { base: BASE, routes: {}, failures: [] };
 function u(r){return BASE.replace(/\/$/, '') + r}
 (async()=>{

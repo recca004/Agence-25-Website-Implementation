@@ -14,9 +14,10 @@ export interface FaqItem {
 
 export const GUIDE_PRICES: PriceGuideRow[] = [
   { type: 'Small website', range: 'CHF 1,000–3,000' },
-  { type: 'Business website / online booking', range: 'CHF 3,000–7,000' },
-  { type: 'Advanced e-commerce / custom / AI', range: 'CHF 7,000–12,000' },
-  { type: 'Large project / integrations', range: 'CHF 12,000–20,000' },
+  { type: 'Business website / online booking', range: 'CHF 500–7,000' },
+  { type: 'Advanced e-commerce / custom / AI', range: 'CHF 1,500–12,000' },
+  { type: 'Large project / integrations', range: 'CHF 5,000–20,000' },
+  { type: 'Ongoing monthly care', range: 'CHF 150–650 / month' },
 ];
 
 export const HOME_FAQ: FaqItem[] = [
@@ -25,7 +26,7 @@ export const HOME_FAQ: FaqItem[] = [
     question: 'How much does a website cost?',
     icon: 'layers',
     answer:
-      'As a guide, smaller websites range from CHF 1,000–3,000. Business websites and booking systems range from CHF 3,000–7,000. Advanced e-commerce, custom development and AI projects range from CHF 7,000–12,000. Larger projects and complex integrations range from CHF 12,000–20,000. We provide a project quote based on your needs and the agreed scope.',
+      'As a guide, smaller websites range from CHF 1,000–3,000. Business websites and booking systems range from CHF 500–7,000. Advanced e-commerce, custom development and AI projects range from CHF 1,500–12,000. Larger projects and complex integrations range from CHF 5,000–20,000. Smaller budgets may cover a focused setup, an integration or improvements to an existing website rather than a complete new build. We provide a project quote based on your needs and the agreed scope.',
     priceGuide: GUIDE_PRICES,
     note: 'Guide ranges only, not a binding quote. VAT, hosting, paid plugins and third-party fees are clarified in your project scope.',
   },
@@ -41,7 +42,7 @@ export const HOME_FAQ: FaqItem[] = [
     question: 'Do you provide support after launch?',
     icon: 'headset',
     answer:
-      'Yes. We offer ongoing maintenance, hosting, updates and technical support. Monthly service packages can range from CHF 150–500, based on the level of support. We discuss the right support plan before launch.',
+      'Yes. We offer ongoing maintenance, hosting, updates and technical support. Monthly service packages can range from CHF 150–650, based on the level of support. We discuss the right support plan before launch.',
   },
   {
     id: 'redesign',

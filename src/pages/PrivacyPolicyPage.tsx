@@ -193,10 +193,12 @@ export function PrivacyPolicyPage({ onNavigate }: PrivacyPolicyPageProps) {
                 5. Enquiry forms in website preview mode
               </h2>
               <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55]">
-                The enquiry forms on the Homepage, About page, Services overview page, and Contact
-                page ask for your name, email address, optional company or business name, optional
-                current website, optional service of interest, optional estimated budget, optional
-                target date, and a project goal and description.
+                The project enquiry form on the Start a project page asks for your name, email
+                address, optional company or business name, optional current website, optional
+                service of interest, optional estimated budget, optional target date, and a project
+                goal and description. The general contact form on the Contact page asks for your
+                name, email address, optional company or business name, a reason for contacting us,
+                a subject, and a message.
               </p>
               <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55]">
                 <strong className="font-semibold text-[var(--theme-text)]">

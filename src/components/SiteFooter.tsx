@@ -94,10 +94,10 @@ export function SiteFooter({ currentRoute, onNavigate }: SiteFooterProps) {
                 Enquiries
               </p>
               <a
-                href={sitePath('/contact/')}
+                href={sitePath('/start-a-project/')}
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('/contact/');
+                  onNavigate('/start-a-project/');
                 }}
                 className="inline-flex items-center min-h-[44px] px-5 py-2.5 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-sm font-semibold whitespace-nowrap transition-colors"
               >

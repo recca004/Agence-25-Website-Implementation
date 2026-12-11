@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build as viteBuild } from 'vite';
 
-// Known app routes (17 routes) get their own entry point for direct requests and refreshes.
+// Known app routes (18 routes) get their own entry point for direct requests and refreshes.
 const routes = [
   '/',
   '/about/',
@@ -11,6 +11,7 @@ const routes = [
   '/services/',
   '/process/',
   '/contact/',
+  '/start-a-project/',
   '/privacy-policy/',
   '/legal-notice/',
   '/work/tcm-praxis-weissenberger-lu/',

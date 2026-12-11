@@ -135,10 +135,10 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
           </div>
 
           <a
-            href={sitePath('/contact/')}
+            href={sitePath('/start-a-project/')}
             onClick={(e) => {
               e.preventDefault();
-              onNavigate('/contact/');
+              onNavigate('/start-a-project/');
             }}
             className="inline-flex items-center justify-center gap-2 min-h-[50px] px-7 py-3 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-base font-semibold whitespace-nowrap self-start md:self-center transition-colors"
           >

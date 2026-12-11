@@ -105,12 +105,12 @@ export const PROJECTS: ProjectItem[] = [
     confirmedServices: ['web-design', 'online-booking'],
     missingNotes: [
       'Detailed case study narrative and approved patient booking-flow screenshots pending owner review.',
-      'No measured conversion or traffic outcomes claimed without verified analytics.',
+      'Measurement plan preserved internally in docs/V1.10-EVIDENCE-ACCESSIBILITY-AI-RESEARCH.md; no public measurement messaging.',
     ],
     designDecision: {
       context: 'TCM Praxis Weissenberger-Lu — Zürich',
       decision:
-        'I placed treatment information and the booking action at the centre of the website so patients have a clear next step.',
+        'Treatment information and the booking action sit at the centre of the finished website, giving patients a clear next step.',
       intendedBenefit:
         'Clearer treatment information and a direct route to booking without unnecessary friction.',
       points: [
@@ -128,32 +128,6 @@ export const PROJECTS: ProjectItem[] = [
         },
       ],
     },
-    evidenceSections: [
-      {
-        stage: 'outcome',
-        status: 'measurement-plan',
-        title: 'Proposed outcome measurement',
-        body: 'No business results have been measured for this project yet. These are the measurements proposed for the site’s actual purpose — patient information and appointment booking — together with the data each one would require.',
-        points: [
-          {
-            title: 'Booking completion rate',
-            detail: 'Share of booking-flow starts that finish — the core conversion this site exists for. Requires booking-system analytics or manual counts; no historical data known.',
-          },
-          {
-            title: 'Booking entry click-through',
-            detail: 'Clicks on the navigation and hero booking actions per session. Requires lightweight privacy-respecting analytics agreed with the client.',
-          },
-          {
-            title: 'Language usage split (DE / EN)',
-            detail: 'Proportion of visitors using each language, validating the bilingual investment. Requires analytics data.',
-          },
-          {
-            title: 'Treatment-page engagement',
-            detail: 'Which treatments visitors review before booking, informing content priority. Requires analytics data.',
-          },
-        ],
-      },
-    ],
   },
   {
     id: 'samaritains',
@@ -183,12 +157,11 @@ export const PROJECTS: ProjectItem[] = [
     confirmedServices: ['web-design'],
     missingNotes: [
       'Original business brief, challenge details, and confirmation of registration-system scope pending owner review.',
-      'Case study rationale currently uses proposed copy awaiting Mario’s confirmation.',
     ],
     designDecision: {
       context: 'Samaritains Fribourg — First aid & training',
       decision:
-        'I made course information and registration visible from the homepage so visitors can find the training and know how to sign up.',
+        'Course information and the registration entry point are visible directly from the homepage of the finished website, so visitors can find the training and know how to sign up.',
       intendedBenefit:
         'Immediate visibility of first-aid courses and a straightforward registration entry point.',
       points: [
@@ -206,28 +179,6 @@ export const PROJECTS: ProjectItem[] = [
         },
       ],
     },
-    evidenceSections: [
-      {
-        stage: 'outcome',
-        status: 'measurement-plan',
-        title: 'Proposed outcome measurement',
-        body: 'No business results have been measured for this project yet. These are the measurements proposed for the site’s actual purpose — course discovery and registration — together with the data each one would require.',
-        points: [
-          {
-            title: 'Registration click-through rate',
-            detail: 'Clicks on the registration action per homepage session — the measurable handoff the homepage is built around. Requires analytics data.',
-          },
-          {
-            title: 'Registration completion',
-            detail: 'Only meaningful if the project scope confirms involvement in the registration flow itself; otherwise honest measurement stops at handoff clicks.',
-          },
-          {
-            title: 'Course-page engagement',
-            detail: 'Which courses attract attention, informing content priority. Requires analytics data.',
-          },
-        ],
-      },
-    ],
   },
   {
     id: 'lia-noble',
@@ -255,24 +206,6 @@ export const PROJECTS: ProjectItem[] = [
     missingNotes: [
       'Full project scope, design rationale, and whether any commerce/shop functionality was included remain unconfirmed.',
       'Additional page screenshots and approved client feedback pending.',
-    ],
-    evidenceSections: [
-      {
-        stage: 'outcome',
-        status: 'measurement-plan',
-        title: 'Proposed outcome measurement',
-        body: 'No business results have been measured for this project yet. For a personal brand site, honest measurement means traffic and engagement rather than a forced conversion narrative.',
-        points: [
-          {
-            title: 'Content engagement',
-            detail: 'Blog reads, time on content, and navigation from the visual card menu into sections. Requires analytics data if any exists.',
-          },
-          {
-            title: 'Book-interest clicks',
-            detail: 'Clicks towards the book showcase or purchase paths, depending on the confirmed project scope.',
-          },
-        ],
-      },
     ],
   },
   {
@@ -302,28 +235,6 @@ export const PROJECTS: ProjectItem[] = [
     missingNotes: [
       'Documented business challenge, design rationale, and full service breakdown pending owner input.',
       'No branding or e-commerce services claimed without confirmation.',
-    ],
-    evidenceSections: [
-      {
-        stage: 'outcome',
-        status: 'measurement-plan',
-        title: 'Proposed outcome measurement',
-        body: 'No business results have been measured for this project yet. These are the measurements proposed for the site’s actual purpose — presenting the cattery and generating enquiries — together with the data each one would require.',
-        points: [
-          {
-            title: 'Enquiry and contact actions',
-            detail: 'Clicks towards contact or adoption-enquiry paths. Requires analytics data or client-reported enquiry counts.',
-          },
-          {
-            title: 'Language usage',
-            detail: 'Which languages visitors use, validating the multilingual investment. Requires analytics data.',
-          },
-          {
-            title: 'Client-reported enquiries',
-            detail: 'Even qualitative feedback — whether enquirers mention the website — is legitimate evidence when labeled as client-reported.',
-          },
-        ],
-      },
     ],
   },
 ];

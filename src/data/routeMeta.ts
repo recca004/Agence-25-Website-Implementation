@@ -67,7 +67,13 @@ export function getRouteMeta(route: AppRoute): RouteMeta {
         return {
           title: 'Contact — Agence 25',
           description:
-            'Start a project enquiry with Agence 25 in Zürich. Available in German, French, and English.',
+            'Get in touch with Agence 25 in Zürich — questions, existing-client support, partnerships, or working together.',
+        };
+      case 'start-a-project':
+        return {
+          title: 'Start a project — Agence 25',
+          description:
+            'Tell Agence 25 about your website, e-commerce, booking or AI automation project in Zürich. Available in German, French, and English.',
         };
       case 'privacy-policy':
         return {

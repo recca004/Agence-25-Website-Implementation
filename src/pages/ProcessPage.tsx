@@ -143,10 +143,10 @@ export function ProcessPage({ onNavigate }: ProcessPageProps) {
               Share a few details about your goals and what you’d like to build or improve.
             </p>
             <a
-              href={sitePath('/contact/')}
+              href={sitePath('/start-a-project/')}
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate('/contact/');
+                onNavigate('/start-a-project/');
               }}
               className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-sm font-semibold transition-colors"
             >

@@ -3,7 +3,6 @@ import { sitePath } from '../../utils/navigation';
 
 interface AboutTeaserSectionProps {
   onNavigate: (path: string) => void;
-  onOpenEnquiry: () => void;
 }
 
 const VALUES = [
@@ -26,7 +25,6 @@ const VALUES = [
 
 export function AboutTeaserSection({
   onNavigate,
-  onOpenEnquiry,
 }: AboutTeaserSectionProps) {
   return (
     <section
@@ -90,14 +88,17 @@ export function AboutTeaserSection({
 
             {/* Actions */}
             <div className="flex flex-wrap items-center gap-5 pt-2">
-              <button
-                type="button"
-                onClick={onOpenEnquiry}
+              <a
+                href={sitePath('/start-a-project/')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/start-a-project/');
+                }}
                 className="inline-flex items-center gap-2 min-h-[48px] px-7 py-3 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-sm font-semibold transition-colors cursor-pointer"
               >
-                <span>Work with us</span>
+                <span>Start a project</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+              </a>
 
               <a
                 href={sitePath('/about/')}

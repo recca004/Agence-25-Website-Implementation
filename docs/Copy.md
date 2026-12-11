@@ -21,9 +21,9 @@ This is the source for public words. Derived from the v1.3–v1.8 specification 
 
 **Main heading (H1)**
 
-> We build websites,  
-> e-commerce,  
-> online booking  
+> We build websites,
+> e-commerce,
+> online booking
 > and AI automation.
 
 Use white text for the first three lines and signature blue for the final line. Line breaks may change at smaller screen sizes.
@@ -32,9 +32,9 @@ Use white text for the first three lines and signature blue for the final line. 
 
 Digital solutions that attract, convert and automate your business, from stunning websites to smart, AI-powered workflows.
 
-**Primary button:** See our work ↗  
-**Secondary button:** Play 30s reel  
-**Scroll cue:** Scroll to explore  
+**Primary button:** See our work ↗
+**Secondary button:** Play 30s reel
+**Scroll cue:** Scroll to explore
 **Artwork interaction hint:** Explore projects
 
 The reel label comes from the selected visual. A 30-second reel has not been made. Hide the button until a real reel is approved, or replace the duration with the actual length.
@@ -77,7 +77,7 @@ The selected image omits About from this index. The proposed production version 
 
 **H2**
 
-> Different businesses.  
+> Different businesses.
 > Real digital impact.
 
 **Supporting line:** Explore our selected projects.
@@ -105,7 +105,7 @@ Do not invent outcomes, case-study metrics, client testimonials or service tags.
 
 **H2**
 
-> From strategy to  
+> From strategy to
 > launch and beyond.
 
 **Intro:** We design, build and grow digital solutions that create real business impact.
@@ -130,7 +130,7 @@ The liked Services mockup contains the first four cards. Maintenance is part of 
 
 **H2**
 
-> A clear process  
+> A clear process
 > from idea to impact.
 
 **Intro:** A structured and collaborative approach that turns your goals into a high-performing digital solution.
@@ -153,7 +153,7 @@ The first step's label in the image is different from the proposed “Research�
 
 **H2**
 
-> Your digital partner  
+> Your digital partner
 > for ambitious projects.
 
 **Intro**
@@ -172,14 +172,14 @@ Founded in 2024, Agence 25 brings together design, technology and business under
 | Hands-on expertise | Design, development and automation in-house. |
 | Long-term support | A reliable partner for your ongoing growth. |
 
-**Primary button:** Work with us ↗ → Contact  
+**Primary button:** Start a project ↗ → `/start-a-project/`
 **Optional secondary action:** Meet Agence 25 — A short introduction (1 min)
 
 Only show the introduction video action when an approved video exists. The one-minute duration is a mockup suggestion.
 
 **Founder panel**
 
-Mario  
+Mario
 Founder & Director
 
 - Web Design & Development
@@ -197,22 +197,22 @@ The generated About mockup shows 20+ websites maintained. Confirm the final metr
 
 ## 06 FAQ
 
-**Section label:** 06 / FAQ  
-**H2:** Frequently asked questions.  
+**Section label:** 06 / FAQ
+**H2:** Frequently asked questions.
 **Intro:** Quick answers to the questions we hear most often.
 
 The following answers expand the earlier FAQ proposal and the final mockup. Price ranges are the owner's planned bands; timelines and other operating terms require approval.
 
 ### Q1 — How much does a website cost?
 
-As a guide, smaller websites range from CHF 1,000–3,000. Business websites and booking systems range from CHF 3,000–7,000. Advanced e-commerce, custom development and AI projects range from CHF 7,000–12,000. Larger projects and complex integrations range from CHF 12,000–20,000. We provide a project quote based on your needs and the agreed scope.
+As a guide, smaller websites range from CHF 1,000–3,000. Business websites and booking systems range from CHF 500–7,000. Advanced e-commerce, custom development and AI projects range from CHF 1,500–12,000. Larger projects and complex integrations range from CHF 5,000–20,000. Smaller budgets may cover a focused setup, an integration or improvements to an existing website rather than a complete new build. We provide a project quote based on your needs and the agreed scope.
 
 | Project type | Guide price (CHF) |
 |---|---:|
 | Small website | 1,000–3,000 |
-| Business website / online booking | 3,000–7,000 |
-| Advanced e-commerce / custom / AI | 7,000–12,000 |
-| Large project / integrations | 12,000–20,000 |
+| Business website / online booking | 500–7,000 |
+| Advanced e-commerce / custom / AI | 1,500–12,000 |
+| Large project / integrations | 5,000–20,000 |
 
 Confirm whether public prices include VAT, hosting, paid plugins and third-party fees. Do not imply they are included until agreed. These are guide ranges, not a binding quote.
 
@@ -224,7 +224,7 @@ These are proposed estimates, not confirmed delivery promises.
 
 ### Q3 — Do you provide support after launch?
 
-Yes. We offer ongoing maintenance, hosting, updates and technical support. Monthly service packages can range from CHF 150–500, based on the level of support. We discuss the right support plan before launch.
+Yes. We offer ongoing maintenance, hosting, updates and technical support. Monthly service packages can range from CHF 150–650, based on the level of support. We discuss the right support plan before launch.
 
 Confirm what is included, response times, contract terms and any support included in the initial project. Do not promise round-the-clock support unless approved.
 
@@ -248,63 +248,99 @@ Yes. We can provide a content management system and training so you can manage y
 
 We review your enquiry, discuss your goals and recommend the next steps before you make a commitment.
 
-## 07 Contact
+## 07 Contact and Start a project (two journeys — implemented v1.10.1)
+
+The website separates general contact from the detailed project enquiry. `/contact/` is the general
+contact page; `/start-a-project/` is the dedicated project enquiry page.
+
+### 07a — Homepage contact panel (FAQ section)
+
+**Final button:** Start a project ↗ → `/start-a-project/`
+
+**Short line directly below the button:** The project enquiry covers goals, scope, budget and timing — we'll review your project and get in touch about the next steps.
+
+The generated FAQ/Contact image includes a one-business-day response promise. It was not approved. The copy above deliberately removes it. Do not add a fixed reply time until the owner confirms it can be met.
+
+### 07b — General Contact page (`/contact/`)
 
 **Section label:** GET IN TOUCH
 
 **H2**
 
-> Let's build  
-> your next project.
+> Let's get
+> in touch.
 
-**Intro:** Tell us about your idea, your goals and what you need. We'll get back to you with a clear next step.
+**Intro:** Have a question, need support with an existing website, or want to discuss working together? Share a short message and tell us how we can help.
 
-**What happens next**
+**Form heading:** Send a message.
 
-1. **You send your enquiry** — Share a few details about your project.
-2. **We discuss your goals** — A short call or message to understand your needs.
-3. **You get a clear proposal** — A project plan, estimated timeline and clear pricing, where a proposal is appropriate.
-
-**Final button:** Start a project ↗
-
-**Short line directly below the button:** Open a short enquiry form; we'll review your project and get in touch about the next steps.
-
-The generated FAQ/Contact image includes a one-business-day response promise. It was not approved. The copy above deliberately removes it. Do not add a fixed reply time until the owner confirms it can be met.
-
-## Shared enquiry wording and fields
-
-### Proposed enquiry fields
+**General contact form fields**
 
 | Field | Required? | Input |
 |---|---|---|
 | Name | Yes | Text |
 | Email | Yes | Email |
 | Company | No | Text |
-| Service of interest | No | Select or multiple choice; Not decided / Other |
+| Reason for contacting us | No (defaults to General question) | Select |
+| Subject | Yes | Text |
+| Message | Yes | Text area |
+
+Contact reasons: General question; Existing client / technical support; Partnership or collaboration; Billing or administration; New project; Other request. When "New project" is selected, the form offers the dedicated project enquiry page.
+
+General contacts are never asked for a budget, service selection, website URL or project description. A secondary Start a project link is always present. No unverified contact details are published.
+
+### 07c — Start a project page (`/start-a-project/`)
+
+**Section label:** START A PROJECT
+
+**H2**
+
+> Talk about
+> your project.
+
+**Intro:** Hi, I'm Mario, founder of Agence 25. Share what you'd like to build or improve, and we'll review your project and get back to you about the next step.
+
+**Location/languages chips:** Zürich, Switzerland · German · French · English
+
+**What happens next**
+
+1. **You prepare your enquiry** — Share a few details about your project, goals, and what you need. In this preview, the form checks them locally.
+2. **We discuss your goals** — A short call or message to understand your needs before any commitment.
+3. **You get a clear proposal** — A project plan, estimated timeline, and clear pricing where a proposal is appropriate.
+
+**Project enquiry fields**
+
+| Field | Required? | Input |
+|---|---|---|
+| Name | Yes | Text |
+| Email | Yes | Email |
+| Company | No | Text |
+| Current website | No | URL/text |
+| Service of interest | No | Select; preselectable via `?service=<slug>` |
 | Estimated budget | No | Select |
-| Project description | Yes | Text area |
+| Target date | No | Text — placeholder: e.g. Next month, a specific date, or flexible |
+| Project goal and description | Yes | Text area |
 
 Service options: Web Design, E-commerce, Online Booking, AI Automation, Website Maintenance, Not decided / Other.
 
-Budget options: Under CHF 1,000; CHF 1,000–3,000; CHF 3,000–7,000; CHF 7,000–12,000; CHF 12,000–20,000; Over CHF 20,000; Not decided. Treat these options as an internal enquiry aid, not an acceptance guarantee.
+Budget options: Under CHF 500; CHF 500 – under 1,500; CHF 1,500 – under 3,000; CHF 3,000 – under 5,000; CHF 5,000 – under 7,000; CHF 7,000 – under 12,000; CHF 12,000–20,000; Over CHF 20,000; Not decided yet. Treat these options as an internal enquiry aid, not an acceptance guarantee.
 
-**Form copy (proposed)**
+**Form copy (preview behaviour)**
 
-- Heading: Tell us about your project.
-- Submit: Send enquiry
-- Privacy note: We use your details to respond to your enquiry. Read our privacy policy.
-- Success: Thank you for your enquiry. We've received your message and will be in touch about the next steps.
-- Error: Your message could not be sent. Please try again or use our contact details.
-- Validation: Please enter your name. / Please enter a valid email address. / Please tell us a little about your project.
+- Both forms validate locally in the browser in preview mode; nothing is transmitted, stored or emailed, and the copy says so honestly.
+- Project enquiry submit label: Check enquiry. General contact submit label: Check message.
+- Preview confirmation: a local summary of the checked entries with an edit path — never a sent/received claim.
+- Privacy note links to the privacy policy.
+- Production success/error copy remains pending the live enquiry handler decision; do not publish transmission promises before then.
 
 ## 08 — Footer (`#footer`) — proposed, not previously designed
 
-**Brand:** agence25  
-**Line:** Web design, e-commerce, online booking and AI automation.  
+**Brand:** agence25
+**Line:** Web design, e-commerce, online booking and AI automation.
 **Location:** Zürich, Switzerland
 
-**Links:** Work / Services / Process / About / FAQ / Contact  
-**Legal:** Privacy policy / Legal notice (confirm applicable requirements)  
+**Links:** Work / Services / Process / About / FAQ / Contact
+**Legal:** Privacy policy / Legal notice (confirm applicable requirements)
 **Copyright:** © [current year] Agence 25.
 
 Add only verified contact details and approved social links. Do not invent an email address, phone number, office address or legal company details. Use a static footer with clear links and visible focus states.
@@ -481,11 +517,13 @@ Original owner brief: a short CHF guide, scope beside the ranges, separate one-o
 | Typical scope | Guide price |
 |---|---|
 | Small website | CHF 1,000–3,000 |
-| Business website or booking system | CHF 3,000–7,000 |
-| Advanced e-commerce, custom work or AI | CHF 7,000–12,000 |
-| Large project or complex integrations | CHF 12,000–20,000 |
+| Business website or booking system | CHF 500–7,000 |
+| Advanced e-commerce, custom work or AI | CHF 1,500–12,000 |
+| Large project or complex integrations | CHF 5,000–20,000 |
 
-**Monthly care and support:** CHF 150–500 per month, based on agreed scope. This is a planned general service band, not a price promised to any existing client. Final packages, VAT, hosting, licenses, third-party fees and support terms need approval. Do not present individual service minimums that have not been set. Pricing is a guide, not a binding quote.
+Smaller budgets may cover focused setups, integrations or improvements to an existing website rather than a complete new build.
+
+**Monthly care and support:** CHF 150–650 per month, based on agreed scope. This is a planned general service band, not a price promised to any existing client. Final packages, VAT, hosting, licenses, third-party fees and support terms need approval. Do not present individual service minimums that have not been set. Pricing is a guide, not a binding quote.
 
 ### 15.5 — Help choosing (`#help-choosing`)
 
@@ -553,7 +591,6 @@ Review founding story, service descriptions, project scope, quote consent, caree
 - **Project detail pages (`/work/<slug>/`):** Clean editorial case study layout using confirmed client/industry metadata, scope summaries, and documented design decisions (`TCM Praxis Weissenberger-Lu`, `Samaritains Fribourg`) without rendering internal review notes.
 - **Individual service pages (`/services/<slug>/`):** Consistent sequential numbering (`01` Web Design, `02` Online Booking, `03` E-commerce, `04` AI Automation, `05` Website Care) built from approved service titles, overview descriptions, FAQ answers, and five-stage process summaries (`src/data/services.ts`).
 - **Process page (`/process/`):** Five-stage client-focused overview (`Research and strategy`, `Design and experience`, `Development`, `Testing and launch`, `Support and growth`) with clean `.numbered-row` presentation (`src/data/process.ts`).
-- **Contact & Enquiry Forms:** Shared `EnquiryForm` displays `"This is a website preview. Enquiries are not sent."` and links cleanly to `/privacy-policy/` without fake sent states or internal prototype terminology.
+- **Contact & Enquiry Forms:** The project enquiry (`/start-a-project/`, shared `EnquiryForm`) and the general contact form (`/contact/`, `ContactForm`) validate locally in preview mode, state honestly that nothing is transmitted, and link cleanly to `/privacy-policy/` without fake sent states or internal prototype terminology.
 - **Privacy policy (`/privacy-policy/`) & Legal notice (`/legal-notice/`):** Draft legal pages marked `noindex, nofollow` and written against factual audit of the static preview without inventing corporate details (see `docs/LEGAL-REVIEW.md`). In v1.8, `/legal-notice/` was simplified to sections `1–5` (`1. Website operator details` to `5. Applicable law and privacy`), and `/privacy-policy/` Section `6` explicitly states: `"It uses browser local storage (agence25-theme) solely to remember your selected display mode (dark or light theme). No personal information is stored."`
 - **404 fallback:** Accessible navigation helper listing the main public pages when an unknown URL is requested.
-

@@ -11,6 +11,7 @@ export type AppRoute =
   | { name: 'service'; slug: 'web-design' | 'online-booking' | 'e-commerce' | 'ai-automation' | 'website-care' }
   | { name: 'process' }
   | { name: 'contact' }
+  | { name: 'start-a-project' }
   | { name: 'privacy-policy' }
   | { name: 'legal-notice' }
   | { name: 'not-found'; path: string };
@@ -40,6 +41,7 @@ export function parseRoute(pathname: string): AppRoute {
   if (normalized === '/services') return { name: 'services' };
   if (normalized === '/process') return { name: 'process' };
   if (normalized === '/contact') return { name: 'contact' };
+  if (normalized === '/start-a-project') return { name: 'start-a-project' };
   if (normalized === '/privacy-policy') return { name: 'privacy-policy' };
   if (normalized === '/legal-notice') return { name: 'legal-notice' };
 
@@ -84,6 +86,8 @@ export function getCanonicalPath(route: AppRoute): string {
       return '/process/';
     case 'contact':
       return '/contact/';
+    case 'start-a-project':
+      return '/start-a-project/';
     case 'privacy-policy':
       return '/privacy-policy/';
     case 'legal-notice':

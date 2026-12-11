@@ -306,10 +306,10 @@ export function HeroAndWorkSection({
                 </a>
 
                 <a
-                  href={sitePath('/contact/')}
+                  href={sitePath('/start-a-project/')}
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate('/contact/');
+                    onNavigate('/start-a-project/');
                   }}
                   className="inline-flex items-center gap-2 min-h-[48px] px-6 py-3 rounded-none bg-[var(--theme-surface)] border border-[var(--theme-border)] hover:border-[var(--theme-accent)] text-[var(--theme-text)] text-sm sm:text-base font-semibold transition-colors duration-200"
                 >

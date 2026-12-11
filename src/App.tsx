@@ -5,7 +5,6 @@ import { AppRoute, parseRoute, sitePath } from './utils/navigation';
 import { getRouteMeta } from './data/routeMeta';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
-import { EnquiryModal } from './components/EnquiryModal';
 
 const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
@@ -15,6 +14,7 @@ const ServicesPage = lazy(() => import('./pages/ServicesPage').then((m) => ({ de
 const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage })));
 const ProcessPage = lazy(() => import('./pages/ProcessPage').then((m) => ({ default: m.ProcessPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+const StartAProjectPage = lazy(() => import('./pages/StartAProjectPage').then((m) => ({ default: m.StartAProjectPage })));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage })));
 const LegalNoticePage = lazy(() => import('./pages/LegalNoticePage').then((m) => ({ default: m.LegalNoticePage })));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
@@ -36,6 +36,7 @@ export interface EagerPageComponents {
   ServiceDetailPage: ComponentType<any>;
   ProcessPage: ComponentType<any>;
   ContactPage: ComponentType<any>;
+  StartAProjectPage: ComponentType<any>;
   PrivacyPolicyPage: ComponentType<any>;
   LegalNoticePage: ComponentType<any>;
   NotFoundPage: ComponentType<any>;
@@ -53,8 +54,6 @@ export default function App({ initialPath, eagerPages }: AppProps) {
   const [currentRoute, setCurrentRoute] = useState<AppRoute>(() =>
     parseRoute(initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/')),
   );
-  const [enquiryOpen, setEnquiryOpen] = useState(false);
-  const [enquiryService, setEnquiryService] = useState<string | undefined>(undefined);
   const requestedBrowserPath =
     typeof window !== 'undefined' ? window.location.pathname : initialPath ?? '/';
 
@@ -66,13 +65,10 @@ export default function App({ initialPath, eagerPages }: AppProps) {
   const ServiceDetail = eagerPages?.ServiceDetailPage ?? ServiceDetailPage;
   const Process = eagerPages?.ProcessPage ?? ProcessPage;
   const Contact = eagerPages?.ContactPage ?? ContactPage;
+  const StartAProject = eagerPages?.StartAProjectPage ?? StartAProjectPage;
   const PrivacyPolicy = eagerPages?.PrivacyPolicyPage ?? PrivacyPolicyPage;
   const LegalNotice = eagerPages?.LegalNoticePage ?? LegalNoticePage;
   const NotFound = eagerPages?.NotFoundPage ?? NotFoundPage;
-  const [contactPreselectedService, setContactPreselectedService] = useState<string | undefined>(
-    undefined,
-  );
-
   const scrollToHash = useCallback((hash: string, attempt = 0) => {
     const cleanId = hash.replace(/^#/, '');
     if (!cleanId) return;
@@ -131,13 +127,12 @@ export default function App({ initialPath, eagerPages }: AppProps) {
     }
   }, [currentRoute]);
 
-  const navigate = useCallback((href: string, preselectedService?: string) => {
-    const [rawPath, hash] = href.split('#');
-    const logicalPath = rawPath || '/';
+  const navigate = useCallback((href: string) => {
+    const [rawPathWithQuery, hash] = href.split('#');
+    const [rawPathOnly, query] = rawPathWithQuery.split('?');
+    const logicalPath = rawPathOnly || '/';
     const targetRoute = parseRoute(logicalPath);
-    const fullBrowserHref = `${sitePath(logicalPath)}${hash ? `#${hash}` : ''}`;
-
-    setContactPreselectedService(preselectedService);
+    const fullBrowserHref = `${sitePath(logicalPath)}${query ? `?${query}` : ''}${hash ? `#${hash}` : ''}`;
 
     const currentFull = `${window.location.pathname}${window.location.hash}`;
     if (currentFull !== fullBrowserHref) {
@@ -160,11 +155,6 @@ export default function App({ initialPath, eagerPages }: AppProps) {
     [navigate],
   );
 
-  const handleOpenEnquiry = useCallback((preselected?: string) => {
-    setEnquiryService(preselected);
-    setEnquiryOpen(true);
-  }, []);
-
   const resolvedProject =
     currentRoute.name === 'project' ? getProjectBySlug(currentRoute.slug) : undefined;
   const resolvedService =
@@ -183,11 +173,7 @@ export default function App({ initialPath, eagerPages }: AppProps) {
 
       <Suspense fallback={<RouteLoadingFallback />}>
       {currentRoute.name === 'home' && (
-        <Home
-          onNavigate={navigate}
-          onSelectProject={handleSelectProject}
-          onOpenEnquiry={handleOpenEnquiry}
-        />
+        <Home onNavigate={navigate} onSelectProject={handleSelectProject} />
       )}
 
       {currentRoute.name === 'about' && <About onNavigate={navigate} />}
@@ -212,9 +198,9 @@ export default function App({ initialPath, eagerPages }: AppProps) {
 
       {currentRoute.name === 'process' && <Process onNavigate={navigate} />}
 
-      {currentRoute.name === 'contact' && (
-        <Contact preselectedService={contactPreselectedService} onNavigate={navigate} />
-      )}
+      {currentRoute.name === 'contact' && <Contact onNavigate={navigate} />}
+
+      {currentRoute.name === 'start-a-project' && <StartAProject onNavigate={navigate} />}
 
       {currentRoute.name === 'privacy-policy' && <PrivacyPolicy onNavigate={navigate} />}
 
@@ -227,13 +213,6 @@ export default function App({ initialPath, eagerPages }: AppProps) {
       </Suspense>
 
       <SiteFooter currentRoute={currentRoute} onNavigate={navigate} />
-
-      <EnquiryModal
-        isOpen={enquiryOpen}
-        preselectedService={enquiryService}
-        onClose={() => setEnquiryOpen(false)}
-        onNavigate={navigate}
-      />
     </div>
   );
 }

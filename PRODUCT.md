@@ -40,14 +40,14 @@ Confirmed service lines are:
 - AI and automation
 - Website care and maintenance
 
-The public site structure includes Home, About, Work overview, four project detail routes, Services overview, five service detail routes, Process, Contact, Privacy Policy, Legal Notice, and a 404 fallback. The homepage uses a signature interactive creative-development moment, while internal pages prioritize readable content and direct action.
+The public site structure includes Home, About, Work overview, four project detail routes, Services overview, five service detail routes, Process, Contact (general contact), Start a project (detailed project enquiry), Privacy Policy, Legal Notice, and a 404 fallback. The homepage uses a signature interactive creative-development moment, while internal pages prioritize readable content and direct action.
 
 Confirmed functional and content constraints:
 
 - Core content must remain usable on mobile, with reduced motion, without WebGL, and with keyboard access.
 - The main copy and primary actions must not depend on canvas or WebGL.
-- Forms require name, email, and message; service and budget may be optional depending on context.
-- Visitors must be able to enquire without a compulsory service choice.
+- The project enquiry form requires name, email, and a project goal/description; service, budget, company, website and target date are optional. The general contact form requires name, email, subject and message; company and reason are optional.
+- Visitors must be able to enquire without a compulsory service choice, and general contacts are never asked for a budget, service selection, website URL or project description.
 - No false success state may be shown for a form that was not actually delivered.
 - No invented testimonials, client outcomes, project details, screenshots, ratings, results, or response-time promises may be published.
 - Approved guide-price bands in `docs/Copy.md` may be used as public guidance, framed as non-binding ranges and subject to project scope, VAT, hosting, paid plugins, and third-party-fee clarification.

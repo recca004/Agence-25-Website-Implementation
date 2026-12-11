@@ -7,15 +7,13 @@ import { AboutTeaserSection } from '../components/home/AboutTeaserSection';
 import { FaqAndContactSection } from '../components/home/FaqAndContactSection';
 
 interface HomePageProps {
-  onNavigate: (path: string, preselectedService?: string) => void;
+  onNavigate: (path: string) => void;
   onSelectProject: (project: ProjectItem) => void;
-  onOpenEnquiry: (preselectedService?: string) => void;
 }
 
 export function HomePage({
   onNavigate,
   onSelectProject,
-  onOpenEnquiry,
 }: HomePageProps) {
   const scrollToSection = (sectionId: string) => {
     const el = document.getElementById(sectionId);
@@ -42,9 +40,8 @@ export function HomePage({
       <ProcessSection onNavigate={onNavigate} />
       <AboutTeaserSection
         onNavigate={onNavigate}
-        onOpenEnquiry={() => onOpenEnquiry()}
       />
-      <FaqAndContactSection onOpenEnquiry={() => onOpenEnquiry()} />
+      <FaqAndContactSection onNavigate={onNavigate} />
     </main>
   );
 }

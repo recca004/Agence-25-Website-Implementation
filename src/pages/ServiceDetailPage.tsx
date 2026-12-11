@@ -73,10 +73,10 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
 
               <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 pt-2">
                 <a
-                  href={sitePath('/contact/')}
+                  href={sitePath(`/start-a-project/?service=${service.slug}`)}
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate('/contact/', service.formOptionLabel);
+                    onNavigate(`/start-a-project/?service=${service.slug}`);
                   }}
                   className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-sm sm:text-base font-semibold transition-colors"
                 >
@@ -483,10 +483,10 @@ export function ServiceDetailPage({ service, onNavigate }: ServiceDetailPageProp
           </div>
 
           <a
-            href={sitePath('/contact/')}
+            href={sitePath(`/start-a-project/?service=${service.slug}`)}
             onClick={(e) => {
               e.preventDefault();
-              onNavigate('/contact/', service.formOptionLabel);
+              onNavigate(`/start-a-project/?service=${service.slug}`);
             }}
             className="inline-flex items-center justify-center gap-2 min-h-[50px] px-7 py-3 bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-base font-semibold text-center self-start md:self-center shrink-0 transition-colors"
           >

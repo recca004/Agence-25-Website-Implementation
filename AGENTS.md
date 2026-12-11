@@ -24,4 +24,4 @@ v1.10 established permanent agency standards in `docs/DEVELOPMENT-WORKFLOW.md` Â
 
 ## Project boundaries
 
-Preserve all 17 routes, the 404 fallback, dark/light themes, route-level splitting, the accessible preview-only enquiry flow, the Three.js homepage artwork and the approved Technical Editorial design system. Do not restore retired ribbons or unconfirmed career figures. Do not commit secrets, local evidence, screenshots or machine-specific configuration.
+Preserve all 18 routes, the 404 fallback, dark/light themes, route-level splitting, the accessible preview-only enquiry flow, the Three.js homepage artwork and the approved Technical Editorial design system. Do not restore retired ribbons or unconfirmed career figures. Do not commit secrets, local evidence, screenshots or machine-specific configuration.

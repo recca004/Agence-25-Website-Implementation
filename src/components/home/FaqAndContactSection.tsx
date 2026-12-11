@@ -1,9 +1,10 @@
 import { ArrowUpRight, Calendar, FileCheck2, MessageSquare } from 'lucide-react';
 import { HOME_FAQ } from '../../data/faq';
+import { sitePath } from '../../utils/navigation';
 import { Accordion } from '../Accordion';
 
 interface FaqAndContactSectionProps {
-  onOpenEnquiry: () => void;
+  onNavigate: (path: string) => void;
 }
 
 const CONTACT_STEPS = [
@@ -24,7 +25,7 @@ const CONTACT_STEPS = [
   },
 ];
 
-export function FaqAndContactSection({ onOpenEnquiry }: FaqAndContactSectionProps) {
+export function FaqAndContactSection({ onNavigate }: FaqAndContactSectionProps) {
   return (
     <section
       id="faq"
@@ -104,18 +105,21 @@ export function FaqAndContactSection({ onOpenEnquiry }: FaqAndContactSectionProp
             </div>
 
             <div className="pt-2 space-y-3">
-              <button
-                type="button"
-                onClick={onOpenEnquiry}
+              <a
+                href={sitePath('/start-a-project/')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/start-a-project/');
+                }}
                 className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-base font-semibold px-6 py-3 transition-colors duration-200 cursor-pointer"
               >
                 <span>Start a project</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+              </a>
 
               <p className="text-xs text-[var(--theme-text-secondary)] text-center leading-relaxed">
-                Open a short enquiry form; we’ll review your project and get in touch about the
-                next steps.
+                The project enquiry covers goals, scope, budget and timing — we’ll review your
+                project and get in touch about the next steps.
               </p>
             </div>
           </div>

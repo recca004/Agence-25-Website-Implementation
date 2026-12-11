@@ -5,7 +5,7 @@ const {measureHomepageViewport,validateHomepageViewport,measureServicesOverview,
 const DEFAULT_ROUTES=[
  '/','/about/','/work/','/work/tcm-praxis-weissenberger-lu/','/work/samaritains-fribourg/','/work/lia-noble/','/work/ecrin-du-felin/',
  '/services/','/services/web-design/','/services/online-booking/','/services/e-commerce/','/services/ai-automation/','/services/website-care/',
- '/process/','/contact/','/privacy-policy/','/legal-notice/'
+ '/process/','/contact/','/start-a-project/','/privacy-policy/','/legal-notice/'
 ].map(route=>({route,status:200})).concat([{route:'/missing-v193/',status:404}]);
 const DEFAULT_WIDTHS=[390,768,1024,1280,1440,1920,2560];
 const DEFAULT_THEMES=['dark','light'];
@@ -214,7 +214,7 @@ function compareAcrossPages(measurements,advisory){
  if(!themes.length)add(mandatory,'theme-inventory-empty','inventory','no themes were configured for the visual audit',null);
  if(!customRoutes){
   const valid=routes.filter(r=>r.status===200).length,notFound=routes.filter(r=>r.status===404).length;
-  if(routes.length!==18||valid!==17||notFound!==1)add(mandatory,'route-inventory-invalid','inventory','default visual audit must contain exactly 17 valid routes and one 404 test',{routes:routes.length,valid,notFound});
+  if(routes.length!==19||valid!==18||notFound!==1)add(mandatory,'route-inventory-invalid','inventory','default visual audit must contain exactly 18 valid routes and one 404 test',{routes:routes.length,valid,notFound});
  }
  const browser=await chromium.launch({headless:true});
  for(const theme of themes)for(const width of widths){

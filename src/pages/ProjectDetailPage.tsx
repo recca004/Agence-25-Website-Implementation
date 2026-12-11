@@ -20,7 +20,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
 
   // Honest visible framing per evidence status: unconfirmed or unmeasured
   // content must never read as verified project history.
-  const evidenceStatusFraming: Record<EvidenceStatus, string | null> = {
+  const evidenceStatusFraming: Partial<Record<EvidenceStatus, string | null>> = {
     'confirmed-fact': null,
     'observable-feature': null,
     'confirmed-decision': null,
@@ -28,7 +28,6 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
     'intended-benefit': 'Intended benefit — a goal, not a measured result.',
     'test-result': null,
     'measured-outcome': null,
-    'measurement-plan': 'Proposed measurement — no results measured yet.',
   };
   const evidenceStageLabel: Record<string, string> = {
     problem: 'ORIGINAL PROBLEM',
@@ -182,10 +181,10 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
             {project.designDecision && (
               <div className="space-y-5 pt-8 border-t border-[var(--theme-border)]">
                 <p className="font-label uppercase text-[var(--theme-text-secondary)]">
-                  {decisionNumber} / DESIGN DECISION &amp; INTENDED BENEFITS
+                  {decisionNumber} / DESIGN &amp; IMPLEMENTATION
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-text)]">
-                  Design decision and intended benefits
+                  Design and implementation
                 </h2>
                 <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55] max-w-2xl">
                   {project.designDecision.decision}
@@ -208,7 +207,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
               </div>
             )}
 
-            {project.evidenceSections?.map((section, idx) => {
+            {project.evidenceSections?.filter((section) => section.status !== 'measurement-plan').map((section, idx) => {
               const number = String(evidenceStartNumber + idx).padStart(2, '0');
               const framing = evidenceStatusFraming[section.status];
               return (
@@ -278,10 +277,10 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
                 Tell us about your goals and we’ll discuss the right structure and next step.
               </p>
               <a
-                href={sitePath('/contact/')}
+                href={sitePath(`/start-a-project/${confirmedServices[0] ? `?service=${confirmedServices[0].slug}` : ''}`)}
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('/contact/', confirmedServices[0]?.formOptionLabel);
+                  onNavigate(`/start-a-project/${confirmedServices[0] ? `?service=${confirmedServices[0].slug}` : ''}`);
                 }}
                 className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-sm font-semibold transition-colors"
               >

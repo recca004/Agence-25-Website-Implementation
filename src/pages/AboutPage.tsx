@@ -2,7 +2,6 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PROJECTS } from '../data/projects';
 import { ABOUT_COLLABORATION_STEPS } from '../data/process';
 import { sitePath } from '../utils/navigation';
-import { EnquiryForm } from '../components/EnquiryForm';
 import {
   ApprovedTestimonial,
   ClientFeedbackSection,
@@ -442,8 +441,38 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="bg-[var(--theme-surface)] border border-[var(--theme-border)] p-6 sm:p-10">
-              <EnquiryForm mode="about" onNavigate={onNavigate} />
+            <div className="bg-[var(--theme-surface)] border border-[var(--theme-border)] p-6 sm:p-10 space-y-5">
+              <h3 className="text-xl font-bold text-[var(--theme-text)]">
+                Start with the project enquiry.
+              </h3>
+              <p className="text-base text-[var(--theme-text-secondary)] leading-[1.55] max-w-xl">
+                The dedicated project enquiry covers goals, scope, budget and timing — the details
+                that help us prepare a useful answer before the first conversation.
+              </p>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-2">
+                <a
+                  href={sitePath('/start-a-project/')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/start-a-project/');
+                  }}
+                  className="inline-flex items-center justify-center gap-2 min-h-[50px] px-7 py-3 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-base font-semibold transition-colors"
+                >
+                  <span>Start a project</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={sitePath('/contact/')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/contact/');
+                  }}
+                  className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-[var(--theme-accent-text)] hover:text-[var(--theme-text)] transition-colors"
+                >
+                  <span>Or send a general message</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </div>
         </div>

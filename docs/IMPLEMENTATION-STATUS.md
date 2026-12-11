@@ -1,12 +1,26 @@
-# Agence 25 — Implementation Status (v1.10 Evidence, Accessibility & AI-Ready Foundations)
+# Agence 25 — Implementation Status (v1.10.1 Pricing, Contact & Portfolio Refinement)
 
-Date: 10 December 2026  
-Stack: React 19, TypeScript, Vite, Tailwind CSS v4, `@fontsource-variable/inter`, `@fontsource-variable/geist-mono`, Three.js, GSAP ScrollTrigger  
-Preview State: deployed static GitHub Pages preview across 17 public routes + accessible 404 fallback at `https://recca004.github.io/Agence-25-Website-Implementation/`, with persistent dark/light global theming (`data-theme="dark"` default). Public enquiry forms intentionally perform local validation only; no enquiry is transmitted and no false delivery success is displayed.
+Date: 10 December 2026
+Stack: React 19, TypeScript, Vite, Tailwind CSS v4, `@fontsource-variable/inter`, `@fontsource-variable/geist-mono`, Three.js, GSAP ScrollTrigger
+Preview State: deployed static GitHub Pages preview across 18 public routes + accessible 404 fallback at `https://recca004.github.io/Agence-25-Website-Implementation/`, with persistent dark/light global theming (`data-theme="dark"` default). Public enquiry forms intentionally perform local validation only; no enquiry is transmitted and no false delivery success is displayed.
 
 ---
 
-## Current v1.10 implementation summary
+## Current v1.10.1 implementation summary
+
+v1.10.1 is a targeted pricing, contact and visitor-journey refinement on top of the v1.10 foundations, not a redesign:
+
+- **Approved guide prices updated** in the shared `GUIDE_PRICES` source (`src/data/faq.ts`) and synchronized across the homepage FAQ, Services overview, all five service detail pages and documentation: small website CHF 1,000–3,000; business website / online booking CHF 500–7,000; advanced e-commerce / custom / AI CHF 1,500–12,000; large project / integrations CHF 5,000–20,000; ongoing monthly care CHF 150–650 / month. Smaller budgets are explained as covering focused setups, integrations or improvements to existing websites rather than complete new builds. All ranges remain non-binding guides; compatible narrower scoped ranges on service detail pages are preserved.
+- **Two distinct contact journeys.** `/contact/` is now a simpler general contact page (name, email, optional company, reason, subject, message — no budget, service selection, website URL or project description). `/start-a-project/` carries the approved detailed project enquiry composition. The site has 18 public routes plus the 404 fallback; both pages are prerendered with distinct metadata.
+- **URL-based service preselection** (`/start-a-project/?service=<slug>`) validated against known services and applied after hydration, so preselection survives direct links and refreshes while server markup stays deterministic.
+- **Header, footer and CTA destinations updated**: desktop and mobile menus are Work | Services | Process | About | Contact with the Start a project CTA opening `/start-a-project/`; project-related CTAs across home, Work, Process, service detail and project detail pages open `/start-a-project/` (with service preselection where relevant); general contact paths open `/contact/`. Navigation keeps real anchor hrefs.
+- **Form consolidation.** The complete detailed enquiry form now lives in exactly one place (`/start-a-project/`); the About and Services pages lead with clear project CTAs instead of embedded duplicates, and the enquiry modal was retired (its openers were dead without JavaScript and duplicated the dedicated page). One `EnquiryForm` implementation remains with its approved accessibility behavior; the new general `ContactForm` reuses the same field styles, validation patterns, accessible errors and theme tokens. Both forms remain preview-only with honest copy — nothing claims a message was transmitted.
+- **Case studies refined.** Public measurement-plan messaging removed from all four projects; proposed KPIs and evidence requirements preserved internally in `docs/V1.10-EVIDENCE-ACCESSIBILITY-AI-RESEARCH.md`. No results section is displayed because no verified results exist. Design sections retitled "Design and implementation" and reframed from unconfirmed first-person history to observable delivered features with clearly framed intended benefits.
+- **Privacy Policy** section 5 updated to describe the actual two preview forms.
+
+All v1.10 foundations are preserved unchanged: prerendering architecture, accessibility corrections, evidence taxonomy, permanent standards, Technical Editorial design system, homepage artwork/animation, themes and route-level code splitting.
+
+## Previous v1.10 implementation summary
 
 v1.10 is a technical-foundations release implementing the owner-approved research in `docs/V1.10-EVIDENCE-ACCESSIBILITY-AI-RESEARCH.md`:
 
@@ -45,9 +59,9 @@ Pre-launch dependencies remain unchanged: real enquiry delivery/backend/spam pro
 
 ## Route status
 
-All 17 public routes remain implemented and included in the static GitHub Pages preparation output, plus `404.html` and `.nojekyll`:
+All 18 public routes remain implemented and included in the static GitHub Pages preparation output, plus `404.html` and `.nojekyll`:
 
-`/`; `/about/`; `/work/`; four project detail routes; `/services/`; five service detail routes; `/process/`; `/contact/`; `/privacy-policy/`; `/legal-notice/`; and the 404 fallback.
+`/`; `/about/`; `/work/`; four project detail routes; `/services/`; five service detail routes; `/process/`; `/contact/`; `/start-a-project/`; `/privacy-policy/`; `/legal-notice/`; and the 404 fallback.
 
 ---
 
@@ -56,7 +70,7 @@ All 17 public routes remain implemented and included in the static GitHub Pages 
 The sections below are the earlier v1.8.x/v1.9.x implementation record. Where they conflict with the v1.9.5 summary, root `DESIGN.md`, `docs/DESIGN-SYSTEM.md`, or the v1.9.5 implementation report, the current v1.9.5 documents take precedence.
 
 
-## 1. Completed Pages & Routes (17 Public Routes + 404 Fallback)
+## 1. Completed Pages & Routes (18 Public Routes + 404 Fallback)
 
 | Page / Template | Route(s) | Status | Source File(s) |
 |---|---|---|---|

@@ -10,6 +10,7 @@ import { ServicesPage } from './pages/ServicesPage';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { ProcessPage } from './pages/ProcessPage';
 import { ContactPage } from './pages/ContactPage';
+import { StartAProjectPage } from './pages/StartAProjectPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { LegalNoticePage } from './pages/LegalNoticePage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -25,6 +26,7 @@ const eagerPages = {
   ServiceDetailPage,
   ProcessPage,
   ContactPage,
+  StartAProjectPage,
   PrivacyPolicyPage,
   LegalNoticePage,
   NotFoundPage,

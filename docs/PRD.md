@@ -1,7 +1,7 @@
 # Agence 25 — PRD.md
 
 Version 1.8 · 9 December 2026
-Status: Phase 4 Global Theme System and About Page Optimisation implemented across 17 public routes + 404 fallback (`data-theme="dark"` default with FOUC-free `agence25-theme` toggle, `#006DAA` WCAG AA CTA contrast, streamlined `/about/` sections `01–05`, simplified `/legal-notice/` `1–5`, updated `/privacy-policy/` storage disclosure, GitHub Pages subpath build) as a static website preview (`"This is a website preview. Enquiries are not sent."`).
+Status: Phase 4 Global Theme System and About Page Optimisation implemented across 18 public routes + 404 fallback (`data-theme="dark"` default with FOUC-free `agence25-theme` toggle, `#006DAA` WCAG AA CTA contrast, streamlined `/about/` sections `01–05`, simplified `/legal-notice/` `1–5`, updated `/privacy-policy/` storage disclosure, GitHub Pages subpath build) as a static website preview (`"This is a website preview. Enquiries are not sent."`).
 
 ## 1. Product goal
 
@@ -17,19 +17,20 @@ The primary outcome is qualified project enquiries. The site should let visitors
 | About | `/about/` | Phase 4 optimised: sections `01–04` + `/process/` link, retired old Section `05`, dynamic Contact (`05` / `06`), hidden testimonial until quote approval |
 | Work overview | `/work/` | Theme-unified project grid using unmodified real project screenshots |
 | Project detail (×4) | `/work/tcm-praxis-weissenberger-lu/`, `/work/samaritains-fribourg/`, `/work/lia-noble/`, `/work/ecrin-du-felin/` | Theme-unified editorial case study template |
-| Services overview | `/services/` | Theme-unified five-service selector, Help Choosing accordion, and Contact split |
+| Services overview | `/services/` | Theme-unified five-service selector, Help Choosing accordion, guide-prices section, and Start-a-project CTA panel |
 | Website design & redesign | `/services/web-design/` | Theme-unified `01` service detail page |
 | Online booking | `/services/online-booking/` | Theme-unified `02` service detail page |
 | E-commerce | `/services/e-commerce/` | Theme-unified `03` service detail page |
 | AI & automation | `/services/ai-automation/` | Theme-unified `04` service detail page |
 | Website care & maintenance | `/services/website-care/` | Theme-unified `05` service detail page |
 | Process | `/process/` | Theme-unified five-stage `.numbered-row` overview |
-| Contact | `/contact/` | Dedicated enquiry page using shared `EnquiryForm` (website preview disclaimer active) |
+| Contact | `/contact/` | General contact page with the compact `ContactForm` (name, email, optional company, reason, subject, message — no budget/service/website/project fields; preview validation only) |
+| Start a project | `/start-a-project/` | Detailed project enquiry page using the shared `EnquiryForm` with URL-based service preselection (`?service=<slug>`), three-step explanation, Zürich location and DE/FR/EN languages |
 | Privacy policy | `/privacy-policy/` | `720px` legal page updated with non-personal `agence25-theme` `localStorage` disclosure (`noindex, nofollow`) |
 | Legal notice | `/legal-notice/` | `720px` imprint simplified to sections `1–5` (unconfirmed business/address/tax fields kept clean, `noindex, nofollow`) |
 | Not Found | Unknown URLs | Accessible 404 fallback (`NotFoundPage` + `dist/404.html` on GitHub Pages) |
 
-All 17 public routes plus the 404 fallback are wired via base-aware History API routing (`src/utils/sitePath.ts`, `src/utils/navigation.ts`, `src/App.tsx`) with direct URL access, refresh, back/forward navigation, and static HTML route entry points (`scripts/prepare-pages-preview.mjs`). Verified business/legal entity fields, real portrait/testimonials, dedicated case studies, backend enquiry submission, and DE/FR translations remain pending owner confirmation before live launch (see `docs/LEGAL-REVIEW.md`).
+All 18 public routes plus the 404 fallback are wired via base-aware History API routing (`src/utils/sitePath.ts`, `src/utils/navigation.ts`, `src/App.tsx`) with direct URL access, refresh, back/forward navigation, and static HTML route entry points (`scripts/prepare-pages-preview.mjs`). Verified business/legal entity fields, real portrait/testimonials, dedicated case studies, backend enquiry submission, and DE/FR translations remain pending owner confirmation before live launch (see `docs/LEGAL-REVIEW.md`).
 
 ## 3. Source of truth and design states
 
@@ -64,7 +65,7 @@ The selected hero and Work section share the same project identities and visuall
 | 04 | What it’s like to work with me | Active five-card layout with subtle link to `/process/` |
 | — | ~~A project that shows how I think~~ | **Removed in v1.8** (case studies remain on `/work/<slug>/`) |
 | 05 (when active) | A client’s view | Hidden in production (`APPROVED_TESTIMONIALS = []`) until owner supplies verified quote |
-| 05 (or 06) | Talk about your project | Active embedded 4-field enquiry form (`05` while testimonial hidden; `06` when active) |
+| 05 (or 06) | Talk about your project | Active project-CTA panel leading to `/start-a-project/` (`05` while testimonial hidden; `06` when active); the embedded form was consolidated into the dedicated enquiry page in v1.10.1 |
 
 Introduce Mario directly; use first-person copy, Zürich, German/French/English and 2024 only. No client portrait; hide feedback in production until quote approval. The selected contact form requires only name, email and message; business optional.
 
@@ -112,7 +113,7 @@ Five direct choices in priority order: web design, booking, e-commerce, automati
 
 ### Contact action
 
-The primary action should open the real enquiry form, either on a dedicated page or in an accessible dialog. Proposed first build: a dedicated route or inline form, with a normal link fallback. Decide the final route before coding. Use the same action from all Start a project buttons across the site. No false “sent” state in a demo.
+The primary action opens the project enquiry on the dedicated `/start-a-project/` route (decided in v1.10.1: the dedicated route with real anchor hrefs replaced the earlier dialog experiment, which was non-functional without JavaScript and duplicated the page). Use the same action from all Start a project buttons across the site. No false “sent” state in a demo.
 
 ### Form functionality
 

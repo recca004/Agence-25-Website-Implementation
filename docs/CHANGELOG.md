@@ -6,6 +6,31 @@ All notable implementation milestones across the Agence 25 website build are rec
 
 ---
 
+## [1.10.1] — 2026-12-14 — Pricing, Contact & Portfolio Refinement
+
+### Added
+- `/start-a-project/` public route carrying the approved detailed project enquiry composition (Talk about your project heading, full enquiry fields, three-step explanation, Zürich location, DE/FR/EN languages), with distinct route metadata and prerendered static HTML. The site now has 18 public routes plus the 404 fallback.
+- New simpler general contact experience at `/contact/`: "Let's get in touch" copy, a compact message form (name, email, optional company, reason for contacting us, subject, message), a dedicated-project hint when "New project" is selected, and a secondary Start a project path. General contacts are never asked for a budget, service selection, website URL or project description.
+- URL-based service preselection (`/start-a-project/?service=<slug>`), validated against known services and applied after hydration so server-rendered markup stays deterministic; preselection now survives direct links and refreshes.
+- `Contact` item in the desktop and mobile main navigation (Work | Services | Process | About | Contact).
+
+### Changed
+- Approved public guide prices updated in the shared `GUIDE_PRICES` source and synchronized across the homepage FAQ, Services overview, all service detail pages and documentation: small website CHF 1,000–3,000; business website / online booking CHF 500–7,000; advanced e-commerce / custom / AI CHF 1,500–12,000; large project / integrations CHF 5,000–20,000; ongoing monthly care CHF 150–650 / month. Smaller budgets are explained as covering focused setups, integrations or improvements to existing websites rather than complete new builds. All ranges remain non-binding guides; previously approved narrower scoped ranges are preserved where compatible.
+- Estimated budget options updated to: Under CHF 500; CHF 500 – under 1,500; CHF 1,500 – under 3,000; CHF 3,000 – under 5,000; CHF 5,000 – under 7,000; CHF 7,000 – under 12,000; CHF 12,000–20,000; Over CHF 20,000; Not decided yet. Target date placeholder replaced with "e.g. Next month, a specific date, or flexible".
+- Start a project CTAs across header, footer, homepage, Work, Process, service detail and project detail pages now open `/start-a-project/`; general contact and existing-client support paths open `/contact/`. Navigation keeps real anchor hrefs so it works without JavaScript.
+- Case study design sections retitled "Design and implementation"; decision copy reframed from unconfirmed first-person history to observable delivered features with clearly framed intended benefits.
+- Privacy Policy section 5 updated to describe the actual two preview forms.
+
+### Removed
+- Public measurement-plan messaging from all four case studies ("No business results have been measured…" / "Proposed measurement — no results measured yet"). The proposed KPIs and evidence requirements are preserved internally in `docs/V1.10-EVIDENCE-ACCESSIBILITY-AI-RESEARCH.md` (appendix); no results section is displayed because no verified results exist, and no outcomes were invented.
+- The enquiry modal and the duplicated embedded detailed enquiry forms on the About and Services pages: the complete detailed form now lives in exactly one place (`/start-a-project/`), and those pages lead with clear project CTAs instead. Visitor-journey check: modal openers were non-functional without JavaScript and duplicated the dedicated page; anchor CTAs work everywhere. Dialog focus-management code was retired with the modal; acceptance coverage for it was removed from the gate accordingly.
+- Obsolete `EnquiryForm` mode variants (`home`/`about`/`services`): one project-enquiry implementation remains, preserving input contrast, focus visibility, accessible errors and data-preservation behavior.
+
+### Preserved
+- All v1.10 accessibility, prerendering, hydration and performance foundations; the Technical Editorial design system, palette, typography, themes, homepage artwork/animation and route-level code splitting are unchanged.
+
+---
+
 ## [1.10.0] — 2026-12-10 — Evidence-Led Portfolio, Accessibility & AI-Ready Foundations
 
 ### Added

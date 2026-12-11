@@ -2,10 +2,7 @@ import { useEffect, useState } from 'react';
 import { AlertCircle, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { sitePath } from '../utils/navigation';
 
-export type EnquiryMode = 'home' | 'about' | 'services';
-
 interface EnquiryFormProps {
-  mode: EnquiryMode;
   preselectedService?: string;
   onSuccess?: () => void;
   onNavigate?: (path: string) => void;
@@ -22,13 +19,15 @@ const SERVICE_OPTIONS = [
 ];
 
 const BUDGET_OPTIONS = [
-  'Under CHF 1,000',
-  'CHF 1,000–3,000',
-  'CHF 3,000–7,000',
-  'CHF 7,000–12,000',
+  'Under CHF 500',
+  'CHF 500 – under 1,500',
+  'CHF 1,500 – under 3,000',
+  'CHF 3,000 – under 5,000',
+  'CHF 5,000 – under 7,000',
+  'CHF 7,000 – under 12,000',
   'CHF 12,000–20,000',
   'Over CHF 20,000',
-  'Not decided',
+  'Not decided yet',
 ];
 
 interface FormErrors {
@@ -38,12 +37,12 @@ interface FormErrors {
 }
 
 export function EnquiryForm({
-  mode,
   preselectedService = '',
   onSuccess,
   onNavigate,
   headingLevel = 3,
 }: EnquiryFormProps) {
+  const idPrefix = 'enquiry';
   const FormHeading = headingLevel === 2 ? 'h2' : 'h3';
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -119,16 +118,6 @@ export function EnquiryForm({
     setErrors({});
   };
 
-  const submitLabel =
-    mode === 'home' ? 'Check enquiry details' : 'Check project details';
-
-  const belowButtonCopy =
-    mode === 'about'
-      ? 'This preview checks your draft locally. No message is sent or read yet.'
-      : mode === 'services'
-      ? 'Use this preview to prepare the project details you want to discuss. No message is sent.'
-      : 'This preview checks your details locally; it does not send them.';
-
   const handlePrivacyClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (!onNavigate) return;
     e.preventDefault();
@@ -152,8 +141,8 @@ export function EnquiryForm({
               Preview details checked
             </FormHeading>
             <p className="text-sm text-[var(--theme-text-secondary)] leading-relaxed">
-              This is local validation only. No enquiry has been transmitted. Review your summary below
-              or edit your details.
+              This is local validation only. No enquiry has been transmitted. Review your summary
+              below or edit your details.
             </p>
           </div>
         </div>
@@ -169,9 +158,7 @@ export function EnquiryForm({
           </div>
           {submittedPayload.company && (
             <div className="flex justify-between gap-4">
-              <dt className="font-semibold text-[var(--theme-text)]">
-                {mode === 'about' ? 'Business' : 'Company'}
-              </dt>
+              <dt className="font-semibold text-[var(--theme-text)]">Company</dt>
               <dd>{submittedPayload.company}</dd>
             </div>
           )}
@@ -200,9 +187,7 @@ export function EnquiryForm({
             </div>
           )}
           <div className="pt-2 border-t border-[var(--theme-border)]">
-            <dt className="font-semibold text-[var(--theme-text)] mb-1">
-              {mode === 'home' ? 'Project goal & description' : 'Project details'}
-            </dt>
+            <dt className="font-semibold text-[var(--theme-text)] mb-1">Project goal &amp; description</dt>
             <dd className="leading-relaxed">{submittedPayload.message}</dd>
           </div>
         </dl>
@@ -224,14 +209,9 @@ export function EnquiryForm({
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
-      {mode === 'home' && (
-        <FormHeading className="text-xl font-bold text-[var(--theme-text)]">
-          Tell us about your project.
-        </FormHeading>
-      )}
-      {mode === 'services' && (
-        <FormHeading className="text-xl font-bold text-[var(--theme-text)]">Quick enquiry</FormHeading>
-      )}
+      <FormHeading className="text-xl font-bold text-[var(--theme-text)]">
+        Tell us about your project.
+      </FormHeading>
 
       {hasErrors && (
         <div
@@ -253,16 +233,16 @@ export function EnquiryForm({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label
-            htmlFor={`enquiry-name-${mode}`}
+            htmlFor={`${idPrefix}-name`}
             className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
           >
-            {mode === 'services' ? 'Your name' : 'Name'}{' '}
+            Name{' '}
             <span className="text-[var(--theme-accent-text)]" aria-hidden="true">
               *
             </span>
           </label>
           <input
-            id={`enquiry-name-${mode}`}
+            id={`${idPrefix}-name`}
             name="name"
             type="text"
             autoComplete="name"
@@ -274,7 +254,7 @@ export function EnquiryForm({
             }}
             placeholder="Your name"
             aria-invalid={Boolean(errors.name)}
-            aria-describedby={errors.name ? `enquiry-name-err-${mode}` : undefined}
+            aria-describedby={errors.name ? `${idPrefix}-name-err` : undefined}
             className={`${inputBase} ${
               errors.name
                 ? 'border-[var(--theme-error-border)]'
@@ -282,10 +262,7 @@ export function EnquiryForm({
             }`}
           />
           {errors.name && (
-            <p
-              id={`enquiry-name-err-${mode}`}
-              className="mt-1 text-xs text-[var(--theme-error-text)]"
-            >
+            <p id={`${idPrefix}-name-err`} className="mt-1 text-xs text-[var(--theme-error-text)]">
               {errors.name}
             </p>
           )}
@@ -293,16 +270,16 @@ export function EnquiryForm({
 
         <div>
           <label
-            htmlFor={`enquiry-email-${mode}`}
+            htmlFor={`${idPrefix}-email`}
             className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
           >
-            {mode === 'services' ? 'Your email' : 'Email'}{' '}
+            Email{' '}
             <span className="text-[var(--theme-accent-text)]" aria-hidden="true">
               *
             </span>
           </label>
           <input
-            id={`enquiry-email-${mode}`}
+            id={`${idPrefix}-email`}
             name="email"
             type="email"
             autoComplete="email"
@@ -314,7 +291,7 @@ export function EnquiryForm({
             }}
             placeholder="name@company.ch"
             aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? `enquiry-email-err-${mode}` : undefined}
+            aria-describedby={errors.email ? `${idPrefix}-email-err` : undefined}
             className={`${inputBase} ${
               errors.email
                 ? 'border-[var(--theme-error-border)]'
@@ -322,162 +299,137 @@ export function EnquiryForm({
             }`}
           />
           {errors.email && (
-            <p
-              id={`enquiry-email-err-${mode}`}
-              className="mt-1 text-xs text-[var(--theme-error-text)]"
-            >
+            <p id={`${idPrefix}-email-err`} className="mt-1 text-xs text-[var(--theme-error-text)]">
               {errors.email}
             </p>
           )}
         </div>
       </div>
 
-      {(mode === 'about' || mode === 'home') && (
-        <div
-          className={
-            mode === 'home' ? 'grid grid-cols-1 sm:grid-cols-2 gap-4' : 'grid grid-cols-1 gap-4'
-          }
-        >
-          <div>
-            <label
-              htmlFor={`enquiry-company-${mode}`}
-              className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
-            >
-              {mode === 'about' ? 'Business' : 'Company'}{' '}
-              <span className="font-normal text-[var(--theme-text-muted)]">(optional)</span>
-            </label>
-            <input
-              id={`enquiry-company-${mode}`}
-              name="company"
-              type="text"
-              autoComplete="organization"
-              value={company}
-              onChange={(e) => setCompany(e.target.value)}
-              placeholder="Company or practice name"
-              className={`${inputBase} border-[var(--theme-input-border)]`}
-            />
-          </div>
-
-          {mode === 'home' && (
-            <div>
-              <label
-                htmlFor="enquiry-website-home"
-                className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
-              >
-                Current website{' '}
-                <span className="font-normal text-[var(--theme-text-muted)]">(optional)</span>
-              </label>
-              <input
-                id="enquiry-website-home"
-                name="currentWebsite"
-                type="url"
-                inputMode="url"
-                autoComplete="url"
-                value={currentWebsite}
-                onChange={(e) => setCurrentWebsite(e.target.value)}
-                placeholder="https://yourwebsite.ch"
-                className={`${inputBase} border-[var(--theme-input-border)]`}
-              />
-            </div>
-          )}
-        </div>
-      )}
-
-      {(mode === 'home' || mode === 'services') && (
-        <div
-          className={
-            mode === 'home' ? 'grid grid-cols-1 sm:grid-cols-2 gap-4' : 'grid grid-cols-1 gap-4'
-          }
-        >
-          <div>
-            <label
-              htmlFor={`enquiry-service-${mode}`}
-              className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
-            >
-              {mode === 'services' ? 'What are you looking for?' : 'Service of interest'}{' '}
-              <span className="font-normal text-[var(--theme-text-muted)]">(optional)</span>
-            </label>
-            <select
-              id={`enquiry-service-${mode}`}
-              name="service"
-              value={service}
-              onChange={(e) => setService(e.target.value)}
-              className={`${inputBase} border-[var(--theme-input-border)]`}
-            >
-              <option value="">Select a service (optional)</option>
-              {SERVICE_OPTIONS.map((opt) => (
-                <option key={opt} value={opt}>
-                  {opt}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {mode === 'home' && (
-            <div>
-              <label
-                htmlFor="enquiry-budget-home"
-                className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
-              >
-                Estimated budget{' '}
-                <span className="font-normal text-[var(--theme-text-muted)]">(optional)</span>
-              </label>
-              <select
-                id="enquiry-budget-home"
-                name="budget"
-                value={budget}
-                onChange={(e) => setBudget(e.target.value)}
-                className={`${inputBase} border-[var(--theme-input-border)]`}
-              >
-                <option value="">Select a range (optional)</option>
-                {BUDGET_OPTIONS.map((opt) => (
-                  <option key={opt} value={opt}>
-                    {opt}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-        </div>
-      )}
-
-      {mode === 'home' && (
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label
-            htmlFor="enquiry-target-date-home"
+            htmlFor={`${idPrefix}-company`}
             className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
           >
-            Target date{' '}
+            Company{' '}
             <span className="font-normal text-[var(--theme-text-muted)]">(optional)</span>
           </label>
           <input
-            id="enquiry-target-date-home"
-            name="targetDate"
+            id={`${idPrefix}-company`}
+            name="company"
             type="text"
-            value={targetDate}
-            onChange={(e) => setTargetDate(e.target.value)}
-            placeholder="e.g. Spring 2026, next month, or flexible"
+            autoComplete="organization"
+            value={company}
+            onChange={(e) => setCompany(e.target.value)}
+            placeholder="Company or practice name"
             className={`${inputBase} border-[var(--theme-input-border)]`}
           />
         </div>
-      )}
+
+        <div>
+          <label
+            htmlFor={`${idPrefix}-website`}
+            className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
+          >
+            Current website{' '}
+            <span className="font-normal text-[var(--theme-text-muted)]">(optional)</span>
+          </label>
+          <input
+            id={`${idPrefix}-website`}
+            name="currentWebsite"
+            type="url"
+            inputMode="url"
+            autoComplete="url"
+            value={currentWebsite}
+            onChange={(e) => setCurrentWebsite(e.target.value)}
+            placeholder="https://yourwebsite.ch"
+            className={`${inputBase} border-[var(--theme-input-border)]`}
+          />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label
+            htmlFor={`${idPrefix}-service`}
+            className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
+          >
+            Service of interest{' '}
+            <span className="font-normal text-[var(--theme-text-muted)]">(optional)</span>
+          </label>
+          <select
+            id={`${idPrefix}-service`}
+            name="service"
+            value={service}
+            onChange={(e) => setService(e.target.value)}
+            className={`${inputBase} border-[var(--theme-input-border)]`}
+          >
+            <option value="">Select a service (optional)</option>
+            {SERVICE_OPTIONS.map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label
+            htmlFor={`${idPrefix}-budget`}
+            className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
+          >
+            Estimated budget{' '}
+            <span className="font-normal text-[var(--theme-text-muted)]">(optional)</span>
+          </label>
+          <select
+            id={`${idPrefix}-budget`}
+            name="budget"
+            value={budget}
+            onChange={(e) => setBudget(e.target.value)}
+            className={`${inputBase} border-[var(--theme-input-border)]`}
+          >
+            <option value="">Select a range (optional)</option>
+            {BUDGET_OPTIONS.map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
 
       <div>
         <label
-          htmlFor={`enquiry-message-${mode}`}
+          htmlFor={`${idPrefix}-target-date`}
           className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
         >
-          {mode === 'about'
-            ? 'Message'
-            : mode === 'services'
-            ? 'Tell me about your project'
-            : 'Project goal & description'}{' '}
+          Target date{' '}
+          <span className="font-normal text-[var(--theme-text-muted)]">(optional)</span>
+        </label>
+        <input
+          id={`${idPrefix}-target-date`}
+          name="targetDate"
+          type="text"
+          value={targetDate}
+          onChange={(e) => setTargetDate(e.target.value)}
+          placeholder="e.g. Next month, a specific date, or flexible"
+          className={`${inputBase} border-[var(--theme-input-border)]`}
+        />
+      </div>
+
+      <div>
+        <label
+          htmlFor={`${idPrefix}-message`}
+          className="block text-xs font-semibold text-[var(--theme-text)] mb-1.5"
+        >
+          Project goal &amp; description{' '}
           <span className="text-[var(--theme-accent-text)]" aria-hidden="true">
             *
           </span>
         </label>
         <textarea
-          id={`enquiry-message-${mode}`}
+          id={`${idPrefix}-message`}
           name="message"
           rows={4}
           required
@@ -486,13 +438,9 @@ export function EnquiryForm({
             setMessage(e.target.value);
             if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
           }}
-          placeholder={
-            mode === 'about'
-              ? 'What would you like to change or build?'
-              : 'Tell me about your project, goals or what gets in the way today...'
-          }
+          placeholder="Tell me about your project, goals or what gets in the way today..."
           aria-invalid={Boolean(errors.message)}
-          aria-describedby={errors.message ? `enquiry-msg-err-${mode}` : undefined}
+          aria-describedby={errors.message ? `${idPrefix}-msg-err` : undefined}
           className={`w-full rounded-none border bg-[var(--theme-input-background)] px-3.5 py-2.5 text-base text-[var(--theme-input-text)] placeholder:text-[var(--theme-input-placeholder)] transition-colors focus:border-[var(--theme-accent)] ${
             errors.message
               ? 'border-[var(--theme-error-border)]'
@@ -500,10 +448,7 @@ export function EnquiryForm({
           }`}
         />
         {errors.message && (
-          <p
-            id={`enquiry-msg-err-${mode}`}
-            className="mt-1 text-xs text-[var(--theme-error-text)]"
-          >
+          <p id={`${idPrefix}-msg-err`} className="mt-1 text-xs text-[var(--theme-error-text)]">
             {errors.message}
           </p>
         )}
@@ -514,13 +459,13 @@ export function EnquiryForm({
         disabled={isSubmitting}
         className="w-full min-h-[50px] inline-flex items-center justify-center gap-2 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] disabled:opacity-60 text-[var(--theme-button-text)] text-base font-semibold px-6 py-3 transition-colors duration-200 cursor-pointer"
       >
-        <span>{isSubmitting ? 'Checking details locally...' : submitLabel}</span>
+        <span>{isSubmitting ? 'Checking details locally...' : 'Check project details'}</span>
         <ArrowRight className="w-4 h-4" aria-hidden="true" />
       </button>
 
       <div className="space-y-1.5 text-center">
         <p className="text-xs text-[var(--theme-text-secondary)] leading-relaxed">
-          {belowButtonCopy}{' '}
+          This preview checks your details locally; it does not send them.{' '}
           <a
             href={sitePath('/privacy-policy/')}
             onClick={handlePrivacyClick}

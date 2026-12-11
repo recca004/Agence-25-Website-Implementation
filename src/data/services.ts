@@ -158,7 +158,7 @@ export const SERVICES: ServiceItem[] = [
           detail: 'Typically 2–4 weeks depending on content readiness and scope.',
         },
         {
-          label: 'Business website',
+          label: 'Business website (complete build or redesign)',
           value: 'CHF 3,000–7,000',
           detail: 'Typically 4–8 weeks including structured service pages and review rounds.',
         },
@@ -169,7 +169,7 @@ export const SERVICES: ServiceItem[] = [
         },
       ],
       timingNote:
-        'We agree on the schedule before development begins. Timing can change with project scope, content availability, feedback and integrations.',
+        'Focused improvements or additions to an existing website are scoped individually and can sit below these complete-project ranges. We agree on the schedule before development begins. Timing can change with project scope, content availability, feedback and integrations.',
       disclaimer:
         'Guide ranges only, not a binding quote. VAT, hosting, paid plugins and third-party fees are clarified in your project scope.',
     },
@@ -319,16 +319,16 @@ export const SERVICES: ServiceItem[] = [
           label: 'Option A — Add booking to your current website',
           value: 'Quoted by scope',
           detail:
-            'Subject to compatibility review of your current site and booking system before recommending an integration.',
+            'Focused booking setups or integrations into an existing website typically sit in the lower part of the CHF 500–7,000 guide range, subject to compatibility review of your current site and booking system.',
         },
         {
-          label: 'Option B — Business website + online booking',
+          label: 'Option B — Business website + online booking (complete project)',
           value: 'CHF 3,000–7,000',
           detail: 'Typically 4–8 weeks when designing or redesigning the website alongside booking.',
         },
         {
           label: 'Ongoing support & third-party tools',
-          value: 'CHF 150–500 / month (care)',
+          value: 'CHF 150–650 / month (care)',
           detail:
             'Optional website care plan; any third-party booking software subscription fees are clarified in your project scope.',
         },
@@ -492,7 +492,7 @@ export const SERVICES: ServiceItem[] = [
       heading: 'E-commerce project budget guide',
       rows: [
         {
-          label: 'Advanced e-commerce / custom build',
+          label: 'Advanced e-commerce / custom build (complete shop)',
           value: 'CHF 7,000–12,000',
           detail: 'Typically 8–12 weeks or more depending on catalogue, languages, and payment/shipping rules.',
         },
@@ -503,7 +503,7 @@ export const SERVICES: ServiceItem[] = [
         },
       ],
       timingNote:
-        'Smaller phased websites prepared for future e-commerce follow standard website timelines (4–8 weeks). Exact schedule is agreed before build starts.',
+        'Smaller phased websites prepared for future e-commerce follow standard website timelines (4–8 weeks). Focused e-commerce setups or improvements to an existing shop can start from CHF 1,500 within the overall guide range. Exact schedule is agreed before build starts.',
       disclaimer:
         'Guide ranges only, not a binding quote. VAT, hosting, paid plugins and payment/shipping provider fees are clarified in your project scope.',
     },
@@ -599,7 +599,7 @@ export const SERVICES: ServiceItem[] = [
           {
             title: 'Post-launch monitoring & updates',
             detail:
-              'Optional ongoing maintenance (CHF 150–500 / month, based on agreed support level) covers updates, checks, and troubleshooting.',
+              'Optional ongoing maintenance (CHF 150–650 / month, based on agreed support level) covers updates, checks, and troubleshooting.',
           },
           {
             title: 'Expanding step by step',
@@ -651,13 +651,13 @@ export const SERVICES: ServiceItem[] = [
         },
         {
           label: 'Ongoing support & third-party tool fees',
-          value: 'CHF 150–500 / month (support)',
+          value: 'CHF 150–650 / month (support)',
           detail:
             'Optional support plan; third-party software licenses and API usage costs are clarified in your project scope.',
         },
       ],
       timingNote:
-        'Smaller focused integrations are scoped individually after reviewing your current tools.',
+        'Smaller focused integrations are scoped individually after reviewing your current tools and can start from CHF 1,500 within the overall guide range.',
       disclaimer:
         'Guide ranges only, not a binding quote. VAT, paid plugins, software licenses and third-party API fees are clarified in your project scope.',
     },
@@ -795,7 +795,7 @@ export const SERVICES: ServiceItem[] = [
       rows: [
         {
           label: 'Monthly care & support packages',
-          value: 'CHF 150–500 / month',
+          value: 'CHF 150–650 / month',
           detail:
             'Covers ongoing maintenance, hosting coordination, updates, and technical support based on the agreed support level.',
         },

@@ -18,7 +18,7 @@ const ROUTES = [
   '/', '/about/', '/work/', '/work/tcm-praxis-weissenberger-lu/', '/work/samaritains-fribourg/',
   '/work/lia-noble/', '/work/ecrin-du-felin/', '/services/', '/services/web-design/',
   '/services/online-booking/', '/services/e-commerce/', '/services/ai-automation/',
-  '/services/website-care/', '/process/', '/contact/', '/privacy-policy/', '/legal-notice/', '/missing-gate-route/'
+  '/services/website-care/', '/process/', '/contact/', '/start-a-project/', '/privacy-policy/', '/legal-notice/', '/missing-gate-route/'
 ];
 const WIDTHS = [320, 360, 390, 430, 480, 600, 768, 820, 1024, 1100, 1280, 1366, 1440, 1600, 1920, 2560, 3440];
 
@@ -32,8 +32,8 @@ function esc(route) { return route.replace(/\//g, '_').replace(/^_+|_+$/g, '') |
 
 (async () => {
   const browser = await chromium.launch({ headless: true });
-  const summary = { base: BASE, routesExpected: 18, routeCount: ROUTES.length, checks: {}, failures, notes };
-  assert(ROUTES.length === 18, 'route inventory must contain exactly 18 routes', ROUTES.length);
+  const summary = { base: BASE, routesExpected: 19, routeCount: ROUTES.length, checks: {}, failures, notes };
+  assert(ROUTES.length === 19, 'route inventory must contain exactly 19 entries (18 public routes plus the 404 probe)', ROUTES.length);
 
   const context = await browser.newContext({ viewport: { width: 1440, height: 950 } });
   const page = await context.newPage();
@@ -80,58 +80,183 @@ function esc(route) { return route.replace(/\//g, '_').replace(/^_+|_+$/g, '') |
     }
   }
 
-  // Homepage truth, semantic project links, modal trap and preservation.
+  // Homepage truth, semantic project links, and Start-a-project anchor CTAs.
   await page.goto(url('/'), { waitUntil: 'networkidle' });
   const projectAnchors = await page.locator('a[href*="/work/"][aria-label^="View"]').count();
   assert(projectAnchors >= 4, 'homepage project previews use semantic links without duplicate controls', projectAnchors);
-  const previewCopy = await page.locator('text=Prepare your project enquiry').count();
-  assert(previewCopy === 0, 'modal copy hidden before opening', previewCopy);
+  const homeProjectCtas = await page.evaluate(() =>
+    [...document.querySelectorAll('a[href]')]
+      .filter((a) => /start a project|work with us/i.test(a.textContent || ''))
+      .map((a) => a.getAttribute('href')),
+  );
+  assert(homeProjectCtas.length >= 2, 'homepage exposes Start a project anchor CTAs', homeProjectCtas);
+  assert(
+    homeProjectCtas.every((h) => h && h.includes('/start-a-project/')),
+    'homepage project CTAs are real anchors pointing to /start-a-project/',
+    homeProjectCtas,
+  );
 
-  await page.getByRole('button', { name: /start a project/i }).first().click();
-  const dialog = page.getByRole('dialog', { name: /prepare your project enquiry/i });
-  await dialog.waitFor({ state: 'visible' });
-  assert(await dialog.count() === 1, 'enquiry dialog visible with accessible name');
-  const initialFocus = await page.evaluate(() => document.activeElement && document.activeElement.getAttribute('aria-label'));
-  assert(initialFocus === 'Close enquiry preview', 'initial modal focus is explicit', initialFocus);
-  await page.locator('#enquiry-name-home').fill('Gate User');
-  await page.locator('#enquiry-message-home').fill('A project that must remain in memory.');
-  for (let i = 0; i < 16; i++) await page.keyboard.press('Tab');
-  const focusInside = await page.evaluate(() => {
-    const d = document.querySelector('[role="dialog"]');
-    return Boolean(d && d.contains(document.activeElement));
-  });
-  assert(focusInside, 'repeated Tab remains trapped inside enquiry dialog');
-  await page.keyboard.press('Escape');
-  await dialog.waitFor({ state: 'hidden' });
-  await page.getByRole('button', { name: /start a project/i }).first().click();
-  const preserved = await page.evaluate(() => ({
-    name: document.querySelector('#enquiry-name-home')?.value,
-    message: document.querySelector('#enquiry-message-home')?.value,
+  // General Contact form: simple fields only, validation, and the New project path.
+  await page.goto(url('/contact/'), { waitUntil: 'networkidle' });
+  await page.waitForTimeout(150);
+  const contactProbe = await page.evaluate(() => ({
+    name: Boolean(document.querySelector('#contact-name')),
+    email: Boolean(document.querySelector('#contact-email')),
+    company: Boolean(document.querySelector('#contact-company')),
+    reason: Boolean(document.querySelector('#contact-reason')),
+    subject: Boolean(document.querySelector('#contact-subject')),
+    message: Boolean(document.querySelector('#contact-message')),
+    noBudget: !document.querySelector('#contact-budget'),
+    noService: !document.querySelector('#contact-service'),
+    noWebsite: !document.querySelector('#contact-website'),
+    h1: (document.querySelector('h1')?.textContent || '').replace(/\s+/g, ' ').trim(),
   }));
-  assert(preserved.name === 'Gate User' && preserved.message.includes('remain in memory'), 'closing and reopening preserves entered enquiry information without browser storage', preserved);
-  await page.locator('#enquiry-email-home').fill('invalid');
-  await page.getByRole('button', { name: /check enquiry details/i }).click();
-  const validation = await page.locator('text=Please enter a valid email address.').count();
-  assert(validation >= 1, 'invalid email produces explicit validation error', validation);
-  assert((await page.locator('#enquiry-name-home').inputValue()) === 'Gate User', 'validation failure preserves form data');
-  await page.keyboard.press('Escape');
+  assert(
+    contactProbe.name && contactProbe.email && contactProbe.company && contactProbe.reason && contactProbe.subject && contactProbe.message,
+    'general contact form exposes the approved simple fields',
+    contactProbe,
+  );
+  assert(contactProbe.noBudget && contactProbe.noService && contactProbe.noWebsite, 'general contact form never asks for budget, service or website', contactProbe);
+  assert(/in touch/i.test(contactProbe.h1), 'contact page headline is the approved general wording', contactProbe.h1);
+  await page.locator('#contact-name').fill('Gate User');
+  await page.locator('#contact-message').fill('A message that must remain in memory.');
+  await page.getByRole('button', { name: /check message/i }).click();
+  await page.waitForTimeout(200);
+  const contactValidation = await page.locator('text=Please enter a valid email address.').count();
+  assert(contactValidation >= 1, 'contact form invalid email produces explicit validation error', contactValidation);
+  assert(
+    (await page.locator('#contact-name').inputValue()) === 'Gate User',
+    'contact validation failure preserves form data',
+  );
+  // Selecting "New project" offers the dedicated project enquiry page.
+  await page.selectOption('#contact-reason', 'New project');
+  await page.waitForTimeout(120);
+  const newProjectLink = await page.evaluate(() => {
+    const link = [...document.querySelectorAll('a[href*="/start-a-project/"]')].find((a) =>
+      /start a project/i.test(a.textContent || ''),
+    );
+    return link ? link.getAttribute('href') : null;
+  });
+  assert(Boolean(newProjectLink), 'selecting New project offers the dedicated project enquiry page', newProjectLink);
 
-  // Contact mobile ordering and tablet header gutter.
+  // Start-a-project detailed enquiry: approved fields, validation, data preservation.
+  await page.goto(url('/start-a-project/'), { waitUntil: 'networkidle' });
+  await page.waitForTimeout(150);
+  const enquiryProbe = await page.evaluate(() => ({
+    name: Boolean(document.querySelector('#enquiry-name')),
+    email: Boolean(document.querySelector('#enquiry-email')),
+    company: Boolean(document.querySelector('#enquiry-company')),
+    website: Boolean(document.querySelector('#enquiry-website')),
+    service: Boolean(document.querySelector('#enquiry-service')),
+    budget: Boolean(document.querySelector('#enquiry-budget')),
+    targetDate: Boolean(document.querySelector('#enquiry-target-date')),
+    message: Boolean(document.querySelector('#enquiry-message')),
+    h1: (document.querySelector('h1')?.textContent || '').replace(/\s+/g, ' ').trim(),
+    targetPlaceholder: document.querySelector('#enquiry-target-date')?.getAttribute('placeholder') || '',
+    budgetOptions: [...(document.querySelector('#enquiry-budget')?.options || [])].map((o) => o.value).filter(Boolean),
+  }));
+  assert(
+    enquiryProbe.name && enquiryProbe.email && enquiryProbe.company && enquiryProbe.website && enquiryProbe.service && enquiryProbe.budget && enquiryProbe.targetDate && enquiryProbe.message,
+    'project enquiry exposes all approved detailed fields',
+    enquiryProbe,
+  );
+  assert(/talk about/i.test(enquiryProbe.h1) && /your project/i.test(enquiryProbe.h1), 'project enquiry preserves the Talk about your project heading', enquiryProbe.h1);
+  assert(
+    enquiryProbe.targetPlaceholder === 'e.g. Next month, a specific date, or flexible',
+    'target date placeholder matches the approved wording exactly',
+    enquiryProbe.targetPlaceholder,
+  );
+  const expectedBudgets = [
+    'Under CHF 500',
+    'CHF 500 \u2013 under 1,500',
+    'CHF 1,500 \u2013 under 3,000',
+    'CHF 3,000 \u2013 under 5,000',
+    'CHF 5,000 \u2013 under 7,000',
+    'CHF 7,000 \u2013 under 12,000',
+    'CHF 12,000\u201320,000',
+    'Over CHF 20,000',
+    'Not decided yet',
+  ];
+  assert(
+    expectedBudgets.every((b) => enquiryProbe.budgetOptions.includes(b)) && enquiryProbe.budgetOptions.length === 9,
+    'budget options match the approved list exactly',
+    enquiryProbe.budgetOptions,
+  );
+  await page.locator('#enquiry-name').fill('Gate User');
+  await page.locator('#enquiry-message').fill('A project that must remain in memory.');
+  await page.getByRole('button', { name: /check project details/i }).click();
+  await page.waitForTimeout(200);
+  const enquiryValidation = await page.locator('text=Please enter a valid email address.').count();
+  assert(enquiryValidation >= 1, 'project enquiry invalid email produces explicit validation error', enquiryValidation);
+  assert(
+    (await page.locator('#enquiry-name').inputValue()) === 'Gate User' &&
+      (await page.locator('#enquiry-message').inputValue()).includes('remain in memory'),
+    'project enquiry validation failure preserves form data',
+  );
+
+  // URL-based service preselection survives direct links and validates allowed values.
+  await page.goto(url('/start-a-project/?service=online-booking'), { waitUntil: 'networkidle' });
+  await page.waitForTimeout(300);
+  const preselected = await page.locator('#enquiry-service').inputValue();
+  assert(preselected === 'Online Booking', 'service preselection applies from the URL query', preselected);
+  await page.goto(url('/start-a-project/?service=not-a-service'), { waitUntil: 'networkidle' });
+  await page.waitForTimeout(300);
+  const invalidPreselect = await page.locator('#enquiry-service').inputValue();
+  assert(!/not-a-service/i.test(invalidPreselect), 'invalid service query values are rejected', invalidPreselect);
+
+  // CTA destinations: header, footer, service detail and project detail.
+  await page.goto(url('/services/online-booking/'), { waitUntil: 'networkidle' });
+  const ctaProbe = await page.evaluate(() => {
+    const headerCta = [...document.querySelectorAll('header a[href]')].find((a) => /start a project/i.test(a.textContent || ''));
+    const contactNav = [...document.querySelectorAll('header a[href]')].find((a) => (a.textContent || '').trim() === 'Contact');
+    const footerCta = [...document.querySelectorAll('footer a[href]')].find((a) => /start a project/i.test(a.textContent || ''));
+    const footerContact = [...document.querySelectorAll('footer a[href]')].find((a) => (a.textContent || '').trim() === 'Contact');
+    const pageCtas = [...document.querySelectorAll('main a[href*="/start-a-project/"]')].map((a) => a.getAttribute('href'));
+    return {
+      headerCta: headerCta?.getAttribute('href') || null,
+      contactNav: contactNav?.getAttribute('href') || null,
+      footerCta: footerCta?.getAttribute('href') || null,
+      footerContact: footerContact?.getAttribute('href') || null,
+      pageCtas,
+    };
+  });
+  assert(ctaProbe.headerCta && ctaProbe.headerCta.includes('/start-a-project/'), 'header Start a project CTA opens /start-a-project/', ctaProbe.headerCta);
+  assert(ctaProbe.contactNav && ctaProbe.contactNav.includes('/contact/'), 'header Contact navigation opens /contact/', ctaProbe.contactNav);
+  assert(ctaProbe.footerCta && ctaProbe.footerCta.includes('/start-a-project/'), 'footer Start a project CTA opens /start-a-project/', ctaProbe.footerCta);
+  assert(ctaProbe.footerContact && ctaProbe.footerContact.includes('/contact/'), 'footer Contact link opens /contact/', ctaProbe.footerContact);
+  assert(
+    ctaProbe.pageCtas.length >= 1 && ctaProbe.pageCtas.every((h) => h.includes('service=online-booking')),
+    'service detail CTAs open /start-a-project/ with service preselection',
+    ctaProbe.pageCtas,
+  );
+  await page.goto(url('/work/tcm-praxis-weissenberger-lu/'), { waitUntil: 'networkidle' });
+  const projectCta = await page.evaluate(() =>
+    [...document.querySelectorAll('main a[href*="/start-a-project/"]')].map((a) => a.getAttribute('href')),
+  );
+  assert(
+    projectCta.length >= 1 && projectCta.some((h) => h.includes('service=')),
+    'project detail CTAs open /start-a-project/ with service preselection',
+    projectCta,
+  );
+
+  // Contact mobile ordering and tablet header gutter on both contact journeys.
   const widthsToCheck = [320, 360, 390, 430, 480, 768, 1024];
   summary.checks.contactMobile = [];
-  for (const width of widthsToCheck) {
-    await page.setViewportSize({ width, height: 844 });
-    await page.goto(url('/contact/'), { waitUntil: 'networkidle' });
-    const probe = await page.evaluate(() => {
-      const input = document.querySelector('#enquiry-name-home');
-      const h1 = document.querySelector('h1');
-      const r = input?.getBoundingClientRect();
-      const h = h1?.getBoundingClientRect();
-      return { inputTop: r?.top ?? 9999, h1Top: h?.top ?? 9999, viewport: innerWidth };
-    });
-    assert(probe.h1Top < probe.inputTop, `contact heading precedes form at ${width}px`, probe);
-    if (width <= 480) assert(probe.inputTop < 844, `first contact form field inside first mobile viewport at ${width}px`, probe);
-    summary.checks.contactMobile.push(probe);
+  for (const [contactRoute, firstField] of [['/contact/', '#contact-name'], ['/start-a-project/', '#enquiry-name']]) {
+    for (const width of widthsToCheck) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(url(contactRoute), { waitUntil: 'networkidle' });
+      const probe = await page.evaluate((fieldSelector) => {
+        const input = document.querySelector(fieldSelector);
+        const h1 = document.querySelector('h1');
+        const r = input?.getBoundingClientRect();
+        const h = h1?.getBoundingClientRect();
+        return { route: location.pathname, inputTop: r?.top ?? 9999, h1Top: h?.top ?? 9999, viewport: innerWidth };
+      }, firstField);
+      assert(probe.h1Top < probe.inputTop, `${contactRoute} heading precedes form at ${width}px`, probe);
+      if (width <= 480) assert(probe.inputTop < 844, `${contactRoute} first form field inside first mobile viewport at ${width}px`, probe);
+      summary.checks.contactMobile.push(probe);
+    }
   }
 
   summary.checks.header = [];
@@ -622,7 +747,7 @@ function esc(route) { return route.replace(/\//g, '_').replace(/^_+|_+$/g, '') |
   // Keyboard focus visibility with real Tab navigation (settled state).
   const focusContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const fp = await focusContext.newPage();
-  await fp.goto(url('/contact/'), { waitUntil: 'networkidle' });
+  await fp.goto(url('/start-a-project/'), { waitUntil: 'networkidle' });
   await fp.waitForTimeout(250);
   await fp.evaluate(() => document.body.focus());
   const focusStops = [];
@@ -644,7 +769,7 @@ function esc(route) { return route.replace(/\//g, '_').replace(/^_+|_+$/g, '') |
     if (stop) focusStops.push(stop);
   }
   const invisibleStops = focusStops.filter((st) => st.outlineWidth < 2 || st.outlineStyle === 'none');
-  assert(focusStops.length >= 6, 'keyboard Tab reaches at least six visible controls on contact', focusStops.length);
+  assert(focusStops.length >= 6, 'keyboard Tab reaches at least six visible controls on start-a-project', focusStops.length);
   assert(invisibleStops.length === 0, 'every keyboard focus stop shows a visible indicator', invisibleStops);
   summary.checks.a11yFocusVisibility = focusStops;
 
@@ -652,7 +777,7 @@ function esc(route) { return route.replace(/\//g, '_').replace(/^_+|_+$/g, '') |
   const obscuredProbe = await fp.evaluate(async () => {
     window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' });
     await new Promise((r) => setTimeout(r, 300));
-    const input = document.querySelector('#enquiry-name-home');
+    const input = document.querySelector('#enquiry-name');
     // The preceding Tab walk may already have focused this input; blur first
     // so focus() is a genuine focus transition that must scroll it into view.
     if (document.activeElement === input) input.blur();
@@ -673,11 +798,11 @@ function esc(route) { return route.replace(/\//g, '_').replace(/^_+|_+$/g, '') |
 
   // Accessible error messages: invalid fields expose aria-invalid and working descriptions.
   await fp.evaluate(() => window.scrollTo(0, 0));
-  await fp.locator('#enquiry-name-home').fill('');
+  await fp.locator('#enquiry-name').fill('');
   await fp.getByRole('button', { name: /check project details|check enquiry details/i }).click();
   await fp.waitForTimeout(250);
   const errorProbe = await fp.evaluate(() => {
-    const name = document.querySelector('#enquiry-name-home');
+    const name = document.querySelector('#enquiry-name');
     const describedBy = name?.getAttribute('aria-describedby');
     const target = describedBy ? document.getElementById(describedBy) : null;
     return {
@@ -692,6 +817,66 @@ function esc(route) { return route.replace(/\//g, '_').replace(/^_+|_+$/g, '') |
   assert(errorProbe.targetExists && errorProbe.targetText.length > 5, 'invalid field description references a real error message', errorProbe);
   summary.checks.a11yErrorMessages = errorProbe;
   await focusContext.close();
+
+  // Approved guide prices: present on the Services overview, synchronized in the FAQ, no contradictions.
+  await page.goto(url('/services/'), { waitUntil: 'networkidle' });
+  const servicesText = await page.evaluate(() => document.body.innerText);
+  const expectedRanges = [
+    'CHF 1,000\u20133,000',
+    'CHF 500\u20137,000',
+    'CHF 1,500\u201312,000',
+    'CHF 5,000\u201320,000',
+  ];
+  for (const range of expectedRanges) {
+    assert(servicesText.includes(range), `approved guide range ${range} present on Services overview`);
+  }
+  assert(
+    servicesText.includes('CHF 150\u2013650'),
+    'ongoing monthly care range CHF 150-650 present on Services overview',
+  );
+  assert(
+    /smaller budgets may cover a focused setup/i.test(servicesText),
+    'Services overview explains what smaller budgets cover',
+  );
+  assert(
+    !servicesText.includes('CHF 150\u2013500'),
+    'no superseded monthly care range on Services overview',
+  );
+
+  await page.goto(url('/'), { waitUntil: 'networkidle' });
+  const homeText = await page.evaluate(() => document.body.innerText);
+  assert(homeText.includes('CHF 500\u20137,000'), 'homepage FAQ uses the approved business/booking guide range');
+  assert(homeText.includes('CHF 150\u2013650'), 'homepage FAQ uses the approved monthly care range');
+  assert(!homeText.includes('CHF 150\u2013500'), 'no superseded monthly care range on homepage');
+
+  // Public pages must not expose superseded monthly care pricing anywhere.
+  for (const route of ['/services/web-design/', '/services/online-booking/', '/services/e-commerce/', '/services/ai-automation/', '/services/website-care/']) {
+    await page.goto(url(route), { waitUntil: 'networkidle' });
+    const text = await page.evaluate(() => document.body.innerText);
+    assert(!text.includes('CHF 150\u2013500'), `no superseded monthly care range on ${route}`);
+  }
+
+  // Case studies: no public measurement-plan messaging, no unconfirmed first-person rationale.
+  for (const route of ['/work/tcm-praxis-weissenberger-lu/', '/work/samaritains-fribourg/', '/work/lia-noble/', '/work/ecrin-du-felin/']) {
+    await page.goto(url(route), { waitUntil: 'networkidle' });
+    const text = await page.evaluate(() => document.body.innerText);
+    assert(
+      !/no results measured yet|no business results have been measured|proposed measurement/i.test(text),
+      `no public missing-measurement messaging on ${route}`,
+    );
+    assert(
+      !/measurement plan|measurements proposed/i.test(text),
+      `no internal measurement-plan content on ${route}`,
+    );
+    assert(!/\bI placed\b|\bI made\b|\bI decided\b|\bI chose\b/i.test(text), `no unconfirmed first-person historical rationale on ${route}`);
+  }
+  // Design and implementation sections render where supported by evidence.
+  await page.goto(url('/work/tcm-praxis-weissenberger-lu/'), { waitUntil: 'networkidle' });
+  const designSection = await page.evaluate(() => document.body.innerText);
+  assert(
+    /design and implementation/i.test(designSection) && /intended benefit/i.test(designSection),
+    'TCM case study renders the Design and implementation section with intended-benefit framing',
+  );
 
   assert(consoleErrors.length === 0, 'no browser console errors during acceptance gate', consoleErrors.slice(0, 5));
   assert(pageErrors.length === 0, 'no page errors during acceptance gate', pageErrors.slice(0, 5));
