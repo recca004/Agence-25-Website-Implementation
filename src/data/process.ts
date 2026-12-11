@@ -146,3 +146,31 @@ export const DETAILED_PROCESS_STAGES: DetailedProcessStage[] = [
     reviewAndApproval: 'Ongoing review: Support plan and future enhancements agreed based on your evolving needs.',
   },
 ];
+
+import { Locale } from '../i18n/locale';
+import {
+  HOME_PROCESS_STEPS_FR,
+  ABOUT_COLLABORATION_STEPS_FR,
+  DETAILED_PROCESS_STAGES_FR,
+  HOME_PROCESS_STEPS_DE,
+  ABOUT_COLLABORATION_STEPS_DE,
+  DETAILED_PROCESS_STAGES_DE,
+} from '../i18n/data/process-i18n';
+
+export function getHomeProcessSteps(locale: Locale): ProcessStep[] {
+  if (locale === 'fr') return HOME_PROCESS_STEPS_FR;
+  if (locale === 'de') return HOME_PROCESS_STEPS_DE;
+  return HOME_PROCESS_STEPS;
+}
+
+export function getAboutCollaborationSteps(locale: Locale): ProcessStep[] {
+  if (locale === 'fr') return ABOUT_COLLABORATION_STEPS_FR;
+  if (locale === 'de') return ABOUT_COLLABORATION_STEPS_DE;
+  return ABOUT_COLLABORATION_STEPS;
+}
+
+export function getDetailedProcessStages(locale: Locale): DetailedProcessStage[] {
+  if (locale === 'fr') return DETAILED_PROCESS_STAGES_FR;
+  if (locale === 'de') return DETAILED_PROCESS_STAGES_DE;
+  return DETAILED_PROCESS_STAGES;
+}

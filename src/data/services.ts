@@ -837,10 +837,23 @@ export const HOME_SERVICES_ORDER: ServiceId[] = [
   'ai-automation',
 ];
 
-export function getServiceBySlug(slug: string): ServiceItem | undefined {
-  return SERVICES.find((s) => s.slug === slug);
+/** SERVICES is the English master catalog. Locale-aware access goes through
+    getServices/getServiceBySlug so translations stay typechecked against the
+    same ServiceItem shape. */
+import { Locale } from '../i18n/locale';
+import { SERVICES_FR } from '../i18n/data/services-fr';
+import { SERVICES_DE } from '../i18n/data/services-de';
+
+export function getServices(locale: Locale): ServiceItem[] {
+  if (locale === 'fr') return SERVICES_FR;
+  if (locale === 'de') return SERVICES_DE;
+  return SERVICES;
 }
 
-export function getServiceById(id: ServiceId): ServiceItem | undefined {
-  return SERVICES.find((s) => s.id === id);
+export function getServiceBySlug(slug: string, locale: Locale = 'en'): ServiceItem | undefined {
+  return getServices(locale).find((s) => s.slug === slug);
+}
+
+export function getServiceById(id: ServiceId, locale: Locale = 'en'): ServiceItem | undefined {
+  return getServices(locale).find((s) => s.id === id);
 }

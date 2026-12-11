@@ -1,7 +1,9 @@
 import { ComponentType, lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { getProjectBySlug, ProjectItem } from './data/projects';
 import { getServiceBySlug } from './data/services';
-import { AppRoute, parseRoute, sitePath } from './utils/navigation';
+import { AppRoute, parseRouteWithLocale, sitePath } from './utils/navigation';
+import { I18nProvider, useI18n } from './i18n/I18nContext';
+import { localePath } from './i18n/locale';
 import { getRouteMeta } from './data/routeMeta';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
@@ -51,9 +53,13 @@ interface AppProps {
 }
 
 export default function App({ initialPath, eagerPages }: AppProps) {
-  const [currentRoute, setCurrentRoute] = useState<AppRoute>(() =>
-    parseRoute(initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/')),
+  const [parsed, setParsed] = useState(() =>
+    parseRouteWithLocale(initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/')),
   );
+  const currentRoute = parsed.route;
+  const locale = parsed.locale;
+  const setCurrentRoute = (route: AppRoute) =>
+    setParsed((prev) => ({ ...prev, route }));
   const requestedBrowserPath =
     typeof window !== 'undefined' ? window.location.pathname : initialPath ?? '/';
 
@@ -93,7 +99,7 @@ export default function App({ initialPath, eagerPages }: AppProps) {
   // Sync browser back/forward history
   useEffect(() => {
     const handlePopState = () => {
-      setCurrentRoute(parseRoute(window.location.pathname));
+      setParsed(parseRouteWithLocale(window.location.pathname));
       if (window.location.hash) {
         scrollToHash(window.location.hash);
       }
@@ -104,7 +110,7 @@ export default function App({ initialPath, eagerPages }: AppProps) {
 
   // Update page title, meta description, and draft legal robots meta tag per route
   useEffect(() => {
-    const meta = getRouteMeta(currentRoute);
+    const meta = getRouteMeta(currentRoute, locale);
     document.title = meta.title;
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) {
@@ -125,19 +131,22 @@ export default function App({ initialPath, eagerPages }: AppProps) {
     } else if (existingRobots) {
       existingRobots.remove();
     }
-  }, [currentRoute]);
+  }, [currentRoute, locale]);
 
   const navigate = useCallback((href: string) => {
     const [rawPathWithQuery, hash] = href.split('#');
     const [rawPathOnly, query] = rawPathWithQuery.split('?');
-    const logicalPath = rawPathOnly || '/';
-    const targetRoute = parseRoute(logicalPath);
+    const neutralPath = rawPathOnly || '/';
+    // Logical inputs are language-neutral; the browser path carries the
+    // active locale prefix. Inputs that already carry one pass through.
+    const logicalPath = localePath(locale, neutralPath);
+    const targetParsed = parseRouteWithLocale(logicalPath);
     const fullBrowserHref = `${sitePath(logicalPath)}${query ? `?${query}` : ''}${hash ? `#${hash}` : ''}`;
 
     const currentFull = `${window.location.pathname}${window.location.hash}`;
     if (currentFull !== fullBrowserHref) {
       window.history.pushState({}, '', fullBrowserHref);
-      setCurrentRoute(targetRoute);
+      setParsed(targetParsed);
     }
 
     if (hash) {
@@ -146,7 +155,7 @@ export default function App({ initialPath, eagerPages }: AppProps) {
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
     }
-  }, [scrollToHash]);
+  }, [scrollToHash, locale]);
 
   const handleSelectProject = useCallback(
     (project: ProjectItem) => {
@@ -161,10 +170,9 @@ export default function App({ initialPath, eagerPages }: AppProps) {
     currentRoute.name === 'service' ? getServiceBySlug(currentRoute.slug) : undefined;
 
   return (
+    <I18nProvider locale={locale}>
     <div className="min-h-screen flex flex-col bg-[var(--theme-background)] text-[var(--theme-text)] transition-colors duration-200">
-      <a href="#main-content" className="skip-link">
-        Skip to content
-      </a>
+      <SkipLink />
 
       <SiteHeader
         currentRoute={currentRoute}
@@ -214,5 +222,15 @@ export default function App({ initialPath, eagerPages }: AppProps) {
 
       <SiteFooter currentRoute={currentRoute} onNavigate={navigate} />
     </div>
+    </I18nProvider>
+  );
+}
+
+function SkipLink() {
+  const { t } = useI18n();
+  return (
+    <a href="#main-content" className="skip-link">
+      {t.chrome.skipLink}
+    </a>
   );
 }

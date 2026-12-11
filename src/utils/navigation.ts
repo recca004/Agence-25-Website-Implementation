@@ -1,4 +1,5 @@
 import { getSiteBase, sitePath, stripSiteBase } from './sitePath';
+import { Locale, stripLocalePrefix } from '../i18n/locale';
 
 export { getSiteBase, sitePath, stripSiteBase };
 
@@ -31,8 +32,21 @@ const SERVICE_SLUGS = new Set([
   'website-care',
 ]);
 
+/**
+ * Parse a browser pathname into the route and its locale. The locale prefix
+ * (/fr/, /de/) is stripped before matching; English is the unprefixed default.
+ */
+export function parseRouteWithLocale(pathname: string): { route: AppRoute; locale: Locale } {
+  const withoutBase = stripSiteBase(pathname);
+  const { locale, path } = stripLocalePrefix(withoutBase);
+  return { route: parseRouteStripped(path), locale };
+}
+
 export function parseRoute(pathname: string): AppRoute {
-  const stripped = stripSiteBase(pathname);
+  return parseRouteWithLocale(pathname).route;
+}
+
+function parseRouteStripped(stripped: string): AppRoute {
   const normalized = stripped.replace(/\/+$/, '') || '/';
 
   if (normalized === '/') return { name: 'home' };

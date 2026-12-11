@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
 import { BrandWordmark } from './BrandWordmark';
-import { AppRoute, sitePath } from '../utils/navigation';
+import { AppRoute, getCanonicalPath } from '../utils/navigation';
 import { useTheme } from '../context/ThemeContext';
+import { useI18n } from '../i18n/I18nContext';
+import { HREFLANG, LOCALE_LABELS, LOCALES, Locale, stripLocalePrefix, localePath } from '../i18n/locale';
 
 interface SiteHeaderProps {
   currentRoute: AppRoute;
@@ -14,41 +16,52 @@ export function SiteHeader({
   onNavigate,
 }: SiteHeaderProps) {
   const { toggleTheme } = useTheme();
+  const { locale, t, url } = useI18n();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
   const langContainerRef = useRef<HTMLDivElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
 
+  // The path of the current page in each language (same logical page).
+  const neutralPath =
+    currentRoute.name === 'not-found' ? '/' : stripLocalePrefix(getCanonicalPath(currentRoute)).path;
+  const languageTargets = LOCALES.map((l: Locale) => ({
+    locale: l,
+    label: LOCALE_LABELS[l],
+    code: HREFLANG[l].toUpperCase().slice(0, 2),
+    href: localePath(l, neutralPath),
+  }));
+
   const navItems = [
     {
-      label: 'Work',
+      label: t.chrome.nav.work,
       href: '/work/',
       active:
         currentRoute.name === 'work' ||
         currentRoute.name === 'project',
     },
     {
-      label: 'Services',
+      label: t.chrome.nav.services,
       href: '/services/',
       active:
         currentRoute.name === 'services' ||
         currentRoute.name === 'service',
     },
     {
-      label: 'Process',
+      label: t.chrome.nav.process,
       href: '/process/',
       active:
         currentRoute.name === 'process',
     },
     {
-      label: 'About',
+      label: t.chrome.nav.about,
       href: '/about/',
       active:
         currentRoute.name === 'about',
     },
     {
-      label: 'Contact',
+      label: t.chrome.nav.contact,
       href: '/contact/',
       active:
         currentRoute.name === 'contact',
@@ -95,7 +108,7 @@ export function SiteHeader({
   };
 
   // Theme-neutral label keeps server-rendered markup identical for both themes.
-  const themeToggleLabel = 'Toggle between dark and light mode';
+  const themeToggleLabel = t.chrome.header.themeToggle;
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 h-[var(--header-height)] border-b border-[var(--theme-border)] bg-[var(--theme-background)] text-[var(--theme-text)] transition-colors duration-200">
@@ -103,9 +116,9 @@ export function SiteHeader({
         {/* Zone 1: Single-line wordmark */}
         <div className="flex items-center gap-6 shrink-0">
           <a
-            href={sitePath('/')}
+            href={url('/')}
             onClick={(e) => handleLinkClick(e, '/')}
-            aria-label="Agence 25 — Home"
+            aria-label={t.chrome.nav.home}
             className="inline-flex items-center min-h-[44px] text-[1.45rem] leading-none rounded-none"
           >
             <BrandWordmark />
@@ -117,11 +130,11 @@ export function SiteHeader({
         </div>
 
         {/* Zone 2: Clean single-line navigation links */}
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7 xl:gap-9">
+        <nav aria-label={t.chrome.nav.primaryAria} className="hidden lg:flex items-center gap-7 xl:gap-9">
           {navItems.map((item) => (
             <a
               key={item.label}
-              href={sitePath(item.href)}
+              href={url(item.href)}
               onClick={(e) => handleLinkClick(e, item.href)}
               aria-current={item.active ? 'page' : undefined}
               className={`relative py-3 lg:py-2 text-[0.95rem] font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${
@@ -150,10 +163,10 @@ export function SiteHeader({
               type="button"
               onClick={() => setLangOpen((prev) => !prev)}
               aria-expanded={langOpen}
-              aria-label="Language information: English active"
+              aria-label={`${t.chrome.header.languageMenuLabel}: ${LOCALE_LABELS[locale]}`}
               className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-none border border-transparent hover:border-[var(--theme-border)] text-sm font-medium whitespace-nowrap text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)] transition-colors cursor-pointer"
             >
-              <span>EN</span>
+              <span>{locale.toUpperCase()}</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform duration-200 ${
                   langOpen ? 'rotate-180' : ''
@@ -164,17 +177,34 @@ export function SiteHeader({
 
             {langOpen && (
               <div
-                className="absolute right-0 mt-2 w-60 rounded-none border border-[var(--theme-border)] bg-[var(--theme-surface)] text-[var(--theme-text)] p-2"
+                className="absolute right-0 mt-2 w-56 rounded-none border border-[var(--theme-border)] bg-[var(--theme-surface)] text-[var(--theme-text)] p-2"
+                role="group"
+                aria-label={t.chrome.header.languageMenuLabel}
               >
-                <div
-                  className="flex items-center justify-between px-3 py-2 rounded-none bg-[var(--theme-surface-alt)] text-[var(--theme-accent-text)] text-sm font-semibold"
-                >
-                  <span>English (EN)</span>
-                  <span className="font-label uppercase">Active</span>
-                </div>
-                <div className="mt-1 px-3 py-2 text-xs leading-snug text-[var(--theme-text-secondary)]">
-                  French and German versions coming soon.
-                </div>
+                {languageTargets.map((target) => {
+                  const active = target.locale === locale;
+                  return (
+                    <a
+                      key={target.locale}
+                      href={url(target.href)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setLangOpen(false);
+                        onNavigate(target.href);
+                      }}
+                      aria-current={active ? 'true' : undefined}
+                      hrefLang={HREFLANG[target.locale]}
+                      className={`flex items-center justify-between px-3 py-2 min-h-[44px] rounded-none text-sm transition-colors ${
+                        active
+                          ? 'bg-[var(--theme-surface-alt)] text-[var(--theme-accent-text)] font-semibold'
+                          : 'text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)] hover:bg-[var(--theme-surface-alt)]'
+                      }`}
+                    >
+                      <span>{target.label}</span>
+                      <span className="font-label uppercase text-xs">{target.code}</span>
+                    </a>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -191,11 +221,11 @@ export function SiteHeader({
           </button>
 
           <a
-            href={sitePath('/start-a-project/')}
+            href={url('/start-a-project/')}
             onClick={(e) => handleLinkClick(e, '/start-a-project/')}
             className="hidden sm:inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-sm font-semibold whitespace-nowrap shrink-0 transition-colors duration-200"
           >
-            <span>Start a project</span>
+            <span>{t.chrome.header.startProject}</span>
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
           </a>
 
@@ -205,7 +235,7 @@ export function SiteHeader({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={mobileOpen ? t.chrome.nav.closeMenu : t.chrome.nav.openMenu}
             className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-none border border-[var(--theme-border)] bg-[var(--theme-surface)] hover:border-[var(--theme-accent)] text-[var(--theme-text)] transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -220,11 +250,11 @@ export function SiteHeader({
           ref={drawerRef}
           className="lg:hidden absolute top-[var(--header-height)] inset-x-0 border-b border-[var(--theme-border)] bg-[var(--theme-background)] text-[var(--theme-text)] px-5 py-6"
         >
-          <nav aria-label="Mobile links" className="flex flex-col gap-1">
+          <nav aria-label={t.chrome.nav.mobileAria} className="flex flex-col gap-1">
             {navItems.map((item) => (
               <a
                 key={item.label}
-                href={sitePath(item.href)}
+                href={url(item.href)}
                 onClick={(e) => handleLinkClick(e, item.href)}
                 aria-current={item.active ? 'page' : undefined}
                 className={`min-h-[44px] flex items-center justify-between px-3 py-2.5 rounded-none border-l-2 text-base font-medium ${
@@ -240,8 +270,25 @@ export function SiteHeader({
 
           <div className="mt-4 pt-4 border-t border-[var(--theme-border)] flex flex-col gap-3">
             <div className="flex items-center justify-between px-3 font-label">
-              <span className="text-[var(--theme-text-secondary)]">Language</span>
-              <span>English (EN)</span>
+              <span className="text-[var(--theme-text-secondary)]">{t.chrome.header.languageLabel}</span>
+              <span className="flex items-center gap-3">
+                {languageTargets.map((target) => (
+                  <a
+                    key={target.locale}
+                    href={url(target.href)}
+                    onClick={(e) => handleLinkClick(e, target.href)}
+                    aria-current={target.locale === locale ? 'true' : undefined}
+                    hrefLang={HREFLANG[target.locale]}
+                    className={`inline-flex items-center min-h-[44px] text-sm ${
+                      target.locale === locale
+                        ? 'font-semibold text-[var(--theme-accent-text)]'
+                        : 'text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)]'
+                    }`}
+                  >
+                    {target.code}
+                  </a>
+                ))}
+              </span>
             </div>
             <button
               type="button"
@@ -249,25 +296,25 @@ export function SiteHeader({
               aria-label={themeToggleLabel}
               className="w-full min-h-[44px] px-3 flex items-center justify-between rounded-none border border-[var(--theme-border)] bg-[var(--theme-surface)] hover:border-[var(--theme-accent)] text-sm font-medium text-[var(--theme-text)] transition-colors cursor-pointer"
             >
-              <span className="theme-dark-only">Dark mode active</span>
-              <span className="theme-light-only">Light mode active</span>
+              <span className="theme-dark-only">{t.chrome.header.darkActive}</span>
+              <span className="theme-light-only">{t.chrome.header.lightActive}</span>
               <span className="inline-flex items-center gap-2 font-label uppercase text-[var(--theme-accent-text)]">
                 <span className="theme-dark-only inline-flex items-center gap-2">
                   <Sun className="w-4 h-4" aria-hidden="true" />
-                  <span>Light</span>
+                  <span>{t.chrome.header.light}</span>
                 </span>
                 <span className="theme-light-only inline-flex items-center gap-2">
                   <Moon className="w-4 h-4" aria-hidden="true" />
-                  <span>Dark</span>
+                  <span>{t.chrome.header.dark}</span>
                 </span>
               </span>
             </button>
             <a
-              href={sitePath('/start-a-project/')}
+              href={url('/start-a-project/')}
               onClick={(e) => handleLinkClick(e, '/start-a-project/')}
               className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 rounded-none bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-sm font-semibold transition-colors"
             >
-              <span>Start a project</span>
+              <span>{t.chrome.header.startProject}</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>

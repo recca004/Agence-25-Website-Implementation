@@ -254,6 +254,17 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
-export function getProjectBySlug(slug: string): ProjectItem | undefined {
-  return PROJECTS.find((p) => p.slug === slug);
+/** PROJECTS is the English master; translations satisfy the same ProjectItem shape. */
+import { Locale } from '../i18n/locale';
+import { PROJECTS_FR } from '../i18n/data/projects-fr';
+import { PROJECTS_DE } from '../i18n/data/projects-de';
+
+export function getProjects(locale: Locale): ProjectItem[] {
+  if (locale === 'fr') return PROJECTS_FR;
+  if (locale === 'de') return PROJECTS_DE;
+  return PROJECTS;
+}
+
+export function getProjectBySlug(slug: string, locale: Locale = 'en'): ProjectItem | undefined {
+  return getProjects(locale).find((p) => p.slug === slug);
 }

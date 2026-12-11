@@ -111,3 +111,24 @@ export const SERVICES_HELP_FAQ: FaqItem[] = [
       'Yes. I can review your website, forms and business tools and propose ways to reduce repeat admin tasks, based on what can be connected safely.',
   },
 ];
+
+import { Locale } from '../i18n/locale';
+import { GUIDE_PRICES_FR, HOME_FAQ_FR, SERVICES_HELP_FAQ_FR, GUIDE_PRICES_DE, HOME_FAQ_DE, SERVICES_HELP_FAQ_DE } from '../i18n/data/faq-i18n';
+
+export function getGuidePrices(locale: Locale): PriceGuideRow[] {
+  if (locale === 'fr') return GUIDE_PRICES_FR;
+  if (locale === 'de') return GUIDE_PRICES_DE;
+  return GUIDE_PRICES;
+}
+
+export function getHomeFaq(locale: Locale): FaqItem[] {
+  if (locale === 'fr') return HOME_FAQ_FR;
+  if (locale === 'de') return HOME_FAQ_DE;
+  return HOME_FAQ;
+}
+
+export function getServicesHelpFaq(locale: Locale): FaqItem[] {
+  if (locale === 'fr') return SERVICES_HELP_FAQ_FR;
+  if (locale === 'de') return SERVICES_HELP_FAQ_DE;
+  return SERVICES_HELP_FAQ;
+}
