@@ -617,14 +617,17 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => scrollToSection('talk-about-your-project')}
+              <a
+                href="#talk-about-your-project"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection('talk-about-your-project');
+                }}
                 className="inline-flex items-center gap-2 min-h-[44px] px-6 py-2.5 bg-[var(--theme-button-background)] hover:bg-[var(--theme-button-hover)] text-[var(--theme-button-text)] text-sm font-semibold transition-colors cursor-pointer"
               >
                 <span>Ask a question</span>
                 <ArrowDown className="w-4 h-4" aria-hidden="true" />
-              </button>
+              </a>
             </div>
           </div>
 
