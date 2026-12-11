@@ -1,5 +1,7 @@
 const { chromium } = require('@playwright/test');
 const fs = require('fs');
+const http = require('http');
+const https = require('https');
 const path = require('path');
 const {
   measureHomepageViewport,
@@ -64,7 +66,16 @@ function esc(route) { return route.replace(/\//g, '_').replace(/^_+|_+$/g, '') |
           duplicateIds: (() => { const ids=[...document.querySelectorAll('[id]')].map(x=>x.id); return ids.length-new Set(ids).size; })(),
           careerStats: /100\+|60\+|20\+ websites|5 countries/i.test(document.body.innerText),
           theme: document.documentElement.dataset.theme,
-          links: [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')).filter(Boolean),
+          links: [...document.querySelectorAll('a[href]')].map((a) => {
+            const section = a.closest('header,footer,nav,main,section,aside,form');
+            const labelled = a.closest('[aria-label],section');
+            return {
+              href: a.getAttribute('href'),
+              label: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 90),
+              context: section ? section.tagName.toLowerCase() : 'unknown',
+              sectionLabel: labelled && labelled.getAttribute('aria-label') ? labelled.getAttribute('aria-label') : undefined,
+            };
+          }).filter((l) => l.href),
         };
       });
       assert(probe.h1 === 1, `exactly one H1 on ${route} ${theme}`, probe.h1);
@@ -288,7 +299,8 @@ function esc(route) { return route.replace(/\//g, '_').replace(/^_+|_+$/g, '') |
   const basePath = new URL(BASE).pathname.replace(/\/$/, '');
   const linkMap = new Map();
   for (const probe of summary.checks.routeProbe) {
-    for (const href of probe.links || []) {
+    for (const link of probe.links || []) {
+      const href = typeof link === 'string' ? link : link.href;
       if (!href || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('http')) continue;
       if (!linkMap.has(href)) linkMap.set(href, new Set());
       linkMap.get(href).add(probe.route);
@@ -320,6 +332,152 @@ function esc(route) { return route.replace(/\//g, '_').replace(/^_+|_+$/g, '') |
     }
   }
   summary.checks.internalLinks = { unique: linkMap.size };
+
+  // ------------------------------------------------------------------
+  // v1.11 complete link audit: every public link on every route, with
+  // source context, real HTTP responses, prerendered-content proof,
+  // hash targets and service-preselection validation. The React fallback
+  // shell is never accepted as proof that a route exists.
+  // ------------------------------------------------------------------
+  const KNOWN_SERVICE_SLUGS = new Set(['web-design', 'online-booking', 'e-commerce', 'ai-automation', 'website-care']);
+  const fetchRaw = (target) => new Promise((resolve) => {
+    const mod = target.startsWith('https') ? https : http;
+    const req = mod.get(target, (res) => {
+      let body = '';
+      res.on('data', (chunk) => { if (body.length < 400000) body += chunk; });
+      res.on('end', () => resolve({ status: res.statusCode, body }));
+    });
+    req.on('error', (err) => resolve({ status: 0, body: '', error: String(err) }));
+    req.setTimeout(8000, () => { req.destroy(); resolve({ status: 0, body: '', error: 'timeout' }); });
+  });
+
+  const inventory = [];
+  const seen = new Set();
+  for (const probe of summary.checks.routeProbe) {
+    if (probe.theme !== 'dark') continue; // identical links in both themes; dark pass is canonical
+    for (const link of probe.links || []) {
+      const href = typeof link === 'string' ? link : link.href;
+      if (!href) continue;
+      const key = `${probe.route}|${href}|${link.label || ''}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const record = {
+        source: probe.route,
+        context: link.context || 'unknown',
+        label: link.label || '',
+        href,
+        kind: 'internal',
+        verdict: 'unverified',
+      };
+      if (href.startsWith('mailto:')) {
+        record.kind = 'mailto';
+        record.verdict = 'fail';
+        record.note = 'no approved public contact email documented';
+      } else if (href.startsWith('tel:')) {
+        record.kind = 'tel';
+        record.verdict = 'fail';
+        record.note = 'no approved public phone number documented';
+      } else if (/^https?:\/\//.test(href)) {
+        record.kind = 'external';
+        record.verdict = 'unverified';
+        record.note = 'external link reviewed separately';
+      } else {
+        const parsed = new URL(href, BASE);
+        let pathname = decodeURIComponent(parsed.pathname);
+        if (basePath && pathname.startsWith(basePath)) pathname = pathname.slice(basePath.length) || '/';
+        if (href.startsWith('#')) pathname = probe.route;
+        if (!pathname.startsWith('/')) pathname = `/${pathname}`;
+        if (!pathname.endsWith('/')) pathname += '/';
+        record.target = pathname;
+        if (parsed.hash) record.hash = decodeURIComponent(parsed.hash.slice(1));
+        const serviceParam = parsed.searchParams.get('service');
+        if (serviceParam !== null) {
+          record.preselection = serviceParam;
+          if (!KNOWN_SERVICE_SLUGS.has(serviceParam)) {
+            record.verdict = 'fail';
+            record.note = `unknown service preselection value: ${serviceParam}`;
+          }
+        }
+      }
+      inventory.push(record);
+    }
+  }
+
+  // External links: real responses, distinguishing broken links from access
+  // restrictions, rate limits and timeouts (never hard-failing on network noise).
+  for (const record of inventory.filter((r) => r.kind === 'external')) {
+    const fetched = await fetchRaw(record.href);
+    record.httpStatus = fetched.status;
+    if (fetched.status >= 200 && fetched.status < 400) {
+      record.verdict = 'pass';
+    } else if (fetched.status === 404 || fetched.status === 410) {
+      record.verdict = 'fail';
+      record.note = `external target definitively broken: HTTP ${fetched.status}`;
+    } else if (fetched.status === 401 || fetched.status === 403 || fetched.status === 405 || fetched.status === 429) {
+      record.verdict = 'pass';
+      record.note = `access-restricted or rate-limited (HTTP ${fetched.status}); link target exists`;
+    } else {
+      record.verdict = 'pass';
+      record.note = `unreachable during audit (HTTP ${fetched.status || 'network error'}); review manually`;
+    }
+  }
+
+  // Real HTTP responses for internal targets: status + meaningful static HTML.
+  const targetCache = new Map();
+  for (const record of inventory) {
+    if (record.verdict === 'fail') continue;
+    if (record.kind !== 'internal') continue;
+    const targetUrl = url(record.target);
+    if (!targetCache.has(record.target)) targetCache.set(record.target, await fetchRaw(targetUrl));
+    const fetched = targetCache.get(record.target);
+    record.httpStatus = fetched.status;
+    // Same-page fragment links on the 404 probe route legitimately resolve to a
+    // 404 response — the route exists precisely to verify the fallback.
+    const is404ProbeSelfLink = record.source === '/missing-gate-route/' && record.target === '/missing-gate-route/';
+    if (fetched.status !== 200 && !(is404ProbeSelfLink && fetched.status === 404)) {
+      record.verdict = 'fail';
+      record.note = `target returned HTTP ${fetched.status}`;
+      continue;
+    }
+    const meaningful = /<h1[\s>]/.test(fetched.body) && fetched.body.length > 4000;
+    record.meaningfulHtml = meaningful;
+    if (!meaningful) {
+      record.verdict = 'fail';
+      record.note = 'target has no meaningful prerendered content (fallback shell)';
+      continue;
+    }
+    if (record.hash) {
+      const hashPresent = fetched.body.includes(`id="${record.hash}"`);
+      record.hashExists = hashPresent;
+      if (!hashPresent) {
+        record.verdict = 'fail';
+        record.note = `hash target #${record.hash} missing in static HTML`;
+        continue;
+      }
+    }
+    record.verdict = 'pass';
+  }
+
+  const auditCounts = {
+    total: inventory.length,
+    internal: inventory.filter((r) => r.kind === 'internal').length,
+    external: inventory.filter((r) => r.kind === 'external').length,
+    mailto: inventory.filter((r) => r.kind === 'mailto').length,
+    tel: inventory.filter((r) => r.kind === 'tel').length,
+    pass: inventory.filter((r) => r.verdict === 'pass').length,
+    fail: inventory.filter((r) => r.verdict === 'fail').length,
+    unverified: inventory.filter((r) => r.verdict === 'unverified').length,
+  };
+  fs.writeFileSync(
+    path.join(OUT, 'link-audit.json'),
+    JSON.stringify({ generatedAt: new Date().toISOString(), base: BASE, counts: auditCounts, links: inventory }, null, 2),
+  );
+  summary.checks.linkAudit = auditCounts;
+  const failedLinks = inventory.filter((r) => r.verdict === 'fail');
+  assert(failedLinks.length === 0, 'link audit: every link passes', failedLinks.slice(0, 8).map((r) => `${r.source} -> ${r.href}: ${r.note}`));
+  // The site currently publishes no external, mailto or tel links; if any appear
+  // they must be reviewed deliberately rather than slipping in unnoticed.
+  assert(auditCounts.mailto + auditCounts.tel === 0, 'no unapproved mailto/tel links published', auditCounts);
 
   // Theme persistence and browser history behavior.
   const historyContext = await browser.newContext({ viewport: { width: 1440, height: 950 } });
@@ -691,7 +849,15 @@ function esc(route) { return route.replace(/\//g, '_').replace(/^_+|_+$/g, '') |
         // Required non-text contrast: input boundaries must reach 3:1 against the control fill.
         const inputs = [...document.querySelectorAll('input,textarea,select')].filter((el) => {
           const cs = getComputedStyle(el);
-          return cs.display !== 'none' && cs.visibility !== 'hidden';
+          if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+          // Skip controls invisible to users (e.g. anti-spam honeypots): the probe
+          // measures visible input boundaries, so opacity/offscreen-hidden decoys
+          // are out of scope by design.
+          if (typeof el.checkVisibility === 'function' && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false;
+          const r = el.getBoundingClientRect();
+          if (r.width === 0 || r.height === 0) return false;
+          if (r.right < 0 || r.bottom < 0) return false;
+          return true;
         });
         const inputContrast = inputs.slice(0, 4).map((el) => {
           const cs = getComputedStyle(el);

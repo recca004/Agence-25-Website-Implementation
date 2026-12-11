@@ -167,3 +167,13 @@ v1.9.5 keeps the same single-renderer artwork architecture and corrects composit
 - compact service illustrations crop the shared SVG coordinate space more tightly so homepage cards use more of their existing artwork area without increasing card height.
 
 No additional WebGL renderer, raster artwork, runtime dependency or duplicate artwork component is introduced.
+
+## 12. v1.11 motion and connector refinement record
+
+v1.11 keeps the single SVG/CSS artwork system and adds restrained one-shot motion inside it — no new renderer, runtime dependency or animation framework:
+
+- **Viewport-triggered, one-shot, static final state.** Signal dots travel existing connector geometry exactly once when artwork enters the viewport (~3.4–3.6s, fade in/out), triggered through `useViewportSignal` (IntersectionObserver → SMIL `beginElement`). Nothing loops; the static composition is what remains. Animations never start under `prefers-reduced-motion`, and SSR markup is deterministic because triggering is browser-only. Small service-card illustrations stay static.
+- **Signal routes per artwork.** Web design: desktop frame into the mobile layout. Online booking: selected calendar date to the confirmation card. E-commerce: product through selection to checkout. AI automation: input through the workflow nodes to the outputs. Website care: monitoring line to the protection shield. Connected services: four staggered passes between the satellite services and the central website. Process: one signal through all five stage nodes.
+- **Process connector geometry.** The connector distance above cards is responsive — 32–44px depending on measured width — replacing the fixed 18px offset. Nodes join through a Catmull-Rom spline converted to cubic beziers, so the line reads as one smooth path instead of rigid steps. The stepped desktop card progression is shallower (12/9/6/3/0). Mobile vertical timeline and wrapped tablet layout are unchanged.
+- **Background guides subordinated.** The two diagonal dashed guides that crossed foreground compositions were removed; the orbital ellipse is enlarged so only peripheral segments show, at reduced opacity. Guides support the artwork; they never cross important functional elements.
+- The previous infinite `service-signal-pulse` loops were removed: permanent animation loops are not part of this system.

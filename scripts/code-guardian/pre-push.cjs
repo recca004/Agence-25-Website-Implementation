@@ -25,6 +25,8 @@ async function validateRevision(sha){
   const base=`http://localhost:${port}/Agence-25-Website-Implementation/`;
   const ready=await wait(base,10000);
   if(!ready||exited)throw new Error('isolated pre-push static server did not become ready');
+  const rt=result('npm',['run','test:requests'],{cwd:tmp,stdio:'inherit'});
+  if(rt.error||rt.status!==0)throw new Error(`backend request tests failed for outgoing revision ${sha}${rt.error?`: ${rt.error.message}`:rt.status==null?' (missing exit status)':''}`);
   const r=result('npm',['run','test:acceptance'],{cwd:tmp,stdio:'inherit',env:{...process.env,GATE_BASE_URL:base}});
   if(r.error||r.status!==0)throw new Error(`acceptance gate failed for outgoing revision ${sha}${r.error?`: ${r.error.message}`:r.status==null?' (missing exit status)':''}`);
   console.log(`pre-push validation passed for ${sha}`);

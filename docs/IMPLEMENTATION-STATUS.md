@@ -1,12 +1,26 @@
-# Agence 25 — Implementation Status (v1.10.1 Pricing, Contact & Portfolio Refinement)
+# Agence 25 — Implementation Status (v1.11.0 Production Integrations & Final Interface Refinement)
 
-Date: 10 December 2026
+Date: 11 December 2026
 Stack: React 19, TypeScript, Vite, Tailwind CSS v4, `@fontsource-variable/inter`, `@fontsource-variable/geist-mono`, Three.js, GSAP ScrollTrigger
 Preview State: deployed static GitHub Pages preview across 18 public routes + accessible 404 fallback at `https://recca004.github.io/Agence-25-Website-Implementation/`, with persistent dark/light global theming (`data-theme="dark"` default). Public enquiry forms intentionally perform local validation only; no enquiry is transmitted and no false delivery success is displayed.
 
 ---
 
-## Current v1.10.1 implementation summary
+## Current v1.11.0 implementation summary
+
+v1.11 combines the remaining interface corrections with production-integration preparation. Everything backend-related is **prepared and mock-tested — nothing is live in production**; see `docs/PRODUCTION-INTEGRATION.md` for the audit, recommendation, security model and owner decision checklist.
+
+- **Process connector refined.** Responsive 32–44px distance above cards (was fixed 18px), smooth Catmull-Rom spline through the five measured nodes, shallower stepped card progression, and a one-shot signal animation travelling Research → Grow when the section enters the viewport. Mobile vertical timeline and wrapped tablet layout unchanged.
+- **Service illustrations refined.** The dashed orbital guides no longer cross foreground compositions — diagonal crossing dashes removed, orbital ellipse enlarged to the periphery at quiet opacity. Service identities and shapes unchanged.
+- **Artwork motion.** One-shot viewport-triggered signals (~3.4–3.6s) across all service heroes and the connected-services overview, implemented in the existing SVG system with no new dependencies; never looping, static final composition, never started for reduced-motion visitors. Infinite pulse loops removed.
+- **Case studies completed.** Shared structure for all four projects: Project goal → Solution provided → Scope & deliverables → Design and implementation → What visitors can do. Solution provided uses confirmed scope and observable features; unconfirmed challenges are framed as supported project goals. Nothing invented.
+- **Complete link audit.** 478 unique links across all 19 routes inventoried and validated inside the acceptance gate — source, context, label, real HTTP status, meaningful-static-HTML proof, hash targets, preselection values. Zero failures; no external/mailto/tel links are currently published.
+- **Request-handling backend prepared.** Shared contract, environment-driven transport, submission state machine (all failure/retry states with data preservation), honeypot + timing spam protection in both forms, server reference implementation (validation, rate limiting, dedupe, store, email flows), 28 automated tests wired into pre-push. The preview remains honest local-validation; no endpoint is configured anywhere.
+- **Production preparation documented.** Infrastructure audit of agence25.com (publicly verified facts), backend recommendation (existing hosting endpoint), email flows, request management workflow, environment separation, rollback, and the consolidated owner decision checklist — in `docs/PRODUCTION-INTEGRATION.md`.
+
+All v1.10.x foundations are preserved unchanged.
+
+## Previous v1.10.1 implementation summary
 
 v1.10.1 is a targeted pricing, contact and visitor-journey refinement on top of the v1.10 foundations, not a redesign:
 

@@ -6,7 +6,30 @@ All notable implementation milestones across the Agence 25 website build are rec
 
 ---
 
-## [1.10.1] — 2026-12-14 — Pricing, Contact & Portfolio Refinement
+## [1.11.0] — 2026-12-11 — Production Integrations & Final Interface Refinement
+
+### Added
+- One-shot, viewport-triggered artwork motion across the SVG system: a signal travels the process connector through all five stages on the homepage, and each service hero artwork carries one restrained signal pass along its existing connector geometry (desktop-to-mobile for web design, date-to-confirmation for online booking, product-to-checkout for e-commerce, workflow-to-outputs for AI automation, monitoring-to-shield for website care, four staggered centre-outward passes for connected services). Animations play once when artwork enters the viewport (~3.4–3.6s), never loop, leave the static composition visible, and never start under `prefers-reduced-motion`. The previous infinite pulse loops were removed.
+- Shared request-handling contract (`src/lib/requests/`) covering both forms: request types, processing statuses, validation rules, length limits, header-injection protection, typed references, duplicate fingerprints and spam heuristics — one implementation shared by browser and server.
+- Transport layer with explicit environment separation: no endpoint configured → honest local-validation mode (GitHub Pages preview, unchanged); a configured production endpoint → HTTPS POST adapter. No secrets in client code.
+- Submission state machine covering every documented interaction state — initial, validation errors, sending, accepted, network failure, server failure, rate-limited, duplicate, retry — with entered data always preserved; both forms now render failure panels with kind-specific guidance and retry, plus an invisible honeypot field and submission-timing metadata for spam protection.
+- Server-side reference implementation (`server/`): provider-agnostic request handler (validate → spam → rate-limit → dedupe → store → notify), minimal private request store with review/export/delete, owner-notification and customer-receipt email composition. 28 automated tests (`bun test tests/v1.11/`, wired into pre-push validation) cover the contract, every transport outcome, every state transition, end-to-end handler flows including email-failure honesty, and store management.
+- `docs/PRODUCTION-INTEGRATION.md`: infrastructure audit (publicly verified facts about agence25.com, DNS, email), backend options comparison with recommendation, security and data-handling requirements, email flow design, request-management workflow, environment separation, production deployment preparation, rollback procedure, and the consolidated owner decision checklist.
+- Complete link audit inside the acceptance gate: every public link on all 19 routes inventoried with source route, component context, label, href, target, real HTTP status, meaningful-static-HTML proof (never the fallback shell), hash-target verification in static markup, and service-preselection validation; machine-readable inventory written to `test-results/v1.9.2/link-audit.json`. External, mailto and tel links are classified separately — currently none are published, and any future appearance is deliberate-review-only.
+
+### Changed
+- Process connector (homepage): distance above cards is now responsive (32–44px by available width) instead of a fixed 18px, nodes connect through a smooth Catmull-Rom spline rather than a rigid polyline, and the stepped desktop card progression is shallower (12/9/6/3/0 spacing). Mobile vertical timeline and wrapped tablet layout are unchanged.
+- Service illustration background guides no longer cross the compositions: the two full-width diagonal dashes are removed, the orbital ellipse is enlarged so its visible segments stay peripheral, and guide opacity is reduced so guides support rather than dominate. Service identities, shapes and foreground connectors are unchanged.
+- Case studies now follow the shared public structure: Project goal → Solution provided → Scope & deliverables → Design and implementation → What visitors can do. Solution provided is a distinct section built from confirmed scope and observable features for all four projects; Samaritains Fribourg, Lia Noble and Écrin du félin gained supported project goals framed as goals rather than undocumented historical challenges. No client requirements, research, decisions or outcomes were invented.
+- Acceptance gate input-contrast probe is visibility-aware: controls invisible to visitors (anti-spam honeypots) are out of scope by design, visible-input measurement is unchanged.
+- Pre-push validation now runs the backend request tests in addition to lint, build and the acceptance gate.
+
+### Preserved
+- Both visitor journeys, all approved form fields, pricing, themes, prerendering, hydration determinism, route-level splitting, homepage Three.js artwork and the preview-only honest form behavior. The GitHub Pages preview still transmits nothing; no production endpoint is configured anywhere in the repository or CI.
+
+---
+
+## [1.10.1] — 2026-12-11 — Pricing, Contact & Portfolio Refinement
 
 ### Added
 - `/start-a-project/` public route carrying the approved detailed project enquiry composition (Talk about your project heading, full enquiry fields, three-step explanation, Zürich location, DE/FR/EN languages), with distinct route metadata and prerendered static HTML. The site now has 18 public routes plus the 404 fallback.

@@ -26,7 +26,7 @@ The meaningfully different mechanism is the combination of creative frontend exe
 
 ## Operating Context
 
-The agency operates from Zürich and serves Swiss SMEs. English is the current master public language; German and French versions are planned but must not be published until real translations are approved. The current implementation is a static website preview hosted through a Vite/React build and prepared for GitHub Pages. Enquiry forms currently validate and summarize locally only; they do not transmit enquiries.
+The agency operates from Zürich and serves Swiss SMEs. English is the current master public language; German and French versions are planned but must not be published until real translations are approved. The current implementation is a static website preview hosted through a Vite/React build and prepared for GitHub Pages. Enquiry forms currently validate and summarize locally only; they do not transmit enquiries. The production request-handling backend is prepared and mock-tested (v1.11, see `docs/PRODUCTION-INTEGRATION.md`) but remains inactive until the owner approves a provider, legal details and data handling.
 
 The site is part of a pre-launch workflow. Owner review, legal confirmation, real enquiry delivery, translation approval, portfolio permissions, and final launch approval remain operating requirements before production publication.
 

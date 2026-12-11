@@ -102,7 +102,7 @@ export function ContactForm({ onNavigate, headingLevel = 2 }: ContactFormProps) 
   };
 
   const submissionMeta = () => ({
-    website: honeypot,
+    homepage: honeypot,
     elapsedMs:
       typeof performance !== 'undefined' && formOpenedAt.current
         ? Math.round(performance.now() - formOpenedAt.current)
@@ -243,10 +243,10 @@ export function ContactForm({ onNavigate, headingLevel = 2 }: ContactFormProps) 
       {/* Honeypot: invisible to visitors, skipped by assistive technology.
           Genuine users never fill it; bots that do are discarded server-side. */}
       <div aria-hidden="true" className="absolute opacity-0 pointer-events-none h-0 overflow-hidden" style={{ position: 'absolute', left: '-100vw' }}>
-        <label htmlFor="contact-website">Website</label>
+        <label htmlFor="contact-hp">Website</label>
         <input
-          id="contact-website"
-          name="website"
+          id="contact-hp"
+          name="homepage"
           type="text"
           tabIndex={-1}
           autoComplete="off"

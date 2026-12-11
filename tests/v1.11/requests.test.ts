@@ -90,7 +90,7 @@ describe('references, fingerprints, spam', () => {
   });
 
   test('spam heuristics flag honeypot and instant submissions', () => {
-    expect(assessSpam({ website: 'http://spam' }).spam).toBe(true);
+    expect(assessSpam({ homepage: 'http://spam' }).spam).toBe(true);
     expect(assessSpam({ elapsedMs: 300 }).spam).toBe(true);
     expect(assessSpam({ elapsedMs: 20000 }).spam).toBe(false);
     expect(assessSpam({}).spam).toBe(false);
@@ -268,7 +268,7 @@ describe('request handler integration', () => {
   test('honeypot submissions are discarded without storing', async () => {
     const { deps, store, mailer } = makeDeps();
     const result = await handleRequest(
-      { payload: contactPayload, meta: { website: 'http://bot-spam' } },
+      { payload: contactPayload, meta: { homepage: 'http://bot-spam' } },
       deps,
     );
     expect(result.status).toBe(201);

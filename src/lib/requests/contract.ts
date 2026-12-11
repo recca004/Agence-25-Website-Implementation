@@ -90,7 +90,7 @@ export interface RequestEnvelope {
     page?: string;
     userAgent?: string;
     /** Honeypot value — must stay empty for genuine submissions. */
-    website?: string;
+    homepage?: string;
     /** Milliseconds the form was visible before submission (spam timing). */
     elapsedMs?: number;
   };
@@ -255,7 +255,7 @@ export interface SpamAssessment {
 /** Honeypot + timing heuristics. Never the only barrier — rate limiting applies too. */
 export function assessSpam(meta: RequestEnvelope['meta'], minElapsedMs = 2500): SpamAssessment {
   const reasons: string[] = [];
-  if (meta.website && meta.website.trim().length > 0) reasons.push('honeypot-filled');
+  if (meta.homepage && meta.homepage.trim().length > 0) reasons.push('honeypot-filled');
   if (typeof meta.elapsedMs === 'number' && meta.elapsedMs >= 0 && meta.elapsedMs < minElapsedMs) {
     reasons.push('submitted-too-fast');
   }

@@ -109,7 +109,7 @@ export function EnquiryForm({
   });
 
   const submissionMeta = () => ({
-    website: honeypot,
+    homepage: honeypot,
     elapsedMs:
       typeof performance !== 'undefined' && formOpenedAt.current
         ? Math.round(performance.now() - formOpenedAt.current)
@@ -287,7 +287,7 @@ export function EnquiryForm({
         <label htmlFor={`${idPrefix}-website-honeypot`}>Website</label>
         <input
           id={`${idPrefix}-website-honeypot`}
-          name="website"
+          name="homepage"
           type="text"
           tabIndex={-1}
           autoComplete="off"

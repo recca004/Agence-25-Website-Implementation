@@ -109,7 +109,8 @@ bun run build:gh-pages
 Then run the mandatory v1.9.2 acceptance gate against the production build. On Windows/Git Bash, build first, serve `dist` with a static server that strips the GitHub Pages base path, then run:
 
 ```bash
-bun run test:acceptance
+bun run test:acceptance   # browser gate incl. complete link audit inventory
+bun run test:requests     # backend contract/handler/email/store tests (28)
 ```
 
 For local static-server verification, set:
@@ -123,6 +124,8 @@ Optional performance evidence:
 ```bash
 PERF_BASE_URL=http://localhost:4174/Agence-25-Website-Implementation/ bun run test:performance
 ```
+
+The v1.11 request-handling architecture (contract, transports, submission machine, server reference implementation, email flows, environments) is documented in `docs/PRODUCTION-INTEGRATION.md`. Forms must remain in local-validation mode unless a production endpoint is deliberately configured; never commit credentials or endpoint secrets.
 
 The v1.9.2 acceptance gate is the authoritative required browser gate. Older scripts under `tests/v1.9/` and `tests/v1.9.1/` remain historical diagnostic probes, not independent deployment gates, because several report failures without reliably returning a nonzero process exit code. Do not use them to override the v1.9.2 gate. The GitHub Pages workflow must install Playwright Chromium and run `bun run test:acceptance` after `bun run build:gh-pages` and before artifact upload.
 
